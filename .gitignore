@@ -7,4 +7,6 @@ __pycache__/
 *.tmp
 .~lock*
 reference/papers/*.pdf
+reference/papers/
+draft/tools/_work/*.pdf
 .DS_Store
