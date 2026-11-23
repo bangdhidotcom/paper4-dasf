@@ -1,0 +1,48 @@
+[cleanroom] [1/4] clone paper4-dasf...
+[cleanroom] clone OK: 33475b2 Reproduksi penuh: setup.sh, REPRODUCE.md, parameterisasi path, data 1080 run
+[cleanroom] [2/4] setup.sh (unduh ns-3.42 + build dari nol)...
+[ 93%] Building CXX object src/aqua-sim-ng/CMakeFiles/libaqua-sim-ng-obj.dir/model/ndn/cs-fifo.cc.o
+[ 93%] Building CXX object src/aqua-sim-ng/CMakeFiles/libaqua-sim-ng-obj.dir/model/ndn/cs-lru.cc.o
+[ 93%] Building CXX object src/aqua-sim-ng/CMakeFiles/libaqua-sim-ng-obj.dir/model/ndn/cs-random.cc.o
+[ 95%] Building CXX object src/aqua-sim-ng/CMakeFiles/libaqua-sim-ng-obj.dir/model/ndn/fib.cc.o
+[ 95%] Building CXX object src/aqua-sim-ng/CMakeFiles/libaqua-sim-ng-obj.dir/model/ndn/name-discovery.cc.o
+[ 95%] Building CXX object src/aqua-sim-ng/CMakeFiles/libaqua-sim-ng-obj.dir/model/ndn/named-data-header.cc.o
+[ 95%] Building CXX object src/aqua-sim-ng/CMakeFiles/libaqua-sim-ng-obj.dir/model/ndn/named-data.cc.o
+[ 95%] Building CXX object src/aqua-sim-ng/CMakeFiles/libaqua-sim-ng-obj.dir/model/ndn/onoff-nd-application.cc.o
+[ 95%] Building CXX object src/aqua-sim-ng/CMakeFiles/libaqua-sim-ng-obj.dir/model/ndn/pit.cc.o
+[ 95%] Building CXX object src/aqua-sim-ng/CMakeFiles/libaqua-sim-ng-obj.dir/helper/aqua-sim-application-helper.cc.o
+/home/xsar/cleantest/ns3/src/aqua-sim-ng/model/ndn/onoff-nd-application.cc: In member function ‘void ns3::OnOffNDApplication::CancelEvents()’:
+/home/xsar/cleantest/ns3/src/aqua-sim-ng/model/ndn/onoff-nd-application.cc:206:29: warning: ‘bool ns3::EventId::IsRunning() const’ is deprecated: Deprecated in ns-3.42: Use IsPending instead [-Wdeprecated-declarations]
+  206 |   if (m_sendEvent.IsRunning () && m_cbrRateFailSafe == m_cbrRate )
+      |       ~~~~~~~~~~~~~~~~~~~~~~^~
+In file included from /home/xsar/cleantest/ns3/src/core/model/nstime.h:25,
+                 from /home/xsar/cleantest/ns3/build/include/ns3/nstime.h:1,
+                 from /home/xsar/cleantest/ns3/src/aqua-sim-ng/model/ndn/onoff-nd-application.cc:33:
+/home/xsar/cleantest/ns3/src/core/model/event-id.h:113:10: note: declared here
+  113 |     bool IsRunning() const;
+      |          ^~~~~~~~~
+[ 95%] Building CXX object src/aqua-sim-ng/CMakeFiles/libaqua-sim-ng-obj.dir/helper/aqua-sim-helper.cc.o
+[ 95%] Building CXX object src/aqua-sim-ng/CMakeFiles/libaqua-sim-ng-obj.dir/helper/aqua-sim-traffic-gen-helper.cc.o
+[ 95%] Building CXX object src/aqua-sim-ng/CMakeFiles/libaqua-sim-ng-obj.dir/helper/named-data-helper.cc.o
+[ 97%] Building CXX object src/aqua-sim-ng/CMakeFiles/libaqua-sim-ng-obj.dir/helper/on-off-nd-helper.cc.o
+[ 97%] Linking CXX shared library /home/xsar/cleantest/ns3/build/lib/libns3.42-aqua-sim-ng-debug.so
+[ 97%] Building CXX object src/aqua-sim-ng/CMakeFiles/uwsn-microbench.dir/examples/uwsn-microbench.cc.o
+[100%] Linking CXX executable /home/xsar/cleantest/ns3/build/src/aqua-sim-ng/ns3.42-uwsn-microbench-debug
+--- Smoke test ---
+smoke OK: generated=40 delivered=14 pdr=0.35
+PASS. Langkah berikutnya: ./run_matrix4.sh (1080 run) lalu python3 matrix4_stats.py
+[cleanroom] setup selesai.
+[cleanroom] [3/4] pipeline statistik dari data tercakup...
+STATS_REPRODUKSI: IDENTIK dengan acuan
+[cleanroom] [4/4] 1 run simulasi dari build baru vs JSON acuan...
+kunci        baru          acuan         sama?
+generated      490            490            YA
+delivered      226            226            YA
+pdr            0.461224       0.461224       YA
+avgDelayMs     1283.578168    1283.578168    YA
+avgHops        2.243363       2.243363       YA
+dataTx         5897           5897           YA
+ctrlTx         0              0              YA
+fallbackSharePct 0.0            0.0            YA
+RUN_REPRODUKSI: IDENTIK
+CLEANROOM_SELESAI
