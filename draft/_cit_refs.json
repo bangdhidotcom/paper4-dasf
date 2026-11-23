@@ -1,0 +1,74 @@
+{
+  "citations": [
+    [
+      "Jaringan Sensor Bawah Air (Underwater Wireless Sensor Networks - UWSN) terdiri dari sejumlah node sensor yang tersebar di kolom air, terhubung ke satu atau lebih sink (biasanya ber",
+      "Akyildiz2002",
+      "Jaringan Sensor Bawah Air (Underwater Wireless Sensor Networks - UWSN) terdiri dari sejumlah node sensor yang tersebar di kolom air, terhubung ke satu atau lebih sink (biasanya ber"
+    ],
+    [
+      "Perkembangan teknologi komunikasi nirkabel telah membuka peluang luas untuk penerapan Jaringan Sensor Nirkabel (Wireless Sensor Networks - WSN) di berbagai bidang. Namun, penerapan",
+      "Akyildiz2005",
+      "Perkembangan teknologi komunikasi nirkabel telah membuka peluang luas untuk penerapan Jaringan Sensor Nirkabel (Wireless Sensor Networks - WSN) di berbagai bidang. Namun, penerapan"
+    ],
+    [
+      "Perkembangan teknologi komunikasi nirkabel telah membuka peluang luas untuk penerapan Jaringan Sensor Nirkabel (Wireless Sensor Networks - WSN) di berbagai bidang. Namun, penerapan",
+      "Heidemann2011",
+      "Perkembangan teknologi komunikasi nirkabel telah membuka peluang luas untuk penerapan Jaringan Sensor Nirkabel (Wireless Sensor Networks - WSN) di berbagai bidang. Namun, penerapan"
+    ],
+    [
+      "Jaringan Sensor Bawah Air (Underwater Wireless Sensor Networks - UWSN) terdiri dari sejumlah node sensor yang tersebar di kolom air, terhubung ke satu atau lebih sink (biasanya ber",
+      "Yan2008DBR",
+      "Jaringan Sensor Bawah Air (Underwater Wireless Sensor Networks - UWSN) terdiri dari sejumlah node sensor yang tersebar di kolom air, terhubung ke satu atau lebih sink (biasanya ber"
+    ],
+    [
+      "1. **Location-Based Routing**: Menggunakan koordinat geografis (x, y, z) dari lokalisasi. Contoh: VBF [@Xie2006VBF], HH-VBF [@Xie2010HHVBF], VBVA. Memerlukan GPS/lokalisasi tambaha",
+      "Xie2006VBF",
+      "1. **Location-Based Routing**: Menggunakan koordinat geografis (x, y, z) dari lokalisasi. Contoh: VBF [@Xie2006VBF], HH-VBF [@Xie2010HHVBF], VBVA. Memerlukan GPS/lokalisasi tambaha"
+    ],
+    [
+      "1. **Location-Based Routing**: Menggunakan koordinat geografis (x, y, z) dari lokalisasi. Contoh: VBF [@Xie2006VBF], HH-VBF [@Xie2010HHVBF], VBVA. Memerlukan GPS/lokalisasi tambaha",
+      "Xie2010HHVBF",
+      "1. **Location-Based Routing**: Menggunakan koordinat geografis (x, y, z) dari lokalisasi. Contoh: VBF [@Xie2006VBF], HH-VBF [@Xie2010HHVBF], VBVA. Memerlukan GPS/lokalisasi tambaha"
+    ],
+    [
+      "Protokol DBR (Depth-Based Routing) menjadi protokol klasik dan paling banyak dirujuk dalam keluarga depth-based routing [@Yan2008DBR]. DBR meneruskan paket ke node tetangga yang me",
+      "Mhemed2022",
+      "Protokol DBR (Depth-Based Routing) menjadi protokol klasik dan paling banyak dirujuk dalam keluarga depth-based routing [@Yan2008DBR]. DBR meneruskan paket ke node tetangga yang me"
+    ],
+    [
+      "Protokol routing UWSN diklasifikasikan berdasarkan informasi yang digunakan untuk keputusan forwarding [@Luo2021], [@Haque2020]:",
+      "Haque2020",
+      "Protokol routing UWSN diklasifikasikan berdasarkan informasi yang digunakan untuk keputusan forwarding [@Luo2021], [@Haque2020]:"
+    ],
+    [
+      "Protokol routing UWSN diklasifikasikan berdasarkan informasi yang digunakan untuk keputusan forwarding [@Luo2021], [@Haque2020]:",
+      "Luo2021",
+      "Protokol routing UWSN diklasifikasikan berdasarkan informasi yang digunakan untuk keputusan forwarding [@Luo2021], [@Haque2020]:"
+    ],
+    [
+      "Masalah void pada UWSN terjadi karena penyebaran node yang tidak merata, kebocoran energi node, atau kondisi lingkungan dinamis seperti arus laut. Penelitian menunjukkan bahwa void",
+      "Wahid2011EEDBR",
+      "Masalah void pada UWSN terjadi karena penyebaran node yang tidak merata, kebocoran energi node, atau kondisi lingkungan dinamis seperti arus laut. Penelitian menunjukkan bahwa void"
+    ],
+    [
+      "Masalah void pada UWSN terjadi karena penyebaran node yang tidak merata, kebocoran energi node, atau kondisi lingkungan dinamis seperti arus laut. Penelitian menunjukkan bahwa void",
+      "Noh2013VAPR",
+      "Masalah void pada UWSN terjadi karena penyebaran node yang tidak merata, kebocoran energi node, atau kondisi lingkungan dinamis seperti arus laut. Penelitian menunjukkan bahwa void"
+    ],
+    [
+      "Masalah void pada UWSN terjadi karena penyebaran node yang tidak merata, kebocoran energi node, atau kondisi lingkungan dinamis seperti arus laut. Penelitian menunjukkan bahwa void",
+      "Coutinho2016GEDAR",
+      "Masalah void pada UWSN terjadi karena penyebaran node yang tidak merata, kebocoran energi node, atau kondisi lingkungan dinamis seperti arus laut. Penelitian menunjukkan bahwa void"
+    ],
+    [
+      "Masalah void pada UWSN terjadi karena penyebaran node yang tidak merata, kebocoran energi node, atau kondisi lingkungan dinamis seperti arus laut. Penelitian menunjukkan bahwa void",
+      "Wang2018EAVARP",
+      "Masalah void pada UWSN terjadi karena penyebaran node yang tidak merata, kebocoran energi node, atau kondisi lingkungan dinamis seperti arus laut. Penelitian menunjukkan bahwa void"
+    ],
+    [
+      "1. Simulasi dilakukan pada ns-3.42 dengan modul Aqua-Sim-NG [@Martin2015AquaSimNG] untuk model kanal akustik bawah air yang realistis.",
+      "Martin2015AquaSimNG",
+      "1. Simulasi dilakukan pada ns-3.42 dengan modul Aqua-Sim-NG [@Martin2015AquaSimNG] untuk model kanal akustik bawah air yang realistis."
+    ]
+  ]
+}

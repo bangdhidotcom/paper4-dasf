@@ -1,0 +1,75 @@
+RINGKASAN MATRIKS 4 PROTOKOL (30 seed)
+==============================================================================
+DENSITY  VOID         PROTO      PDR%             95% CI  DELAYms    DTX E/deliv
+SPARSE   NO_VOID      DBR        40.8       37.26..44.32     1738   36.6    4.19
+SPARSE   NO_VOID      EEDBR      42.8       40.59..45.04     1780   31.1    4.31
+SPARSE   NO_VOID      VBF        52.0       46.51..57.56     1793    9.2    2.10
+SPARSE   NO_VOID      DASF       48.9       44.42..53.35     2202   22.0    3.43
+SPARSE   SMALL_VOID   DBR        38.1       34.44..41.75     1910   39.2    4.41
+SPARSE   SMALL_VOID   EEDBR      38.5       36.39..40.69     1957   34.1    4.67
+SPARSE   SMALL_VOID   VBF        42.0       36.28..47.70     1909   35.1    7.94
+SPARSE   SMALL_VOID   DASF       47.3       42.86..51.81     2371   21.7    3.54
+SPARSE   LARGE_VOID   DBR        33.4       28.22..38.49     1982   42.2    5.14
+SPARSE   LARGE_VOID   EEDBR      32.7       30.22..35.22     2176   38.9    5.26
+SPARSE   LARGE_VOID   VBF        29.9       21.84..38.01     1789   85.3   21.19
+SPARSE   LARGE_VOID   DASF       43.9       39.52..48.29     2505   23.3    3.63
+MEDIUM   NO_VOID      DBR        45.5       43.66..47.30     1619   70.3    5.73
+MEDIUM   NO_VOID      EEDBR      46.9       44.89..48.83     1615   45.6    5.83
+MEDIUM   NO_VOID      VBF        45.4       42.95..47.92     1681   12.6    3.10
+MEDIUM   NO_VOID      DASF       46.6       44.43..48.83     1878   44.7    5.74
+MEDIUM   SMALL_VOID   DBR        41.3       39.34..43.27     1767   69.5    6.07
+MEDIUM   SMALL_VOID   EEDBR      46.2       44.04..48.28     1732   47.0    5.90
+MEDIUM   SMALL_VOID   VBF        42.5       37.84..47.26     1777   13.3    3.49
+MEDIUM   SMALL_VOID   DASF       45.9       43.84..47.91     2032   42.9    5.64
+MEDIUM   LARGE_VOID   DBR        38.0       36.32..39.74     2136   70.7    6.38
+MEDIUM   LARGE_VOID   EEDBR      41.3       39.25..43.39     2037   52.8    6.48
+MEDIUM   LARGE_VOID   VBF        25.9       22.68..29.16     1912   20.0    5.27
+MEDIUM   LARGE_VOID   DASF       43.7       40.51..46.97     2423   40.7    5.63
+DENSE    NO_VOID      DBR        45.1       43.67..46.59     1535  112.6    7.08
+DENSE    NO_VOID      EEDBR      51.5       49.67..53.25     1526   57.3    6.22
+DENSE    NO_VOID      VBF        41.1       38.72..43.40     1593   15.8    3.99
+DENSE    NO_VOID      DASF       44.0       41.69..46.36     1737   70.5    7.26
+DENSE    SMALL_VOID   DBR        44.4       42.53..46.20     1686  110.5    7.07
+DENSE    SMALL_VOID   EEDBR      50.2       48.23..52.15     1638   58.8    6.36
+DENSE    SMALL_VOID   VBF        39.3       36.82..41.86     1696   16.2    4.17
+DENSE    SMALL_VOID   DASF       45.3       43.36..47.32     1860   67.0    6.98
+DENSE    LARGE_VOID   DBR        42.7       40.96..44.46     2087  104.2    7.15
+DENSE    LARGE_VOID   EEDBR      45.1       43.14..46.98     1991   64.9    6.99
+DENSE    LARGE_VOID   VBF        24.0       21.16..26.87     1880   23.7    6.22
+DENSE    LARGE_VOID   DASF       42.2       39.77..44.64     2197   61.0    7.18
+
+PASANGAN Wilcoxon signed-rank (DASF minus baseline; p<0.01 = K5 syarat statistik)
+------------------------------------------------------------------------------
+DENSITY  VOID         BASE    DIFF_PP     WINS         p  dDELAYms  K5+
+K5+ = p<0,01 DAN Delta PDR positif.
+SPARSE   NO_VOID      DBR        +8.1   21/30     0.0044      +463  YES
+SPARSE   NO_VOID      VBF        -3.1   11/30     0.2059      +409   no
+SPARSE   NO_VOID      EEDBR      +6.1   17/30     0.0410      +422   no
+SPARSE   SMALL_VOID   DBR        +9.2   23/30     0.0015      +462  YES
+SPARSE   SMALL_VOID   VBF        +5.3   19/30     0.1950      +462   no
+SPARSE   SMALL_VOID   EEDBR      +8.8   20/30     0.0028      +414  YES
+SPARSE   LARGE_VOID   DBR       +10.6   20/30     0.0023      +523  YES
+SPARSE   LARGE_VOID   VBF       +14.0   21/30     0.0058      +716  YES
+SPARSE   LARGE_VOID   EEDBR     +11.2   25/30    <0.0001      +329  YES
+MEDIUM   NO_VOID      DBR        +1.2   16/30     0.3990      +258   no
+MEDIUM   NO_VOID      VBF        +1.2   16/30     0.5577      +197   no
+MEDIUM   NO_VOID      EEDBR      -0.2   13/30     0.4908      +263   no
+MEDIUM   SMALL_VOID   DBR        +4.6   20/30     0.0044      +265  YES
+MEDIUM   SMALL_VOID   VBF        +3.3   19/30     0.1470      +254   no
+MEDIUM   SMALL_VOID   EEDBR      -0.3   15/30     0.9099      +299   no
+MEDIUM   LARGE_VOID   DBR        +5.7   19/30     0.0033      +287  YES
+MEDIUM   LARGE_VOID   VBF       +17.8   29/30    <0.0001      +510  YES
+MEDIUM   LARGE_VOID   EEDBR      +2.4   17/30     0.2563      +386   no
+DENSE    NO_VOID      DBR        -1.1   10/30     0.1986      +202   no
+DENSE    NO_VOID      VBF        +3.0   15/30     0.2429      +144   no
+DENSE    NO_VOID      EEDBR      -7.4    3/30    <0.0001      +211   no
+DENSE    SMALL_VOID   DBR        +1.0   17/30     0.2748      +174   no
+DENSE    SMALL_VOID   VBF        +6.0   22/30     0.0021      +164  YES
+DENSE    SMALL_VOID   EEDBR      -4.8    6/30     0.0009      +222   no
+DENSE    LARGE_VOID   DBR        -0.5   13/30     0.8936      +111   no
+DENSE    LARGE_VOID   VBF       +18.2   26/30    <0.0001      +317  YES
+DENSE    LARGE_VOID   EEDBR      -2.9    9/30     0.0350      +206   no
+
+Semua kombinasi memiliki 30 seed lengkap.
+
+Catatan: VBVA tidak masuk matriks. Gate runtime gagal: 5 s~8.7 s wall, 10 s~83 s, 20 s>300 s, 100 s>900 s.

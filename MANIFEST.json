@@ -1,0 +1,142 @@
+[
+  {
+    "key": "Akyildiz2002",
+    "filename": "Akyildiz2002.pdf",
+    "doi": "10.1016/S1389-1286(01)00302-4",
+    "title": "Wireless sensor networks: a survey",
+    "legal_url": "https://api.crossref.org/works/10.1016/S1389-1286(01)00302-4",
+    "status": "local_ok",
+    "sha256": "9c04b0fcf40fe828f56fa22ce39ed6650fd44117790912aec37ffd77230c142f",
+    "verify_note": "Verified canonical PDF"
+  },
+  {
+    "key": "Akyildiz2005",
+    "filename": "Akyildiz2005.pdf",
+    "doi": "10.1016/j.adhoc.2005.01.004",
+    "title": "Underwater acoustic sensor networks: research challenges",
+    "legal_url": "https://api.crossref.org/works/10.1016/j.adhoc.2005.01.004",
+    "status": "local_ok",
+    "sha256": "495eccfdae2f260310a7912511b61b3c72c4247500acd1cad331835807250030",
+    "verify_note": "Verified canonical PDF"
+  },
+  {
+    "key": "Heidemann2011",
+    "filename": "Heidemann2011.pdf",
+    "doi": "10.1098/rsta.2011.0214",
+    "title": "Underwater sensor networks: applications, advances and challenges",
+    "legal_url": "https://royalsocietypublishing.org/doi/10.1098/rsta.2011.0214",
+    "status": "local_ok",
+    "sha256": "c4f5e2a0503b8c7538443b5c5f0a45c8fe81b4bd545aa740802d5424ab9ad5e5",
+    "verify_note": "Verified canonical PDF"
+  },
+  {
+    "key": "Yan2008DBR",
+    "filename": "Yan2008DBR.pdf",
+    "doi": "10.1007/978-3-540-79549-0_7",
+    "title": "DBR: Depth-Based Routing for Underwater Sensor Networks",
+    "legal_url": "https://link.springer.com/chapter/10.1007/978-3-540-79549-0_7",
+    "status": "local_ok",
+    "sha256": "2e67076f899c5b670b6cd4dbf86925a224ad8f987310c5a186b83183b8fa30fe",
+    "verify_note": "Verified canonical PDF"
+  },
+  {
+    "key": "Xie2006VBF",
+    "filename": "Xie2006VBF.pdf",
+    "doi": "10.1007/11753810_111",
+    "title": "VBF: Vector-Based Forwarding Protocol for Underwater Sensor Networks",
+    "legal_url": "https://link.springer.com/chapter/10.1007/11753810_111",
+    "status": "local_ok",
+    "sha256": "2cf245235de58ae527488f56a8e7bce48de4a86e183d4c985dea72d168d3ba3a",
+    "verify_note": "Verified canonical PDF"
+  },
+  {
+    "key": "Xie2010HHVBF",
+    "filename": "Xie2010HHVBF.pdf",
+    "doi": "10.1155/2010/195910",
+    "title": "Efficient Vector-Based Forwarding for Underwater Sensor Networks",
+    "legal_url": "https://onlinelibrary.wiley.com/doi/10.1155/2010/195910",
+    "status": "local_ok",
+    "sha256": "86edaf933acfa18c81851ab0d6e87e7bf0dde4ede38ff6b2c3ea39c1c3ef05fa",
+    "verify_note": "Verified canonical PDF"
+  },
+  {
+    "key": "Mhemed2022",
+    "filename": "Mhemed2022.pdf",
+    "doi": "10.3390/s22239525",
+    "title": "Void Avoiding Opportunistic Routing Protocols for Underwater Wireless Sensor Networks: A Survey",
+    "legal_url": "https://www.mdpi.com/1424-8220/22/23/9525",
+    "status": "local_ok",
+    "sha256": "f8d36432efb4932e24e54f7c2e956f875e9482c631632b14e89b6c628ee2a623",
+    "verify_note": "Verified canonical PDF"
+  },
+  {
+    "key": "Haque2020",
+    "filename": "Haque2020.pdf",
+    "doi": "10.3390/jsan9020013",
+    "title": "Advancement of Routing Protocols and Applications of Underwater Wireless Sensor Network \u00e2\u20ac\u201d A Survey",
+    "legal_url": "https://www.mdpi.com/2229-5518/9/2/13",
+    "status": "local_ok",
+    "sha256": "f21e25c89e7ff6123654e9be3092378ece42c5be8b34a2a9daf08ded4d995938",
+    "verify_note": "Verified canonical PDF"
+  },
+  {
+    "key": "Luo2021",
+    "filename": "Luo2021.pdf",
+    "doi": "10.1109/COMST.2020.3048190",
+    "title": "A Survey of Routing Protocols for Underwater Wireless Sensor Networks",
+    "legal_url": "https://ieeexplore.ieee.org/document/9312119",
+    "status": "local_ok",
+    "sha256": "1307437515a42a933d4c5065e6702c80d00cfe1bde1cbc0f4e87749416ab8c6c",
+    "verify_note": "Verified canonical PDF"
+  },
+  {
+    "key": "Wahid2011EEDBR",
+    "filename": "Wahid2011EEDBR.pdf",
+    "doi": "10.1007/978-3-642-24267-0_27",
+    "title": "EEDBR: Energy-Efficient Depth-Based Routing Protocol for Underwater Wireless Sensor Networks",
+    "legal_url": "https://link.springer.com/chapter/10.1007/978-3-642-24267-0_27",
+    "status": "local_ok",
+    "sha256": "d63f3f9306665c5abc63e4d61e92c27ccce42fcd85c8c53f21c02ad9adac6b3a",
+    "verify_note": "Verified canonical PDF"
+  },
+  {
+    "key": "Noh2013VAPR",
+    "filename": "Noh2013VAPR.pdf",
+    "doi": "10.1109/TMC.2012.53",
+    "title": "VAPR: Void-Aware Pressure Routing for Underwater Sensor Networks",
+    "legal_url": "https://api.crossref.org/works/10.1109/TMC.2012.53",
+    "status": "local_ok",
+    "sha256": "acb886f33aa129dbffa87c6075b55e3570b7e7dcfdb03064ffb9af0289fc30d1",
+    "verify_note": "Verified canonical PDF"
+  },
+  {
+    "key": "Coutinho2016GEDAR",
+    "filename": "Coutinho2016GEDAR.pdf",
+    "doi": "10.1109/TC.2015.2423677",
+    "title": "Geographic and Opportunistic Routing for Underwater Sensor Networks",
+    "legal_url": "https://doi.org/10.1109/TC.2015.2423677",
+    "status": "local_ok",
+    "sha256": "0281dcbec48b225e2d9652b651ae4ba2d806432323c9dfa118a7dcf7879d572d",
+    "verify_note": "Verified canonical PDF"
+  },
+  {
+    "key": "Wang2018EAVARP",
+    "filename": "Wang2018EAVARP.pdf",
+    "doi": "10.1109/ACCESS.2018.2805804",
+    "title": "An Energy-Aware and Void-Avoidable Routing Protocol for Underwater Sensor Networks",
+    "legal_url": "https://doi.org/10.1109/ACCESS.2018.2805804",
+    "status": "local_ok",
+    "sha256": "4b9916912f04e4b4abeb7b11ef0f6551988d0c599df31afc42e2692117b08ed4",
+    "verify_note": "Verified canonical PDF"
+  },
+  {
+    "key": "Martin2015AquaSimNG",
+    "filename": "Martin2015AquaSimNG.pdf",
+    "doi": "10.1145/2831296.2831341",
+    "title": "Aqua-Sim Next Generation",
+    "legal_url": "https://dl.acm.org/doi/10.1145/2831296.2831341",
+    "status": "local_ok",
+    "sha256": "0543c6f7f465c229bc6fe25ef774a7d9296bdd71949b2fd6483edf9cb0a2bad2",
+    "verify_note": "Verified canonical PDF"
+  }
+]

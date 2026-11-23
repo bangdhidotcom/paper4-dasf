@@ -1,0 +1,6 @@
+﻿RUN VBVA NO_VOID (stdout to /dev/null)
+exit=124 wall=900.03 user=486.52 sys=411.93
+RUN VBVA SMALL_VOID (stdout to /dev/null)
+exit=124 wall=900.03 user=492.62 sys=406.47
+RUN VBVA LARGE_VOID (stdout to /dev/null)
+exit=124 wall=900.08 user=492.29 sys=406.73

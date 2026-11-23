@@ -1,0 +1,6 @@
+﻿det2.json              E=   609.58 J  EpD=  4.0639 J  nodesE=46  gen=None del=150
+det1.json              E=   609.58 J  EpD=  4.0639 J  nodesE=46  gen=None del=150
+p0.7_LARGE_VOID.json   E=   709.33 J  EpD=  4.9259 J  nodesE=46  gen=None del=144
+p1.0_LARGE_VOID.json   E=   575.71 J  EpD=  5.0062 J  nodesE=46  gen=None del=115
+p0.7_SMALL_VOID.json   E=  1003.84 J  EpD=  5.1216 J  nodesE=46  gen=None del=196
+p1.0_SMALL_VOID.json   E=   759.66 J  EpD=  6.1263 J  nodesE=46  gen=None del=124

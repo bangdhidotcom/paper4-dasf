@@ -1,0 +1,70 @@
+﻿================ eedbr ================
+-- senderDepth assignment --
+63:    m_senderDepth = start.ReadNtohU64();
+167:    eedbrHdr.m_senderDepth = -pos.z; // depth is negative z
+221:    eedbrHdr.m_senderDepth = -pos.z;
+-- eligibility --
+2:    double myDepth = 0;
+4:    if (mobility) myDepth = -mobility->GetPosition().z;
+6:    if (myDepth >= hdr->m_senderDepth) return false;
+7:    if (hdr->m_hopCount >= m_maxHops) return false;
+9:    return true;
+-- holding formula --
+6:    double depthDiff = myDepth - hdr->m_senderDepth;
+7:    if (depthDiff <= 0) return 0;
+9:    double energyFactor = hdr->m_senderResidualEnergy / hdr->m_senderInitialEnergy;
+10:    return m_holdingTimeFactor * (depthDiff / 100.0) * (1.0 / (energyFactor + 0.1));
+
+================ idbr ================
+-- senderDepth assignment --
+59:    m_senderDepth = start.ReadNtohU64();
+166:    idbrHdr.m_senderDepth = -pos.z;
+208:    idbrHdr.m_senderDepth = -pos.z;
+-- eligibility --
+2:    double myDepth = 0;
+4:    if (mobility) myDepth = -mobility->GetPosition().z;
+6:    if (myDepth >= hdr->m_senderDepth) return false;
+7:    if (hdr->m_hopCount >= m_maxHops) return false;
+9:    return true;
+-- holding formula --
+6:    double depthDiff = myDepth - hdr->m_senderDepth;
+7:    if (depthDiff <= 0) return 0;
+9:    double energy = GetResidualEnergy();
+10:    double maxEnergy = m_energyModel ? m_energyModel->GetInitialEnergy() : 100.0;
+11:    double energyFactor = energy / maxEnergy;
+13:    // IDBR: priority = alpha * depth_diff + beta * energy
+14:    double priority = m_alpha * (depthDiff / 100.0) + m_beta * energyFactor;
+15:    return m_holdingTimeFactor * (1.0 / (priority + 0.01));
+
+================ sdbr ================
+-- senderDepth assignment --
+59:    m_senderDepth = start.ReadNtohU64();
+160:    sdbrHdr.m_senderDepth = -pos.z;
+201:    sdbrHdr.m_senderDepth = -pos.z;
+-- eligibility --
+2:    double myDepth = 0;
+4:    if (mobility) myDepth = -mobility->GetPosition().z;
+6:    if (myDepth >= hdr->m_senderDepth) return false;
+7:    if (hdr->m_hopCount >= m_maxHops) return false;
+9:    return true;
+-- holding formula --
+6:    double depthDiff = myDepth - hdr->m_senderDepth;
+7:    if (depthDiff <= 0) return 0;
+9:    return m_holdingTimeFactor * (depthDiff / 100.0);
+
+================ dbr-sa ================
+-- senderDepth assignment --
+62:    m_senderDepth = start.ReadNtohU64();
+168:    dbrsaHdr.m_senderDepth = -pos.z;
+229:    protoHeader.m_senderDepth = -pos.z;
+-- eligibility --
+2:    double myDepth = 0;
+4:    if (mobility) myDepth = -mobility->GetPosition().z;
+6:    if (myDepth >= hdr->m_senderDepth) return false;
+7:    if (hdr->m_hopCount >= m_maxHops) return false;
+9:    return true;
+-- holding formula --
+6:    double depthDiff = myDepth - hdr->m_senderDepth;
+7:    if (depthDiff <= 0) return 0;
+9:    return m_holdingTimeFactor * (depthDiff / 100.0);
+

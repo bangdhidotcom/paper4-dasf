@@ -1,0 +1,56 @@
+﻿===== A. protokol routing dibuang =====
+  moved aqua-sim-routing-vbf.h
+  moved aqua-sim-routing-vbf.cc
+  moved aqua-sim-routing-hhvbf.h
+  moved aqua-sim-routing-hhvbf.cc
+  moved aqua-sim-routing-vapr.h
+  moved aqua-sim-routing-vapr.cc
+  moved aqua-sim-routing-vbva.h
+  moved aqua-sim-routing-vbva.cc
+  moved aqua-sim-routing-ddbr.h
+  moved aqua-sim-routing-ddbr.cc
+  moved aqua-sim-routing-dynamic.h
+  moved aqua-sim-routing-dynamic.cc
+  moved aqua-sim-routing-static.h
+  moved aqua-sim-routing-static.cc
+  moved aqua-sim-routing-flooding.h
+  moved aqua-sim-routing-flooding.cc
+  moved aqua-sim-routing-ddos.h
+  moved aqua-sim-routing-ddos.cc
+  moved aqua-sim-routing-dummy.h
+  moved aqua-sim-routing-dummy.cc
+
+===== B. example yang hanya memakai protokol di atas =====
+  moved VBF.cc
+  moved GOAL_string.cc
+  moved vapr_vbf_style.cc
+  moved ddos.cc
+  moved floodMac.cc
+  moved floodtest.cc
+  moved aloha_grid_test.cc
+  moved bMAC.cc
+  moved broadcastMAC_example.cc
+  moved jmac_test.cc
+  moved libra_grid_test.cc
+  moved sfama_grid_test.cc
+  moved trumac_test.cc
+
+===== C. sisa model routing =====
+aqua-sim-routing-buffer.h
+aqua-sim-routing-dasf.h
+aqua-sim-routing-dbr-sa.h
+aqua-sim-routing-dbr.h
+aqua-sim-routing-eedbr.h
+aqua-sim-routing-idbr.h
+aqua-sim-routing-pdbr.h
+aqua-sim-routing-qdbr.h
+aqua-sim-routing-sdbr.h
+
+===== D. sisa example =====
+named_data_example.cc
+topology_gen_test.cc
+uwsn-microbench.cc
+wscript
+
+===== E. karantina =====
+33

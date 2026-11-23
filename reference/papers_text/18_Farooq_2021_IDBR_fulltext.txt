@@ -1,0 +1,821 @@
+
+--- PAGE 1 ---
+Hindawi
+Journal of Sensors
+Volume 2021, Article ID 7777181, 8 pages
+https://doi.org/10.1155/2021/7777181
+Research Article
+IDBR: Iot Enabled Depth Base Routing Method for Underwater
+Wireless Sensor Network
+1 1 1 2
+Umer Farooq, Mohib Ullah , Rafi Ullah Khan , Abdullah Alharbi,
+3 4 2
+Muhammad Irfan Uddin , Muhammad Inam Ul Haq, and Wael Alosaimi
+1InstituteofComputerScienceandInformationTechnology,TheUniversityofAgriculture,Peshawar,Pakistan
+2DepartmentofInformationTechnology,CollegeofComputersandInformationTechnology,TaifUniversity,P.O.Box11099,
+Taif21944,SaudiArabia
+3InstituteofComputing,KohatUniversityofScienceandTechnology,Kohat26000,Pakistan
+4DepartmentofComputerScienceandBioinformatics,KhushalKhanKhattakUniversity,Karak,Pakistan
+CorrespondenceshouldbeaddressedtoRafiUllahKhan;rafiyz@gmail.com
+Received 29 August 2021; Accepted 17 September 2021; Published 8 October 2021
+AcademicEditor:GuolongShi
+Copyright©2021UmerFarooqetal.ThisisanopenaccessarticledistributedundertheCreativeCommonsAttributionLicense,
+whichpermitsunrestricteduse,distribution,andreproductioninanymedium,providedtheoriginalworkisproperlycited.
+Underwater wireless sensor networks (UWSNs) gained the attention of researchers due to their substantial applications in
+various fields. The major application areas of UWSN are environmental monitoring, underwater oil and gas extraction and
+military surveillance, smart farming, communication, and others. However, UWSNs are also prone to significant issues,
+such as limited network lifetime, the low processing capability of nodes, high energy consumption to run routing
+protocols, and difficult node replacement. Therefore, enhancing the lifetime of UWSN by reducing energy consumption
+and processing is a research issue. In this research, we proposed the IoT enabled depth base routing method (IDBR) to
+utilize energy efficiently. The performance of the proposed IDBR method is compared with conventional DBR protocol
+using simulation conducting in MATLAB. The performance of both the methods (i.e., IDBR and DBR) is evaluated in
+network energy consumption, the number of alive nodes, sink utilization, and end-to-end delay. The simulation-based
+experiment results show that IDBR consumes 27.7% less energy and increases network stability than the DBR. Similarly,
+the utilization of the surface sinks in IDBR is more as compared to DBR as in IDBR, and sinks work as relay forward
+data to the base station without processing which increases the power of field nodes. The proposed mechanism improves
+the network’s lifetime and increases the accessibility and security of the sensed data.
+1. Introduction The data gathered by the sensors is then sent to the sink
+nodeforanalysisthroughothersensornodesusingacoustic
+Thetwo-thirdpartofplanetEarthconsistsofwaterinvari- waves. The significant problems related to the UWSNs are
+ousformssuchasoceans,lakes,streams,rivers,andglaciers limited network lifetime, the low processing capability of
+[1, 2], containing an ample quantity of valuable resources. nodes, and high energy consumption to run routing proto-
+This shows the importance of exploring the underwater cols[2].AsthebatteryreplacementinUWSNisachalleng-
+medium. Exploring underwater medium is also essential ingtask,anenergy-efficientroutingmethodcanbeusefulto
+for monitoring pollution [3], military application [4], oil improve thelifetime of thenetwork.
+rig maintenance [5], marine life and environmental moni- Internet of Things (IoT) is a network concept between
+toring [6], etc. The recent advancement in underwater sen- physicalobjectsembeddedwithsoftware,sensors,andother
+sors technology has led to the possibility of underwater communicationhardwares[9,10].IoT’sprimarypurposeis
+explorations using sensors effectively [7]. UWSN combines to provide efficient communication and data collection for
+autonomoussensorsdesignedtosensethepressure,temper- thedevicesusedforvarioustaskssuchastrafficmonitoring,
+ature, water quality, and other water-related properties [8]. data collection device usage, monitoring and maintenance,
+--- PAGE 2 ---
+2 Journal of Sensors
+smart cities, and smart agriculture, [11]. IoT systems have
+fourmajorcomponents:sensorsornodes,acommunication
+module,adataprocessingmodule,andauserinterface[12].
+Sensorsareusedtocollectthedata;acommunicationmod-
+Cloud
+uleisusedtosendthedatatothecloud,andtheprocessing
+moduleisusedtoprocessthedata,whiletheuserinterfaceis
+used toreport the user about thesituation[13].
+Depth-based routing (DBR) protocol is a popular
+UWSN routing method used to find the shortest path
+between the data sending node and sink node [14]. How-
+ever, it only focuses on the depth of the sensor node to
+decide while ignoring the other parameters such as storing
+and processing capabilities of sink nodes. The significant
+problems related to the UWSN are high energy consump-
+tion and limited network life. A routing protocol with effi-
+cient but limited routing protocol steps may deal with the
+problems mentioned above [15]. To enhance the lifetime
+of the UWSN, it is essential that the processing at the sink
+node and the base station’s data storage should be reduced.
+This solution is possible if IoT characteristics are enabled
+inthearchitecture ofUWSN.
+Inthis research, we proposed a newmethod,which will
+incorporate IoT features with UWSN. The IoT enabled
+smartsinkswillonlyforwarddatatothebasestationinstead
+ofprocessingorstorage.Itwillalsodeliverthesenseddatato
+the nearest sink for relaying data to the base station when
+thepowerofthesinknodebecomeslowduringcommunica- Cloud Sensor node
+tion. The proposed scheme will use the cloud for data stor- Routing path
+User
+age and data processing with IoT services. The data
+Surface sink
+collection will be the responsibility of sinks in underwater
+networks, whereas storage and processing capabilities will Figure1:ProposedIDBR:IoTenableddepthbaseroutingmethod.
+betheresponsibilityofthecloud.Theproposedmechanism
+improvesthenetwork’slifetimeandincreasestheaccessibil-
+ity and security of thesensed data. poned access to hold the channel again. So, for detecting
+Therestofthepaperisorganizedasfollow:InSection2, whether the channel is ready for the optical transmission,
+we discussed the literature review. Sections 3 and 4 discuss an optical handshake is used, and at the same time, beam
+our proposed IDBR routing method and the methodology arrangementisperformed.Intheend,byusingopticalcom-
+to conduct experiments, respectively. The results and con- munication, the sensor nodes finally transmit data in the
+clusion of the experiments are discussed in Sections 5 and network.Ifthechannelconditiondoesnotsatisfytheoptical
+6, respectively. communication requirements, then the small amount of
+data packets is transmitted using acoustic communication
+2. Literature Review withveryhighprecedence.Theresultsshowedthatthepro-
+posedprotocoldoubledthroughput,andnodes’lifetimewas
+The battery lifetime of sensor nodes in (UWSN) is limited. 30%longerthanpureacousticcommunicationandreduced
+Therefore,someoftheunderwatersensornodesdisappeared networkoperation.
+from the UWSN during data transmission. Ammar et al.
+KhanandDwivediproposedLRCLE,anodelocationfind-
+proposedaMAC-basedprotocolthatusesdepthadjustment ingalgorithmtoreducethecomputationalcostandminimize
+andsplittingmechanismbasedonthegreedyapproach[16]. thenodelocationerror[18].LRCLEusestheGlobalPosition-
+Their proposed protocol solved the problem of isolated
+ingSystem(GPS)andtemperaturetofindthenode’slocation
+nodes andthus improved thelifetime ofthe network. Simi- with a minimum error margin. The proposed algorithm
+larly,Wangetal.presentedanewcontention-basedenergy- LRCLE improvedinvariousparameterslikecommunication
+efficient Media Access Control (MAC) for underwater sen- cost, localization coverage, and localization error compared
+sor networks [17]. They combined the postponed access tootherknownalgorithms.WhileAlietal.proposedatime-
+technique of CSMA/CA and multiplexing-based Spatial basedreliablelink(TBRL),thenovelroutingschemeforIoT
+DivisionMultipleAccess(SDMA)togetthereal-timetrans- enabledunderwatersensornetworks[19].TBRLiscategorized
+mission of data with high speed. The proposed technique intothree different phases. Inthe initialphase, theproposed
+ensures the idle state of the channel first by performing an schemediscoveredallsensornodestopologyinnetworkwith
+acoustichandshaketogetthesensornodelocationinforma- the help of the topology algorithm. In the next phase, each
+tion.Ifnot,itwaitsforthenexttimeslotandexecutespost- establishedlinkreliabilityhasbeencalculatedusingthemodel
+9161,
+2021,
+1,
+Downloaded
+from
+https://onlinelibrary.wiley.com/doi/10.1155/2021/7777181
+by
+Nat
+Prov
+Indonesia,
+Wiley
+Online
+Library
+on
+[06/11/2026].
+See
+the
+Terms
+and
+Conditions
+(https://onlinelibrary.wiley.com/terms-and-conditions)
+on
+Wiley
+Online
+Library
+for
+rules
+of
+use;
+OA
+articles
+are
+governed
+by
+the
+applicable
+Creative
+Commons
+License
+--- PAGE 3 ---
+Journal ofSensors 3
+1. INPUT:dp=depthofprevioussensornode,dc=depthofcurrentsensornode, dth=depththreshold:
+2. Initialization
+3. Δd=ðdp−dcÞ
+4. IfðΔd≥dthÞ
+5. farwordpackettosink
+6. savepacketsendingtime
+7. Else
+8 savepacketsendingtimeforfuturereference
+9 Computetheholdingtimeofthepacket
+10 Computethesendingtimeofthepacket
+11. Goto:Initialization
+12 End
+Algorithm1:Packetforwardingalgorithmforsensornode.
+1. INPUT:p=packetfromnode,sEth=sinkEnergythreshold
+2 Initialization
+3. SinkiswaitingtoreceivepacketðpÞ
+4. IfSinkEnergy≥sEth
+5. farwordpackettoBaseStationðBSÞ
+6. Else
+7. Senddatatonearestsink
+8. End
+Algorithm2:Packetforwardingalgorithmforsinknode.
+1. INPUT:p=packetfromsink that uses opportunistic routing strategy lightweight encryp-
+2 Initialization tion method for secure and reliable data transmission [20].
+3. BaseStatinnðBSÞiswaitingtoreceivepacketðpÞ Theirproposedmethodprioritizesthenodeshavingresidual
+4. IfðpacketpreceivedÞ energyabovethedefinedthresholdvaluefordataforwarding
+5. SendpacketðpÞtocloudtoanalyze,storeandprocess and thus increasing the network’s lifetime. Similarly, Gos-
+6. End wami et al. proposed artificial intelligence and neural
+network-based energy efficient WSN routing protocol for
+Algorithm3:PacketforwardingalgorithmforBaseStation. the Intelligent Transport System [21]. They used a hybrid
+approach of Self-organizing map (SOM) and distributed
+artificial intelligence (DAI) technique that improves the
+oftwosensornodesreliablefora smartenvironment.Inthe overallnetwork’slifetime.Incontrast,Vermaetal.surveyed
+thirdphase,allthepossiblepathsarecomputedandselected
+Hierarchical-based routing protocols for WSN in terms of
+themostreliablepathforsendingthedatapacket.TheTBRL energyefficiency [22].
+compared with Depth-Based Routing (DBR) and reliable
+energy efficient routing method in order to check the con-
+sumption of energy, end-to-end delay, and packet delivery 3. IDBR: IoT Enabled Depth Base
+ratioofIoTenabledunderwatersensornetwork. Routing Method
+Usman et al. concentrated on IoT-UWSNs and sup-
+ported smart city vision, based on terrestrial Away Cluster DBRisoneofthepopularUWSNroutingprotocolsthatuse
+Head with Adaptive Clustering Habit (ACH)2 that was depth information of the node to make routing decisions
+observed in three identified dimensional areas in the [14]. In usual DBR scenarios, sink nodes are situated at the
+underwater environment [1]. The researchers considered watersurfaceinalifebuoy,andbasedonthedepthinforma-
+three cases: a single sink node on the water’s surface, mul- tionofeverysensornode,DBRforwardsdatapacketsusing
+tiple sink nodes on the water’s surface, and sink nodes agreedyapproach.Everydata,packetkeepsthedepthinfor-
+both at and under the water. The underwater (ACH)2 mation of its recent forwarder, which is updated at every
+(U-(ACH)2) is calculated in each situation. In the pro- hop. When a sensor node receives any data packet, it com-
+posed scheme, they used depth in their proposed U- pares the depth embedded in a packet with its depth. If its
+(ACH)2 to examine the (ACH)2 enactment in the under- depthissmaller,itforwardsthepackettothenexthop,oth-
+water environment. erwise, drop it. DBR takes data forwarding decisions based
+Menon et al. proposed SEEORVA, an energy-efficient on the node’s depth information while ignoring the sink
+routing protocol for underwater acoustic sensor networks nodes’ other parameters such as storing and processing
+9161,
+2021,
+1,
+Downloaded
+from
+https://onlinelibrary.wiley.com/doi/10.1155/2021/7777181
+by
+Nat
+Prov
+Indonesia,
+Wiley
+Online
+Library
+on
+[06/11/2026].
+See
+the
+Terms
+and
+Conditions
+(https://onlinelibrary.wiley.com/terms-and-conditions)
+on
+Wiley
+Online
+Library
+for
+rules
+of use;
+OA
+articles
+are
+governed
+by
+the
+applicable
+Creative
+Commons
+License
+--- PAGE 4 ---
+4 Journal of Sensors
+IDBR
+Performance parameters IDBR
+(i) Energy consumption
+Simulation and results
+(ii) Network stability
+network setup (iii) Sink utilization
+(iv) End-to-end delay
+Simulation Results
+parameters comparison
+DBR
+Performance parameters
+DBR
+(i) Energy consumption
+Simulation and (ii) Network stability results
+network setup (iii) Sink utilization
+(iv) End-to-end delay
+MATLAB environment
+Figure2:Flowdiagramoftheproposedmethodology.
+Table1:Simulationparameters.
+Algorithm 1 is used as a packet forwarding algorithm
+for the sensor node. When a sensor node receives data
+Parameters Values
+in the initial step, it checks whether it is qualified to for-
+Simulationtool MATLAB
+ward the packet. At this stage, the current node will get
+Sizeofnetwork 500m×500m×500m information about the depth of the previous node ðdpÞ
+Numberofsensornodes 225 and its depth ðdcÞ. After getting the values of ðdpÞ and ð
+Initialenergyofsensornodes 2J dcÞ, the node will compute the difference between the pre-
+vious node and current node depth difference Δd=ðdp− Rangeoftransmission 250m
+dcÞ. Δd is called holding time computation. Every sensor
+Numberofsurfacesinknodes 5
+node uses this holding time to arrange a schedule for
+Sizeofpacket 50bytes packet forwarding in UWSN. If Δd is greater than the
+Timeofsimulation 8000seconds threshold value ðdthÞ, it means that the receiving node is
+Protocols IDBR(proposed),DBR suitable for forwarding packets; otherwise, the node will
+compute the holding and sending time of the packet and
+check Δd with dth for forwarding the packet. Then, the
+capability; although, considering other parameters to make qualified node will get the previous sending time of the
+routing decisions may improve therouting decisions.How-
+packet for computation and forward it to the sink node.
+ever,thismayalsointroducenoticeablecomputationalcosts
+In the case of many packets received for forwarding, the
+and extra memory.
+node makes a queue of packets with a FIFO (First In First
+InourproposedIoTenableddepthbaseroutingmethod
+Out) strategy to entertain the receiving packet.
+(IDBR), we introduced IoT enabled intelligent sink nodes.
+Algorithm2isusedasapacketforwardingalgorithmfor
+Thedutyofthesesinknodeswillbetoforwardthedatabase
+thesinknode.Initially,thesinknodewaitsforreceivingthe
+stationinsteadofstoringandprocessingthedata.Itwillalso
+packet from the sensor node. After receiving the data, the
+deliverthesenseddatatothenearestsinkforrelayingdatato
+sinknodewillcheckitsresidualenergyagainstthethreshold
+the base station when the power of the sink node becomes value sEth. If the value of the residual energy of the sink is
+low during communication. The proposed scheme will use
+greater than or equal to the threshold value, the sink node
+thecloudfordatastorageanddataprocessingwithIoTser-
+will send the data to the base station B.S.; otherwise, it will
+vices. In this section, we discusstheworking and algorithm send thedata to thenearest sink.
+of theproposed IBDR method.
+Algorithm3isusedasapacketforwardingalgorithmfor
+thebasestation.Initially,thebasestationwaitsforreceiving
+3.1.WorkingofIDBR.The proposed IDBR routing method thepacketfromthesinknode.Afterreceivingthedatafrom
+needed sensor nodes deployed in the field, and IoT enables thesinknode,thebasestationwillsendthedatatothecloud
+surface sink node (deployed on lifebuoy), base station, and for storing, processing, and analysis.
+a cloud. Field sensors are used to collect data from the
+field. IoT enables surface sink nodes to collect data from 4. Methodology
+the field nodes and sends them to the base station. The
+base station connects the sinks nodes with the cloud, For testing the performance of the proposed IDBR routing
+where data is stored and processed and then sent to the method against the DBR, we implement both the DBR and
+user. The working of the proposed IBDR method is illus- IDBR routing methods in MATLAB. The network size for
+trated in Figure 1. simulation is taken as 500m×500m×500m in which 225
+9161,
+2021,
+1,
+Downloaded
+from
+https://onlinelibrary.wiley.com/doi/10.1155/2021/7777181
+by
+Nat
+Prov
+Indonesia,
+Wiley
+Online
+Library
+on
+[06/11/2026].
+See
+the Terms
+and
+Conditions
+(https://onlinelibrary.wiley.com/terms-and-conditions)
+on
+Wiley
+Online
+Library
+for
+rules
+of
+use;
+OA
+articles
+are
+governed
+by
+the
+applicable
+Creative
+Commons
+License
+--- PAGE 5 ---
+DBRutilized10.3%energywhileIDBRutilized6.6%energy.
+After 5000 seconds, DBR utilized 45.5% energy while IDBR
+utilized 27.34% energy. Similarly, DBR consumed 66.1% of
+thetotalnetworkenergy attheendof thesimulation, while
+40 IDBRconsumed38.4%ofthetotalnetworkenergy.Accord-
+ing to the results, the utilization of energy between the sen-
+35
+sor nodes during the communication is much more
+30 efficient (27.7% less than DBR) in the proposed method
+25 because IoT makes the data forwarding better during the
+communication, increasing the lifetime UWSN compared
+20
+to the existing method.
+15
+5.2. Network Stability. In the case of network stability, the
+10
+0 nodes in the IDBR routing method are more stable than
+those in the DBR method. Table 3 and Figure 4 show the
+number of alive nodes compared between UWSN without
+IoT(DBR)andUWSNwithIoT(IDBR)calculatedatdiffer-
+entperiods.Theresultsshowedthat,after1000seconds,the
+number of alive nodes in DBR was 192, whereas, in IDBR,
+thenumberofalivenodeswas212.Similarly,after5000sec-
+sensor nodes deploy randomly, with the initial state energy
+onds, the number of alive nodes in DBR was 131, while in
+of the sensor node as 2 joules. Five sinks nodes were
+IDBR, the number of alive nodes is recorded as 145. At the
+deployed on the surface of the water for communication
+end of the simulation, the number of alive nodes in DBR is
+with the base station. The simulations of both IDBR and
+recorded as 104, while in IDBR, it is recorded as 108.
+DBR protocols are conducted using the same simulation
+Accordingtotheresults,thenetworkofIDBRismorestable
+parametersandnetworksetup.Theperformanceofthepro-
+as compared to theDBR.
+posed IDBR method and DBR is evaluated in terms of
+energyconsumption,thenumberofalivenodes,sinkutiliza-
+5.3. Surface Sink Node Utilization. Table 4 and Figure 5
+tion, and end-to-end delay. After conducting the experi-
+compare surface sink node utilization between UWSN
+ments, the results of both IDBR and DBR are compared.
+without IoT (DBR) and UWSN with IoT (IDBR) calcu-
+Theflowdiagramoftheproposedmethodologyisillustrated
+lated at different periods in terms of power. According
+in Figure 2. The details of the simulation parameters are
+to the results, at 1000 seconds, the average sink node uti-
+illustrated in Table 1.
+lization in DBR is 121.3dB, while the average sink node
+utilization in IDBR is 124dB. Similarly, at 5000 seconds,
+5. Results and Discussions the average sink node utilization in DBR is 106.1dB, while
+the average sink node utilization in IDBR is 117.6dB. At
+Inthisresearch,weproposedIoTenabledIDBR,anenergy- the end of the simulation, the average sink node utilization
+efficientroutingmethodforUWSN.Theperformanceofthe
+in DBR is 82.02dB, while the average sink node utilization
+proposedIDBRmethodiscomparedwithconventionalDBR in IDBR is 100.7dB. The results showed that the utiliza-
+protocolusingsimulationconductinginMATLAB.Theper- tion of the surface sinks in IDBR is more as compared
+formanceofboththemethods(i.e. IDBRandDBR)is eval- to DBR as in IDBR, and sinks work as relay forward data
+uated in network energy consumption, the number of alive to the base station without processing which increases the
+nodes, sink utilization, and end-to-end delay. All experi- power of field nodes.
+mentswereconductedonaworkstationwitha4.1GHzCore
+i7processorand16GBRAM.Thissectioncontainsadiscus- 5.4. End-to-End Delay. In the case of end-to-end delay, the
+sion about the results oftheexperiments. packetintheIDBRrouting methodexperiences more delay
+than those in the DBR method. Table 5 and Figure 6 show
+5.1. Energy Consumption. Table 2 and Figure 3 show the the comparison end-to-end delay between IoT enabled
+energy consumption comparison between UWSN without UWSN and IoT based on the end-to-end delay between
+IoT(DBR)andUWSNwithIoT(IDBR)calculatedatdiffer- UWSNwithoutIoT(DBR)andUWSNwithIoT(IDBR)cal-
+ent periods. The results showed that, after 1000 seconds, culated at different periods in terms of seconds. After 1000
+)J(
+noitpmusnoc
+ygrenE
+Journal ofSensors 5
+Table2:Energyconsumption.
+Time(sec)
+Routingmethod Remainingenergy
+1000 2000 3000 4000 5000 6000 7000 8000
+UWSN(DBR) 10.3% 20.2% 29.2% 37.4% 45.5% 52.3% 59.1% 66.1% 33.9%
+UWSN-IoT(IDBR)(proposed) 6.6% 13.1% 18.3% 23.2% 27.4% 31.4% 35.2% 38.4% 61.6%
+55
+50
+45
+1000 2000 3000 4000 5000 6000 7000 8000
+Time (sec)
+UWSN with IoT
+UWSN without IoT
+Figure3:Energyconsumption.
+9161,
+2021,
+1,
+Downloaded
+from
+https://onlinelibrary.wiley.com/doi/10.1155/2021/7777181
+by
+Nat
+Prov
+Indonesia,
+Wiley
+Online
+Library
+on
+[06/11/2026].
+See
+the Terms
+and
+Conditions
+(https://onlinelibrary.wiley.com/terms-and-conditions)
+on
+Wiley
+Online
+Library
+for
+rules
+of
+use;
+OA
+articles
+are
+governed
+by
+the
+applicable
+Creative
+Commons
+License
+--- PAGE 6 ---
+240
+220
+200
+180
+160
+140
+120
+100
+0
+seconds, the results showed that the end-to-end delay of
+packets in DBR was 30.61 seconds, whereas, in IDBR, the
+end-to-end delay of packets was 72.98 seconds. Similarly,
+after 5000 seconds, the end-to-end delay of packets in DBR
+was 6.46 seconds, whereas, in IDBR, the end-to-end delay
+of packets was 31.7 seconds. At the end of the simulation,
+the end-to-end delay of packets in DBR is recorded as 1.28
+seconds, whereas in IDBR, the end-to-end delay of packets
+isrecordedas27.26seconds.Theresultsshowthattheaver-
+ageend-to-enddelayincreasesIDBRcomparedtoDBRdue
+to theincrease in distance and linksbetween source to des-
+tination after introducing base station and cloud to enable
+IoTfeatures.
+6. Conclusions
+Underwater wireless sensor network (UWSN) can be effi-
+ciently used for exploring the underwater medium for vari-
+ous activities such as environmental monitoring, water
+pollution, marine life monitoring, oil rig maintenance, and
+military application. However, the significant problems
+sedon
+evila
+fo
+rebmuN
+Table3:Stabilityperiod(alivenodes).
+Time(sec)
+Routingmethod
+1000 2000 3000 4000 5000 6000 7000 8000
+UWSN(DBR) 195 169 149 137 131 107 105 104
+UWSN-IoT(IDBR)(proposed) 212 193 171 160 145 130 125 108
+1000 2000 3000 4000 5000 6000 7000 8000
+Time (sec)
+UWSN with IoT
+UWSN without IoT
+Figure4:Stabilityperiod.
+Table4:Surfacesinknodeutilization(dB).
+Time(sec)
+Routingmethod
+1000 2000 3000 4000 5000 6000 7000 8000
+UWSN(DBR) 121.3 117.2 114.9 114.0 106.1 85.21 84.51 82.02
+UWSN-IoT(IDBR)(proposed) 124.8 127.3 128.3 133.2 117.6 114.4 113.5 100.7
+150
+140
+130
+120
+110
+100
+90
+80
+70
+0
+)Bd(
+rewop
+fo
+smret
+ni
+noitazilitu
+kniS
+6 Journal of Sensors
+1000 2000 3000 4000 5000 6000 7000 8000
+Time (sec)
+UWSN with IoT
+UWSN without IoT
+Figure5:Surfacesinknodeutilization(dB).
+9161,
+2021,
+1,
+Downloaded
+from
+https://onlinelibrary.wiley.com/doi/10.1155/2021/7777181
+by
+Nat
+Prov
+Indonesia,
+Wiley
+Online
+Library
+on
+[06/11/2026].
+See
+the
+Terms
+and
+Conditions
+(https://onlinelibrary.wiley.com/terms-and-conditions)
+on
+Wiley
+Online
+Library
+for
+rules
+of
+use;
+OA
+articles
+are
+governed
+by
+the
+applicable
+Creative
+Commons
+License
+--- PAGE 7 ---
+Table5:End-to-enddelay(sec).
+Time(sec)
+Routingmethod
+1000 2000 3000 4000 5000 6000 7000 8000
+UWSN(DBR) 30.61 27.96 24.85 15.28 6.46 3.55 2.86 1.28
+UWSN-IoT(IDBR)(proposed) 72.98 58.16 42.52 34.99 31.7 27.59 27.43 27.26
+90
+80
+70
+60
+50
+40
+30
+20
+10
+0
+0
+methodiscomparedwithconventionalDBRprotocolusing
+simulation conducting in MATLAB. The performance of
+both the methods (i.e., IDBR and DBR) is evaluated in net-
+work energy consumption, the number of alive nodes, sink
+utilization,and end-to-enddelay.
+According to the results, the proposed IDBR is found
+bettercomparedtotheDBRintermsofenergyconsumption
+and network stability. It was found that IDBR consumes
+27.7% less energy and increases network stability time as
+compared to the DBR. Similarly, the utilization of the sur-
+facesinksinIDBRismoreascomparedtoDBRasinIDBR,
+and sinks work as relay forward data to the base station
+withoutprocessingwhichincreasesthepoweroffieldnodes.
+The proposed mechanism improves the lifetime of the net-
+work bust and increases the accessibility and security of
+thesenseddata.TheproposedIDBRmethodscaneffectively
+use environmental monitoring, ocean sampling and ecolog-
+icalmonitoringsuchastheamountofchemicalandbiolog-
+ical pollution deposited on the seabed and conduct water
+quality observation involving people’s participation affected
+by real-time notifications.
+Optimal and efficient energy consumption is one of the
+vital needsofUWSN, asreplacing thebatteryis a challeng-
+ing task in the underwater environment. Our proposed
+IDBR method works file with the static nodes. In future,
+related to the UWSNs are limited network lifetime, the low we are looking forward to testing our proposed protocol
+processing capability of nodes, and high energy consump- with mobile nodes, including underwater vehicles. Further-
+tion torun routing protocols.In this research, we proposed more,weaimtodevelopanenergyefficientroutingprotocol
+IoT enabled Depth Base Routing method (IDBR) to utilize for nodes with the hybrid energy harvesting capability in
+energy efficiently. The performance of the proposed IDBR UWSN.
+)ces(
+yaled
+dne-ot-dnE
+Journal ofSensors 7
+1000 2000 3000 4000 5000 6000 7000 8000
+Time (sec)
+UWSN with IoT
+UWSN without IoT
+Figure6:End-to-enddelay(sec).
+Table6:Listofabbreviationsandacronymsusedinthisarticle.
+Abbreviation Explanation
+DBR Depthbaserouting
+IDBR IoT-baseddepthbaserouting
+UWSN Underwaterwirelesssensornetwork
+IoT InternetofThings
+MAC MediaAccessControl
+CSMA/CA Carriersensemultipleaccess/collisionavoidance
+SDMA SpatialDivisionMultipleAccess
+Locationfindingalgorithmtoreduce
+LRCLE
+communicationcostandlocalizationerror
+GPS GlobalPositioningSystem
+TBRL Time-basedreliablelink
+AwayClusterHeadwithAdaptive
+(ACH)2
+ClusteringHabit
+UnderwaterAwayClusterHeadwith
+U-(ACH)2
+AdaptiveClusteringHabit
+Secureandenergy-efficientopportunisticrouting
+SEEORVA protocolwithvoidavoidance
+SOM Self-organizingmap
+DAI Distributedartificialintelligence
+9161,
+2021,
+1,
+Downloaded
+from
+https://onlinelibrary.wiley.com/doi/10.1155/2021/7777181
+by
+Nat
+Prov
+Indonesia,
+Wiley
+Online
+Library
+on
+[06/11/2026].
+See
+the
+Terms
+and
+Conditions
+(https://onlinelibrary.wiley.com/terms-and-conditions)
+on
+Wiley
+Online
+Library
+for
+rules
+of use;
+OA
+articles
+are
+governed
+by
+the
+applicable
+Creative
+Commons
+License
+--- PAGE 8 ---
+8 Journal of Sensors
+Table6includesadescriptionofabbreviationsandacro- smart homes,” Telecommunication Systems, vol. 69, no. 1,
+nyms used in this research article. pp.1–25,2018.
+[13] G. Keramidas, N. Voros, and M. Hübner, Components and
+Data Availability ServicesforIoTPlatforms,Springer,2016.
+[14] H.Yan,Z.J.Shi,andJ.-H.Cui,“DBR:depth-basedroutingfor
+It is simulation-based research, and no datawere used. underwatersensornetworks,”inInternationalConferenceon
+ResearchinNetworking,Singapore,Singapore,2008.
+Conflicts of Interest [15] N.-T. Nguyen, T. T. T. le, H. H. Nguyen, and M. Voznak,
+“Energy-efficient clustering multi-hop routing protocol in a
+The authors declare that there are no conflicts of interest UWSN,”Sensors,vol.21,no.2,2021.
+regarding thepublication ofthis paper.
+[16] M. Ammar, K. Ibrahimi, M. Jouhari, and J. Ben-Othman,
+“MACprotocol-baseddepthadjustmentandsplittingmecha-
+Acknowledgments nismforunderwatersensornetwork(UWSN),”in2018IEEE
+Global Communications Conference (GLOBECOM), Abu
+Thisresearchwassupported byTaifUniversityResearchers Dhabi,UnitedArabEmirates,2018.
+Supporting Project number (TURSP-2020/254), Taif Uni- [17] J.Wang,J.Shen,W.Shi,G.Qiao,S.Wu,andX.Wang,“Anovel
+versity, Taif, Saudi Arabia. energy-efficientcontention-basedMACprotocolusedforOA-
+UWSN,”Sensors,vol.19,no.1,p.183,2019.
+References [18] G.KhanandR.Dwivedi,“LRCLE–locationfindingalgorithmto
+reducecommunicationCOSTandlocalizationerrorforacous-
+[1] N. Usman, O. Alfandi, S. Usman et al., “An energy efficient ticsensornodesinUWSN,”InternationalJournalonInforma-
+routing approach for IoT enabled underwater wsns in smart tionTechnologiesandSecurity,vol.10,no.4,pp.37–44,2018.
+cities,”Sensors,vol.20,no.15,2020. [19] T.Ali,M.Irfan,A.Shafetal.,“AsecurecommunicationinIoT
+[2] A.Khan,I.Ali,A.Ghanietal.,“Routingprotocolsforunder- enabledunderwaterandwirelesssensornetworkforsmartcit-
+water wireless sensor networks: taxonomy, research chal- ies,”Sensors,vol.20,no.15,p.4309,2020.
+lenges, routing strategies and future directions,” Sensors, [20] V.Menon,D.Midhunchakkaravarthy, S.John, S. Jacob,and
+vol.18,no.5,2018. A. Mukherjee, “A secure and energy-efficient opportunistic
+[3] S.V.KocherginandV.V.Fomin,“Variationalidentificationof routingprotocolwithvoidavoidanceforunderwateracoustic
+the inderwater pollution source power,” in Processes in sensornetworks,”TurkishJournalofElectricalEngineering&
+GeoMedia-VolumeII,Springer,2021. ComputerSciences,vol.28,no.4,pp.2303–2315,2020.
+[4] P.N.Mahalle,P.A.Shelar,G.R.Shinde,andN.Dey,“Introduc- [21] P.Goswami,A.Mukherjee,R.Hazraetal.,“AIbasedenergy
+tiontounderwaterwirelesssensornetworks,”inTheUnderwa-
+efficient routing protocol for intelligent transportation sys-
+terWorldforDigitalDataTransmission,Springer,2021. tem,”IEEETransactionsonIntelligentTransportationSystems,
+[5] G.SahuandS.S.Pawar,“IOT-basedunderwaterwirelesscom- pp.1–10,2021.
+munication,” in Innovations in Computer Science and Engi-
+[22] P. Verma, S. Shaw, K. Mohanty, P. Richa, R. Sah, and
+neering,Springer,2021. A.Mukherjee,“Asurveyonhierarchicalbasedroutingproto-
+[6] P. Gite, A. Shrivastava, K. M. Krishna, G. H. Kusumadevi, colsforwirelesssensornetwork,”in2018InternationalCon-
+R. Dilip, and R. M. Potdar, “Under water motion tracking ference on Communication, Computing and Internet of
+and monitoring using wireless sensor network and Machine Things(IC3IoT),Chennai,India,2018.
+learning,”MaterialsToday:Proceedings,2021.
+[7] E.Felemban,F.K.Shaikh,U.M.Qureshi,A.A.Sheikh,and
+S.B.Qaisar,“Underwatersensornetworkapplications:acom-
+prehensivesurvey,”InternationalJournalofDistributedSensor
+Networks,vol.11,no.11,ArticleID896832,2015.
+[8] M.Jahanbakht,W.Xiang,L.Hanzo,andM.RahimiAzghadi,
+“Internet of underwater things and big marine data analy-
+tics—acomprehensivesurvey,”IEEECommunicationsSurveys
+&Tutorials,vol.23,no.2,pp.904–956,2021.
+[9] R.Ullah,A.W.Abbas,M.Ullahetal.,“EEWMP:anIoT-based
+energy-efficient water management platform for smart irriga-
+tion,” Scientific Programming, vol. 2021, Article ID 5536884, 9
+pages,2021.
+[10] R.Zagrouba,A.AlAbdullatif,K.AlAjajietal.,“Authenblue:a
+new authentication protocol for the industrial Internet of
+Things,” Computers, Materials & Continua, vol. 67, no. 1,
+pp.1103–1119,2021.
+[11] Z.Hussain,R.H.Shah,andN.A.Memon,“Sensorbasedsur-
+vivaldetectionsysteminearthquakedisasterzones,”IJCSNS,
+vol.18,no.5,2018.
+[12] A.A.Zaidan,B.B.Zaidan,M.Y.Qahtanetal.,“Asurveyon
+communication components for IoT-based technologies in
+9161,
+2021,
+1,
+Downloaded
+from
+https://onlinelibrary.wiley.com/doi/10.1155/2021/7777181
+by
+Nat
+Prov
+Indonesia,
+Wiley
+Online
+Library
+on [06/11/2026].
+See
+the
+Terms
+and
+Conditions
+(https://onlinelibrary.wiley.com/terms-and-conditions)
+on
+Wiley
+Online
+Library
+for
+rules
+of
+use;
+OA
+articles
+are
+governed
+by
+the
+applicable
+Creative
+Commons
+License

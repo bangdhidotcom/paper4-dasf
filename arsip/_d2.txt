@@ -1,0 +1,31 @@
+﻿=== simbol khas vbf.h yang dipakai mac-goal.cc ===
+  AquaSimPktHashTable = 0
+  AquaSimDataHashTable = 0
+  vbf_neighborhood = 0
+  hash_entry = 0
+  AquaSimVBF = 0
+  SourceTable = 0
+  SinkTable = 0
+  PktTable = 0
+  VBHeader = 4
+  MAX_NEIGHBOR = 0
+
+=== file yang include routing-ddos.h ===
+/home/xsar/ns-3.42/src/aqua-sim-ng/model/aqua-sim-routing-ddos.cc
+
+=== attack-model.cc: apakah butuh ddos routing? ===
+21:#include "aqua-sim-attack-model.h"
+22:#include "aqua-sim-header.h"
+23:#include "aqua-sim-header-mac.h"
+25:#include "ns3/log.h"
+26:#include "ns3/vector.h"
+27:#include "ns3/random-variable-stream.h"
+28:#include "ns3/packet.h"
+29:#include "ns3/integer.h"
+30:#include "ns3/double.h"
+31:#include "ns3/simulator.h"
+230:  //Should include advertised rates: i.e. data rate / energy / depth
+
+=== MAX_NEIGHBOR didefinisikan di mana ===
+/home/xsar/ns-3.42/src/aqua-sim-ng/model/aqua-sim-datastructure.h:71:#define MAX_NEIGHBORS 30
+/home/xsar/ns-3.42/src/aqua-sim-ng/model/aqua-sim-datastructure.h:73:#define MAX_NEIGHBOR 10

@@ -1,0 +1,154 @@
+﻿==============================================
+== aqua-sim-routing-eedbr.cc
+#include "aqua-sim-routing-eedbr.h"
+#include "aqua-sim-header.h"
+#include "aqua-sim-header-routing.h"
+#include "aqua-sim-pt-tag.h"
+#include "uwsn-app-tag.h"
+#include "ns3/log.h"
+#include "ns3/simulator.h"
+#include "ns3/buffer.h"
+#include "ns3/double.h"
+#include "ns3/uinteger.h"
+#include "ns3/pointer.h"
+#include "ns3/random-variable-stream.h"
+#include "ns3/mobility-model.h"
+#include <algorithm>
+
+namespace ns3 {
+
+NS_LOG_COMPONENT_DEFINE("AquaSimEEDBR");
+NS_OBJECT_ENSURE_REGISTERED(AquaSimEEDBR);
+
+// ============================================================
+// EEDBRHeader Implementation
+==============================================
+== aqua-sim-routing-idbr.cc
+#include "aqua-sim-routing-idbr.h"
+#include "aqua-sim-header.h"
+#include "aqua-sim-pt-tag.h"
+#include "uwsn-app-tag.h"
+#include "ns3/log.h"
+#include "ns3/simulator.h"
+#include "ns3/buffer.h"
+#include "ns3/double.h"
+#include "ns3/uinteger.h"
+#include "ns3/pointer.h"
+#include "ns3/random-variable-stream.h"
+#include "ns3/mobility-model.h"
+#include <algorithm>
+
+namespace ns3 {
+
+NS_LOG_COMPONENT_DEFINE("AquaSimIDBR");
+NS_OBJECT_ENSURE_REGISTERED(AquaSimIDBR);
+
+// ============================================================
+// IDBRHeader Implementation
+// ============================================================
+==============================================
+== aqua-sim-routing-sdbr.cc
+#include "aqua-sim-routing-sdbr.h"
+#include "aqua-sim-header.h"
+#include "aqua-sim-pt-tag.h"
+#include "uwsn-app-tag.h"
+#include "ns3/log.h"
+#include "ns3/simulator.h"
+#include "ns3/buffer.h"
+#include "ns3/double.h"
+#include "ns3/uinteger.h"
+#include "ns3/pointer.h"
+#include "ns3/random-variable-stream.h"
+#include "ns3/mobility-model.h"
+#include <cmath>
+#include <algorithm>
+
+namespace ns3 {
+
+NS_LOG_COMPONENT_DEFINE("AquaSimSDBR");
+NS_OBJECT_ENSURE_REGISTERED(AquaSimSDBR);
+
+// ============================================================
+// SDBRHeader Implementation
+==============================================
+== aqua-sim-routing-dbr-sa.cc
+#include "uwsn-app-tag.h"
+#include "aqua-sim-routing-dbr-sa.h"
+#include "aqua-sim-header.h"
+#include "aqua-sim-pt-tag.h"
+#include "ns3/log.h"
+#include "ns3/simulator.h"
+#include "ns3/buffer.h"
+#include "ns3/double.h"
+#include "ns3/uinteger.h"
+#include "ns3/pointer.h"
+#include "ns3/random-variable-stream.h"
+#include "ns3/mobility-model.h"
+#include <algorithm>
+
+namespace ns3 {
+
+NS_LOG_COMPONENT_DEFINE("AquaSimDBRSA");
+NS_OBJECT_ENSURE_REGISTERED(AquaSimDBRSA);
+
+// ============================================================
+// DBRSAHeader Implementation
+// ============================================================
+==============================================
+== aqua-sim-routing-pdbr.cc
+#include "uwsn-app-tag.h"
+#include "aqua-sim-routing-pdbr.h"
+#include "aqua-sim-header.h"
+#include "aqua-sim-pt-tag.h"
+#include "ns3/log.h"
+#include "ns3/simulator.h"
+#include "ns3/buffer.h"
+#include "ns3/double.h"
+#include "ns3/uinteger.h"
+#include "ns3/pointer.h"
+#include "ns3/random-variable-stream.h"
+#include "ns3/mobility-model.h"
+#include <algorithm>
+
+namespace ns3 {
+
+NS_LOG_COMPONENT_DEFINE("AquaSimPDBR");
+NS_OBJECT_ENSURE_REGISTERED(AquaSimPDBR);
+
+// ============================================================
+// PDBRHeader Implementation
+// ============================================================
+==============================================
+== aqua-sim-routing-qdbr.cc
+#include "uwsn-app-tag.h"
+#include "aqua-sim-routing-qdbr.h"
+#include "aqua-sim-header.h"
+#include "aqua-sim-pt-tag.h"
+#include "ns3/log.h"
+#include "ns3/simulator.h"
+#include "ns3/buffer.h"
+#include "ns3/double.h"
+#include "ns3/uinteger.h"
+#include "ns3/pointer.h"
+#include "ns3/random-variable-stream.h"
+#include "ns3/mobility-model.h"
+#include <algorithm>
+#include <limits>
+
+namespace ns3 {
+
+NS_LOG_COMPONENT_DEFINE("AquaSimQDBR");
+NS_OBJECT_ENSURE_REGISTERED(AquaSimQDBR);
+
+// ============================================================
+// QDBRHeader Implementation
+==============================================
+== aqua-sim-routing-ddbr.cc
+wsl : head: cannot open '/home/xsar/ns-3.42/src/aqua-sim-ng/model/aqua-sim-routing-ddbr.cc' for reading: No such file o
+r directory
+At line:1 char:1
++ wsl -d Ubuntu -e bash /mnt/e/paper-4/research/_prov3.sh 2>&1 | Out-Fi ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (head: cannot op...le or directory:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 

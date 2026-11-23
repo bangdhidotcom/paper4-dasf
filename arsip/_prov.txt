@@ -1,0 +1,24 @@
+﻿###### KARANTINA (dibuang fase 2) ######
+aqua-sim-routing-vbf.h                     upstream (UConn)
+aqua-sim-routing-vbf.cc                    upstream (UConn)
+aqua-sim-routing-hhvbf.h                   KAMI (UWSN-B-01)
+aqua-sim-routing-hhvbf.cc                  KAMI (UWSN-B-01)
+aqua-sim-routing-vapr.h                    KAMI (UWSN-B-01)
+aqua-sim-routing-vapr.cc                   KAMI (UWSN-B-01)
+aqua-sim-routing-vbva.h                    upstream (UConn)
+aqua-sim-routing-vbva.cc                   upstream (UConn)
+aqua-sim-routing-ddbr.h                    ? header lain
+aqua-sim-routing-ddbr.cc                   ? header lain
+
+###### MODEL SEKARANG (yang dipakai) ######
+aqua-sim-routing-dbr.cc                    upstream (UConn)
+aqua-sim-routing-eedbr.cc                  ? header lain
+aqua-sim-routing-idbr.cc                   ? header lain
+aqua-sim-routing-sdbr.cc                   ? header lain
+aqua-sim-routing-dbr-sa.cc                 ? header lain
+aqua-sim-routing-pdbr.cc                   ? header lain
+aqua-sim-routing-qdbr.cc                   ? header lain
+aqua-sim-routing-dasf.cc                   KAMI (UWSN-B-01)
+
+###### GIT TRACKING ######
+repo git: TIDAK ADA (tidak bisa lacak provenance dari git)

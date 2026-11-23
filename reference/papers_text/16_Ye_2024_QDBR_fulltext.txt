@@ -1,0 +1,1059 @@
+
+--- PAGE 1 ---
+Article
+Routing Protocol for Underwater Wireless Sensor Networks
+Based on a Trust Model and Void-Avoided Algorithm
+JunYe* andWeiliJiang
+KeyLaboratoryofInternetInformationRetrievalofHainanProvince,SchoolofCyberspaceSecurity,
+HainanUniversity,58RenminAvenue,Haikou570228,China;jiangweili@hainanu.edu.cn
+* Correspondence:yejun@hainanu.edu.cn;Tel.:+86-15308936416
+Abstract: Underwater wireless sensor networks have a wide range of application prospects in
+importantfieldssuchasoceanexplorationandunderwaterenvironmentmonitoring. However,
+theinfluenceofcomplexunderwaterenvironmentsmakesunderwaterwirelesssensornetworks
+subjecttomanylimitations,suchasresourcelimitation,channelopenness,maliciousattacks,and
+otherproblems.Toaddresstheaboveissues,weproposearoutingschemeforunderwaterwireless
+networksbasedonatrustmodelandVoid-Avoidedalgorithm. Theproposedschemeestablishes
+atrustmodel,evaluatesthebehaviorofunderwaternodesthroughdirecttrust,indirecttrust,and
+environmentaltrust,andfindsmaliciousnodeswhiletakingintoaccountevaluationofthechannel,
+whichprovidessupportforthenextdatatransmissionevent.Theproposedschemeprioritizesthe
+totalcablingdistanceandintroducesatwo-hopavailabilitycheckingmodelfordatatransmission,
+checkingthenodesforvoidsandavoidingthevoidareas,tofindthetransmissionpathwiththe
+lowest energy consumption and lowest latency as much as possible. In this study, simulation
+experimentswereconductedontheproposedscheme,andtheresultsshowedthatthetargetscheme
+can effectively detect malicious nodes through anomalous behaviors and outperforms existing
+workintermsofmaliciousnodedetectionrate,energyconsumption,andend-to-endlatency,and
+networkperformance.
+Keywords:trustmodel;securetransmission;fuzzylogic;underwaterwirelesssensornetworks
+Citation:Ye,J.;Jiang,W.Routing
+ProtocolforUnderwaterWireless 1. Introduction
+SensorNetworksBasedonaTrust
+UnderwaterWirelessSensorNetwork(UWSN)technologyisreceivingwidespread
+ModelandVoid-AvoidedAlgorithm.
+attentionbothathomeandabroadandisbeingwidelyusedformarinedatacollection,
+Sensors2024,24,7614. https://
+pollutionprediction,offshoremining,shipwreckavoidancemarinemonitoring,andmore.
+doi.org/10.3390/s24237614
+UWSNs are one of the key basic support technologies for the development of intelli-
+AcademicEditor:JingjingWang gent water conservancy and ocean exploration, and have broad application prospects
+inreal-timewaterqualitymonitoring,waterpollutioncontrol,andotheraspects. How-
+Received:29October2024
+ever,UWSNshavemanylimitationscomparedwithwirelesssensornetworksduetothe
+Revised:25November2024
+specificconditions:
+Accepted:26November2024
+Published:28November2024 • Acoustic communication: Due to the large attenuation of electromagnetic waves
+and light waves underwater, hydroacoustic communication is the main means of
+underwaterlong-distancecommunication[1].
+• Bandwidth: Acousticwavestravelunderwaterat1500m/s,whichresultsinmuch
+Copyright: © 2024 by the authors.
+lowerbandwidthforacousticcommunicationscomparedtoterrestrialwirelesssensors
+Licensee MDPI, Basel, Switzerland.
+(TWSNs)[2].
+Thisarticleisanopenaccessarticle
+• High BER: Hydroacoustic channels are characterized by high time variation, long
+distributed under the terms and
+propagationdelay,highsignalattenuation,highenvironmentalnoise,andlowavail-
+conditionsoftheCreativeCommons
+ablebandwidth,which,toacertainextent,resultinhighBERandhighpacketloss,
+Attribution(CCBY)license (https://
+affectingtheefficiencyandaccuracyofdatatransmission[3].
+creativecommons.org/licenses/by/
+4.0/).
+Sensors2024,24,7614.https://doi.org/10.3390/s24237614 https://www.mdpi.com/journal/sensors
+--- PAGE 2 ---
+Sensors2024,24,7614 2of17
+• Environmentalconstraints: Theharshunderwaterenvironmentconstrainsthecompu-
+tationalresourcesandstorageresourcesofUWSNsnodes. Underwatersensornodes
+(UW-sensors) use batteries for their energy supply, and it is technically difficult to
+recharge the batteries of UW-sensors at a higher cost. In addition, due to environ-
+mentalnoise,channelfading,andsoon,UW-sensorsneedtoconsumemoreenergy
+tocompensateforthesignalduringdatatransmission,whichgreatlyincreasesthe
+energyconsumptionoftheUW-sensors[4].
+AllthesefactorsconvergetoresultinminimalresourcesavailableforUWSNs. They
+also limit the prospect of using some of the more mature security algorithms used in
+TWSNsinUWSNs. Duetothelimitedtransmissionrange,UW-sensorsusuallyrelaythe
+receiveddatatothereceivernodesthroughmultipleforwardingnodes,whichprovides
+conditionsformaliciousnodes(MNs)insidethenetworktodamagetheunderwaterwire-
+lesssensornetwork. MNswithinthenetworkcanforge,discard,eavesdrop,andmodify
+thetransmitteddatatoaffecttheaccuracyandefficiencyofnetworkdatatransmission.
+Inadditiontothis,MNscansendalargenumberofuselessandrepetitivemessagesin-
+sidethenetworktooccupythenetworkchannel,consumealargeamountofenergy,and
+greatlyreducethesurvivaltimeoftheUWSNs. Numerousresearchershaveintroduced
+trustmodelsintoUWSNstoidentifyMNsinsidethenetworkanddrivethemoutofthe
+network. Thisisacoreelement. Thetrustmodelassignsatrustvaluetoeachunderwater
+sensornode,andothernodesconfirmtheirtrustworthinessbeforecollaboratingwiththem.
+Thetrustmodelcanbeappliedtoprotocolssuchasroutingprotocols,localization,and
+synchronizationtoenhancethesecurityoftheUWSNs. Unlikeauthenticationmodels,trust
+modelsusuallyworkperiodicallytocollecttrustevidenceandcalculatethetrustworthiness
+ofnodesthroughtheirmultifacetedperformance. Thetrustmodelcaneffectivelyrespond
+tointernalattacksandimprovenetworksecurity.
+WedesignedanewtrustmanagementschemeforUWSNstoensurethesecurityof
+packettransmissionandimprovetheefficiencyofdatatransmission. Themaincontribu-
+tionsofthispaperareshownbelow:
+• Weproposeatrustmodelforcheckingthetrustperformanceofunderwaternodesin
+UWSNs. Theproposedschemeconsidersthreemetrics(environmentaltrust,direct
+trust,andindirecttrust)toanalyzetheperformanceofUW-sensors,identifyMNs,and
+findthesetofforwardingnodessuitablefordatatransmission.
+• Theschemeproposedinthispaperconsidersthetotalwiringdistanceandutilizesa
+two-hopavailabilitycheckingalgorithmtofindthevoidnodesandimprovethedata
+transmissionefficiencyoftheUWSNs.
+• WeevaluatedtheperformanceoftheproposedschemewithHH-VBF[5],GEDAR[6],
+andTADR-EAODV[7]innetworksimulationexperiments. Thesimulationexperi-
+mentsdemonstratethesuperiorityoftheproposedschemeoverexistingprotocols.
+2. RelatedWork
+Trust models have been widely used in WSNs, but the research on trust models
+suitableforUWSNsisstillrelativelysmall. Fromtheexistingresearchresults,trustmodels
+canbeusedinareassuchasmaliciousnodedetection[8],datacollectionsecurity[9],and
+intrusiondetection[10].
+Yangetal.[7]proposedatrust-awaredynamicroutingalgorithmaugmentedwith
+an AODV protocol (TADR-EAODV) protocol for secure communication in WSNs. It
+considersthetrustworthinessofnodeswhilemakingroutingdecisions. Itdynamically
+adjuststheroutingpathsbasedonreal-timenetworkconditionssuchasnodeavailability,
+energylevels,andsecurityfactors. Improvementsaremadeindetectingdefectivenodes
+andaveragepackettransmissionrate. GEDARisgeographicandopportunisticrouting
+protocol. ItselectsthosenodeswiththehighestExpectedPacketAdvancement(EPA)as
+forwarders. TheGEDARprotocolsolvesvoidroutingbyadjustingthedepthofvoidnodes.
+However, nodemovementmaynotalwaysbeoptimalandmayconsumemoreenergy.
+Li H et al. [11] proposed a cluster-based vector-based forwarding (CVBF) technique to
+--- PAGE 3 ---
+Sensors2024,24,7614 3of17
+improve the effectiveness of vector-based forwarding protocols (VBFs) [12]. The entire
+UWSN volume is divided into multiple rectangles to make clusters, and then a virtual
+receiverisassignedtoeachclusterinCVBF.Nicolasetal.[5]extendedVBFtotheHH-VBF
+protocol (hop-by-hop VBF protocol). HH-VBF changes the direction of the forwarding
+pipebyhoppinghop-by-hopthroughoutthelifecycle. Althoughnetworkperformance
+canbeimprovedbydynamicallychangingthedirectionofthefloodingpipecomparedto
+VBF,HH-VBFhaslowerperformanceinsparsenetworkswhenasmallerpiperadiusis
+set. Nandyalaetal.[13]proposedaQ-learning-baseddynamicnetworktopologyaware
+routingalgorithm(QTAR)whichusesimplicittangentvertexidentificationtooptimize
+theselectionoftheNF(nextforwarder),therebymitigatingtheenergywastageincurred
+in forwarding packets away from the receivers and improving network performance.
+Ganeriwald et al. [14] proposed a trust model RFSN for WSN. In RFSNs, each node
+monitorsthecommunicationrecordsofothernodesandmaintainsthetrustofothernodes
+locally. Feng et al. [15] proposed a trust model which defined seven categories of trust
+evidence. However,itisdifficulttoassignreasonableweightstoalltrustindicatorswhen
+fusing multiple pieces of evidence. Ren et al. [16] proposed an unattended WSN trust
+model based on subjective logic. However, their main focus was ensuring the security
+ofobservationalevidencestorage, sotheydidnotdealwithtrustassessmentandtrust
+update.Hanetal.[17]proposedatrustmodelcalledAttack-ResistantTrustModelbasedon
+Multidimensionaltrustmetrics(ARTMM)inUWSNs. Thisschemecanreducetheimpact
+oftheunderwaterenvironmenttosomeextent. However,ARTMMignorestheeffectonthe
+networklayerafteranattack,anditisdifficulttoaccuratelydescribethetrustrelationship
+using only fuzzy logic. Vani et al. [18] used fuzzy logic and cryptographic encryption
+schemesconsideringrelativemobility,energy,anddistancemetricstoselectsecurecluster
+headnodesandtransmitdatawithinthecluster,buttheirtransmissiondidnotconsider
+theenergyefficiencyandlowlatencyoftheforwardingpath. Heetal.[19]proposedatrust
+modelbasedonreinforcementlearningforUWSNs. Theschemereducestheinfluenceof
+environmentonthetrustmodeltoacertainextentandutilizesthereinforcementlearning
+theorytoupdatethetrustdynamically,whichcancopewithchangingattackpatternsto
+acertainextent.
+TransmissionsecuritymodelsforUWSNsmainlyrelyontheintroductionofcrypto-
+graphicalgorithmsandroutingprotocolsthatareunabletocopewithattacksfromwithin
+thenetwork. Theintroductionofatrustmodeltoregulateinternalnodesisaneffectiveway
+todealwithinternalattacks. Althoughtheexistingtrustmodelhasmadeprogressinthe
+detectionofMNs,itstillneedstoconsidertheimpactofharshunderwaterenvironmentson
+packettransmission. Therefore,theproposedschemedesignedinthispaperincorporates
+intelligentroutingwiththetrustmodeltofindmoreefficienttransmissionpaths.
+3. NetworkStructure
+Inthissection,theUWSNmodelrequiredforimplementationoftheproposedalgo-
+rithmispresentedalongwithsomeassumptions. TheunderwaternodesoftheUWSNs
+arerandomlydistributedwithinapredeterminedrange, whilethesinknodes(BN)are
+distributedatthecenterofthewatersurfaceandhavenoenergyconstraintstoforwardthe
+packetsfromtheUW-sensorstothebasestation.
+TheUW-sensorsaredeployedwithmooringsthatstopmovingafteracertaindistance
+withthecurrent,andtheirrelativepositionsthroughouttheindividualnetworkstructure
+arerelativelystable. EachUW-sensorhasacoustic–electricalcommunicationequipment
+forcollectingpacketsfromtheseafloorandtransmittingthepacketstothesurfacebuoy
+node, andtheBPSK[20]modulationtechniquemodulatesanddemodulates thesignal.
+Eachunderwaternodeperiodicallyobtainsthepositionofitsneighboringnodesthrougha
+positionalgorithm[21]andmaintainsanodeadjacencylistlocally;thiscommunication
+record and status about the neighboring nodes help in choosing the NF. In addition,
+the UW-sensor maintains a local communication log table with neighboring nodes to
+continuouslyrecordthecommunicationstatusandhistorywithneighboringnodes.
+--- PAGE 4 ---
+Sensors 2024, 24, 7614 4 of 17
+communication record and status about the neighboring nodes help in choosing the NF.
+In addition, the UW-sensor maintains a local communication log table with neighboring
+nodes to continuously record the communication status and history with neighboring
+nodes.
+Sensors2024,24,7614 4of17
+4. Proposed Scheme
+4.1. The Scheme Overview
+4. PTrhoipso sseecdtiSocnh memaienly introduces the model of the proposed scheme. As shown in
+Fi4g.u1r.eT h1e, Sthchee mBeNOs vaerrev iedwistributed at sea level, the UWSNs are clustered and layered
+according to the depth of the UW-sensors, the UW-sensor within each time transmits the
+Thissectionmainlyintroducesthemodeloftheproposedscheme.AsshowninFigure1,
+pathckeeBtsN tos athree dcliustsrtiebru hteeadda ntosdeae (leCvHel), itnhseidUe WthSeN clsuastreer,c launsdte trheed CaHnd inla eyaecrhe dlayaeccr oarcdcienpgtst o
+thteh deadteap stehnot fbtyh oetUheWr -UseWns-soerns,stohres UanWd- tsheennso frorwwitahridns etahceh ptaimckeett rtaon tshme iptsrethveiopuasc CkeHts utnottihl e
+it crleuasctheresh ethaed BnNod. eT(hCeH n)oinn-sCidHe tchoemcmluosnte rn,oadneds tihne tCheH fiinrset alachyelra yneeraar ctcheep tBsNth neoddaet acasenn t
+dibreycotltyh etrraUnWsm-site ndsaotras taon tdhteh BenNf. oTrhwea rudnsdtehrewpaateckr entotdoetsh etrpanresvmioitu dsaCtHa tuon atviloiitdr etahceh MesNth e
+deBtNec.teTdh ebny otnh-eC tHrucsot mmmodoenl ntoo deenssuinret hdeafitar sstelcauyreirtyn. eAarfttehre cBalNcunlaotdinegc atnhed tirreucsttl yvatrluane somf it
+UdWa-tsaentosotrh,e tBhNe .UTWheSNuns dweriwll aetexrclnuoddee sMtNrasn sfmroimt d abteaintgo apvroei-dseltehceteMd Nnoddeetesc tfeodr bdyattah e
+tratrnussmtimssoiodne.l Btoefeonrseu draetda atrtaanssemcuisrsitiyo.nA wftee nreceadlc utol aptienrgfotrhme atr tuwstov-haolupe aovfaiUlaWbi-lsiteyn scohre,ctkh e
+onU tWheS Nnesigwhilbloerxicnlgu dneoMdeNs stof rfionmdb tehien gvopirde- nseoldecetse.d Anftoedre rsefmorodvaintag ttrhaen svmoiidss inoond.eBse, fao rpeadthat a
+wtirthan as smmisasliloern twotealn weeirdintog pdeisrtfaonrcme ias tcwono-shtroupctaevda firlaobmil itthyec rheemckaionnintgh neeniegihgbhobro nriondgesn ofodre s
+tratonsfimndisstihoenv. oidnodes. Afterremovingthevoidnodes,apathwithasmallertotalwiring
+distanceisconstructedfromtheremainingneighbornodesfortransmission.
+FiFgiugruer 1e. 1P.rPorpoopsoesde dscshcehmeme ferafrmameweowrokr. k.
+4.2. UWSNClustering
+4.2. UWSN Clustering
+TheUWSNsaredynamicallyclusteredaccordingtothedepthanddistributionofthe
+The UWSNs are dynamically clustered according to the depth and distribution of the
+nodes,asfollows:
+nodes, as follows:
+1+h
+M = i , (1)
+𝑀
+i
+=
+1R+
+m
+ℎ
+ax𝑖 , (1)
+𝑖 𝑅
+wherethenumberofUW-sensorsinthek
+th
+lay𝑚e𝑎r𝑥isgivenby:
+where the number of UW-sensors in the 𝑘 layer is given by:
+𝑡ℎ node
+Num < num , (2)
+𝑁𝑢𝑚
+k
+<
+𝑛𝑜R𝑑
+m
+𝑒
+𝑛ax𝑢𝑚 , (2)
+𝑘 𝑅
+𝑚𝑎𝑥
+wherenode isthenumberofUW-sensorsintheUWSNs,Num isthenumberofnodes
+num k
+w i h n er th e e 𝑛 k 𝑜
+th
+𝑑𝑒 la𝑛y𝑢𝑚er , iis is th t e h e n n u o m d b e enr
+i
+o , fM U
+i
+W is - t s h e e n n so u r m s b in er t o h f e la U y W er S s N ,hs
+i
+, is 𝑁 t 𝑢 h 𝑚 e𝑘d e i p s t t h he o f n t u h m en b o er d e ofn
+i
+,
+noadneds Rin m t a h x ei s 𝑘 t𝑡hℎe lmayaexri,m 𝑖 u ims tdhies ntaondcee o 𝑛 f𝑖 , c o 𝑀 m𝑖 misu thneic nautimonb.er of layers, ℎ 𝑖 is the depth of the
+node 𝑛 , and 𝑅 is the maximum distance of communication.
+𝑖 𝑚𝑎𝑥
+4. 3. ElectionofCH
+4.3.1. InputParameters
+Inthispaper,weusedafuzzylogicalgorithmtochooseCH,andthetrustworthiness
+oftheselectedclusterheadnodeswasmainlyjudgedbythreeindicators: energyindicator,
+distanceindicator,andnodedensity. Theenergyindicatorensuresthattheelectednodes
+cansupportthedatatransmissiontaskofCH,andthedistanceindicatorensuresthatthe
+electedCHnodesremainupstreamintheclusterandcantrytoensuretheperformance
+oftheUWSNsintermsofpackettransmission,aswellasreducingenergyconsumption.
+The node densities enable better transmission of packet data towards the CH during
+datatransmission.
+TheformulaforcalculatingnodedensityisshowninEquation(3):
+--- PAGE 5 ---
+Sensors 2024, 24, 7614 5 of 17
+4.3. Election of CH
+4.3.1. Input Parameters
+In this paper, we used a fuzzy logic algorithm to choose CH, and the trustworthiness of
+the selected cluster head nodes was mainly judged by three indicators: energy indicator,
+distance indicator, and node density. The energy indicator ensures that the elected nodes can
+support the data transmission task of CH, and the distance indicator ensures that the elected
+CH nodes remain upstream in the cluster and can try to ensure the performance of the UWSNs
+in terms of packet transmission, as well as reducing energy consumption. The node densities
+Sensors2024,24,7614 enable better transmission of packet data towards the CH during data transmission. 5of17
+The formula for calculating node density is shown in Equation (3):
+(𝑁𝑒(N 𝑖𝑔 e ℎ i 𝑏 g 𝑜 h 𝑟 b𝑖𝑀or ) )
+𝑉 𝑘V𝑖k = i = (𝑁(cid:0)𝑢𝑚 ) i, (cid:1) M , (3) (3)
+Nu𝑀m𝑖
+Mi
+where 𝑁𝑒𝑖𝑔ℎ𝑏𝑜𝑟 is the number of neighboring nodes of UW-sensor 𝑛 in layer 𝑀 .
+𝑖𝑀 𝑖
+whereNeighbor isthenumberofneighboringnodesofUW-sensorn inlayerM. Neighbor
+𝑁𝑒𝑖𝑔ℎ𝑏𝑜𝑟 satisfiieMs two conditions: the first is that the neighboring noides belong to the iM
+𝑖𝑀
+satisfiestwoconditions: thefirstisthattheneighboringnodesbelongtothesamelayer M
+same layer 𝑀 as node 𝑛, and the second is that the distance between the neighboring
+𝑖
+asnoden,andthesecondisthatthedistancebetweentheneighboringnodeandn isless
+node and 𝑛i is less than 0.9𝑅 . 𝑁𝑢𝑚 is the number of nodes in layer M. i
+th t e h U a T n W h T 0 e -s . h 9 e e e R n n e e s 𝑖 m n o rag r e x y r . 𝑛 g N m y , u a e m t n m r d e iMc t s r 𝐸 i i c a i 𝑖 s s re t a h r g e e 𝑚 i i v s n 𝑎 g e 𝑥 u t i n v h m e e b n b i y n e b i E r t y i q 𝑀 o a u E 𝑖f l a q e n t n u o io e a d r n t e g i o s ( y 4 n i o ) n , ( f 4 w l t a ) h , h y e w e e U r r h e W M e 𝐸 r - . e 𝑟 s 𝑖 𝑒 e E 𝑠 n r i s i e s so r i t s h 𝑛 e th , r e w es r h i e d i s c u i h d a u l i s e a t n l h e e e r n g s e a y r m g o y e f ofthe
+UW-sensorn, 𝑖 andEi 𝑖𝑛𝑖𝑡𝑖 i 𝑎 stheinitialenergyoftheUW-sensorn, 𝑖 whichisthesameforall
+for all UW-sensiors. initia i
+UW-sensors.
+𝑒 = (𝐸 𝑟 𝑖 (cid:0)𝑒 E 𝑠 ) i , (cid:1) (4)
+𝑖 e i =(𝐸 𝑖 𝑖 (cid:0)𝑛
+E
+𝑖𝑡𝑖i𝑎 r)es (cid:1), (4)
+initia
+1−𝑑
+𝑑 𝑖d = i = 𝑑 𝑚 1 𝑎d − 𝑥 𝑖𝐵d, iB , (5) (5)
+max
+w w he h re e re 𝑑 𝑖𝐵d
+iB
+is i t s h t e h d e is d ta is n t c a e n f c r e om fr o th m e t U h W e - U se W ns -s o e r n 𝑛 s𝑖o r ton t
+i
+h t e o B t N he , a B n N d , 𝑑 a𝑚n𝑎d𝑥 dis
+m
+t
+a
+h
+x
+e i s m t a h x e im m u a m x imum
+distance of the network among all nodes to the surface BN. The larger the node of the
+distance of the network among all nodes to the surface BN. The larger the node of the
+distance indicator 𝑑, the closer to the core area in the node network.
+distanceindicator𝑖d,theclosertothecoreareainthenodenetwork.
+i
+4.34..23.. 2F.uFzuzyz zAylgAolrgitohrmiths ms
+The use of fuzzy algorithms [22] is able to better solve fuzzy, difficult-to-quantify
+The use of fuzzy algorithms [22] is able to better solve fuzzy, difficult-to-quantify
+problems by mimicking human experience and decision-making behavior to arrive at a
+problemsbymimickinghumanexperienceanddecision-makingbehaviortoarriveata
+simple and effective overall evaluation of the object or physical object, so in this paper
+simple and effective overall evaluation of the object or physical object, so in this paper
+study we used a fuzzy algorithm to evaluate three indicators for each node in the cluster
+studyweusedafuzzyalgorithmtoevaluatethreeindicatorsforeachnodeintheclusterto
+to determine the node that is more suitable to take on the role of CH. As shown in Figure
+determinethenodethatismoresuitabletotakeontheroleofCH.AsshowninFigure2,
+2, the algorithm is divided into three parts: first of all, we have to input three fuzzy
+thealgorithmisdividedintothreeparts: firstofall,wehavetoinputthreefuzzyvariables
+variables into the fuzzy controller; in the fuzzy controller the fuzzy variables will be fuzzy,
+intothefuzzycontroller;inthefuzzycontrollerthefuzzyvariableswillbefuzzy,through
+through the fuzzy algorithm as well as the fuzzy rules to obtain the fuzzy evaluation of
+thefuzzyalgorithmaswellasthefuzzyrulestoobtainthefuzzyevaluationofthethings;
+the things; and then the fuzzy evaluation is de-fuzzified to obtain an accurate value.
+andthenthefuzzyevaluationisde-fuzzifiedtoobtainanaccuratevalue.
+FigFuigreu r2e. F2l.oFwlochwacrht aorft tohfe tfhuezzfuy zazlgyoarligthomri.t hm.
+Thefuzzificationprocessoffuzzyalgorithmsrequirestheconversionofclearvalues
+offuzzyparametersintofuzzyvalues. Themembershipfunctionsofthefuzzylinguistic
+variablesoftheinputfuzzyparametersobeythetrapezoidalaffiliationfunction. Thefuzzy
+inferencemoduleneedstobeutilizedtomaketheconversion,andtheseconversionrules
+are called fuzzy rules. The fuzzy rules defined by the proposed scheme are based on
+If–ThenstatementsandthefuzzyANDoperationandORoperation.
+Forexample: IF(distance0.75to1)and(energy0.8to1)and(nodedensity0.75to1)
+THEN(totaltrustishigh).
+Wemakeuseofthecharacteristicsofthefuzzyalgorithmandtheclearinputvaluesto
+determinethefuzzyrulesandthresholdsinTable1accordingtotheexperienceofother
+scholars[23].
+The rules for the proposed scheme using the fuzzy rules are specifically shown
+inTable1.
+--- PAGE 6 ---
+Sensors2024,24,7614 6of17
+Table1.Fuzzyrules.
+RuleNumber Inputs Output
+Distance Energy NeighborhoodDensity RatingLevels
+1 0.75to1.0 0.8to1.0 0.75to1.0 High
+2 0.75to1.0 0.4to0.8 0.39to0.75 High
+3 0.75to1.0 0to0.39 0to0.4 Low
+4 0.75to1.0 0.8to1.0 0.39to0.75 High
+5 0.75to1.0 0.4to0.79 0to0.4 Medium
+6 0.75to1.0 0.4to0.79 0.75to1.0 High
+7 0.75to1.0 0.8to1.0 0to0.4 Medium
+8 0.75to1.0 0to0.39 0.8to1.0 Low
+9 0.75to1.0 0to0.39 0.39to0.75 Low
+10 0.4to0.74 0.8to1.0 0to0.4 Medium
+11 0.4to0.74 0.4to0.79 0.75to1.0 High
+12 0.4to0.74 0.4to0.79 0to0.4 Low
+13 0.4to0.74 0to0.39 0.8to1.0 Low
+14 0.4to0.74 0to0.39 0.39to0.75 Low
+15 0.4to0.74 0.8to1.0 0.39to075 Medium
+16 0.4to0.74 0to0.39 0to0.4 Low
+17 0.4to0.74 0.8to1.0 0.8to1.0 Medium
+18 0.4to0.74 0.4to0.79 0.39to0.75 Medium
+19 0to0.39 0to0.39 0to0.4 Low
+20 0to0.39 0.8to1.0 0.39to0.75 Medium
+21 0to0.39 0.8to1.0 0to0.4 Low
+22 0to0.39 0.4to0.79 0.8to1.0 Medium
+23 0to0.39 0.4to0.79 0to0.4 Low
+24 0to0.39 0to0.39 0.39to0.75 Medium
+25 0to0.39 0to0.39 0.8to1.0 Low
+26 0to0.39 0.8to1.0 0.8to1.0 Medium
+27 0to0.39 0.4to0.79 0.39to0.75 Medium
+Themembershipfunction[24]isessentiallyacurvethatrepresentsthewaymember-
+shipisassignedtoaspecifiedclearmulti-attributetrustvalue. Therearedifferenttypesof
+membershipfunctions,andthetrapezoidalfunction[25]islesscomputationallycomplexif
+itisaccurateenough.
+4.3.3. Defuzzification
+TogetaclearoverallratingofaCHelectionnode,thefuzzyresultsobtainedfromthe
+fuzzificationprocessaredefuzzifiedtoderivetheexactvalue. Theobjectivealgorithmuses
+thecenterofmassmethodfordefuzzificationtocalculatethenoderatingsandselectsthe
+highestelectionvalueintheclusterastheCH,asshowninEquation(6).
+Σm ν µ (ν )
+T = k=1 k ν k , (6)
+CH Σm µ (ν )
+k=1 ν k
+whereν andµ (ν )denotetheareaofthesubregionandthecenter-of-masspartitionof
+k ν k
+areaν ,respectively.
+k
+4.4. TrustModel
+ToidentifyMNsinUW-sensors,theproposedsolutioncalculatestheselectionoftrust
+metrics in the communication interactions of UW-sensors as well as in the monitoring
+structurebyconstructingatrustmodel,andthetrustmetricsarefurtherprocessedand
+transformedintothreetrustmetricsthroughthetrustmodel: directtrust,indirecttrust,
+andenvironmentaltrust. Thetrustmetricsofthenodesarecalculatedandupdatedwithin
+atimewindow. ThecalculationoftrustcanexcludeMNsfromtheUWSNsandensurethe
+securityofpackettransmission.
+--- PAGE 7 ---
+Sensors2024,24,7614 7of17
+4.4.1. DirectTrust
+Thedirecttrustproposedbytheproposedschemecalculatesthreemaintrustmetrics:
+energy trust, historical interaction records, and data trust. When selecting forwarding
+nodes,theenergyofforwardingnodesisanimportantevaluationmetric,andinsufficient
+energy cannot guarantee that forwarding nodes can reliably transmit data packets to
+receivingnodes. Evaluatingthehistoricalinteractionrecordsbetweennodescaneffectively
+identifymaliciousbehaviorwithinthenetwork,judgetheinteractionbehaviorofnodes,
+andidentifyMNs. Computingdatatrustcanchecktheconsistencyandfaulttoleranceof
+generatedorforwardeddatawithintheunderwaternodesandthenidentifytheMNsthat
+tamperwiththedataormodifythedata.
+Energytrust: Inadditiontobeinganimportantindicatortoensurereliabledatatrans-
+mission,energytrustcanalsobeusedasamonitoringindicatortoidentifyMNs. Forexam-
+ple,MNswillconsumeextraenergyofthenodeswhentheyperformman-in-the-middle
+attacks.EspeciallywhentheyperformDOSattacks,MNssendalargenumberofredundant
+messages,whichconsumetheenergyoftheothernodesintheUWSNsandoccupythe
+channel. So,thecomputationofenergytrustcanidentifyMNsintheUW-sensorsintime
+todetectDOSandothermaliciousnodeattacks[26]. Theproposedschemedefinesthe
+energytrustastheratiooftheaverageenergyofthenexthopnodetotheneighboring
+nodes,asfollows:
+ei
+T = res (7)
+energy ei,nei
+avg
+whereei istheresidualenergyofUW-sensorn andei,nei istheaverageresidualenergyof
+res i avg
+neighboringnodesofnoden.
+i
+Historicalinteractiontrust: Underwaternodesobtainhistoricalinteractionrecords
+with neighboring nodes by accessing the locally maintained communication log table
+anddeterminethebehaviorofthenodethroughtheserecordstocalculatethehistorical
+interactiontrust. ThiscaneffectivelyidentifythemaliciousbehaviorofMNs,suchasgray
+holeattacks,whichareswitchingattacksinwhichMNsmaliciouslydroppacketsthrough
+acertaintimeperiodorselectively,affectingthenormalcommunicationofthenetworkand
+destroyingtheavailabilityaswellastheaccuracyofthetransmitteddata. Theproposed
+scenariodefinesthehistoricalinteractiontrustasfollows:
+j j
+N N
+T = sr + ss , (8)
+history jnei jnei
+N N
+tr ts
+j j
+whereN andN arethenumberofpacketsreceivedandsentbythenexthopnoden to
+sr ss i
+jnei jnei
+thesourcenodeandN andN arethenumberofpacketsreceivedandsentbynode
+tr ts
+n toneighboringnodes.
+i
+Data trust: The main task of UWSNs is to transmit data. To prevent MNs from
+tamperingorfabricatingfalsedata,theproposedschemeevaluatesthetrustworthinessof
+datatransmission,accordingtotheresearchofpreviousscholars[27].Theoretically,thedata
+receivedbyneighboringunderwatersensornodesforacertainthingaresimilar,showing
+certain spatiotemporal correlation, and these theoretical data obey normal distribution.
+However,thereisacertaindifferencebetweentheactualvalueandthetheoreticalvalue,so
+theproposedschemecaneffectivelysolvethisproblembyappropriatelyexpandingthe
+errorthreshold. ThedatatrustforCHiscalculatedbasedonasetofdatareceivedinthe
+previoustimewindow,andthedatatrustisupdatedintheclusteringforthistimewindow.
+Theproposedschemedefinesthedatatrustspecifically,asshowninEquations(9)and(10):
+1 (−(x−µ)2 )
+f(x) = √ e 2σ2 , (9)
+σ 2π
+--- PAGE 8 ---
+Sensors2024,24,7614 8of17
+wherex isthevalueofthedataitemofthemonitoredunderwaternodesensorandµand
+i
+σarethemeanandvarianceofthedata,respectively.
+Aftercalculatingtheformulaforthenormaldistributionofthedata,thedatatrustis
+calculatedasshowninEquation(10):
+(cid:18) (cid:90) x. (cid:19)
+T =2 0.5−| f(x)dx| , (10)
+data
+µ
+Directtrust: Theproposedschemefusesseveralofthetrustmetricsmentionedabove
+andcalculatesthedirecttrustofthepre-selectednext-hopnode,asshowninEquation(11):
+T = ω ×T +ω ×T +ω ×T , (11)
+direct 1 energy 2 history 3 data
+where ω , ω , and ω are used to calculate the weight of trust during the initialization
+1 2 3
+processinembedding.
+4.4.2. IndirectTrust
+Indirecttrustisalsoanimportantmetricforevaluatinganode, anditisnecessary
+to use indirect trust to evaluate a node when direct trust cannot accurately calculate
+the reliability of a node. Since there may be MNs in the neighboring nodes to make
+maliciousrecommendationstothepre-selectednext-hopnodes,itisnecessarytoevaluate
+thereliabilityoftherecommendationstoexcludemaliciousrecommendations.
+IfthesourceUW-sensorneedstoobtaintheindirecttrustofthepre-selectedUW-sensor,
+itsendsarequesttoasetofpublicneighbornodesandselectsasetofindirecttrustrec-
+ommendationgroupsinthegroupofpublicneighbornodeswhosedirecttrustisgreater
+than0.5. Thenodesintherecommendationtrustgrouparenotcompletelyreliable,andit
+isstillnecessarytotestthereliabilityoftheirrecommendationofindirecttrusttoexclude
+the outliers and calculate the indirect trust. This effectively solves the problem of false
+positivesofmaliciousnodes.
+Forreliabilityassessmentofindirecttrust,theGaussiandistributionanomalydetection
+algorithmisutilized. ForasetofrecommendedtrustvaluesR = (R ,R ,R ,...,R ),the
+1 2 3 m
+outliersareidentified,andthereliabilityiscomputedasshowninEquations(12)and(13):
+1 (−(T−µ)2 )
+ρ(T) = √ e 2σ2 (12)
+σ 2π
+whereT isthetrustvaluerecommendedbyUW-sensorsintherecommendedtrustgroup,
+i
+and µ and σ arethemeanandvarianceoftherecommendedtrustvaluesinthisgroup,
+respectively. Forjudgingabnormalrecommendedtrustvalues,theproposedschemeis
+definedasthevaluewhosevalue T deviatesfromthemeanbymorethantwotimesthe
+i
+standarddeviation. T willbeconsideredasanabnormalvalueandwillnotparticipatein
+i
+theindirecttrustcalculation,asfollows:
+P(|T−µ|>2σ) ≤0.477 (13)
+Thereliabilityoftherecommendedtrustvalueafterexcludingoutliersisgivenby:
+(cid:90) R
+Tin =1−2| f(R)dR| (14)
+rec
+µ
+where f(R) isthetrustvaluedistributionfunctionofEquation(12). Forasetofrecom-
+mended trust values R = (R ,R ,R ,...,R ) that excludes outliers, the reliability Tin
+1 2 3 C rec
+is obtained for each of these trust values, and the indirect trust calculation formula is
+givenby:
+∑c Ti ×R
+T = i=1 rec i (15)
+indirect c
+--- PAGE 9 ---
+Sensors2024,24,7614 9of17
+where c is the number of recommended UW-sensors participating in the computation,
+R istherecommendedtrustvalueofnode n tothepre-selectednodes, and Ti isthe
+i i rec
+assessmentofthereliabilityoftherecommendedtrustvalueofnoden.
+i
+Environmentaltrust: Hydroacousticcommunicationwillbeaffectedbyavarietyof
+factors. Forexample,environmentalnoisewillleadtopoorqualityofthecommunication
+link,resultinginfluctuationsincommunication,energy,anddata,whichinturnleadsto
+miscalculationofthetrustbetweenthenodesandreducestheaccuracyofthedetection
+forMN.
+Using the underwater acoustic signal path attenuation model [28], the absorption
+coefficientα(f)estimatedfromThorp’sformulaisgivenby:
+0.11f2 44f2
+α(f) = + +2.75×10 −4f2+0.003 (16)
+1+ f2 4100+ f2
+where f isthesignalfrequency. Theaveragesignal-to-noiseratioisgivenby:
+(cid:16) (cid:17)
+P/ dka(f)d
+SNR(d, f) = (17)
+N(f)B
+wherekisthespreadingfactorinthenoisesimulation,whichrepresentsthepropagation
+lossandissetto1.7forpracticalpropagation,disthedistance,Bisthebandwidth,and
+N(f)isthePSDofnoiseinacousticcommunication,includingfourcategories: turbulence
+noise,shipnoise,wavenoise,andthermalnoise[29]. Inthe1<f <100KHzrange,the
+PSDsofthenoisecategoriesareveryclosetoeachother,andtheestimationequationis
+givenby:
+N(f) ≈ N −τ10log(f) (18)
+1
+where N and τ are experimentally obtained constants. Based on the calculation of
+1
+Equations (16)–(18) above, the BER calculation for conditional channel transmission at
+frequencyf anddistancedisgivenby:
+LT =1−p.(d, f) (19)
+ij
+4.4.3. TotalTrust
+Totaltrustintheproposedschemeiscalculatedusingthreeindicators: directtrust,
+indirecttrust,andenvironmentaltrust:
+T = λT +βT +γLT (20)
+total direct indirect ij
+whereβ,λ,andγareconstantsbetween0and1,andaddupto1,andβ,λ,andγarethe
+weightofthetotaltrustcalculated.
+Trustupdate:Inthetrustmodeloftheproposedscenario,toreflectthestateofUWSNs
+inatimelymannerandmaintainthetimelinessofthetrustvalues,eachUW-sensorofthe
+UWSNsperformsthetrustvaluecomputationaswellasthetrustupdateatthebeginning
+ofeachtimewindowandusesthenewtrustvalueasanimportantbasisforinteraction
+withothernodes.
+Atthebeginningofeachtimewindow,thetrustoftheprevioustimewindowisused
+as the historical trust with the calculated trust of the current window for trust update.
+However, thetrustvaluesaretime-sensitive, andthelatesttrustvaluesaremuchmore
+importantthanthehistoricaltrust,sothehistoricaltrustdecaysexponentially[30],andthe
+trustupdatecalculationformulaisgivenby:
+T
+T t+1 = T t c + ur 1 + W t (21)
+t
+--- PAGE 10 ---
+Sensors2024,24,7614 10of17
+where Tcur isthecurrenttrust, T isthetrustofthepreviousround, andW isthetime
+t+1 t t
+decayfactorthatneedstobeusedforspecificunderwaterscenarios.
+4.5. DataForwarding
+Atthebeginningofthetimewindow,thetrustmodeloftheproposedschemewill
+alloweachUW-sensortorecordtheperformanceoftheneighboringUW-sensor,aswellas
+thechannelcondition. AftercalculatingthetrustvalueoftheUW-sensors,theUWSNswill
+excludeUW-sensorswithtrustvaluesbelow0.5frombeingpre-selectednodesfordata
+transmission. Anexplanationastowhythethresholdischosentobe0.5willbegivenin
+Section5,SimulationandAnalysisofResults. Becauseofthelimitationsofhydroacoustic
+communication,mostoftheenergyofUW-sensorsisconsumedinsendingandreceiving
+datagrams,sotoreducethecommunicationconsumptionofUW-sensors,theproposed
+schemewillprioritizethetransmissionroutesinthesetofcandidateneighborsNeighbor
+i
+tochoosethetransmissionpathstakingintoaccountthetotalcablingdistanceoftheCHs
+orBNs. Butthisleadstopossibleroutingvoidsinthenetwork[31]. Tosolvetherouting
+voids,beforedatatransmissionweneedtoperformatwo-hopavailabilitycheckonthe
+neighboring nodes to find out the void nodes. After removing the void nodes, a path
+withasmallertotalwiringdistanceisconstructedfromtheremainingneighbornodesfor
+transmission. ThealgorithmforthedataforwardingphaseisshowninAlgorithm1:
+Algorithm1:Packetforwarding
+Procedureforwardingdata(noden )
+i
+Initialize;
+GetIDofCH,locationsofNeighbor;locationsofCH,BN
+Calculatethetrustvalueofneighboringnodes
+Forn innetworkdo
+j
+If(n <0.5.)
+j
+Excluden fromthenetwork;
+j
+Endif
+Endfor
+If(thedistancefromn
+i
+toBN<Rmax)
+n nexthopisBN;
+i
+Endif
+If(n
+i
+!=CHandthedistancefromn
+i
+toBN>Rmax)
+Neighbor ←twohopcheck(n );
+i i
+Endif
+Forn inNeighbor do
+j i
+Calculatethedistancefromn toCH;
+j
+Calculatethedistancefromn ton;
+i j
+Calculatethetotaldistance;
+Checkthen withthesmallesttotaldistanceinNeighbor;
+j i
+Setatimerforn;
+j
+Sendingpackets
+Updatetherateofcommunicationrecordtable
+Endfor
+//supplement
+Whilethetimerforn isexpired
+j
+IfdonotgetACKfromn
+j
+SendingpacketstonextnodeinNeighbor
+i
+Endif
+Endwhile
+Endprocedure
+Initialization: whenthenetworkmodelisinitialized,thenetworkwillinitializethe
+energy,neighbortable,andlocalcommunicationrecordtable,obtaintheremainingenergy,
+location information, and data trust from the previous time window, and obtain other
+--- PAGE 11 ---
+Sensors2024,24,7614 11of17
+informationtoclusterthenetwork.Theclusterheadnodewillbere-electedatthebeginning
+of each time window, and the ID, as well as the location information of the CH, will
+be broadcast in the network. The normal underwater nodes will only receive the CH
+informationofthecorrespondinglayer,aswellastheinformationoftheBN.
+Filteringthecandidateset:afterthetrustmodelexcludestheMNsbelowthethreshold
+from the network, the underwater node n checks whether the BN node is within its
+i
+communicationrangeornot,becausethenodesclosetotheBNnodesinthefirstlayerof
+theclusteraremorelikelytobetheCHandhavetotakeonmoredatatransmissiontasks,
+sotoalleviatetheenergyconsumptionoftheUW-sensorsinthisarea,theseUW-sensors
+donottransmitpacketstotheCHsinthefirstlayer. Instead,theytransmitdatadirectly
+totheBN.TheotherunderwaternodeswilltransmitdatatotheCHinthesamelayer. To
+improvetheperformanceoftheUWSNs,thealgorithmprioritizesthetotalwiringdistance,
+andtosolvethepossibleroutingvoidproblem,atwo-hopavailabilitycheckisperformed
+ontheneighboringnodestofindvoidnodesbeforethedatatransmission. Thealgorithm
+findsanodeintheneighbortablethatisclosertotheCHthanthesourcenodeandchecks
+ifthisneighbornodehasaneighbornodethatisclosertotheCHandiftheneighbornode
+isavoidnode.
+Fortwo-hopavailabilitychecking,asshowninFigure3,whennoden0ofthedata
+sends a packet, there are two legitimate nodes n and n that can transmit it, and then,
+1 2
+accordingtotheroutingprotocol,wechecktheneighbortableofthen andn nodesand
+1 2
+findthatbothnodeshavelegitimateforwardingnodesn andn . Then,whenwequery
+3 5
+Sensors 2024, 24, 7614 theneighbortableofthen node,wefindthatthereisnoadjacentnodeofnoden that 12 of 17
+5 5
+cantransmitthedatatotheCH;theprotocolthenmarksn asavoidnodeandn asatrap
+5 1
+node,excludingn aswellasn fromthecandidatesetduringdatatransmission.
+5 1
+n5 CH
+Void node
+n1 Trap node
+Source node
+n4
+CH
+n0
+Normal node
+n2 n3
+Figure3.Exampleoftwo-hopavailabilitycheck.
+FiguAreft 3er. Erexmamovpinleg otfh tewvoo-idhonpo daev,atihlaebsioliutyrc cehneocdke. n0willsortthenodesinthecandidate
+setforsendingaccordingtothetotalwiringdistance,butbecauseofthevariableunderwa-
+terenvAirfotnemr reenmtaonvdinhigg hthceo mvopildex nitoy,dthee, rtehme saoyubrecae snitoudateio nn0w whielrle sdoartta thtrean nsomdisessi oinn ttohe candidate
+tsheet fofrowr arsdeinndginnogd eawcciothrdhiignhg ptroio rtithyef atiolstaatl awceirrtianing tidmiset,aanncdei,f ibtudot esbencoatuseslee ctotfh ethe variable
+nextprioritynodeasaforwardingnodeinatimelymanner,therewillbeaphenomenon
+underwater environment and high complexity, there may be a situation where data
+thatconsumesenergy,occupiesbandwidth,andreducesdatadeliveryrate. So,wehavede-
+transmission to the forwarding node with high priority fails at a certain time, and if it does
+signedasupplementtotheroutingalgorithmoftheschemeinthesupplementalalgorithm.
+not select the next priority node as a forwarding node in a timely manner, there will be a
+Wesetatimerfortheforwardingnode. Whentheprioritynodeexpiresatitstimertime
+apnhdetnhoemsoeunrcoenn tohdaet nc0ohnassunmoetsre ecneievregdyt,h oecAcuCpKimese bssaangdewreitdurtnhe, danbyd trheedpurcioersi tdyantoad deelivery rate.
+(Swoh, icwhein dhiacvatee sdtheastigthneepda cak estuhpaspbleemeneanctc etpot etdhaen drofourtwinagrd eadlgtoortihthemne xotfn otdhee) ,sthceheme in the
+sourcenoden0forwardsthemessagetothenextprioritynodeuntilthedataarriveatthe
+supplemental algorithm. We set a timer for the forwarding node. When the priority node
+CHorBN.
+expires at its timer time and the source node n0 has not received the ACK message
+returned by the priority node (which indicates that the packet has been accepted and
+forwarded to the next node), the source node n0 forwards the message to the next priority
+node until the data arrive at the CH or BN.
+5. Simulation
+Simulations were performed using the proposed scheme by MATLAB (R2022a). We
+conduct a comprehensive comparison of our scheme with the other schemes: HH-VBF,
+GEDAR, and TADR-EAODV. To prove the accuracy of the experiments we simulated the
+target scheme with the HH-VBF, GEDAR, and TADR-EAODV schemes under the same
+network conditions.
+5.1. Simulation Setting
+We simulated 50–100 underwater node deployments with a communication range set
+to 700 m. The UW-sensors in the underwater network are randomly distributed, all nodes
+can generate data packets, and a sink node is distributed in the central water surface of
+the monitoring area The specific simulation settings are shown in Table 2.
+Table 2. Simulation condition settings.
+Simulation Condition Settings Value
+Number of nodes 50–150
+Space measuring 1500 × 1500 × 1000 m
+Initial energy 1000 J
+Frequency 20 kHz
+Packet size 50–100 bytes
+Data rate 4 kbps
+Transmission power 10 W
+Receiver power 2 W
+--- PAGE 12 ---
+Sensors2024,24,7614 12of17
+5. Simulation
+SimulationswereperformedusingtheproposedschemebyMATLAB(R2022a). We
+conductacomprehensivecomparisonofourschemewiththeotherschemes: HH-VBF,
+GEDAR,andTADR-EAODV.Toprovetheaccuracyoftheexperimentswesimulatedthe
+targetschemewiththeHH-VBF,GEDAR,andTADR-EAODVschemesunderthesame
+networkconditions.
+5.1. SimulationSetting
+Wesimulated50–100underwaternodedeploymentswithacommunicationrangeset
+to700m. TheUW-sensorsintheunderwaternetworkarerandomlydistributed,allnodes
+cangeneratedatapackets,andasinknodeisdistributedinthecentralwatersurfaceofthe
+monitoringareaThespecificsimulationsettingsareshowninTable2.
+Table2.Simulationconditionsettings.
+SimulationConditionSettings Value
+Numberofnodes 50–150
+Spacemeasuring 1500×1500×1000m
+Initialenergy 1000J
+Frequency 20kHz
+Packetsize 50–100bytes
+Datarate 4kbps
+Transmissionpower 10W
+Receiverpower 2W
+Communicationrange 700m
+Maliciousnode 10–30%
+Idlepower 15mW
+Sinknode 1
+We simulated three typical attacks on internal nodes: black hole attack, gray hole
+attack,andDOS.Inablackholeattack,theinfectedMNswillrefusetoacceptandforward
+anypacket,affectingdatacommunication. Themaliciousnodeinagrayholeattackwill
+discard the accepted packets randomly; the packet discard rate of the gray hole attack
+set for the experiments in this paper was 0.4. The malicious node in the DOS attack
+simulated in this paper will forward a large number of duplicate packets or send false
+packets,whichoccupiesthechannelresourcesofthenetworkandmakesnormalnodes
+unabletocommunicate. Inadditiontothis,toverifythenetworkperformanceaswellas
+thereliabilityoftheproposedalgorithm,theexperimentalsoevaluatedtheaverageenergy
+consumption(AEC),averageend-to-enddelay(AE2ED),andotheraspectsoftheUWSNs.
+5.2. Results
+AsshowninFigure4,regardingthechangeoftheaveragetrustofnormalUW-sensors
+andMNsintheUWSNsduringtheattackbetween0–100rounds,theaveragetrustofthe
+normalUW-sensorsoftheproposedscenariofluctuatedbetween0.55and0.65,andthe
+MNs’averagetrustvalueoftheUW-sensorsstabilizedbetween0.4and0.5after10rounds
+of updating the trust value, so in the previous section setting the MN detection of the
+thresholdsetto0.5wasaccurate. Thethresholdof0.5isthedatapointobtainedfromthe
+simulationexperiment. Becausetheschemecalculatestheimpactoftheenvironmenton
+datatransmission,thethresholdof0.5dependsonthenetworkandisnotfixed.
+AsshowninTable3,totestthedetectionaccuracyoftheproposedschemeforMN,
+thesimulationexperimentwassetupwith100underwaternodes,150rounds,andratios
+ofMNfrom10%to30%. Thesimulationexperimentshowsthattheincreaseintheratio
+oftheMNsfortheproposedschemeputsagreaterburdenonthedetectionaccuracyof
+theproposedscheme. ThedetectionrateofMNsdecreasedslowlywiththeratioofMNs,
+butthereductioninMNdetectionratewasrelativelysmall,indicatingthatthetrustmodel
+--- PAGE 13 ---
+Sensors 2024, 24, 7614 13 of 17
+Communication range 700 m
+Malicious node 10–30%
+Idle power 15 mW
+Sink node 1
+We simulated three typical attacks on internal nodes: black hole attack, gray hole
+attack, and DOS. In a black hole attack, the infected MNs will refuse to accept and forward
+any packet, affecting data communication. The malicious node in a gray hole attack will
+discard the accepted packets randomly; the packet discard rate of the gray hole attack set
+for the experiments in this paper was 0.4. The malicious node in the DOS attack simulated
+in this paper will forward a large number of duplicate packets or send false packets, which
+occupies the channel resources of the network and makes normal nodes unable to
+communicate. In addition to this, to verify the network performance as well as the
+reliability of the proposed algorithm, the experiment also evaluated the average energy
+consumption (AEC), average end-to-end delay (AE2ED), and other aspects of the UWSNs.
+5.2. Results
+As shown in Figure 4, regarding the change of the average trust of normal UW-
+sensors and MNs in the UWSNs during the attack between 0–100 rounds, the average trust
+of the normal UW-sensors of the proposed scenario fluctuated between 0.55 and 0.65, and
+the MNs’ average trust value of the UW-sensors stabilized between 0.4 and 0.5 after 10
+rounds of updating the trust value, so in the previous section setting the MN detection of
+the threshold set to 0.5 was accurate. The threshold of 0.5 is the data point obtained from
+Sensors2024,24,7614 the simulation experiment. Because the scheme calculates the impact of t1h3eo fe1n7vironment
+on data transmission, the threshold of 0.5 depends on the network and is not fixed.
+usedbytheproposedschemehasstrongreliabilityforthedetectionofMN,aswellasthe
+abilitytoresiststress.
+Figure4.Averagetrustvaluesofnodesduringsimulatedattackwithrespecttorounds.
+Figure 4. Average trust values of nodes during simulated attack with respect to rounds.
+Table3.Maliciousnodedetectionaccuracywithmaliciousnoderatios.
+As shown in Table 3, to test the detection accuracy of the proposed scheme for MN, the
+MNRatio 10% 15% 20% 25% 30%
+simulation experiment was set up with 100 underwater nodes, 150 rounds, and ratios of MN
+DOS 0.846 0.862 0.858 0.859 0.853
+from B1l0a%ck htool e3a0t%tac.k The si0m.9u48lation exp0e.9r5i6ment sho0w.95s2 that the 0in.9c4r3ease in th0.e93 r5atio of the MNs
+Grayholeattack 0.852 0.864 0.871 0.864 0.856
+for the proposed scheme puts a greater burden on the detection accuracy of the proposed
+scheme. The detection rate of MNs decreased slowly with the ratio of MNs, but the reduction
+AsshowninTable4,todetectchangesinthedetectionaccuracyofthetrustmodel
+proposed by our scheme for MNs according to the number of rounds, the simulation
+experimentwassetto100underwaternodes,100–300rounds,andarateof20%ofMNsin
+theunderwaternodes. ThesimulationexperimentsshowedthatthedetectionrateofMNs
+increaseswiththeincreaseinUWSNoperationtime. Thisisbecausetheproposedscheme
+detectstheMNsandquicklyisolatesthemfromtheUWSNstomitigatetheimpactofMNs
+ontheUWSNs. Withtheincreaseinsimulationrounds,themodelwillevaluatetheMNsin
+thenetworkmoreaccurately,indicatingthatthetrustmodelusedbytheproposedscheme
+ismorereliableinevaluatingMNs.
+Table4.MaliciousnodedetectionaccuracywithSimulationrounds.
+SimulationRounds 100 150 200 250 300
+DOS 0.823 0.858 0.872 0.891 0.907
+Blackholeattack 0.948 0.952 0.959 0.963 0.975
+Grayholeattack 0.852 0.871 0.889 0.906 0.912
+As shown in Figure 5a, regarding the simulation results of energy consumption
+(the average remaining energy of the network node) versus the UWSN operation time
+when the simulation experiment has 100 underwater nodes, the proposed scheme has
+a relatively low energy consumption compared to the other schemes as the increase in
+UWSNoperationtime. Figure5bshowstheresultsofAECperroundversusthenumber
+--- PAGE 14 ---
+Sensors 2024, 24, 7614 14 of 17
+in MN detection rate was relatively small, indicating that the trust model used by the proposed
+scheme has strong reliability for the detection of MN, as well as the ability to resist stress.
+Table 3. Malicious node detection accuracy with malicious node ratios.
+MN Ratio 10% 15% 20% 25% 30%
+DOS 0.846 0.862 0.858 0.859 0.853
+Black hole attack 0.948 0.956 0.952 0.943 0.935
+Gray hole attack 0.852 0.864 0.871 0.864 0.856
+As shown in Table 4, to detect changes in the detection accuracy of the trust model
+proposed by our scheme for MNs according to the number of rounds, the simulation
+experiment was set to 100 underwater nodes, 100–300 rounds, and a rate of 20% of MNs
+in the underwater nodes. The simulation experiments showed that the detection rate of
+MNs increases with the increase in UWSN operation time. This is because the proposed
+scheme detects the MNs and quickly isolates them from the UWSNs to mitigate the impact
+of MNs on the UWSNs. With the increase in simulation rounds, the model will evaluate
+the MNs in the network more accurately, indicating that the trust model used by the
+proposed scheme is more reliable in evaluating MNs.
+Table 4. Malicious node detection accuracy with Simulation rounds.
+Simulation Rounds 100 150 200 250 300
+DOS 0.823 0.858 0.872 0.891 0.907
+Black hole attack 0.948 0.952 0.959 0.963 0.975
+Gray hole attack 0.852 0.871 0.889 0.906 0.912
+As shown in Figure 5a, regarding the simulation results of energy consumption (the
+average remaining energy of the network node) versus the UWSN operation time when
+the simulation experiment has 100 underwater nodes, the proposed scheme has a
+relatively low energy consumption compared to the other schemes as the increase in
+Sensors2024,24,7614 14of17
+UWSN operation time. Figure 5b shows the results of AEC per round versus the number
+of nodes. Combining Figure 5a with Figure 5b shows that the proposed scheme’s energy
+consumption is significantly lower as compared to the HHVBF and GEDAR protocols.
+ofnodes. CombiningFigure5awithFigure5bshowsthattheproposedscheme’senergy
+Beccaounsseu mthpet ipornoipsossiegdni sficchaenmtlye lhoawse srcarseecnoemdp oaruetd at nouthmebHerH oVfB MFNansd oGr dEDefAecRtipvreo ntoocdoelss. with
+verBye pcaouosre ctohmepmroupnoisceadtisocnh eemnveihroasnsmcreenetnse dduoruitnag nthuem tbreursot fcMalcNuslaotriodnef,e ictt pivreionroitdiezsesw tihthe total
+cabvleinryg pdoiosrtacnocmem inu ndiacatati otrnaennsvmiriosnsmioenn atsnddu arivnogidthse tthrue svtocaidlc ualraetaiosn. ,Tihtipsr imoraitkizeess tthhee ptortoaplosed
+cablingdistanceindatatransmissionandavoidsthevoidareas. Thismakestheproposed
+scheme more energy-efficient.
+schememoreenergy-efficient.
+Sensors 2024, 24, 7614 15 of 17
+As shown in Figure 6, as the number of simulation rounds increases, the AE2ED also
+(a) (b)
+increases. This is mainly due to the fact that, as the UWSN operates, some of the UW-
+Figure 5. (a) Residual energy vs. number of turns; (b) AEC vs. number of nodes.
+senFisgourres 5c.o(an)Rsuesmiduea leenneerrggyyv st.onoum qbuericofktluyrn, sr;e(bs)uAltEiCnvgs .innu mdabetrao ffonrowdesa.rding paths having to choose
+nodes with longer total cabling distances. The AE2ED of the scheme is always lower than
+As shown in Figure 6, as the number of simulation rounds increases, the AE2ED
+thea losothinecrr etahsreese. Tschhiseims mesa,in wlyhdiulee HtoHth-eVfBacFt tahnadt, aGsEthDeAURW ShNavoep ethraete ws,osormste poefrtfhoermance because
+UW-sensors consume energy too quickly, resulting in data forwarding paths having to
+these two algorithms are limited to nodes within the radius of the pipeline or nodes
+choosenodeswithlongertotalcablingdistances. TheAE2EDoftheschemeisalwayslower
+shallower than the current node, which is not flexible enough in forwarding node
+thantheotherthreeschemes,whileHH-VBFandGEDARhavetheworstperformance
+selbeecctaiuosne,t hreesseutlwtiongal ginor tithhemirs ahrieglhimerit eAdEto2EnDodse.s within the radius of the pipeline or
+nodesshallowerthanthecurrentnode,whichisnotflexibleenoughinforwardingnode
+selection,resultingintheirhigherAE2EDs.
+Figure6.AE2EDvs.rounds.
+Figure 6. AE2ED vs. rounds.
+As shown in Figure 7a, 20 malicious nodes were randomly distributed in the setting
+node of the simulation experiment, and the simulation results of the average energy
+consumption (AEC) per round of the network and the number of nodes were obtained.
+As can be seen from the figure, the energy consumption of the target scheme was relatively
+low compared with other schemes. Figure 7b shows the random distribution of 20
+malicious nodes in the setting node of the simulation, and the results of the AE2ED and
+simulation rounds. By combining Figure 7a,b, compared with the other three protocols,
+when there are malicious nodes in the network, the network performance of the target
+scheme is better than that of the other three protocols, and the impact of malicious nodes
+on the network is less than that of the other two protocols: HH-VBF and GEDAR perform
+the worst. This is because they lack security mechanisms to respond effectively to
+malicious nodes. This proves that the trust model can effectively identify malicious nodes,
+and the target scheme is robust enough to detect malicious nodes.
+(a) (b)
+--- PAGE 15 ---
+Sensors 2024, 24, 7614 15 of 17
+As shown in Figure 6, as the number of simulation rounds increases, the AE2ED also
+increases. This is mainly due to the fact that, as the UWSN operates, some of the UW-
+sensors consume energy too quickly, resulting in data forwarding paths having to choose
+nodes with longer total cabling distances. The AE2ED of the scheme is always lower than
+the other three schemes, while HH-VBF and GEDAR have the worst performance because
+these two algorithms are limited to nodes within the radius of the pipeline or nodes
+shallower than the current node, which is not flexible enough in forwarding node
+selection, resulting in their higher AE2EDs.
+Figure 6. AE2ED vs. rounds.
+Sensors2024,24,7614 15of17
+As shown in Figure 7a, 20 malicious nodes were randomly distributed in the setting
+node of the simulation experiment, and the simulation results of the average energy
+AsshowninFigure7a,20maliciousnodeswererandomlydistributedinthesetting
+consumption (AEC) per round of the network and the number of nodes were obtained.
+node of the simulation experiment, and the simulation results of the average energy
+As can be seen from the figure, the energy consumption of the target scheme was relatively
+consumption(AEC)perroundofthenetworkandthenumberofnodeswereobtained. As
+low compared with other schemes. Figure 7b shows the random distribution of 20
+canbeseenfromthefigure,theenergyconsumptionofthetargetschemewasrelativelylow
+malicious nodes in the setting node of the simulation, and the results of the AE2ED and
+comparedwithotherschemes. Figure7bshowstherandomdistributionof20malicious
+simunloadtieosni nrotuhnedsest. tBinyg cnoomdebionfinthge Fsiimguurlea t7ioan,b,,a cnodmthpearreesdu wltsitohf tthhee AotEh2eErD tharnede spimroutolactoiolsn,
+whenro uthnedrse. aBrye cmomalbicinioinugs Fniogdueres 7ina ,bth,eco nmeptwaroerdk,w tihthe tnheetwotohrekr tpherrefeoprmroatonccoel so,fw thhee ntathrgeeret
+scheamree misa bliecttioeurs tnhoadne tshiant tohfe tnheet wotohrekr, tthherenee tpwroortkocpoelrsf,o arnmda nthcee oimftphaectta rogfe mtsaclhiceimouesis nboedtteesr
+on ththe annetthwaotrokf itsh eleostsh tehratnh rteheapt rooft othcoel os,thanedr ttwheo ipmrpoatoctcooflsm: HalHici-oVuBsFn oanddes GonEDthAeRn eptweroforkrmis
+the lwesosrstht.a nThthisa tiosf btheecaouthsee rtthweoy plraoctko coselsc:uHriHty- VmBeFcahnadniGsmEDs AtoR preesrpfoornmd theeffwecotirvset.lyT htios
+maliicsiobuecsa nuosdeetsh.e Tyhliasc kprsoevcuesr itthyamt tehceh atrnuissmt mstoodreels cpaonn edffeefcfeticvtievlyel yidteonmtifayli mcioauliscinooudse ns.oTdhesis,
+and pthroev teasrgtheat tstchheetmrues tism roodbeulsct aenneofufegchti vtoe ldyeidteecntt mifyalmicailoicuiso unsondoeds.e s,andthetargetscheme
+isrobustenoughtodetectmaliciousnodes.
+(a) (b)
+Figure7.(a)AECvs.numberofnodes(20MN);(b)AE2EDvs.rounds(20MN).
+6. Conclusions
+Duetothemanylimitationsoftheenvironmentinwhichunderwatersensornetworks
+arelocated,underwatersensornetworksareunsupervisedenvironments,andthepossi-
+bilityofdataexposureorattackbyMNsintheUWSNsishigh. Toensuresecurepacket
+transmissioninunderwatersensornetworkswhilemaximizingtheefficiencyofpacket
+transmission,weproposedtocomeupwitharoutingprotocolforUWSNsbasedonatrust
+modelandvoidavoidancealgorithm. ThetrustmodelwasusedtodetectMNswithinthe
+UWSNs,andenvironmentaltrustwasconsideredtoexcludesomedefectivenodeswith
+verypoorcommunicationenvironmentsfromtherouting. Inaddition,thetotalwiring
+distanceoftherouteandthenullnodeavoidancealgorithmwerealsoconsideredtocreate
+asmuchaspossibleanefficientandreliabletransmissionroute. Thesimulationresults
+werecomparedwithseveralschemes(HH-VBF,GEDAR,andTADR-EAODV).Thetarget
+schemehasexcellentperformanceandhighaccuracy,aswellasreliabilityformalicious
+nodedetection.
+Author Contributions: Conceptualization, J.Y. and W.J.; methodology, W.J.; software, W.J.; vali-
+dation,J.Y.andW.J.; formalanalysis,W.J.; investigation,J.Y.; resources,W.J.; datacuration,W.J.;
+writing—originaldraftpreparation,J.Y.;writing—reviewandediting,J.Y.;visualization,W.J.;super-
+vision,J.Y.;projectadministration,J.Y.;fundingacquisition,J.Y.Allauthorshavereadandagreedto
+thepublishedversionofthemanuscript.
+Funding: This work is supported in part by the National Natural Science Foundation of China
+(No.62162020)andtheHaikouScienceandTechnologySpecialFund(No.2022-040).
+InstitutionalReviewBoardStatement:Noapplicable.
+InformedConsentStatement:Noapplicable.
+--- PAGE 16 ---
+Sensors2024,24,7614 16of17
+DataAvailabilityStatement:Theoriginalcontributionspresentedinthisstudyareincludedinthe
+article;furtherinquiriescanbedirectedtothecorrespondingauthors.
+Acknowledgments:Wewouldliketoexpressourgratitudetoalltheparticipantsandcoachingstaff
+fortheirdedicationandsupportthroughoutthisstudy.
+ConflictsofInterest:Wedeclarenoconflictsofinterest.Thefundershadnoroleinthedesignofthe
+study;inthecollection,analyses,orinterpretationofdata;inthewritingofthemanuscript;orinthe
+decisiontopublishtheresults.
+References
+1. Krishnaswamy,V.;Manvi,S.S.Analysisofacousticchannelinunderwateracousticsensornetwork.InProceedingsoftheIEEE
+InternationalAdvanceComputingConference(IACC),Banglore,India,12–13June2015;pp.233–236.
+2. Khan,A.;Ali,I.;Ghani,A.;Khan,N.;Alsaqer,M.;Rahman,A.U.;Mahmood,H.RoutingProtocolsforUnderwaterWireless
+SensorNetworks:Taxonomy,ResearchChallenges,RoutingStrategiesandFutureDirections.Sensors2018,18,1619.[CrossRef]
+[PubMed]
+3. Khan,M.S.;Petroni,A.;Biagi,M.CooperativeCommunicationBasedProtocolsforUnderwaterWirelessSensorsNetworks:
+AReview.Sensors2024,24,4248.[CrossRef]
+4. Luo,J.;Chen,Y.;Wu,M.;Yang,Y.ASurveyofRoutingProtocolsforUnderwaterWirelessSensorNetworks.IEEECommun.Surv.
+Tutor.2021,23,137–160.[CrossRef]
+5. Khan,I.U.;Islam,M.;Ismail,M.;Qazi,A.B.;Jan,S.;Ullah,I.;Farid,Z.;Wadud,Z.Adaptivehop-by-hopconevector-based
+forwardingprotocolforunderwaterwirelesssensornetworks.Int.J.Distrib.Sens.Netw.2020,16,1550147720958305.[CrossRef]
+6. Coutinho,R.W.L.;Boukerche,A.;Vieira,L.F.M.;Loureiro,A.A.F.Geographicandopportunisticroutingforunderwatersensor
+networks.IEEETrans.Comput.2016,65,548–561.[CrossRef]
+7. Yang,Z.;Li,L.;Gu,F.;Ling,X.;Hajiee,M.TADR-EAODV:Atrust-awaredynamicroutingalgorithmbasedonextendedAODV
+protocolforsecurecommunicationsinwirelesssensornetworks.InternetThings2022,20,100627.[CrossRef]
+8. She,W.;Liu,Q.;Tian,Z.;Chen,J.-S.;Wang,B.;Liu,W.Blockchaintrustmodelformaliciousnodedetectioninwirelesssensor
+networks.IEEEAccess2019,7,38947–38956.[CrossRef]
+9. Lin,K.;Ge,X.;Wang,X.;Zhu,C.;Ryu,H.-G.Researchonsecuredatacollectioninwirelessmultimediasensornetworks.Comput.
+Commun.2012,35,1902–1909.[CrossRef]
+10. Bao,F.;Chen,I.-R.;Chang,M.;Cho,J.-H.Hierarchicaltrustmanagementforwirelesssensornetworksanditsapplicationsto
+trust-basedroutingandintrusiondetection.IEEETrans.Netw.Serv.Manag.2012,9,169–183.[CrossRef]
+11. Li,H.;Lin,K.;Li,K.Energy-efficientandhigh-accuracysecuredataaggregationinwirelesssensornetworks.Comput.Commun.
+2011,34,591–597.[CrossRef]
+12. Xie, P.; Cui, J.H.; Lao, L.VBF:Vector-basedforwardingprotocolforunderwatersensornetworks. InNETWORKING2006.
+NetworkingTechnologies,Services,andProtocols;PerformanceofComputerandCommunicationNetworks;MobileandWirelessCommuni-
+cationsSystems:5thInternationalIFIP-TC6NetworkingConference,Coimbra,Portugal,15–19May2006;Springer:Berlin/Heidelberg,
+Germany,2006;pp.1216–1221.
+13. Nandyala,C.S.;Kim,H.-W.;Cho,H.-S.QTAR:AQ-learning-basedtopology-awareroutingprotocolforunderwaterwireless
+sensornetworks.Comput.Netw.2023,222,109562.[CrossRef]
+14. Ganeriwal,S.;Balzano,L.K.;Srivastava,M.B.Reputation-basedframeworkforhighintegritysensornetworks.ACMTrans.Sens.
+Netw.TOSN2008,4,1–37.[CrossRef]
+15. Feng,R.;Xu,X.;Zhou,X.;Wan,J.Atrustevaluationalgorithmforwirelesssensornetworksbasedonnodebehaviorsandds
+evidencetheory.Sensors2011,11,1345–1360.[CrossRef][PubMed]
+16. Ren,Y.;Zadorozhny,V.I.;Oleshchuk,V.A.;Li,F.Y.Anovelapproachtotrustmanagementinunattendedwirelesssensornetworks.
+IEEETrans.Mob.Comput.2013,13,1409–1423.[CrossRef]
+17. Han,G.;Jiang,J.;Shu,L.;Guizani,M.Anattack-resistanttrustmodelbasedonmultidimensionaltrustmetricsinunderwater
+acousticsensornetwork.IEEETrans.Mob.Comput.2015,14,2447–2459.[CrossRef]
+18. Krishnaswamy,V.;Manvi,S.S.Trustednodeselectioninclustersforunderwaterwirelessacousticsensornetworksusingfuzzy
+logic.Phys.Commun.2021,47,101388.[CrossRef]
+19. He,Y.;Han,G.;Jiang,J.;Wang,H.;Martinez-Garcia,M.Atrustupdatemechanismbasedonreinforcementlearninginunderwater
+acousticsensornetworks.IEEETrans.Mob.Comput.2020,21,811–821.[CrossRef]
+20. Hebeler,J.;Steinweg,L.;Ellinger,F.;Zwick,T.PerformanceEvaluationofUltra-Wideband246-GHzBPSKTransmittersonan
+OrganicSubstrateWithExternalChipandSubstrateAntenna.IEEETrans.Microw.TheoryTech.2024,72,6153–6163.[CrossRef]
+21. Kumar,M.;Goyal,N.;Singh,A.K.;Kumar,R.;Rana,A.K.Analysisandperformanceevaluationofcomputationmodelsfornode
+localizationindeepseausingUWSN.Int.J.Commun.Syst.2024,37,e5798.[CrossRef]
+22. Pabani,J.K.;Luque-Nieto,M.;Hyder,W.;Otero,P.Energy-efficientpacketforwardingschemebasedonfuzzydecision-makingin
+underwatersensornetworks.Sensors2021,21,4368.[CrossRef]
+--- PAGE 17 ---
+Sensors2024,24,7614 17of17
+23. Bennouri,H.;Berqia,A.Energyperformancesofaroutingprotocolbasedonfuzzylogicapproachinanunderwaterwireless
+sensornetworks.InProceedingsofthe2019InternationalConferenceonHighPerformanceComputing&Simulation(HPCS),
+Dublin,Ireland,15–19July2019;pp.990–994.
+24. Fei,W.;Hexiang,B.;Deyu,L.;Jianjun,W.Energy-efficientclusteringalgorithminunderwatersensornetworksbasedonfuzzyC
+meansandMoth-flameoptimizationmethod.IEEEAccess2020,8,97474–97484.[CrossRef]
+25. Panchal,H.;Gajjar,S.Fuzzy-basedunequalclusteringprotocolforunderwaterwirelesssensornetworks.Int.J.Commun.Syst.
+2023,36,e5581.[CrossRef]
+26. Zhu,R.;Boukerche,A.;Long,L.;Yang,Q.DesignGuidelinesonTrustManagementforUnderwaterWirelessSensorNetworks.
+IEEECommun.Surv.Tutor.2024,26,2547–2576.[CrossRef]
+27. Lim,H.-S.;Moon,Y.-S.;Bertino,E.Provenance-basedtrustworthinessassessmentinsensornetworks. InProceedingsofthe
+SeventhInternationalWorkshoponDataManagementforSensorNetworks,NewYork,NY,USA,13September2010.
+28. Aman, W.; Al-Kuwari, S.; Muzzammil, M.; Rahman, M.M.U.; Kumar, A. Security of underwater and air–water wireless
+communication:State-of-the-art,challengesandoutlook.AdHocNetw.2023,142,103114.[CrossRef]
+29. Stojanovic, M. On the relationship between capacity and distance in an underwater acoustic communication channel.
+InProceedingsofthe1stACMInternationalWorkshoponUnderwaterNetworks,SeriesWUWNet’06,LosAngeles,CA,USA,
+25September2006;ACM:NewYork,NY,USA,2006;pp.41–47.
+30. Jiaxin,D.;Guangjie,H.;Chuan,L.;Miguel,M.-G.Itrust:Ananomaly-resilienttrustmodelbasedonisolationforestforunderwater
+acousticsensornetworks.IEEETrans.Mob.Comput.2020,21,1684–1696.
+31. Nazareth,P.;Chandavarkar,B.R.Cluster-BasedMulti-attributeRoutingProtocolforUnderwaterAcousticSensorNetworks.
+Wirel.Pers.Commun.2024,134,781–808.[CrossRef]
+Disclaimer/Publisher’sNote: Thestatements, opinionsanddatacontainedinallpublicationsaresolelythoseoftheindividual
+author(s)andcontributor(s)andnotofMDPIand/ortheeditor(s).MDPIand/ortheeditor(s)disclaimresponsibilityforanyinjuryto
+peopleorpropertyresultingfromanyideas,methods,instructionsorproductsreferredtointhecontent.

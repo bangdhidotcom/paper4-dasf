@@ -1,0 +1,39 @@
+Kerangka Laporan Tugas Akhir:
+
+Cover
+Halaman Judul
+Lembar Persetujuan
+Lembar Pengesahan
+Lembar Pernyataan Keaslian
+Abstrak
+Abstract
+Lembar Persembahan
+Kata Pengantar
+Daftar Isi
+Daftar Gambar
+Daftar Tabel
+Daftar Rumus
+Bab I : Pendahuluan
+Latar Belakang
+Rumusan Masalah
+Tujuan Penelitian
+Batasan Penelitian
+Jadwal Pengerjaan
+​Bab II : Tinjauan Pustaka
+Bab III : Metodologi Penelitian
+Bab IV : Hasil dan Pembahasan
+Bab V : Kesimpulan
+Daftar Pustaka
+Lampiran
+ 
+
+Panduan Penulisan:
+
+Kertas Ukuran A4, 80 gram.
+Margin Kiri x atas x kanan x bawah (4 cm x 4 cm x 3 cm x 3 cm)
+Font Times New Roman ukuran 12, spasi 1,5, rata kanan kiri
+Penulisan “Bab” Ukuran 14 Bold Uppecase
+Penulisan “Sub Bab” Ukuran 12 Bold, space after paragraph digunakan hanya pada paragraph akhir sebelum sub bab baru.
+Digunakan sisi halaman bolak balik
+Penomoran halaman terletak di bagian bawah setiap halaman dengan posisi centre (tengah)
+Bagian awal dari laporan (mulai halaman judul hingga daftar rumus) ditulis dengan forman huruf “I”, bagian isi dari laporan (mulai dari Bab 1 hingga akhir laporan) ditulis dengan penomoran (1, 2, 3, dst)

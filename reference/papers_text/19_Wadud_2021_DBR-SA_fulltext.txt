@@ -1,0 +1,1058 @@
+
+--- PAGE 1 ---
+ReceivedOctober5,2019,acceptedNovember4,2019,dateofpublicationNovember22,2019,dateofcurrentversionDecember19,2019.
+DigitalObjectIdentifier10.1109/ACCESS.2019.2955208
+An Energy Balanced Efficient and Reliable
+Routing Protocol for Underwater
+Wireless Sensor Networks
+ZAHIDWADUD1,MUHAMMADISMAIL1,ABDULBASEERQAZI2,
+FARRUKHASLAMKHAN 3,(SeniorMember,IEEE),
+ABDELOUAHIDDERHAB 3,IBRARAHMAD1,
+ANDARBABMASOODAHMAD 1
+1DepartmentofComputerSystemEngineering,UniversityofEngineeringandTechnologyPeshawar,Peshawar25000,Pakistan
+2DepartmentofSoftwareEngineering,BahriaUniversity,Islamabad44000,Pakistan
+3CenterofExcellenceinInformationAssurance,KingSaudUniversity,Riyadh11653,SaudiArabia
+Correspondingauthor:FarrukhAslamKhan(fakhan@ksu.edu.sa)
+ThisworkwassupportedbytheDeanshipofScientificResearchatKingSaudUniversity,SaudiArabia,throughtheResearchGroup
+ProjectNo.RGP-214.
+ABSTRACT Underwater Wireless Sensor Networks (UWSNs) face numerous challenges due to small
+bandwidth, long propagation delay, limited energy resources and high deployment cost. Development of
+efficientroutingstrategiesis,therefore,mandatoryandhasremainedthefocusofresearchersoverthepast
+few years. To address these challenges and to further improve the performance of the existing protocols,
+manyroutingprotocolshavebeendesigned.InWeightingDepthandForwardingAreaDivision-DepthBased
+Routing(WDFAD-DBR),theforwardingdecisionisbasedontheweightingdepthdifference,whichisnot
+anefficientwayforvoidholeavoidance.Inthispaper,weproposeadepth-basedroutingmechanismcalled
+Energy Balanced Efficient and Reliable Routing (EBER2) protocol for UWSNs. First, energy balancing
+among neighbors and reliability are achieved by considering residual energy and the number of Potential
+Forwarding Nodes (PFNs) of the forwarder node, respectively. Secondly, energy efficiency is enhanced
+by dividing the transmission range into power levels, and the forwarders are allowed to adaptively adjust
+theirtransmissionpoweraccordingtothefarthestnodeintheirneighborlist.Thirdly,duplicatepacketsare
+reducedbycomparingdepths,residualenergyandPFNsamongtheneighbors.Moreover,networklatency
+isdecreasedbydeployingtwosinksatthoseareasofthenetworkthathavehightrafficdensity.Theresults
+ofoursimulationsshowthatEBER2 hashigherPacketDeliveryRatio(PDR),lowerenergytax,andlesser
+duplicatepacketsthantheWDFAD-DBRroutingprotocol.
+INDEXTERMS Underwaterwirelesssensornetworks(UWSNs),potentialforwardingnodes(PFNs),packet
+deliveryratio(PDR),end-to-enddelay(E2ED),voidhole.
+I. INTRODUCTION UWSN is composed of sensor nodes, interconnected
+Exploration of underwater environment cannot be ignored, through acoustic links that communicate through a set of
+becauseamajorpartofourplanetEarthiscoveredbywater. rulescalledprotocols.Thesenodesgatherdatafromtheharsh
+Underwater Wireless Sensor Networks (UWSNs) [1] face a aquaticenvironmentandrelayittowardstheoffshorestations
+lotofchallengesduetohighpressure,dynamictemperature deployed at the water surface, also known as sinks. Sensor
+and low visibility, etc. UWSNs are nowadays widely used nodes have acoustic modems that enable them to commu-
+for monitoring, coastline protection, disaster and military nicate with their neighbours, while sink nodes employ both
+surveillance,etc.[2],asshowninFig.1. acousticandradiomodems.UWSNsuseacousticsignalsfor
+communicationastheyareleastattenuatedinwaterascom-
+paredtothetraditionalradiowavesthatareheavilyattenuated
+The associate editor coordinating the review of this manuscript and inwater.FurtherdifferencesbetweenUWSNsandTerrestrial
+approvingitforpublicationwasThanhNgocDinh . WirelessSensorNetworks(TWSNs)arelistedinTable1.
+175980 ThisworkislicensedunderaCreativeCommonsAttribution4.0License.Formoreinformation,seehttp://creativecommons.org/licenses/by/4.0/ VOLUME7,2019
+--- PAGE 2 ---
+Z.Wadudetal.:EBER2ProtocolforUWSNs
+FIGURE1. Applicationsofunderwaterwirelesssensornetworks.
+Underwateracousticcommunicationsuffersfromnumer- otherhand,depth-basedroutingprotocolsdonotrequirefull
+ousproblems,whicharebrieflysummarizedasfollows: locationinformationbutconsideronlylocaldepthofsensor
+1) The acoustic signal propagates at a speed that is five nodeseachtimeapacketarrivesonasensornode,e.g.,Depth
+orderslessthantheradiosignal,resultinginlongerend- Based Routing DBR [4], Weighting Depth and Forwarding
+to-enddelay(E2ED). AreaDivisionDepthBasedRouting(WDFAD-DBR)[5],etc.
+2) Frequent change in the topology of sensor nodes due DBRusesdepthinformationofthesensornodesforcalculat-
+to water currents causes imbalanced node densities in ingholdingtimeofapacket.Itsimplybroadcaststhereceived
+variousregionsinthenetwork,duetowhichthenodes packet and then all sensor nodes in the transmission range
+inregionswithlowdensitywilldepleteinarelatively receivethatpacket.Eachnodeknowsitsowndepthbyusing
+shortperiodoftime. depthsensorsembeddedinit.Beforetransmission,eachnode
+3) Acoustic communication also offers low bandwidth, appendsitsdepthinformationinthepacket.Areceivernode
+resultinginlowdatarate,andhenceaveryslowinfor- compares its own depth with the depth embedded in the
+mationexchangemechanism. received packet. Based on this comparison, if the receiver
+4) Physicalpropertiesoftheacousticsignalsareseverely nodehappenstobeshallowerthanthetransmitternode,then
+affectedbyreflection,refractionanddiffractionmech- itsimplydropsthepacket,otherwisethenodecalculatesits
+anisms. For instance, the speed of acoustic signals holding time based on its own depth and sets a timer. If the
+fluctuate due to change in temperature, pressure and node does not hear any echo of the received packet before
+salinity,etc. the timer expires, then it transmits the packet, otherwise it
+5) Energyisascarceresourcebecauseunderwatersensors dropsit.WDFAD-DBRusesthesameforwardingmechanism
+are battery powered and it is costly to recharge or asthatofDBRbutinsteadusesweightingdepthdifferenceof
+replacethesebatteries. twohopstocalculatetheholdingtimeofapacket.
+6) Watercurrentsfrequentlychangethenetworktopology In this paper, similar to WDFAD-DBR, a two-hop depth
+anddependingontherateofchange,thesystemneeds based routing mechanism is proposed for UWSNs. In addi-
+toperiodicallyadapttonewtopologicalchanges. tiontousingweightingdepthdifferenceoftwohops,thepro-
+7) DelayandDopplerspreadsarethemajorcausesofInter posedschemealsotakesPFNsandresidualenergyofthefor-
+Symbol Interference (ISI) due to which the reliability warderintoaccounttoimprovetheperformanceofWDFAD-
+ofdataoriginalitysuffers. DBR. For void hole avoidance, the proposed scheme con-
+Because of the above-mentioned issues, the routing proto- siders PFNs of the forwarder. Checking depth and residual
+cols designed for traditional sensor networks cannot work energy at the same time avoids duplicate packets. Resid-
+properly for UWSNs. Moreover, environmental effects like ual energy also balances energy consumption among the
+fouling and corrosion affect the physical nature of sensor neighbors in order to increase the lifetime of the network.
+nodes, thereby reducing the network lifetime of underwater Some additional features of the proposed protocol are as
+networkdevices. follows:
+Many routing mechanisms have been proposed for 1) Two sinks are deployed under water at those areas of
+UWSNs. Geographic routing protocols consider the com- the network that have high traffic density, in order to
+plete location information of the sensor nodes, e.g., Vector decreaseE2EDandthecostofdelivery.
+Based Forwarding (VBF) [3]. Gathering complete location 2) Adaptive transmission range is used by nodes near to
+information is another challenging task in UWSNs. On the thesinktodecreasetheenergyconsumption.
+VOLUME7,2019 175981
+--- PAGE 3 ---
+Z.Wadudetal.:EBER2ProtocolforUWSNs
+TABLE1. DifferencebetweenUWSNsandTWSNs. from the virtual vector drop the packet. For high density
+networks, more numbers of nodes are qualified to forward
+packets,whichresultsinlargenumberofredundantpackets
+and eventually increased total energy consumption of the
+network.Toovercomesuchproblems,authorshavedesigned
+self-adaptation algorithms that use position information of
+thesenderandreceivernodeswithrespecttothevirtualvector
+inthevirtualpipeline.
+Geographic routing is again divided into receiver-based
+and sender-based routing, which are further divided based
+on the information type: it may be location information
+or depth information. The current protocols that use geo-
+graphical information and are receiver based include Depth
+BasedRouting(DBR),DelaySensitiveDepthBasedRouting
+(DSDBR) [12], Hop by Hop Dynamic Addressing Based
+(H2-DAB)routing[13],etc.Followingareafewofthesender
+based routing protocols that use geographical information:
+Relative Distance Based Forwarding, Routing and Multi-
+cast Tree Geocasting (RMTG), Adaptive Routing Protocol
+(ARP),DiagonalandVerticalRoutingProtocol(DVRP)[14],
+Void-AwarePressureRouting(VAPR)andHydrocast.
+In[4],authorsproposedDepthBasedRouting(DBR)pro-
+Table 2 shows a list of notations and symbols used in this tocol,whichtakesroutingdecisionsbasedonthelocaldepth
+manuscript. of the sensor nodes. In DBR, a source node broadcasts its
+The remainder of the paper is organized as follows: packet and all the nodes that come in its range receive the
+In section II, we present the related work on routing proto- packet. Every packet has a portion, which contains depth
+colsforUWSNs.SectionIIIpresentstheproblemstatement information of the sender node. When a node receives a
+whereassectionIVdescribestheproposedworkindetail.The packet,itcomparesitsowndepthwiththatofthepacketcom-
+simulations and results are discussed in section V. Finally, ingfromthedownstream.Nodeslocatedinthelowerhemi-
+sectionVIconcludesthepaper. sphereofthesendernodesimplydropthepacket.Ifareceiver
+nodeislocatedintheupperhemisphereofthesender’strans-
+II. RELATEDWORK missionrange,thenitcalculatestheholdingtimeofthepacket
+Inthissection,webrieflydiscusssomeexistingroutingpro- based on it’s local depth. Packet Forwarding Nodes (PFNs)
+tocolsforunderwateraswellasland-basedsensornetworks. add their own depth information to the depth field of the
+Routing mechanisms for land-based networks include packet and set their timers based on the calculated holding
+Directed Diffusion [6], Rumor Routing [7], Gradient [8], time. During the holding time, if a node does not receive
+COUGAR [9], Sensor Protocols for Information via Nego- any duplicate packet of the received one, then it forwards it
+tiation (SPIN) [10], and Two-tier Data Dissemination [11], on expiry of the timer. DBR forwards the packet based on
+etc.Duetowatercurrents,underwaternetworksaredynamic the depth of one hop. It does not check residual energy and
+in nature, so land-based routing protocols are not suitable PFNsoftheforwarder,resultinginimbalancednodeenergy
+for UWSNs. Some of the routing protocols for UWSNs are andvoidholerespectively.DBRisbetterfordensenetworks
+discussedasfollows: and does not work well for sparse networks because their
+RoutingprotocolsforUWSNsaredividedintogeographic- Packet Delivery Ratio (PDR) is low as compared to that of
+information based and geographic-information free routing. dense networks. The performance of DBR is enhanced in
+Wewillfocusonlyonthegeographic-informationbasedrout- RPR[15]byusingencryptionanddecryptionmethods.The
+ingbecausetheyarecloselyrelatedtoourproposedsolution. headerandpayloadpartsofthepacketareencryptedinRPR.
+Geographical routing uses location information of sensor Twotypesofkeys,namelypublicandprivatekeys,aregiven
+nodes to find path between the source and the destination. toeachnode.Dataexchangebetweenthenodesisencrypted
+Itforwardspacketstothenodethatisclosesttothesink.The by using Network Security Key (NSK). During forwarding
+process is repeated until the packet reaches the sink node. ofpacket,payloadandheaderareencryptedwithaGateway
+In the existing literature, numerous routing protocols have PubicKey(GPK)andNSK,respectively.Thenodedecrypts
+been proposed that use position information of the sender the header after it receives a packet and also checks if the
+andreceivernodesforforwardingdatapackets.VectorBased packet came from a valid node. Only packets with proper
+Forwarding(VBF)[3]usesapipelinecentredatavirtualvec- signaturesareacceptedforrouting.In[5],authorsproposed
+tordrawnbetweensourceanddestinationpairsinwhichthe WDFAD-DBR,whichisalsoadepth-basedroutingprotocol.
+packetisforwarded.Nodeslyingbeyondaspecificdistance WDFAD-DBRisatwo-hopmechanism,whichtakesrouting
+175982 VOLUME7,2019
+--- PAGE 4 ---
+Z.Wadudetal.:EBER2ProtocolforUWSNs
+TABLE2. Nomenclature.
+decisionsonthecurrenthopandnexthopforwardingnodes. suppressednodesinadditiontoPFNsintheforwardingpro-
+Itcheckstheweightingdepthsumoftwohopstoforwardthe cess. DBR and WDFAD-DBR do not consider suppressed
+packet,i.e.,currentPFNchecksthemostpreferablePFNon nodesintheforwardingprocess,duetowhichtheprobability
+thenexthop,andcomparesmultiplepathsbasedonweighting of packet loss increases. DOW-PR is an improved version
+depthsum.Thepathwithmaximumdepthdifferenceisthen of WDFAD-DBR. DOW-PR consists of two mechanisms,
+selected. WDFAD-DBR avoids void holes in advance, due the Dolphin and the Whale Pods routing protocols. In case
+towhichthePDRisbetterascomparedtoDBR.Moreover, ofDolphinPods,allsinksaredeployedatthewatersurface,
+WDFAD-DBR is inefficient in void hole avoidance. There whileinWhalePods,onesinkisdeployedunderwaterandis
+are two reasons for the occurrence of void holes. First, due knownasembeddedsink.InDOW-PR,ifanodedoesnotfind
+to the sparse nature of underwater networks, the same node any PFNs, then it uses suppressed nodes for the forwarding
+willbeselectedagainandagain,whichwillconsumeenergy process. Besides, the transmission range is divided into a
+of the forwarder in a relatively small interval of time. Sec- numberofpowerlevelsbyDOW-PR,thusreducingnetwork
+ondly, the mechanism can select a node that has no PFNs, energyconsumptionandatrafficcontrolmechanismthrough
+because the forwarding criteria does not consider PFNs of hopcountofthetransmittedpacket.However,itcompromises
+thesecondhopforwardernode.In[16],Void-AwarePressure end-to-enddelaybecauseinvolvingsuppressednodesinthe
+Routing (VAPR) is proposed, which uses depth informa- forwardingprocessincreasesaverageend-to-enddelay.
+tion like DBR to forward packets towards the destination. In location-based routing, first an optimal path is discov-
+In VAPR, the complete information about the path towards ered towards the destination. Secondly, the packet is for-
+thedestinationispredictedbyexchangingbeaconmessages warded in the confined area towards the sink. This scheme
+todiscoverthevoidregion.Thepacketisforwardedthrough candetectvoidholesbyexchangingsmallpackets.Therefore,
+thelowdepthorhighdepthnodeincaseofthevoidregion. location-based routing is efficient for void hole avoidance.
+Theselectioncriterionofnexthopforwarderisbasedonthe However,duetodynamictopologyofunderwaternetworks,
+direction,i.e.,ForwardingSetcomprisesallnodesthathave sometimes large communication overheads are produced.
+thesame(upwardordownward)forwardingdirection.DOW- This can cause extra communication cost. To save network
+PR [17] is a depth based routing protocol, which considers energy,routingprotocolslikeAHH-VBFusevariabletrans-
+VOLUME7,2019 175983
+--- PAGE 5 ---
+Z.Wadudetal.:EBER2ProtocolforUWSNs
+missionranges.AHH-VBFscalestransmissionrangeaccord- suppresseslargenumbersofnodesinthepotentialforward-
+ing to the distance from the farthest forwarder. Network ing zone with small difference in the residual energy. VBF
+lifetimeisimprovedinAHH-VBFbybalancingtheholding failstoreactwhenacommunicationvoidholeoccurs.Con-
+timebetweenthenodes. sidering this drawback, in [22], the authors integrate VBF
+Considering the high mobility of UWSNs, the authors with a void node recovery mode. It has two mechanisms
+in [3] proposed a vector-based forwarding (VBF) routing namely back-pressure shift and forwarder shift for concave
+protocol. In the VBF protocol, a virtual pipe center at a andconvexvoidnodesrespectively.Invectorshifting,control
+virtual vector from source to destination is used for data packets are sent to the neighbor nodes in order to change
+forwarding. Only nodes confined in the pipe are selected. the current virtual routing vector. If a node fails to recover
+Redundantandseparateroutesareusedfromsourcetodes- from the void region after vector shifting technique, then
+tination, which help in making the protocol robust in terms the back pressure mechanism is used in which the packet
+of node movement. However, energy consumption is not is sent away from its destination where a node can apply
+balanced by selecting forwarders inside the pipe again and vector shifting to transmit packet towards the destination.
+again. Due to the imbalanced energy consumption, network TheproposedworksuccessfullyimprovesthePDRbecause
+lifetime is reduced. To solve this problem and to improve packetlossduetovoidnodesisreduced.However,itfailsto
+theperformanceofVBF,in[18],ahop-by-hopvector-based improvetheperformanceintermsofend-to-enddelaydueto
+forwarding protocol (HH-VBF) is proposed. In HH-VBF, therecoveryprocessincaseofavoidhole.
+the virtual pipe is made by every node due to which the Underwater acoustic nodes are mostly deployed in harsh
+directionofthevectorchangesaccordingtothenodeposition. environments and are powered by batteries having limited
+The energy consumption becomes balanced as compared to energy.Therefore,energyefficiencyisamainissueindesign-
+VBF. However, large communication overhead is produced ingunderwaterprotocols.Manyroutingprotocolshavebeen
+becauseofthehop-by-hopvirtualpipemethod.Theoverhead proposed for improving efficiency of the existing work to
+ishigherascomparedtothatinVBFanditalsodoesnothave prolong network lifetime. Considering this, many routing
+a strategy for void hole avoidance. In [19], the authors pro- techniques use depth information rather than location infor-
+pose a technique called Avoiding Void Node with Adaptive mation of the nodes to reduce energy consumption of the
+Hop-by-Hop Vector Based Forwarding (AVN-AHH-VBF), network. In [23], the authors proposed Energy Efficient
+which uses virtual routing pipeline having a predetermined Depth Based Routing (EEDBR) mechanism in which rout-
+radius for data processing. When a node receives a packet, ing decisions take place on residual energy in addition to
+itfirstchecksitsdistancefromtheforwardertoseewhether the depth of the nodes. In EEDBR, firstly all the nodes
+it is within a predefined threshold. To reduce unnecessary share depth and residual energy information with all the
+broadcasts,AVN-AHH-VBFusestheholdingtime.Thenode neighbours. Secondly, the packet is transmitted to the best
+with a large number of neighbors will have a large value of forwarder (node with lowest depth and highest energy) in
+theholdingtimeandviceversa.Packetcollisionisreduced, the transmission range. The achievement of EEDBR is low
+which in turn improves PDR. However, it fails to improve energytaxandend-to-enddelay.However,themechanismis
+the performance in terms of E2ED. Moreover, the strategy inefficientforvoidholeavoidance.Moreover,duetocontrol
+doesnotbalanceenergyconsumptionbetweenthenodesby packets,alargecommunicationoverheadisproduced.Con-
+usingresidualenergy.In[20],theauthorsproposedAdaptive sideringEEDBRinwhichthetransmissionmodelisbasedon
+Hop by Hop Vector Based Forwarding (AHH-VBF) proto- flooding,authorsin[24]proposedepth-basedmulti-hoprout-
+col.InAHH-VBF,thenetworklifetimeisimprovedbyusing ing (DBMR). Unlike EEDBR, DBMR utilizes a multi-hop
+adaptive transmission range on every hop according to the transmission model to reduce energy consumption of the
+nodedensityofthelocalregion.Thedirectionofthevirtual network.LikeEEDBRandDBMR,in[25],authorsproposed
+pipelineischangedifanodedoesnotfindPFNs,asaresultof anenergy-efficientroutingprotocolcalledEUROP,inwhich
+whichlowenergyconsumptionandhighnetworkthroughput thewholenetworkwasdividedintodifferentlayers.Allnodes
+is achieved. The limitation of AHH-VBF is the inefficient are equipped with pressure sensors, therefore, a node can
+way of selecting the forwarder by not considering resid- easily find the particular layer in which it lies. Nodes of
+ual energy, which causes duplicate packets and imbalanced the same layer can communicate with each other. EUROP
+energy consumption. To balance the energy consumption, reduced energy consumption and propagation by utilizing
+in [21], the authors proposed Energy Scaled and Expanded depth-basedroutingtechniques.Besidesthat,thepacketloss
+VectorBasedForwarding(ESEVBF)protocol.Theselection andthenumberofcontrolpacketsaresuccessfullyreduced.
+criteriaisbasedontheresidualenergyofallforwardingnodes However, it requires extra cost to equip the nodes with
+in the potential forwarding zone. This protocol scales and pressuresensors.
+increases the holding time difference with residual energy Routing protocols proposed in [26] [27] use clustering
+of the PFNs. The selection mechanism achieves reduced techniques to reduce energy consumption and propagation
+duplicate packets and energy consumption of the network, delay.Incluster-basedrouting,thenetworkconsistsofcluster
+with lower end-to-end delay. The routing protocol does not headsandmembernodes.Thesemechanismsconsistoftwo
+showanyimprovementinPDRbecausetheforwardingnode phases, i.e., setup phase and communication phase. In the
+175984 VOLUME7,2019
+--- PAGE 6 ---
+Z.Wadudetal.:EBER2ProtocolforUWSNs
+setup phase, cluster heads are selected either on the basis PN and the source does not receive any CTS, then the cone
+ofresidualenergyorlocation.Inthecommunicationphase, isshiftedaroundthemainconeandthepacketisforwarded
+themembernodescollectdataandsendittotheircorrespond- fromthesourcenodetothesink.InDFR[31],theflooding
+ing clustering heads. The clustering head, after collecting areaisconfinedbythebaseangleoftheconedeterminedby
+data from the member nodes, send it to the sinks. The data the source and the sink. Upon receiving a packet, the node
+is sent to sinks only after all the clustering heads complete firstfindsoutwhetheritiswithinthebaseangle.Ifitiswithin
+datacollectionfromthecorrespondingmembernodes,which the base angle, then it calculates the holding time and for-
+results in high end-to-end delay. Therefore, cluster-based wardsthepacket;otherwiseitdiscardsit.DFRlimitsthefor-
+routing mechanisms are not good for time-sensitive appli- wardingregionduetowhichlargeamountsofnetworkenergy
+cations in UWSNs. Due to water current, the position of is saved. However, DFR consumes extra amount of energy
+sensor nodes is often changed and the cluster selection due to the same power level for each transmission, whether
+is frequently repeated, which creates extra burden on the the forwarder is near or far. Besides that, the forwarding
+network. mechanismishighlypronetovoidholeoccurrence,because
+Considering the energy depletion problem in underwater insparsenetworks,itisquitehardtofindPFNs.Routingpro-
+network nodes, authors in [28] proposed a sink mobility tocolsforUWSNsdiscussedinthissectionaresummarized
+baseddatacollectionmechanism.Thesinkmovesthroughthe inTable3.
+networkinapre-definedpath.Thisstrategyprolongsnetwork
+lifetime.However,highend-to-enddelayisproduceddueto III. PROBLEMSTATEMENT
+roaming of a single sink throughout the network. To reduce WDFAD-DBR is a two-hop routing mechanism that can
+energyconsumptionandvoidholeproblems,authorsin[29] avoid void hole successfully by considering the depth of
+proposed a geo-cast technique in which autonomous under- thesecondforwardingnode,incontrasttoDBR,whichtakes
+water vehicle (AUV) moves in the network in a prede- routing decision based only on the depth of the current hop
+fined pattern and gathers data from all the network nodes. forwarding node. In other words, the routing mechanism of
+It uses only one AUV for collecting data from the net- WDFAD-DBR is mainly focused on packet advancement.
+work. To improve the performance of routing mechanisms WDFAD-DBR, however, still has some problems regarding
+anddatacollectionefficiency,in[22],mobiledelaytolerant void hole and duplicate packets. Firstly, WDFAD-DBR is
+approach (DDD) is proposed. It uses dolphin nodes, which prone to void hole problem by not considering PFNs of
+moveinarandomorapredefinedpatterntocollectdatastored the forwarder on the second hop. Due to this, the routing
+in fixed nodes. Sensor nodes detect the dolphin node once mechanismcanselectanodehavingnofurtherPFNs,which
+withinarangeofone-hopdistancebyusingcontrolpackets. results in a void hole and eventually decreased PDR. Sec-
+Afterthedolphinnodehasbeendetected,thenodestransmit ondly, WDFAD-DBR does not increase the holding time
+datathroughonehopcommunication.In[30],anAUV-aided difference between the PFNs of the source node by consid-
+underwater routing protocol (AURP) is proposed in which eringresidualenergyofthePFNs.Duetothis,theforwarder
+multiple AUVs are used for collecting data. In AURP, gate- of the source node cannot supress its neighbors success-
+way nodes are deployed to which all sensor nodes transmit fully. This results in increased number of duplicate pack-
+their data. AUVs move through the network to collect data ets, consuming large amount of extra network energy and
+fromthegatewaynodesandcarryittotheoffshorestations. eventuallyincreasedenergytaxandpacketcollision.Thirdly,
+Thisreducesthepropagationdistancetotransmitdatatothe inWDFAD-DBR,thenodesnearthesinksusefulltransmis-
+surfacestation,asaresultofwhichtheenergyconsumption sion power. With sinks so close to the nodes, where only
+isreduced. half of the transmission power would be sufficient, trans-
+Next, we discuss some of the routing protocols that are mittingpacketswithfullpowerissimplywasteful.Fourthly,
+location-based and do not utilize the concept of holding WDFAD-DBR assigns equal amount of initial energy to all
+time.InFloodingBasedRoutingFBR[27],networkenergy the nodes, which decreases the lifetime of the network, due
+consumptionisreducedbyusingdifferentpowerlevelranges tothefollowingreason:inUWSNs,thenodes(relaynodes)
+(P1toPN).Thepotentialforwardingareaisreducedbycon- nearer to the sinks are greatly involved in the forwarding
+finingthepowertoaconicalregionemergingfromthesource process because in addition to their own generated packets,
+uptothesink.Twotypesofpacketsareusedintheforwarding nodeslocalandnearertosinksalsoforwardreceivedpackets
+process; Request To Send (RTS) and Clear To Send (CTS). fromdownstream.Therefore,nodesnearertosinksdieearlier
+Toselectaforwarder,firstthesourcebroadcastsanRTSwith thantheothernodesinthenetwork.
+apowerlevelP1.OnreceivingRTS,theforwarderresponds
+withaCTS.IfthesourcenodereceivesmultipleCTSpackets, IV. PROPOSEDWORK
+then the PFN with lower depth is selected for forwarding. This section presents a detailed description of our pro-
+IfnoCTSisreceivedinresponsetoRTS,thenthesourcenode posed work. At the end, we will compare the perfor-
+shiftsthepowerleveltoP2andtheprocessisrepeatedupto manceofourproposedprotocolwithWDFAD-DBRrouting
+PN until the node finds the PFN. If the power level reaches protocol.
+VOLUME7,2019 175985
+--- PAGE 7 ---
+Z.Wadudetal.:EBER2ProtocolforUWSNs
+TABLE3. SummaryofroutingprotocolsforUWSNs.
+A. PRELIMINARIES 5) TRANSMISSIONRANGE
+1) HOLDINGTIME The three-dimensional space surrounding a node in which
+Whenanodereceivesapacket,itholdsthepacketforsome othernodescanhearthetransmissionfromthenodeiscalled
+time (depending upon the conditions), which is known as transmissionrangeofthenode.Itdependsonthetransmission
+holdingtimeofthepacket. power of the node; greater the transmission power, greater
+will be the transmission range and vice versa. However,
+2) POTENTIALFORWARDINGNODES(PFNs) theattenuationandnoisereducethesignalpowerwhentrav-
+Thenodesthatlieintheupperhemisphereofthetransmission elling through the distance d, as presented in equation (4).
+rangeofthesourcenodearecalledPFNsofthesourcenode. At the receiver, if the Signal to Noise Ratio (SNR) is equal
+Mathematically,werepresentthePFNsas: toorgreaterthanthethresholdpower,thenthereceivercan
+decodethereceivedsignalcorrectly.Thegraphicalrepresen-
+Z PFNs ≥Z Source tationofthetransmissionlossversusdistancetravelledbythe
+acousticsignalisshowninFigure2.
+3) EUCLIDEANDISTANCE
+Thedistancethatseparatestwonodesinathree-dimensional
+B. NETWORKARCHITECTUREOFUWSN
+spaceiscalledtheEuclideandistance(Ed).Mathematically,
+The network architecture of our protocol consists of sink
+Edcanbewrittenas:
+nodes, anchored nodes and relay nodes, as shown in Fig. 3.
+(cid:113)
+E = (cid:0) x-x (cid:1)2+(cid:0) y-y (cid:1)2+(cid:0) z-z (cid:1)2 Sink nodes are deployed on the surface of water, while
+d i j i j i j relay nodes are deployed at different positions in water,
+which are used for forwarding and sensing purposes. Relay
+nodes are movable with the water current, while anchored
+4) SUPPRESSEDNODES
+nodesarefixedatthebottomofwater,whichcollectdatafrom
+Thenodesthatlieinthelowerhemisphereofthetransmission
+the underwater environment. Sink nodes use radio links to
+rangeofthesourcenodearecalledSuppressedNodes(SNs).
+communicatewithoneanotherandwiththeoutsidebasesta-
+Mathematically, we can show the suppressed nodes as
+follows: tion.Relayandanchorednodesuseacousticlinkstocommu-
+nicatewithoneanotherandwiththesinknodes.Sinknodes
+Z Supp ≤Z Source haveembeddedradioandacousticmodems.Radiomodemis
+175986 VOLUME7,2019
+--- PAGE 8 ---
+Z.Wadudetal.:EBER2ProtocolforUWSNs
+where c represents the speed or velocity of acoustic signals
+inm/sinseawater,andTdenotesthetemperatureindegree
+Celsius. The speed of the acoustic signal is directly propor-
+tionaltothetemperatureanditincreaseswiththeincreasein
+temperature. S represents the salinity in parts per thousand
+and D denotes the depth of water in meters. The above
+equation is valid when the conditions are satisfied for each
+factor, as follows: 0◦C ≤ T ≤ 30◦C, 30 ≤ S ≤ 40 PPT,
+0≤D≤8000m.
+D. ENERGYPROPAGATIONMODEL
+AcousticchannelisattenuatedinUWSNsoverdistancedand
+isexpressedasfollows[35]:
+FIGURE2. Effectofpropagationdistancetravelledonacousticsignal.
+10logA(d,f)=k.10logd +d.10logα(f) (2)
+The above equation consists of two terms, the spreading
+loss and the absorption loss. The spreading coefficient is
+denoted by k and has values 1, 1.5 and 2. It defines the
+geometryofpropagation.Fork=1,spreadingiscylindrical
+inshallowwaterregion,fork=1.5,thespreadingispractical,
+andfork=2,thespreadingissphericalindeepwaterregion.
+α(f) represents the absorption coefficient. The underwater
+noisecanbeexpressedbythegivenformula[36]:
+N(f)=N (f)+N (f)+N (f)+N (f) (3)
+t s w th
+whereN (f)denotesnoisecausedbyturbulence,N (f)denotes
+t s
+noise caused by shipping, N (f) denotes noise caused by
+w
+wavesandN (f)denotesthermalnoise.
+th
+For frequency f of an acoustic signal and distance trav-
+elled d in the underwater environment, the Signal to Noise
+Ratio(SNR)canbeexpressedas:
+SNR(f,d)=P(f)−A(d,f)−N(f)+DI (4)
+wherep(f)isthetransmissionpower,A(d,f)istheattenuation
+and N(f) is the noise. DI is the directivity index, which is
+the ability of a node to avoid unwanted noise by directing
+itshydrophone.
+FIGURE3. Networkarchitecture.
+E. SELECTIONOFFORWARDER
+usedbythesinknodestocommunicatewithoneanotherand For the selection criteria of the next forwarder, we consider
+withtheoutsideenvironment,whileacousticmodemisused threeparameters,whichareasfollows:weightingdepthdif-
+tocommunicatewithrelayandanchorednodes.Asuccessful ferencesimilartoWDFAD-DBR,PFNsandresidualenergy
+packet is the one that is received by one of the sink nodes, of the forwarder. In the remaining section, we discuss each
+whichisfurthertransmittedtotheoutsidebasestation. of these parameters in detail. Furthermore, we also dis-
+cuss the way these parameters contribute to eliminating the
+C. SPEEDOFACOUSTICCHANNEL above-mentionedproblems.
+Acoustic communication is affected by different factors, Firstly,likeWDFAD-DBR,weseetheweightingdepthdif-
+i.e., salinity, temperature, pressure and depth of water, etc. ferenceoftwohops.Thisparameterchecksdepthofthefirst
+Themathematicalexpressionforthespeedofacousticsignal hopaswellasthesecondhopforwardingnodeduetowhich
+isexpressedas[34]: thevoidholecanberemovedtosomeextent.Themathemat-
+c = 1448.96+4.591T −5.304×10 −2T2 icalexpressionforweightingdepthisasfollows[5]:
++2.374×10 −4T3+1.340(S−35)+1.63 W
+depth
+=αh+(1−α)h
+1
+(5)
+×10 −2D+1.675×10 −7D2−1.025×10 −2
+W represents the weighting depth difference sum of
+depth
+T(S−35)−7.139×10 −13D3 (1) twohops.Lethbethedepthdifferencebetweenthecurrent
+VOLUME7,2019 175987
+--- PAGE 9 ---
+Z.Wadudetal.:EBER2ProtocolforUWSNs
+andthelastforwardingnodeS,andh1bethedepthdifference numberofPFNsofnodeCwilldie(lackingenoughenergy
+betweenthecurrentnodeanditsPFNwithlowestdepth.αis to continue further transmission) in relatively small time
+the weighting coefficient, which lies in the interval [0 1]. interval,ascomparedtonodeD,whichhaslargernumberof
+To further differentiate PFNs in the forwarding process in PFNs.Inourproposedscheme,weselectpathSBD,although
+terms of holding time, we consider residual energy on each it has lesser value of weighting depth as compared to path
+hop. Residual energy is used to avoid duplicate packets by SAC.However,inpathSBD,theprobabilityofpacketlossis
+increasingtheholdingtimedifferenceamongtheforwarders, lesserduetolargernumberofPFNsofnodeD.
+whichsaveslargeamountofnetworkenergybyminimizing
+unwanted transmissions. Furthermore, it also contributes to F. SINKDEPLOYMENT
+increasedPDR,becauselimitingduplicatepacketsminimizes The proposed scheme also deploys two sinks at those posi-
+packet collision. Residual energy also balances energy con- tionsinthenetworkareathathavehightrafficdensity.Pack-
+sumptionamongtheforwardersduetowhichthelifetimeof ets that arrive at any sink are considered successful packets
+thenetworkincreases.Normally,residualenergyhasahigh because sinks can communicate with each other as well as
+value. So the proposed scheme normalizes it by dividing it theoutsidestationthroughhighspeedradiolinks.Thenodes
+intoinitialenergy,asshowninequation(6).Afterthistreat- located in high traffic area do not need to further forward
+mentoftheresidualenergy,wecanuseitinourmathematical the packet, instead they will transmit the received packet to
+model. the nearest sink. In this way, we can achieve high delivery
+Nodeenergy ratioatrelativelylowcost.Fig.5showstwoembeddedsinks
+Energy=1− (6)
+Initial energy ES1andES2deployedat4000mand5000mofthenetwork
+heightrespectively.
+whereInitialenergyshowstheinitialenergyandNodeenergy
+showsthecurrentresidualenergyofthenode.
+Whenasensornodebroadcastsapacket,itrequiresPFNs
+toforwardit.IfnoPFNispresentintherangeofthesensor
+node,thenthepacketislost.Toincreasethereliabilityandto
+minimize the chance of void hole occurrence, the proposed
+protocol considers PFNs of each forwarder on the coming
+hop. Like energy, the value of PFNs of a node is also high,
+so the proposed model normalizes it with the number of
+neighbor nodes, as shown in equation 6. The normalized
+value,i.e.,pfns,isalwaysbetween0and1.
+PFN
+pfns=1− (7)
+Neighbor nodes
+FIGURE5. Networkwithtwoembeddedsinks.
+G. TRANSMISSIONENERGYADAPTABILITYBY
+NODESINAREALOCALTOSINKS
+FIGURE4. Selectionofforwarder.
+In UWSNs, nodes near to the sink suffer from high traffic,
+In Fig. 4, node S has two optimum paths, i.e., SAC and as shown in Fig. 6. This area is highly energy sensitive,
+SBD.AccordingtoWDFAD-DBR,pathSACwillbeselected becausethesenodesforwardallnetworktraffictosinks.The
+becauseithasalargervalueofweightingdepthascompared nodes near to the sink transmit the whole network packets
+topathSBD.However,nodeChaslessernumberofPFNsas and die more quickly as compared to other nodes in the
+comparedtonodeD.Thismeansthattheprobabilityofpacket network. These nodes are more important for the whole
+lossaftersomepackettransmissionsincreasesbecauselesser network because they are like bridges between the sinks
+175988 VOLUME7,2019
+--- PAGE 10 ---
+Z.Wadudetal.:EBER2ProtocolforUWSNs
+FIGURE6. Transmissionenergyadaptabilitybynodesneartosinks.
+and the rest of the network. In order to increase the energy
+efficiency, the nodes first find distance to the nearest sink.
+Aftercalculatingthedistance,thesenodessettheirtransmis-
+sion power accordingly, as shown in Fig. 6. This strategy
+savestotalenergyconsumptionofthenetwork.Furthermore,
+FIGURE7. Holdingtimecomputation.
+thenetworkwillsurviveforrelativelylongerintervalsoftime.
+H. HOLDINGTIMECOMPUTATION thepacketisdropped,otherwiseitisforwardedafterexpiry
+Whenasourcenodebroadcastsapacket,allthenodeswithin ofthetimer.
+its transmission range receive the packet. All the receiving Let node A and node B be the best PFNs of the source
+nodesretrievethedepthinformationofthetransmitternode nodeS.LetnodesAandBreceiveapacketfromthesource
+fromthepacketandcompareitwiththeirowndepths.Ifthe nodeSintimet1andtimet2respectivelyandtimet1-t2be
+depth of a receiving node is less than that of the source thepropagationtimebetweennodesAandB.
+node, then the receiving node calculates its holding time, IfthefitnessfunctionvalueofnodeAisgreaterthanthat
+otherwisethepacketisdropped.Forholdingtimecalculation, ofnodeB,thentheconditioninequation(9)issatisfied:
+theproposedworkcreatesafitnessfunction,whichconsists
+of depth difference sum of two hops H, PFNs of the nodes T[FF A ]<T[FF B ] (10)
+ofthesecondhop,andtheresidualenergyEofeachPFNin
+The holding time between node A and node B should be
+thesecondhop.Thefitnessfunctioniscalculatedas:
+different.Thenodewithgreaterfitnessfunctionvaluewillbe
+FF = W depth (8) thebestforwarderfornodeS.AmongstnodeAandnodeB,
+1+Energy∗pfns the prior has greater fitness function value than the later.
+Therefore, the packet will be transmitted by node A while
+where
+nodeBsimplydropsthepacket.Toavoidduplicatepackets,
+Nodeenergy
+Energy=1− thefollowingconditionmustbesatisfied:
+Initial energy
+t1+T[FF ]<t2+T[FF ]+t12 (11)
+and A B
+PFN
+pfns=1− Substituting equation (8) into equation (10) results in the
+Neighbor nodes followingequation:
+Theequationofholdingtimeisafunctionofthefollowing (t2−t1)−t12
+values: k ≤ (12)
+FF −FF
+A B
+T(FF)=k(FF)+β (9) Inmathematics,thereisaninequalitytheoremofatriangle,
+whichstatesthatthesumoftwosidesofatriangleisgreater
+When the source node S broadcasts the packet, nodes A,
+than one side and the length of each side in the triangle is
+B, C, D and E receive the packet, as shown in Fig. 7. The
+greater than the difference of the two sides, and (t2-t1)-t12
+nodes A, B and C are in the potential forwarding region of
+is always less than zero. k is always a negative value as
+thenodeS;andthenodesD,Eareinthesuppressedregion
+T[FFA] < T[FFB]. The above two inequalities can hold
+ofthenodeS,therefore,theydropthepacket,andnodesA,B,
+trueif:
+andCcalculatetheirholdingtimeandsetthetimerbecause
+theyareinthepotentialforwardingregion.Beforeexpiryof |k|≥ (t 2 −t 1 )−t 12 (13)
+thetimer,ifanyduplicatepacketisreceivedbythePFN,then FF −FF
+A B
+VOLUME7,2019 175989
+--- PAGE 11 ---
+Z.Wadudetal.:EBER2ProtocolforUWSNs
+Incaseofworstcondition,thevalueofkfornodesAandB
+willbe:
+2R
+|k|= vo (14)
+FF −FF
+A B
+where R is the transmission range of the node and v is the
+o
+acousticsignal’spropagationspeedinwater.
+−2R
+k = V0 (15)
+δ
+It guarantees that the packet will be forwarded by node A
+before node B. The node will have holding time equal to
+zero if the value of weighting depth difference is minimal.
+Tocalculateb,weusethefollowingequation:
+−2R FIGURE8. Networkdeployment.
+V0 +β =0 (16)
+δ TABLE4. Experimentalsettings.
+Putting the values of equation (15) and equation (16) in
+equation(9),weget:
+2R
+T(FF)= V0 (R−FF) (17)
+δ
+Anodewillbethenextforwarderifitsfitnessfunctionvalue
+is larger than others in the range of the source node. The
+largerthevalueofthefitnessfunction,thesmallerwillbethe
+holdingtimeofaparticularnodeandviceversa.Theholding
+time is inversely proportional to δ, therefore, for larger δ,
+theholdingtimewilldecrease.
+Theforwardingtechniqueoftheproposedprotocolisgiven
+inAlgorithm1.
+V. SIMULATIONSANDRESULTS
+In this section, we perform a detailed simulation analysis
+of our proposed protocol in comparison to WDFAD-DBR.
+WeusedMatlabasasimulationsoftwarefortheverification
+of our proposed model. We used all the parameters of the
+underwater environment to check the performance of our
+proposedprotocol.
+A. SIMULATIONSETUP If a particular node satisfies the above condition, then the
+In our proposed model, we deployed 500 sensor nodes in a node ID is added to the PFNs vector table. Otherwise, it is
+threedimensionalspaceof1000km3 volume(i.e.,length=
+added to the suppressed nodes vector table. We use equa-
+10km,width=10km,height=10km),asshowninFig.8.
+tion(8)tocomputeourfitnessfunctionvalueforcalculating
+Simulations are carried out under different node densities theholdingtimeofapacket.
+(from100to500nodes),therefore,theaveragevolumecov- Generally,thevaluesofenergyandnumberofPFNsofa
+eredbyeachnodecanvaryfrom2km3 to10km3.Wealso
+sensor node are high, and if we feed these values into our
+deployedelevensinks,whicharedistributedasfollows:two fitness function, then the holding time difference between
+sinks are deployed underwater in the areas where network the nodes will decrease, hence causing duplicate packets.
+traffic is most likely to flow, and the rest of the nine sinks For this purpose, we normalize the energy and PFNs using
+aredeployedatthewatersurface.Ourproposedarchitecture equation(6)andequation(9)respectively,sothatthevalues
+uses three types of packets, namely data packet, neighbour lie between 0 and 1. The parameters used in our simulation
+request,andacknowledgepacket.Thesizeofthedatapacket experimentsarelistedinTable4.
+is83bytes,whichconsistof11bytesofheaderand72bytes
+of payload. The neighbor request and acknowledge packets
+B. PERFORMANCEMETRICS
+bothhavethesizeof50bits.WefindPFNsbycheckingthe
+Energy tax: It is denoted by E , and is one of the
+tax
+followingcondition:
+main performance factors in underwater networking pro-
+Z ≤Z tocols. E is defined as the average energy consumption
+receiver transmitter tax
+175990 VOLUME7,2019
+--- PAGE 12 ---
+Z.Wadudetal.:EBER2ProtocolforUWSNs
+Algorithm1ForwardingTechniqueoftheProposedWork
+1 fork ←1tonumberofnodesby1do
+2 bcast_id =N(k).ID
+3
+f=1
+4 whilef do
+5 forl ←1tonumberofsinksby1do
+6 calculatedistanceDk l withsink(l)
+7 ifDk l <t_rangethen
+8
+T_energy=((t_range−dist_to_sink)/dist_to_sink)∗T_energy
+9 Packetsuccessfullydelivered
+10
+S(bcast_id).E =S(bcast_id).E −Tr_Energy
+11
+f=0
+12 break
+13 P forwarders =N(bcast_id).PFN
+14 ifP forwarders ==0then
+15 pkt_drop
+16
+f=0
+17 break
+18 ifP forwarders ==1then
+19
+N(bcast_id).E =N(bcast_id).E −Tr_Energy
+20 bcast_id =PFN_ID
+21 ifP forwarders >1then
+22 forl ←1toSink_Nodesby1do
+23 finddistanceDk l withsink(l)
+24 ifDk l <t_rangethen
+25
+T_energy=((t_range−dist_to_sink)/dist_to_sink)∗T_energy
+26 Pktsuccessfullydelivered
+27
+N(bcast_id).E=N(bcast_id).E −Tr_Energy
+28
+f=0
+29
+t=1
+30 Break
+31
+t=0
+32 Suitable_FF =∞
+33 form←1toP forwarders by1do
+34 CalculteFitnessFunction(FFm k )valueform th P forwarder
+35
+N(bcast_id).E =N(bcast_id).E −Tr_Energy
+36 ifFFm k <Suitable_FF then
+37 Selected_next_forwarder =N(N(N(i).ID).PFN(s)).ID
+38 Suitable_FF =FFm k
+39
+t=1;
+40 ift ==1then
+41 bcast_id =qualified_forwarder_ID
+42 findH time forSuitable_FF
+per node on successful delivery of packets from source to Packet delivery ratio: It is abbreviated as PDR, and is
+destination. It includes transmission, receiving and compu- related to successful packet delivery from source to desti-
+tationalenergy,etc. nation. PDR is a factor in underwater networking protocol
+Mathematically,
+Totalenergy performance and is defined as the ratio of the total number
+E = (18)
+tax N ∗packets ofpacketssuccessfullyreceivedbythesinknodestothetotal
+whereN denotesnumber of nodesdeployedinthenetwork. packetsgeneratedinanetwork.
+VOLUME7,2019 175991
+--- PAGE 13 ---
+Z.Wadudetal.:EBER2ProtocolforUWSNs
+FIGURE9. (a)PDRvsnumberofnodes;(b)Etax vsnumberofnodes;(c)E2EDvsnumberofnodes;(d)APDvsnumberofnodes.
+ComparisonofourprotocolwithWDFAD-DBR.
+Mathematically, Voidhole:IfaparticularforwarderhasnoenergyorPFNs,
+then it is said to be a void hole for the node. The hole that
+Packetssuccessfullyreceived
+PDR= (19) occursduetoenergyiscalledenergyholeandtheonedueto
+Packetssent
+lackofPFNsiscalledcoveragehole.
+End-to-end delay: It is abbreviated as E2ED, and is the
+average time elapsed between the instances when a node
+starts transmission and when the packet is received at the C. PERFORMANCECOMPARISONANDANALYSIS
+sink. In a multiple sink scenario, several sinks may receive Aftermathematicalmodelling,weproceedtothesimulation
+the packet. In this case, the shortest one is selected. E2ED phaseandcompareourresultswiththoseofWDFAD-DBR.
+isthecombinationofpropagationdelay,transmissiondelay, Simulation results show that our proposed protocol outper-
+holdingtime,andprocessingtime. formsWDFAD-DBRintermsofE tax ,PDRandpacketloss.
+Accumulated Propagation Distance: It is abbreviated as Thesimulationsareperformedunderdifferentnodedensities
+APD,andisoneoftheperformanceparametersinunderwater of the network. After each round, we increase the number
+networkingprotocols.APDisdefinedastheaveragedistance of nodes by 50, and extract results for different numbers of
+coveredbysuccessfulpacketsfromsourcetodestination.Due nodes.
+tomultiplesinksandmultiplepaths,morethanonecopyof Fig. 9 shows that PDR increases with the increase in the
+thesamepacketisreceived.So,theshortestpathisconsidered numberofnodesbecausethenumberofqualifiedforwarders
+inAPDcalculation. increases with the number of nodes. However, when the
+Mathematically,APDcanbecalculatedasfollows: node density is increased above a certain value, then PDR
+gradually starts decreasing due to increase in packet col-
+p hops
+1(cid:88)(cid:88) lision at the receiver. Our proposed model provides better
+APD= disti (20)
+p j resultscomparedtoWDFAD-DBRintermsofPDR,because
+j=1 i=1
+WDFAD-DBRdoesnotconsiderPFNsandthesourcenode
+whereprepresentsthenumberofpackets,hopsrepresentsthe can select the next forwarder having no further forwarders.
+numberofhopstraversedbyapacket,anddi isthedistance This phenomenon causes a great deal of packet loss and
+j
+coveredbyithpacketinjthhop. eventually decreases PDR. Our proposed model selects the
+Packetloss:Itoccursduetomultiplereasons,e.g.,anode nodethathaslargernumberofPFNsthanallothernodesin
+havingnoPFNs,anodenothavingenoughenergytoperform the range of the source node. So, we get large numbers of
+packetforwarding,andpacketcollision,whichoccursdueto forwarders,whichresultinimprovedPDR.Atthesametime,
+networkcongestion. wereduceduplicatepacketsbyconsideringresidualenergyof
+175992 VOLUME7,2019
+--- PAGE 14 ---
+Z.Wadudetal.:EBER2ProtocolforUWSNs
+thePFNs.Duetothischoice,extranetworkenergyconsump- TABLE6. OverallcomparisonbetweenEBER2andWDFAD-DBRwith
+tionisreduced,resultingindecreasedE
+tax
+.Residualenergy respecttoEtax,PDR,andE2EDincaseoftwoembeddedsinks.
+in forwarding process also increases network lifetime by
+balancingenergyconsumptionamongthenodes.So,alarge
+number of packets will be delivered. Besides, energy tax is
+improvedduetointelligentenergyconsumptionadoptedby
+thenodesnearthesinks.
+ThisisbecauseE isdirectlyproportionaltothenetwork
+tax
+energy consumption. We decreased network energy con-
+sumption by making different levels of transmission energy
+intheareaneartothesink.Thisisduetothefactthatonce
+asinkisfoundatadistancehalfofthetransmissionradius,
+thenthenodedecreasesthetransmissionpoweraccordingly,
+asshowninFig.6.
+per node per packet, which means that under increasing or
+In this way, network lifetime is increased and large num-
+constant node density, if the number of successful packets
+bers of packets can be delivered to the sinks. The pro-
+increases, then E will decrease. Our performance results
+posed protocol performs better than WDFAD-DBR with tax
+show 52.63% improvement in terms of E as compared
+respecttoalltheperformancemetricsexceptE2EDbecause tax
+to WDFAD-DBR, as shown in Table 6. This is because
+WDFAD-DBRonlyworksonpacketadvancement,asshown
+we deployed two sinks under water and instead of further
+in Table 5. WDFAD-DBR always selects a node, which is
+forwarding, nodes transmit their packets to the embedded
+neartothesink,sotheaverageAPDandE2EDaredecreased.
+sinksthatarenearertothem,resultingindecreasednetwork
+latency. The main benefit of the embedded sinks is that
+TABLE5. OverallcomparisonbetweenEBER2andWDFAD-DBRwith successfultransmissionofpacketsincursrelativelylowcost.
+respecttoEtax,PDR,andE2ED.
+We further analyzed the phenomena and found a consid-
+erabledecreaseinpacketloss.Sincetheenergyisconsumed
+per packet and the probability that a forwarder contains no
+energy decreases, packet loss and void holes also decrease.
+E2EDisreducedincomparisontothescenarioinwhichall
+sinksaredeployedatthesurfaceofwater.Thereasonisthat
+large numbers of packets are transmitted to the embedded
+sinksinsteadofsurfacesinks,forwhichtheaverageAPDis
+relativelylarger.
+D. PERFORMANCECOMPARISONUSING
+EMBEDDEDSINKS E. PERFORMANCECOMPARISONWITHWDFAD-DBR
+Inthelastsection,wediscussedthedeploymentofallsinks USINGDIFFERENTTRANSMISSIONRANGES
+at the surface of water and then compared the performance Toverifytheperformanceofourprotocol,wefurtheranalyze
+results. Details of simulation analysis are described in this our results under different transmission ranges. The results
+section and the results of our proposed solution are com- showthattheproposedsolutionperformsbetterundervaried
+paredwiththoseofWDPAD-DBRwhentwoembeddedsinks transmissionrangecomparedtoWDFAD-DBR.
+are deployed. Our proposed model deployed eleven sinks: Normally, if there is no strategy to limit the number of
+twosinksaredeployedunderwaterandarecalledembedded forwardingnodes,asintheflooding-basedrouting,thenE
+tax
+sinks, while the rest are deployed at the surface of water. increases with increase in the number of nodes. This is due
+In this scenario, we got three network regions. One region tothefactthatwhennodedensityincreases,packetcollision
+is occupied by nodes that are within the closest proximity atthereceiveralsoincreases,whichleadstodecreasedE .
+tax
+toembeddedsink1(ES1).Thesecondregionisoccupiedby InDBRandWDPAD-DBR,thereisapropermechanismfor
+nodes that are in the closest proximity to embedded sink2 limitingforwardingnodes,i.e.,bytakingonlythenodesinthe
+(ES2).Inthethirdregion,thesensornodesareintheclosest upper hemisphere as qualified forwarders, which decreases
+proximity to surface sinks, as shown in Fig. 8. Embedded packetcollisionatthereceiver’sendandincreasesthenumber
+sinksareconnectedtosurfacesinksthroughhighspeedradio ofsuccessfulpackets.ThisisthereasonwhyE decreases
+tax
+links.Whenanodereceivesapacket,itfirstfindsitsdistance withtheincreaseinnodedensity.Thephenomenonismore
+to all the sinks and then transmits the packet to the nearest optimized in our proposed work even at different transmis-
+sink.Soapacketreceivedbyanyofthesinksisconsidered sion ranges. We performed further simulations on 1200m,
+as a successful packet. In this way, we get decreased net- 1600m and 2000m transmission ranges and compared the
+work latency, and as a result, E is decreased and PDR is resultswiththoseofWDFAD-DBRtoverifythevalidityof
+tax
+increased,asshowninFig.10.E istheenergyconsumed our proposed protocol. We found that our protocol shows
+tax
+VOLUME7,2019 175993
+--- PAGE 15 ---
+Z.Wadudetal.:EBER2ProtocolforUWSNs
+FIGURE10. (a)PDRvsNodenumber;(b)Etax vsNodenumber;(c)E2EDvsNodenumber;(d)APDvsNodenumber.Comparison
+ofourprotocolwithWDFAD-DBRusingtwoembeddedsinks.
+FIGURE11. (a)PDRvsNodenumber;(b)Etax vsNodenumber;(c)E2EDvsNodenumber;(d)APDvsNodenumber.Comparison
+ofourprotocolwithWDFAD-DBRusingdifferenttransmissionranges.
+betterresultscomparedtoWDFAD-DBRonalloftheabove as shown in Fig. 11, because most underwater networks
+mentionedtransmissionranges,asshowninTables7,8and9. have sparse nature due to high cost of the acoustic nodes.
+The percentage improvement gradually increases when we For short transmission ranges, the source node cannot find
+go from a short transmission range towards the large one, PFNs most of the time, which causes high packet loss.
+175994 VOLUME7,2019
+--- PAGE 16 ---
+Z.Wadudetal.:EBER2ProtocolforUWSNs
+From the below simulation analysis, we observe that E tax TABLE9. OverallcomparisonofE2EDwithWDFAD-DBRusingdifferent
+is inversely proportional to the transmission range, i.e., by transmissionranges.
+decreasingtransmissionrange,E increasesandviceversa.
+tax
+The same observation is noticed in case of PDR because
+nodeswithshorttransmissionrangehavelessprobabilityto
+findthenextforwarderduetosparsedeploymentofthenodes,
+and as a result, the number of successful packets decreases.
+E improvement becomes more dominant when we go
+tax
+fromlargetransmissionrangetowardstheshortonebecause
+WDFAD-DBRonlyconsidersadvancementofpackets.
+WDFAD-DBR has no mechanism for checking PFNs of
+Moreover,theforwardingregionissmallandminimumnum-
+the forwarder due to which high packet loss occurs, espe-
+bersofredundantpacketsaregenerated.
+ciallyincaseofshorttransmissionranges.E improvement
+tax
+graduallydecreaseswithincreaseintransmissionrange.For
+largetransmissionranges,aforwarderhashigherprobability F. PERFORMANCECOMPARISONON
+offindingPFNs,whichconsequentlycausesrelativelysmall DIFFERENTDATARATES
+improvementinE .Furthermore,wefoundthatwithvary- Toobservetheoutputofourprotocolondifferentdatarates,
+tax
+ingtransmissionrange,theoverallpercentageimprovement weperformtheanalysison16kbps,32kbpsand64kbps.
+ineachperformancemetricdecreaseswithincreaseinnode Fig. 12a shows that PDR increases when we move from
+density, as shown in Tables 7, 8 and 9. For every UWSN low data rate to high data rate, i.e., from 8 kbps to 32 kbps
+protocol, there are optimized values of the parameters for in the simulations. This is because under lower data rate,
+which we obtain best results. For example in DOW-PR, the time from sending to receiving a packet is large, and
+the performance is better in case of 200 nodes and 1000m so the collision probability is high. As data rate increases,
+transmission range. Likewise, our proposed protocol per- the time taken by a packet to reach the destination reduces
+forms better in case of 100 nodes and 1200m transmission due to decrease in collision probability, and consequently,
+range, as presented in the below tables. This is because our thenumberofsuccessfulpacketsincreases.Butthecaseisnot
+proposed protocol mainly focuses on successful delivery of true for every increasing data rate because acoustic signals
+data. In case of 1200m transmission range, the forwarding offer limited bandwidth and PDR cannot increase further
+areaisminimum,whichconsequentlydecreasesthenumber when it reaches a value of 0.92. Fig. 12b shows that E tax
+of duplicate packets, due to which E becomes minimum decreasesasthedatarateincreasesfrom8kbpsto32kbps.
+tax
+andprovidesmaximumimprovement,asshowninTable8. Thereasonsareasfollows:Extranetworkenergyconsump-
+tion is reduced by decreasing packet loss while going from
+8kbpsto32kbps.Ontheotherhand,underconstantpacket
+TABLE7. OverallcomparisonofPDRwithWDFAD-DBRusingdifferent
+size and transmission power, the cost of sending a packet
+transmissionranges.
+reduces,whichalsodecreasesthetotalenergyconsumption.
+Furthermore,thephenomenonismoreobviousforsparsenet-
+worksduetolowprobabilityofsuccessfulpackets.Fig.12c
+shows that E2ED decreases with increase in the data rate.
+Withsuchincreaseinthedatarate,thetimetakenbyapacket
+from transmission to reception decreases, i.e., E2ED also
+decreases. Moreover, the percentage improvement between
+16kbpsand32kbpsismoreascomparedtotheonebetween
+8kbpsand32kbpsduetothefollowingreason:atlowdata
+rate,thecollisionprobabilityishighandsomepacketsavoid
+TABLE8. OverallcomparisonofEtax withWDFAD-DBRusingdifferent
+the best path from source to destination, due to which the
+transmissionranges.
+averageAPDincreasesandcauseshighE2ED.
+G. PERFORMANCECOMPARISONON
+DIFFERENTPAYLOADSIZES
+Toverifytheimpactofthepayloadsizeontheperformance
+metrics, we analyze our protocol on 44 bytes, 72 bytes and
+144 bytes. Fig. 13 shows that the network performance in
+termsofPDR,E ,E2EDandAPDdecreaseswithincrease
+tax
+TheimprovementinPDRismaximumincaseof100nodes of payload from 36 bytes to 144 bytes. At constant data
+and1200mtransmissionrange,asshowninTable7,because rate, increase in payload correspondingly increases sending
+the packet collision is minimum for less dense networks. and receiving time. Thus, E2ED increases with increase in
+VOLUME7,2019 175995
+--- PAGE 17 ---
+Z.Wadudetal.:EBER2ProtocolforUWSNs
+FIGURE12. (a)PDRvsNodenumber;(b)Etax vsNodenumber;(c)E2EDvsNodenumber;(d)APDvsNodenumber.Comparison
+ofourprotocolwithWDFAD-DBRondifferentdatarates.
+FIGURE13. (a)PDRvsNodenumber;(b)Etax vsNodenumber;(c)E2EDvsNodenumber;(d)APDvsNodenumber.Comparison
+ofourprotocolwithWDFAD-DBRondifferentpayloads.
+the payload. Due to increase in sending and receiving time, ratio of successful packets and generated packets, so PDR
+theprobabilityofpacketcollisionincreasesduetowhichthe is reduced by increase in the payload. According to the
+number of successful packets decreases. Since PDR is the definition, E is inversely proportional to the successful
+tax
+175996 VOLUME7,2019
+--- PAGE 18 ---
+Z.Wadudetal.:EBER2ProtocolforUWSNs
+packets, so E increases with increase in the payload, nodedensities,transmissionranges,dataratesandpayloads
+tax
+asshowninFig.13b.Increaseinpayloadactuallyincreases tovalidateEBER2.
+thetimeslotforpacketcollision,duetowhichthepacketloss WefurtheranalyzedthatEBER2showedaverageimprove-
+increaseswithpayload.Packetlossconsumesextraamountof ment of 40.26% in E , 21.18% in PDR and 12.93% in
+tax
+networkenergy,whichleadstoincreasingE . E2ED,incaseofembeddedsinks.
+tax
+H. FEATURETRADE-OFFSOFEBER2 REFERENCES
+Accordingtotheaboveresults,wecanconcludethatEBER2
+[1] I. F. Akyildiz, D. Pompili, and T. Melodia, ‘‘Underwater acoustic sen-
+offers various advantages and also suffers from some short- sor networks: Research challenges,’’ Ad Hoc Netw., vol. 3, no. 3,
+pp.257–279,Mar.2005.
+comings.IncaseofconsideringPFNs,voidholesareavoided
+[2] W. K. G. Seah and H.-X.Tan, ‘‘Multipath virtual sink architecture for
+and PDR is improved. On the other hand, more duplicate underwatersensornetworks,’’inProc.OCEANSAsia–Pacific,May2006,
+packets are generated. When the residual energy feature is pp.1–6.
+considered,thenetworklifetimeisincreasedbutthiscomes [3] J.M.Jornet,M.Stojanovic,andM.Zorzi,‘‘Focusedbeamroutingprotocol
+forunderwateracousticnetworks,’’inProc.3rdInt.WorkShopUnderwa-
+at the expense of increasing E2ED. Prioritizing PFNs helps
+terNetw.,2008,pp.75–82.
+in reducing duplicate packets but longer E2ED is incurred. [4] H.Yan,Z.J.Shi,andJ.-H.Cui,‘‘DBR:Depth-basedroutingforunderwater
+The embedded sinks feature allows high delivery ratio and sensornetworks,’’inProc.Int.Conf.Res.Netw.Berlin,Germany:Springer,
+2008,pp.72–86.
+low E2ED. However, high communication with the surface
+[5] H. Yu, N. Yao,T. Wang, G. Li, Z. Gao,and G. Tan, ‘‘WDFAD-DBR:
+sinks is recorded. Control transmission power near to the WeightingdepthandforwardingareadivisionDBRroutingprotocolfor
+sinkpermitsdecreasedE butatthecostofmoreduplicate UASNs,’’AdHocNetw.,vol.37,pp.256–282,Feb.2016.
+tax
+packets that are sent to surface sinks. The advantages and [6] C. Intanagonwiwat, R. Govindan, and D. Estrin, ‘‘Directed diffusion:
+Ascalableandrobustcommunicationparadigmforsensornetworks,’’in
+shortcomings of EBER2 with respect to each feature are
+Proc.6thAnnu.Int.Conf.MobileComput.Netw.,2000,pp.56–67.
+showninTable10. [7] D.BraginskyandD.Estrin,‘‘Rumorroutingalgorthimforsensornet-
+works,’’inProc.1stInt.WorkshopWirelessSensorNetw.Appl.,2002,
+pp.22–31.
+TABLE10. Achievementsandtrade-offs. [8] F.Ye,G.Zhong,S.Lu,andL.Zhang,‘‘GRAdientbroadcast:Arobustdata
+deliveryprotocolforlargescalesensornetworks,’’WirelessNetw.,vol.11,
+no.3,pp.285–298,2005.
+[9] Y.YaoandJ.Gehrke,‘‘Thecougarapproachtoin-networkqueryprocess-
+inginsensornetworks,’’ACMSIGMODRec.,vol.31,no.3,pp.9–18,
+2002.
+[10] P. Xie, Z. Zhou, N. Nicolaou, A. See, J.-H. Cui, and Z. Shi, ‘‘Effi-
+cientvector-basedforwardingforunderwatersensornetworks,’’EURASIP
+J.WirelessCommun.Netw.,vol.2010,no.1,2010,Art.no.195910.
+[11] F.Ye,H.Luo,J.Cheng,S.Lu,andL.Zhang,‘‘Atwo-tierdatadissemina-
+tionmodelforlarge-scalewirelesssensornetworks,’’inProc.8thAnnu.
+Int.Conf.MobileComput.Netw.,2002,pp.148–159.
+[12] N.Javaid,M.R.Jafri,S.Ahmed,M.Jamil,Z.A.Khan,U.Qasim,and
+S.S.Al-Saleh,‘‘Delay-sensitiveroutingschemesforunderwateracous-
+tic sensor networks,’’ Int. J. Distrib. Sensor Netw., vol. 11, Mar. 2015,
+Art.no.532676.
+[13] M.AyazandA.Abdullah,‘‘Hop-by-hopdynamicaddressingbased(H2-
+DAB) routing protocol for underwater wireless sensor networks,’’ in
+Proc. Int. Conf. Inf. Multimedia Technol., Republic Korea, Dec. 2009,
+pp.436–441.
+VI. CONCLUSION [14] T.Ali,L.T.Jung,andI.Faye,‘‘Diagonalandverticalroutingprotocolfor
+In this paper, we proposed Energy Balanced Efficient and
+underwaterwirelesssensornetwork,’’Proc.—SocialBehav.Sci.vol.129,
+pp.372–379,May2014.
+Reliable Routing (EBER2) protocol for Underwater Wire-
+[15] M.Zuba,M.Fagan,Z.Shi,andJ.-H.Cui,‘‘Aresilientpressurerouting
+less Sensor Networks (UWSNs). The proposed protocol is schemeforunderwateracousticnetworks,’’inProc.IEEEGlobalCom-
+basicallytheimprovedversionofWDFAD-DBR.Thetasks mun.Conf.,Dec.2014,pp.637–642.
+[16] Y.Noh,U.Lee,P.Wang,B.S.C.Choi,andM.Gerla,‘‘VAPR:Void-aware
+achieved in this protocol are reduced energy tax, improved
+pressureroutingforunderwatersensornetworks,’’IEEETrans.Mobile
+PDR,anddecreasedpacketdropatthecostofE2ED.E tax is Comput.,vol.12,no.5,pp.895–908,May2013.
+reduced by the increased number of successful packets and [17] Z. Wadud, K. Ullah, S. Hussain, X. Yang, and A. B. Qazi, ‘‘Dow-pr
+DOlphinandwhalepodsroutingprotocolforunderwaterwirelesssensor
+controlledtransmissionpower.Packetdropisdecreasedand
+networks(UWSNs),’’Sensors,vol.18,no.5,p.1529,2018.
+consequently,PDRisimprovedbyselectinghighnodeden-
+[18] H.Yu,N.Yao,andJ.Liu,‘‘Anadaptiveroutingprotocolinunderwater
+sity path for forwarding. In the high node density path, sparseacousticsensornetworks,’’AdHocNetw.,vol.34,pp.121–143,
+duplicatepacketsarereducedbycheckingmoreinformation Nov.2015.
+[19] T.Hafeez,N.Javaid,A.R.Hameed,A.Sher,Z.A.Khan,andU.Qasim,
+about the neighbors like depth and residual energy. Results
+‘‘AVN-AHH-VBF:Avoidingvoidnodewithadaptivehop-by-hopvector
+show that EBER2 improved E tax and PDR by 40.7% and basedforwardingforunderwaterwirelesssensornetworks,’’inProc.10th
+11.82%respectively,atthecostof11.5%increaseinE2ED, Int. Conf. Innov. Mobile Internet Services Ubiquitous Comput. (IMIS),
+Jul.2016,pp.49–56.
+for the case when all sinks are deployed at the surface of
+[20] D.HwangandD.Kim,‘‘DFR:Directionalflooding-basedroutingprotocol
+water. Furthermore, we tested the performance on different forunderwatersensornetworks,’’inProc.OCEANS,Sep.2008,pp.1–7.
+VOLUME7,2019 175997
+--- PAGE 19 ---
+Z.Wadudetal.:EBER2ProtocolforUWSNs
+[21] Z.Wadud,S.Hussain,N.Javaid,S.H.Bouk,N.Alrajeh,M.S.Alabed, MUHAMMADISMAILreceivedtheB.Sc.degree
+andN.Guizani,‘‘Anenergyscaledandexpandedvector-basedforward- in computer systems engineering from the Uni-
+ingschemeforindustrialunderwateracousticsensornetworkswithsink versity of Engineering and Technology (UET)
+mobility,’’Sensors,vol.17,no.10,p.2251,2017. Peshawar, Pakistan. His final year project was
+[22] E.Magistretti,J.Kong,U.Lee,M.Gerla,P.Bellavista,andA.Corradi, a Research-Based Project in the area of energy
+‘‘Amobiledelay-tolerantapproachtolong-termenergy-efficientunder- optimizationinUnderwaterWirelessSensorNet-
+watersensornetworking,’’inProc.IEEEWirelessCommun.Netw.Conf.,
+works (UWSNs). He is currently working as
+HongKong,Mar.2007,pp.2866–2871.
+a Research Assistant under the supervision of
+[23] A.Wahid,S.Lee,H.-J.Jeong,andD.Kim,‘‘EEDBR:Energy-efficient
+Dr.ZahidWadud with the Department of Com-
+depth-basedroutingprotocolforunderwaterwirelesssensornetworks,’’in
+puter Systems Engineering, UET Peshawar. His
+Proc.Int.Conf.Adv.Comput.Sci.Inf.Technol.Berlin,Germany:Springer,
+researchinterestsincludewirelesssensornetworks(WSNs),cloudcomput-
+2011,pp.223–234.
+[24] L.GuangzhongandL.Zhibin,‘‘Depth-basedmulti-hoproutingprotocol ing,embeddedsystems,anddatascience.
+forunderwatersensornetwork,’’InProc.2ndInt.Conf.Ind.Mechatronics
+Automat.,Wuhan,China,vol.2,May2010,pp.268–270.
+[25] C.-H.YangandK.-F.Ssu,‘‘Anenergy-efficientroutingprotocolinunder-
+watersensornetworks,’’inProc.3rdInt.Conf.Sens.Technol.,Tainan,
+Taiwan,Nov./Dec.2008,pp.114–118.
+[26] M.C.Domingo,‘‘Adistributedenergy-awareroutingprotocolforunder-
+waterwirelesssensornetworks,’’WirelessPers.Commun.,vol.57,no.4,
+pp.607–627,2011.
+ABDULBASEERQAZIreceivedtheM.S.degree
+[27] P.Wang,C.Li,andJ.Zheng,‘‘Distributedminimum-costclusteringpro-
+tocolforunderwatersensornetworks(UWSNs),’’inProc.IEEEInt.Conf. ininformationandcommunicationsystemsfrom
+Commun.,Glasgow,U.K.,Jun.2007,pp.3510–3515. theUniversityofTechnology,Hamburg,Germany,
+[28] O. Cayirpunar, E. Kadioglu-Urtis, and B. Tavli, ‘‘Optimal base station andthePh.D.degreefromUNU-MERIT,Univer-
+mobility patterns for wireless sensor network lifetime maximization,’’ sityofMaastricht,theNetherlands.Heiscurrently
+IEEESensorsJ.,vol.15,no.11,pp.6592–6603,Nov.2015. a Senior Assistant Professor with the Depart-
+[29] Y.-S. Chen and Y.-W. Lin, ‘‘Mobicast routing protocol for underwater mentofSoftwareEngineering,BahriaUniversity,
+sensornetworks,’’IEEESensorsJ.,vol.13,no.2,pp.737–749,Feb.2013. Islamabad,Pakistan.Priortothis,hewasanAssis-
+[30] S.Yoon,A.K.Azad,H.Oh,andS.Kim,‘‘AURP:AnAUV-aidedunder- tantProfessorwiththeCapitalUniversityofSci-
+waterroutingprotocolforunderwateracousticsensornetworks,’’Sensors, enceandTechnology,Islamabad.Healsoworked
+vol.12,no.2,pp.1827–1845,2012. as an Assistant Professor with CECOS University, Peshawar, Pakistan.
+[31] Z.Guo,G.Colombi,B.Wang,J.-H.Cui,D.Maggiorini,andG.P.Rossi,
+His industrial experience includes working for four Fortune 500 compa-
+‘‘Adaptive routing in underwater delay/disruption tolerant sensor net-
+nies, IBM, Siemens, Philips Medical Systems, and NXP Semiconductors
+works,’’inProc.5thAnnu.Conf.WirelessDemandNetw.Syst.Services,
+in Germany and the Netherlands. His research interests include wireless
+Jan.2008,pp.31–39.
+networks,antennas,technologypolicy,innovation,andentrepreneurship.
+[32] M.R.Jafri,M.M.Sandhu,K.Latif,Z.A.Khan,A.U.Yasar,andN.
+Javaid, ‘‘Towards delay-sensitive routing in underwater wireless sensor
+networks,’’ProcediaComput.Sci.,vol.37,pp.228–235,Jan.2014.
+[33] S.K.Dhurandher,M.S.Obaidat,andM.Gupta,‘‘Providingreliableand
+link stability-based geocasting model in underwater environment,’’ Int.
+J.Commun.Syst.,vol.25,no.3,pp.356–375,2012.
+[34] V.K.Mackenzie,‘‘Nine-termequationforsoundspeedintheoceans,’’
+J.Acoust.Soc.Amer.,vol.70,no.3,pp.807–812,1981.
+[35] M.Stojanovic,‘‘Ontherelationshipbetweencapacityanddistanceinan
+FARRUKH ASLAM KHAN (SM’15) received
+underwateracousticcommunicationchannel,’’ACMSIGMOBILEMobile
+theM.S.degreeincomputersystemengineering
+Comput.Commun.Rev.,vol.11,no.4,pp.34–43,2007.
+from the GIK Institute of Engineering Sciences
+[36] S.Climent,A.Sanchez,J.Capella,N.Meratnia,andJ.Serrano,‘‘Under-
+wateracousticwirelesssensornetworks:Advancesandfuturetrendsin and Technology, Pakistan, the Ph.D. degree in
+physical,MACandroutinglayers,’’Sensors,vol.14,no.1,pp.795–833, computerengineeringfromJejuNationalUniver-
+2014. sity,SouthKorea,in2003and2007,respectively,
+and the Professional Trainings from the Mas-
+sachusettsInstituteofTechnology,NewYorkUni-
+versity,IBM,andotherprofessionalinstitutions.
+He is currently a Full Professor with the Center
+of Excellence in Information Assurance, King Saud University, Riyadh,
+SaudiArabia.HeisalsotheFoundingDirectoroftheWirelessNetworking
+andSecurity(WiNGS)ResearchGroup,NationalUniversityofComputer
+ZAHID WADUD received the bachelor’s and andEmergingSciences,Islamabad,Pakistan.Hehaspublishedmorethan
+master’s degrees in electrical engineering from 95researcharticlesinrefereedinternationaljournalsandconferences.Hehas
+the University of Engineering and Technology successfullysupervisedfourPh.D.studentsandsixteenM.S.thesisstudents.
+Peshawar, Pakistan, in 1999 and 2003, respec- SeveralM.S.andPh.D.studentsarecurrentlyworkingunderhissupervision.
+tively,andthePh.D.degreefromtheCapitalUni- Hisresearchinterestsincludecybersecurity,wirelesssensornetworksand
+versity of Science and Technology, Islamabad, e-health, bio-inspired and evolutionary computation, and the Internet of
+Pakistan,withthethesisentitled,‘‘Energybalanc- Things. He is on the panel of reviewers of over 30 reputed international
+ingwithsinkmobilityinthedesignofunderwa- journalsandnumerousinternationalconferences.Hehasco-organizedsev-
+ter routing protocols.’’ He is currently working eral international conferences and workshops. He is also a Fellow of the
+asanAssistantProfessorwiththeDepartmentof British Computer Society (BCS). He serves as an Associate Editor for
+Computer Systems Engineering, University of Engineering and Technol- prestigiousinternationaljournals,includingIEEEACCESS,thePLOSOne,
+ogy Peshawar. His research interests include wireless sensor networks, Neurocomputing (Elsevier), Ad Hoc and Sensor Wireless Networks, KSII
+energyefficientnetworksandsubsystems,mathematicalmodelingofwire- TransactionsonInternetandInformationSystems,Human-CentricComput-
+lesschannels,embeddedsystems,andsensorsinterface.Hehaspublished ingandInformationSciences(Springer),andComplex&IntelligentSystems
+13peer-reviewedarticlesinhighlyrankedjournals. (Springer).
+175998 VOLUME7,2019
+--- PAGE 20 ---
+Z.Wadudetal.:EBER2ProtocolforUWSNs
+ABDELOUAHID DERHAB received the engi- ARBAB MASOOD AHMAD receivedtheB.Sc.
+neering,master’s,andPh.D.degreesincomputer degree in electrical engineering, from the Uni-
+sciencefromtheUniversityofSciencesandTech- versityofEngineeringandTechnologyPeshawar,
+nology, Houari Boummediene, Algiers, in 2001, Pakistan,in1990,theM.Sc.degreeinelectrical
+2003,and2007,respectively.HewasaFull-Time engineering from the University of Engineering
+Researcher with the CERIST Research Center, andTechnologyTaxila,Pakistan,in1997,andthe
+Algeria, from 2002 to 2012. He is currently an Ph.D.degreefromtheUniversityofEngineering
+Associate Professor with the Center of Excel- andTechnologyPeshawar.HejoinedtheMedical
+lenceinInformationAssurance,KingSaudUni- EngineeringDepartment,SiemensPakistanEngi-
+versity,Riyadh,SaudiArabia.Hisresearchinter- neeringCompany,in1990.AfterservingSiemens
+estsincludenetworksecurity,intrusiondetectionsystems,malwareanalysis, Pakistanforfourteenyears,initiallyasaTechnicalServiceEngineerand
+mobilesecurity,andmobilenetworks. lateronasaDeputyManagerService,helefttheindustryandjoinedthe
+academia.HeservedCOMSATSInstituteofInformationTechnology,Wah,
+Pakistan,from2004to2008.HeiscurrentlyanAssistantProfessorwiththe
+IBRAR AHMAD received the B.Sc. degree in
+DepartmentofComputerSystemsEngineering,UniversityofEngineering
+computer systems engineering from the Uni-
+andTechnology,Peshawar.Hisresearchinterestsincludeartificialintelli-
+versity of Engineering and Technology (UET)
+gence,embeddedsystems,analoganddigitalelectronics,andwirelesssensor
+Peshawar, Pakistan. His final year project was
+networks.
+a Research-Based Project in the area of energy
+optimizationinUnderwaterWirelessSensorNet-
+works (UWSNs). He is currently working as
+a Research Assistant under the supervision of
+Dr.ZahidWadud with the Department of Com-
+puter Systems Engineering, UET Peshawar. His
+researchinterestsincludewirelesssensornetworks(WSNs),cybersecurity,
+embeddedsystems,anddatascience.
+VOLUME7,2019 175999

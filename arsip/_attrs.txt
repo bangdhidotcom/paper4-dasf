@@ -1,0 +1,141 @@
+﻿===== SEMUA ATRIBUT DASF (nama + default) =====
+218:    .AddAttribute("BeaconInterval",
+220-                  DoubleValue(10.0),
+223:    .AddAttribute("NeighborTimeout",
+225-                  DoubleValue(30.0),
+228:    .AddAttribute("TransmissionRange",
+230-                  DoubleValue(250.0),
+233:    .AddAttribute("MinResidualEnergy",
+235-                  DoubleValue(1.0),
+238:    .AddAttribute("TargetPos",
+240-                  Vector3DValue(Vector(0, 0, 0)),
+244:    .AddAttribute("DeltaDepth",
+246-                  DoubleValue(20.0),
+249:    .AddAttribute("VoidRadiusThreshold",
+251-                  DoubleValue(300.0),
+254:    .AddAttribute("InVoidCondition",
+256-                  BooleanValue(false),
+260:    .AddAttribute("SectorHalfAngleSmall",
+262-                  DoubleValue(22.5),
+265:    .AddAttribute("SectorHalfAngleMedium",
+267-                  DoubleValue(22.5),
+270:    .AddAttribute("SectorHalfAngleLarge",
+272-                  DoubleValue(30.0),
+275:    .AddAttribute("SectorHalfAngleCritical",
+277-                  DoubleValue(30.0),
+281:    .AddAttribute("ForwardProbabilityNormal",
+283-                  DoubleValue(0.7),
+286:    .AddAttribute("ForwardProbabilitySmall",
+288-                  DoubleValue(0.8),
+291:    .AddAttribute("ForwardProbabilityMedium",
+293-                  DoubleValue(0.6),
+296:    .AddAttribute("ForwardProbabilityLarge",
+298-                  DoubleValue(0.4),
+301:    .AddAttribute("ForwardProbabilityCritical",
+303-                  DoubleValue(0.4),
+307:    .AddAttribute("DepthMarginSmall",
+309-                  DoubleValue(5.0),
+312:    .AddAttribute("DepthMarginMedium",
+314-                  DoubleValue(10.0),
+317:    .AddAttribute("DepthMarginLarge",
+319-                  DoubleValue(15.0),
+322:    .AddAttribute("DepthMarginCritical",
+324-                  DoubleValue(15.0),
+328:    .AddAttribute("FallbackDepthWindowSmall",
+330-                  DoubleValue(20.0),
+333:    .AddAttribute("FallbackDepthWindowMedium",
+335-                  DoubleValue(50.0),
+338:    .AddAttribute("FallbackDepthWindowLarge",
+340-                  DoubleValue(100.0),
+343:    .AddAttribute("FallbackDepthWindowCritical",
+345-                  DoubleValue(100.0),
+349:    .AddAttribute("EnableFallback",
+351-                  BooleanValue(true),
+
+===== GetVoidParams =====
+VoidParams AquaSimDASF::GetVoidParams(VoidClass c) const {
+  VoidParams p;
+  switch (c) {
+    case VOID_SMALL:
+      p.halfSectorDeg = m_sectorHalfAngleSmall;
+      p.pForward = m_forwardProbSmall;
+      p.depthMargin = m_depthMarginSmall;
+      p.depthWindow = m_fallbackDepthWindowSmall;
+      break;
+    case VOID_MEDIUM:
+      p.halfSectorDeg = m_sectorHalfAngleMedium;
+      p.pForward = m_forwardProbMedium;
+      p.depthMargin = m_depthMarginMedium;
+      p.depthWindow = m_fallbackDepthWindowMedium;
+      break;
+    case VOID_LARGE:
+      p.halfSectorDeg = m_sectorHalfAngleLarge;
+      p.pForward = m_forwardProbLarge;
+      p.depthMargin = m_depthMarginLarge;
+      p.depthWindow = m_fallbackDepthWindowLarge;
+      break;
+    case VOID_CRITICAL:
+      p.halfSectorDeg = m_sectorHalfAngleCritical;
+      p.pForward = m_forwardProbCritical;
+      p.depthMargin = m_depthMarginCritical;
+      p.depthWindow = m_fallbackDepthWindowCritical;
+      break;
+    default:  // VOID_NONE
+      p.halfSectorDeg = 90.0;  // not used
+      p.pForward = 1.0;
+      p.depthMargin = 0.0;
+      p.depthWindow = 20.0;
+      break;
+  }
+  return p;
+}
+
+===== DASFHeader field =====
+125:  Vector m_srcPos;
+126:  Vector m_targetPos;
+127:  Vector m_fwdPos;
+128:  double m_senderDepth;
+129:  double m_deltaDepth;
+130:  bool m_fallbackMode;
+131:  bool m_voidDetected;
+132:  uint8_t m_voidClass;   // NEW: 0..4
+133:  uint32_t m_seqNum;
+134:  uint32_t m_pktId;
+135:  uint8_t m_hopCount;
+136:  PktType m_pktType;
+137:  uint8_t m_recoveryHops;
+138:  uint16_t m_nextHop;     // designated forwarder for this hop (0 = any/broadcast)
+266:  double m_beaconInterval;               // BeaconInterval = 10 s
+267:  double m_neighborTimeout;              // NeighborTimeout = 30 s
+268:  double m_transmissionRange;            // TransmissionRange = 250 m
+269:  double m_minResidualEnergy;            // MinResidualEnergy = 1.0 J
+270:  Vector m_targetPos;                    // TargetPos (sink)
+271:  double m_deltaDepth;                   // legacy DeltaDepth (unused by decisions)
+272:  double m_voidRadiusThreshold;          // legacy VoidRadiusThreshold (unused)
+273:  bool m_inVoidCondition;                // legacy InVoidCondition (deprecated)
+276:  double m_sectorHalfAngleSmall;         // 22.5 deg
+277:  double m_sectorHalfAngleMedium;        // 22.5 deg
+278:  double m_sectorHalfAngleLarge;         // 30.0 deg
+279:  double m_sectorHalfAngleCritical;      // 30.0 deg
+280:  double m_forwardProbNormal;            // 0.7 (normal mode base value, naskah 2.6)
+281:  double m_forwardProbSmall;             // 0.8
+282:  double m_forwardProbMedium;            // 0.6
+283:  double m_forwardProbLarge;             // 0.4
+284:  double m_forwardProbCritical;          // 0.4
+285:  double m_depthMarginSmall;             // 5 m
+286:  double m_depthMarginMedium;            // 10 m
+287:  double m_depthMarginLarge;             // 15 m
+288:  double m_depthMarginCritical;          // 15 m
+289:  double m_fallbackDepthWindowSmall;     // 20 m
+290:  double m_fallbackDepthWindowMedium;    // 50 m
+291:  double m_fallbackDepthWindowLarge;     // 100 m
+292:  double m_fallbackDepthWindowCritical;  // 100 m
+297:  bool m_enableFallback;
+300:  std::set<uint32_t> m_pktCache;
+309:  std::map<uint32_t, NeighEntry> m_neighborCache;  // keyed by srcAddr int
+312:  std::map<uint32_t, EventId> m_scheduledForwards;  // pktId -> scheduled forward event
+315:  uint32_t m_pkCnt;                      // per-node sequence counter
+316:  int m_beaconCount;                     // beacon counter for initial bursts
+317:  uint32_t m_fallbackActivatedCount;     // counter for fallback activations (per pktId)
+318:  std::set<uint32_t> m_fallbackActivatedPackets;  // track packets that activated fallback
+319:  Ptr<UniformRandomVariable> m_rand;

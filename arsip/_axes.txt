@@ -1,0 +1,132 @@
+﻿===================== eedbr =====================
+-- atribut --
+95:        .AddAttribute("BeaconInterval", "Beacon interval (seconds)",
+96-                      TimeValue(Seconds(10.0)),
+99:        .AddAttribute("HoldingTimeFactor", "Holding time factor",
+100-                      DoubleValue(1.0),
+103:        .AddAttribute("VoidThreshold", "Depth threshold for void detection",
+104-                      DoubleValue(1.0),
+107:        .AddAttribute("MaxHops", "Maximum hop count",
+108-                      UintegerValue(10),
+-- konstanta / define --
+-- sinyal routing: apa yang dipakai memilih forwarder --
+31:    double m_senderDepth;
+32:    double m_senderResidualEnergy;
+33:    double m_senderInitialEnergy;
+36:    uint8_t m_hopCount;
+44:    double m_depth;
+45:    double m_residualEnergy;
+46:    double m_initialEnergy;
+49:    NeighborInfo() : m_depth(0), m_residualEnergy(0), m_initialEnergy(0) {}
+63:    // Energy
+64:    double GetResidualEnergy() const;
+107:    Ptr<AquaSimEnergyModel> m_energyModel;
+
+===================== idbr =====================
+-- atribut --
+88:        .AddAttribute("BeaconInterval", "Beacon interval (seconds)",
+89-                      TimeValue(Seconds(10.0)),
+92:        .AddAttribute("HoldingTimeFactor", "Holding time factor",
+93-                      DoubleValue(1.0),
+96:        .AddAttribute("Alpha", "Weight for depth in priority",
+97-                      DoubleValue(0.7),
+100:        .AddAttribute("Beta", "Weight for energy in priority",
+101-                      DoubleValue(0.3),
+104:        .AddAttribute("MaxHops", "Maximum hop count",
+105-                      UintegerValue(10),
+-- konstanta / define --
+-- sinyal routing: apa yang dipakai memilih forwarder --
+31:    double m_senderDepth;
+32:    double m_senderResidualEnergy;
+35:    uint8_t m_hopCount;
+50:    // Energy
+51:    double GetResidualEnergy() const;
+84:    double m_alpha; // Weight for depth
+90:    std::map<AquaSimAddress, double> m_neighborDepth;
+91:    std::map<AquaSimAddress, double> m_neighborEnergy;
+97:    Ptr<AquaSimEnergyModel> m_energyModel;
+
+===================== sdbr =====================
+-- atribut --
+87:        .AddAttribute("BeaconInterval", "Beacon interval (seconds)",
+88-                      TimeValue(Seconds(10.0)),
+91:        .AddAttribute("HoldingTimeFactor", "Holding time factor",
+92-                      DoubleValue(1.0),
+95:        .AddAttribute("ShiftThreshold", "Depth shift threshold for void detection",
+96-                      DoubleValue(5.0),
+99:        .AddAttribute("MaxHops", "Maximum hop count",
+100-                      UintegerValue(10),
+-- konstanta / define --
+-- sinyal routing: apa yang dipakai memilih forwarder --
+31:    double m_senderDepth;
+34:    uint8_t m_hopCount;
+78:    double m_shiftThreshold; // Depth shift threshold for void detection
+83:    std::map<AquaSimAddress, double> m_neighborDepth;
+
+===================== dbr-sa =====================
+-- atribut --
+92:        .AddAttribute("BeaconInterval", "Beacon interval (seconds)",
+93-                      TimeValue(Seconds(10.0)),
+96:        .AddAttribute("HoldingTimeFactor", "Holding time factor",
+97-                      DoubleValue(1.0),
+100:        .AddAttribute("VoidThreshold", "Depth difference threshold for void detection",
+101-                      DoubleValue(10.0),
+104:        .AddAttribute("MaxHops", "Maximum hop count",
+105-                      UintegerValue(10),
+108:        .AddAttribute("RecoverySectorCount", "Number of sectors for recovery broadcast",
+109-                      UintegerValue(8),
+-- konstanta / define --
+-- sinyal routing: apa yang dipakai memilih forwarder --
+30:    double m_senderDepth;
+35:    uint8_t m_hopCount;
+87:    std::map<AquaSimAddress, double> m_neighborDepth;
+
+===================== pdbr =====================
+-- atribut --
+97:        .AddAttribute("BeaconInterval", "Beacon interval (seconds)",
+98-                      TimeValue(Seconds(10.0)),
+101:        .AddAttribute("HoldingTimeFactor", "Holding time factor",
+102-                      DoubleValue(1.0),
+105:        .AddAttribute("Alpha", "Weight for depth in routing factor",
+106-                      DoubleValue(0.5),
+109:        .AddAttribute("Beta", "Weight for energy in routing factor",
+110-                      DoubleValue(0.3),
+113:        .AddAttribute("Gamma", "Weight for link quality in routing factor",
+114-                      DoubleValue(0.2),
+117:        .AddAttribute("MaxHops", "Maximum hop count",
+118-                      UintegerValue(10),
+-- konstanta / define --
+-- sinyal routing: apa yang dipakai memilih forwarder --
+30:    double m_senderDepth;
+31:    double m_senderResidualEnergy;
+36:    uint8_t m_hopCount;
+50:    // Energy
+51:    double GetResidualEnergy() const;
+85:    double m_alpha; // Weight for depth
+87:    double m_gamma; // Weight for link quality
+92:    std::map<AquaSimAddress, double> m_neighborDepth;
+93:    std::map<AquaSimAddress, double> m_neighborEnergy;
+94:    std::map<AquaSimAddress, double> m_neighborLinkQuality;
+100:    Ptr<AquaSimEnergyModel> m_energyModel;
+
+===================== qdbr =====================
+-- atribut --
+91:        .AddAttribute("BeaconInterval", "Beacon interval (seconds)",
+92-                      TimeValue(Seconds(10.0)),
+95:        .AddAttribute("HoldingTimeFactor", "Holding time factor",
+96-                      DoubleValue(1.0),
+99:        .AddAttribute("Alpha", "Q-learning learning rate",
+100-                      DoubleValue(0.1),
+103:        .AddAttribute("Gamma", "Q-learning discount factor",
+104-                      DoubleValue(0.9),
+107:        .AddAttribute("MaxHops", "Maximum hop count",
+108-                      UintegerValue(10),
+-- konstanta / define --
+-- sinyal routing: apa yang dipakai memilih forwarder --
+30:    double m_senderDepth;
+34:    uint8_t m_hopCount;
+48:    // Energy
+49:    double GetResidualEnergy() const;
+92:    std::map<AquaSimAddress, double> m_neighborDepth;
+98:    Ptr<AquaSimEnergyModel> m_energyModel;
+

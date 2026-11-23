@@ -1,0 +1,324 @@
+[
+  {
+    "label": "IDBR",
+    "query": "IoT enabled depth base routing method underwater wireless sensor network Farooq",
+    "error": "gagal https://api.crossref.org/works?rows=6&select=DOI,title,author,container-title,volume,issue,page,issued,type,publisher&query.bibliographic=IoT%20enabled%20depth%20base%20routing%20method%20underwater%20wireless%20sensor%20network%20Farooq: HTTP Error 429: Too Many Requests"
+  },
+  {
+    "label": "DBRSA",
+    "query": "energy balanced efficient reliable routing protocol underwater wireless sensor networks Wadud",
+    "error": "gagal https://api.crossref.org/works?rows=6&select=DOI,title,author,container-title,volume,issue,page,issued,type,publisher&query.bibliographic=energy%20balanced%20efficient%20reliable%20routing%20protocol%20underwater%20wireless%20sensor%20networks%20Wadud: HTTP Error 429: Too Many Requests"
+  },
+  {
+    "label": "QDBR-Ye2024",
+    "query": "Ye routing protocol underwater wireless sensor networks 2024 void",
+    "candidates": [
+      {
+        "doi": "10.3390/s24237614",
+        "title": "Routing Protocol for Underwater Wireless Sensor Networks Based on a Trust Model and Void-Avoided Algorithm",
+        "authors": [
+          "Ye, Jun",
+          "Jiang, Weili"
+        ],
+        "venue": "Sensors",
+        "volume": "24",
+        "issue": "23",
+        "page": "7614",
+        "year": 2024,
+        "type": "journal-article",
+        "publisher": "MDPI AG"
+      },
+      {
+        "doi": "10.2139/ssrn.5957775",
+        "title": "A Novel Topology-Aware and Void-Avoidance Routing Protocol for Underwater Wireless Sensor Networks",
+        "authors": [
+          "Zhu, Rongxin",
+          "Mai, Haohao",
+          "Boukerche, Azzedine",
+          "Yang, Qiuling"
+        ],
+        "venue": "",
+        "volume": "",
+        "issue": "",
+        "page": "",
+        "year": 2025,
+        "type": "posted-content",
+        "publisher": "Elsevier BV"
+      },
+      {
+        "doi": "10.3390/s21061942",
+        "title": "Void Avoidance Opportunistic Routing Protocol for Underwater Wireless Sensor Networks",
+        "authors": [
+          "Mhemed, Rogaia",
+          "Comeau, Frank",
+          "Phillips, William",
+          "Aslam, Nauman"
+        ],
+        "venue": "Sensors",
+        "volume": "21",
+        "issue": "6",
+        "page": "1942",
+        "year": 2021,
+        "type": "journal-article",
+        "publisher": "MDPI AG"
+      },
+      {
+        "doi": "10.1145/3657529.3657540",
+        "title": "Regional Energy Level-Based Routing Protocol for Underwater Wireless Sensor Networks",
+        "authors": [
+          "Gao, Qin",
+          "Li, Zonglin"
+        ],
+        "venue": "2024 11th International Conference on Wireless Communication and Sensor Networks (icWCSN)",
+        "volume": "",
+        "issue": "",
+        "page": "19-25",
+        "year": 2024,
+        "type": "proceedings-article",
+        "publisher": "ACM"
+      },
+      {
+        "doi": "10.1109/iswcs.2015.7454364",
+        "title": "An inherently void avoidance routing protocol for Underwater Sensor Networks",
+        "authors": [
+          "Ghoreyshi, Seyed Mohammad",
+          "Shahrabi, Alireza",
+          "Boutaleb, Tuleen"
+        ],
+        "venue": "2015 International Symposium on Wireless Communication Systems (ISWCS)",
+        "volume": "",
+        "issue": "",
+        "page": "361-365",
+        "year": 2015,
+        "type": "proceedings-article",
+        "publisher": "IEEE"
+      },
+      {
+        "doi": "10.1007/s11277-021-09147-y",
+        "title": "Location-Free Void Avoidance Routing Protocol for Underwater Acoustic Sensor Networks",
+        "authors": [
+          "Nazareth, Pradeep",
+          "Chandavarkar, B. R."
+        ],
+        "venue": "Wireless Personal Communications",
+        "volume": "123",
+        "issue": "1",
+        "page": "575-600",
+        "year": 2021,
+        "type": "journal-article",
+        "publisher": "Springer Science and Business Media LLC"
+      }
+    ]
+  },
+  {
+    "label": "Mhemed2022",
+    "query": "Void avoiding opportunistic routing protocols underwater wireless sensor networks survey Mhemed Phillips Comeau Aslam",
+    "candidates": [
+      {
+        "doi": "10.3390/s22239525",
+        "title": "Void Avoiding Opportunistic Routing Protocols for Underwater Wireless Sensor Networks: A Survey",
+        "authors": [
+          "Mhemed, Rogaia",
+          "Phillips, William",
+          "Comeau, Frank",
+          "Aslam, Nauman"
+        ],
+        "venue": "Sensors",
+        "volume": "22",
+        "issue": "23",
+        "page": "9525",
+        "year": 2022,
+        "type": "journal-article",
+        "publisher": "MDPI AG"
+      },
+      {
+        "doi": "10.3390/s21061942",
+        "title": "Void Avoidance Opportunistic Routing Protocol for Underwater Wireless Sensor Networks",
+        "authors": [
+          "Mhemed, Rogaia",
+          "Comeau, Frank",
+          "Phillips, William",
+          "Aslam, Nauman"
+        ],
+        "venue": "Sensors",
+        "volume": "21",
+        "issue": "6",
+        "page": "1942",
+        "year": 2021,
+        "type": "journal-article",
+        "publisher": "MDPI AG"
+      },
+      {
+        "doi": "10.1109/ccece47787.2020.9255687",
+        "title": "EEDOR: An Energy Efficient Depth-Based Opportunistic Routing Protocol for UWSNs",
+        "authors": [
+          "Mhemed, Rogaia",
+          "Comeau, Frank",
+          "Phillips, William",
+          "Aslam, Nauman"
+        ],
+        "venue": "2020 IEEE Canadian Conference on Electrical and Computer Engineering (CCECE)",
+        "volume": "",
+        "issue": "",
+        "page": "1-6",
+        "year": 2020,
+        "type": "proceedings-article",
+        "publisher": "IEEE"
+      },
+      {
+        "doi": "10.1016/j.procs.2012.06.035",
+        "title": "An Energy Efficient Fuzzy Logic Cluster Formation Protocol in Wireless Sensor Networks",
+        "authors": [
+          "Mhemed, Rogaia",
+          "Aslam, Nauman",
+          "Phillips, William",
+          "Comeau, Frank"
+        ],
+        "venue": "Procedia Computer Science",
+        "volume": "10",
+        "issue": "",
+        "page": "255-262",
+        "year": 2012,
+        "type": "journal-article",
+        "publisher": "Elsevier BV"
+      },
+      {
+        "doi": "10.1016/j.compeleceng.2017.07.016",
+        "title": "Void handling using Geo-Opportunistic Routing in underwater wireless sensor networks",
+        "authors": [
+          "Kanthimathi, N.",
+          "Dejey, "
+        ],
+        "venue": "Computers &amp; Electrical Engineering",
+        "volume": "64",
+        "issue": "",
+        "page": "365-379",
+        "year": 2017,
+        "type": "journal-article",
+        "publisher": "Elsevier BV"
+      },
+      {
+        "doi": "10.2139/ssrn.4409459",
+        "title": "Underwater Acoustic Wireless Sensor Networks: A Survey of Energy Efficient Routing Protocols",
+        "authors": [
+          "Hassanu, Muhsin",
+          "Linge, Nigel",
+          "Takruri, Haifa"
+        ],
+        "venue": "",
+        "volume": "",
+        "issue": "",
+        "page": "",
+        "year": 2023,
+        "type": "posted-content",
+        "publisher": "Elsevier BV"
+      }
+    ]
+  },
+  {
+    "label": "Haque2020",
+    "query": "Advancement of routing protocols and applications of underwater wireless sensor networks Haque Kabir Abdelgawad",
+    "candidates": [
+      {
+        "doi": "10.20944/preprints202003.0165.v1",
+        "title": "Advancement of Routing Protocols and Applications of Underwater Wireless Sensor Network (UWSN): A Survey",
+        "authors": [
+          "Haque, Khandaker Foysal",
+          "Kabir, Khondokar Habibul",
+          "Abdelgawad, Ahmed"
+        ],
+        "venue": "",
+        "volume": "",
+        "issue": "",
+        "page": "",
+        "year": 2020,
+        "type": "posted-content",
+        "publisher": "MDPI AG"
+      },
+      {
+        "doi": "10.3390/jsan9020019",
+        "title": "Advancement of Routing Protocols and Applications of Underwater Wireless Sensor Network (UWSN)—A Survey",
+        "authors": [
+          "Haque, Khandaker Foysal",
+          "Kabir, K. Habibul",
+          "Abdelgawad, Ahmed"
+        ],
+        "venue": "Journal of Sensor and Actuator Networks",
+        "volume": "9",
+        "issue": "2",
+        "page": "19",
+        "year": 2020,
+        "type": "journal-article",
+        "publisher": "MDPI AG"
+      },
+      {
+        "doi": "10.3390/electronics11213467",
+        "title": "Survey on Multi-Path Routing Protocols of Underwater Wireless Sensor Networks: Advancement and Applications",
+        "authors": [
+          "Shovon, Iftekharul Islam",
+          "Shin, Seokjoo"
+        ],
+        "venue": "Electronics",
+        "volume": "11",
+        "issue": "21",
+        "page": "3467",
+        "year": 2022,
+        "type": "journal-article",
+        "publisher": "MDPI AG"
+      },
+      {
+        "doi": "10.1002/9780470112762.ch6",
+        "title": "Routing Protocols for Wireless Sensor Networks",
+        "authors": [],
+        "venue": "Wireless Sensor Networks",
+        "volume": "",
+        "issue": "",
+        "page": "197-228",
+        "year": 2006,
+        "type": "other",
+        "publisher": "Wiley"
+      },
+      {
+        "doi": "10.20850/9781534299290",
+        "title": "MATLAB Implementation of Few Underwater Wireless Sensor Networks Routing Protocols",
+        "authors": [
+          "Datta, Amrita",
+          "Dasgupta, Mou"
+        ],
+        "venue": "",
+        "volume": "",
+        "issue": "",
+        "page": "",
+        "year": 2019,
+        "type": "monograph",
+        "publisher": "Glasstree"
+      },
+      {
+        "doi": "10.4018/978-1-4666-0101-7.ch006",
+        "title": "A Taxonomy of Routing Techniques in Underwater Wireless Sensor Networks",
+        "authors": [
+          "Ayaz, Muhammad",
+          "Abdullah, Azween",
+          "Faye, Ibrahima"
+        ],
+        "venue": "Wireless Sensor Networks and Energy Efficiency",
+        "volume": "",
+        "issue": "",
+        "page": "119-147",
+        "year": 2012,
+        "type": "book-chapter",
+        "publisher": "IGI Global"
+      }
+    ]
+  },
+  {
+    "label": "Heidemann2011",
+    "query": "Underwater sensor networks applications advances and challenges Heidemann Stojanovic Zorzi",
+    "error": "gagal https://api.crossref.org/works?rows=6&select=DOI,title,author,container-title,volume,issue,page,issued,type,publisher&query.bibliographic=Underwater%20sensor%20networks%20applications%20advances%20and%20challenges%20Heidemann%20Stojanovic%20Zorzi: HTTP Error 429: Too Many Requests"
+  },
+  {
+    "label": "AquaSim",
+    "query": "Aqua-Sim NG next generation network simulator underwater wireless sensor networks",
+    "error": "gagal https://api.crossref.org/works?rows=6&select=DOI,title,author,container-title,volume,issue,page,issued,type,publisher&query.bibliographic=Aqua-Sim%20NG%20next%20generation%20network%20simulator%20underwater%20wireless%20sensor%20networks: HTTP Error 429: Too Many Requests"
+  }
+]

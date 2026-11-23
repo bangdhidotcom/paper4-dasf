@@ -1,0 +1,10 @@
+# Ignore patterns for DASF research repository
+
+__pycache__/
+*.pyc
+*.log
+~$*
+*.tmp
+.~lock*
+reference/papers/*.pdf
+.DS_Store

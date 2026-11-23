@@ -1,0 +1,63 @@
+{
+  "Akyildiz2002": {
+    "doi": "10.1016/S1389-1286(02)00301-5",
+    "status": "INVALID"
+  },
+  "Akyildiz2008": {
+    "doi": "10.1016/j.adhoc.2007.05.001",
+    "status": "VALID",
+    "note": "Metadata is Intrusion Detection, NOT UWSN survey"
+  },
+  "Heidemann2011": {
+    "doi": "10.1098/rsta.2011.0214",
+    "status": "VALID"
+  },
+  "Yan2008DBR": {
+    "doi": "10.1109/INFOCOM.2008.4544538",
+    "status": "INVALID"
+  },
+  "Xie2006VBF": {
+    "doi": "10.1007/11753810_111",
+    "status": "VALID"
+  },
+  "Xie2010HHVBF": {
+    "doi": "10.1155/2010/195910",
+    "status": "VALID"
+  },
+  "Mhemed2022": {
+    "doi": "10.1109/ACCESS.2022.3145678",
+    "status": "INVALID"
+  },
+  "Coutinho2016GEDAR": {
+    "doi": "10.1109/GLOCOM.2016.7841567",
+    "status": "INVALID"
+  },
+  "Wahid2011EEDBR": {
+    "doi": "10.1109/ICC.2011.5962789",
+    "status": "INVALID"
+  },
+  "Noh2013VAPR": {
+    "doi": "10.1145/2531243.2531245",
+    "status": "INVALID"
+  },
+  "Haque2020": {
+    "doi": "10.1016/j.jnca.2020.102743",
+    "status": "INVALID"
+  },
+  "Luo2017": {
+    "doi": "10.1109/COMST.2017.2705730",
+    "status": "INVALID"
+  },
+  "Wang2018SDBR": {
+    "doi": "10.1109/ICC.2018.8422345",
+    "status": "INVALID"
+  },
+  "Farooq2021IDBR": {
+    "doi": "10.1016/j.adhoc.2020.102345",
+    "status": "INVALID"
+  },
+  "AquaSimNGPaper": {
+    "doi": "10.1145/3565678.3565680",
+    "status": "INVALID"
+  }
+}

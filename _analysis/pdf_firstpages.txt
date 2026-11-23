@@ -1,0 +1,49 @@
+10_Lee_2010_Pressure_Routing.pdf :: Pressure Routing for Underwater Sensor Networks Uichin Lee†, Paul Wang, Youngtae Noh, Luiz F. M. Vieira‡, Mario Gerla, Jun-Hong Cui§ †Bell Labs, Alcatel-Lucent UCLA ‡UFMG §University of Connecticut uichin.lee@bell-labs.com, {p2wang,ytnoh,gerla}@cs.ucla.edu, ‡l
+
+11_Noh_2013_VAPR.pdf :: VAPR: Void-Aware Pressure Routing for Underwater Sensor Networks Youngtae Noh, Member, IEEE, Uichin Lee, Member, IEEE, Paul Wang, Member, IEEE, Brian Sung Chul Choi, Member, IEEE, and Mario Gerla, Fellow, IEEE Abstract—Underwater mobile sensor networks have re
+
+12_Wahid_2012_EEDBR.pdf :: Hindawi Publishing Corporation International Journal of Distributed Sensor Networks Volume 2012, Article ID 307246, 11 pages doi:10.1155/2012/307246 Research Article An Energy Efﬁcient Localization-Free Routing Protocol for Underwater Wireless Sensor Networks 
+
+13_Coutinho_2016_GEDAR.pdf :: IEEE TRANSACTIONS ON COMPUTERS, VOL. XX, NO. X, XXXXXXX XXXX 1 Geographic and Opportunistic Routing for Underwater Sensor Networks Rodolfo W.L. Coutinho, Azzedine Boukerche, Luiz F.M. Vieira, and Antonio A.F. Loureiro Abstract—Underwater wireless sensor networ
+
+14_Hao_2026_HAO_AVP.pdf :: Academic Editor: Wei Yi Received: 20 December 2025 Revised: 13 January 2026 Accepted: 18 January 2026 Published: 20 January 2026 Copyright: © 2026 by the authors. Licensee MDPI, Basel, Switzerland. This article is an open access article distributed under the t
+
+15_Karimi_2022_PDBR.pdf :: RESEARCH ARTICLE Improvement of DBR routing protocol in underwater wireless sensor networks using fuzzy logic and bloom filter Hamed Karimi, Keyhan KhamforooshID*, Vafa Maihami Department of Computer Engineering, Sanandaj Branch, Islamic Azad University, Sanan
+
+16_Ye_2024_QDBR.pdf :: Citation: Ye, J.; Jiang, W. Routing Protocol for Underwater Wireless Sensor Networks Based on a Trust Model and Void-Avoided Algorithm. Sensors 2024, 24, 7614. https:// doi.org/10.3390/s24237614 Academic Editor: Jingjing Wang Received: 29 October 2024 Revised:
+
+17_Wang_2018_SDBR.pdf :: Received January 7, 2018, accepted February 6, 2018, date of publication February 13, 2018, date of current version March 12, 2018. Digital Object Identifier 10.1109/ACCESS.2018.2805804 An Energy-Aware and Void-Avoidable Routing Protocol for Underwater Sensor 
+
+18_Farooq_2021_IDBR.pdf :: Research Article IDBR: Iot Enabled Depth Base Routing Method for Underwater Wireless Sensor Network Umer Farooq,1 Mohib Ullah ,1 Rafi Ullah Khan ,1 Abdullah Alharbi,2 Muhammad Irfan Uddin ,3 Muhammad Inam Ul Haq,4 and Wael Alosaimi2 1Institute of Computer Scie
+
+19_Wadud_2021_DBR-SA.pdf :: Received October 5, 2019, accepted November 4, 2019, date of publication November 22, 2019, date of current version December 19, 2019. Digital Object Identifier 10.1109/ACCESS.2019.2955208 An Energy Balanced Efficient and Reliable Routing Protocol for Underwat
+
+1_Akyildiz_2002_WSN_Survey.pdf :: 
+
+20_Ali_2025_DEEP.pdf :: (IJACSA) International Journal of Advanced Computer Science and Applications, Vol. 17, No. 1, 2026 DEEP: A Distributed Energy Efficient Routing Protocol for Internet of Nano-Things Saoucene Mahfoudh1, Areej Omar Balghusoon2 School of Engineering, Computing and
+
+21_Oliveira_2025_UWF_RPL.pdf :: Adaptive Fuzzy Routing Protocol for Dynamic Underwater Sensor Networks Mariana Oliveira Universidade Estadual de Londrina Rafael Mendes Universidade Estadual de Londrina João Silva Universidade Estadual de Londrina Research Article Keywords: Underwater Wireles
+
+22_Aqua-Sim-NG_Paper.pdf :: JOURNAL OF LATEX CLASS FILES, VOL. 14, NO. 8, AUGUST 2021 1 Aqua-Sim Fourth Generation: Towards General and Intelligent Simulation for Underwater Acoustic Networks Jiani Guo, Shanshan Song*, Member, IEEE, Hao Chen, Bingwen Huangfu, Jun Liu, and Jun-Hong Cui Ab
+
+23_Aqua-Sim-NG_Docs.pdf :: Skip to content Navigation Menu Sign in • Products ○ Platform ■ [image][image] GitHubRepository hosting, code review, and collaboration ■ [image][image] CopilotAI coding agent for tasks, projects, and automated work ○ Build & Ship ■ ActionsCI/CD and automation
+
+24_Aqua-Sim-NG_Validation.pdf :: ISSN (PRINT): 2393-8374, (ONLINE): 2394-0697, VOLUME-12, ISSUE-6, 2025 70 SURVEY OF AQUASIM-NG: A WIRELESS SENSOR NETWORKS SIMULATION FRAMEWORK FOR UNDERWATER APPLICATIONS 1Bhagyalekshmi HR, 2Dr Shamna HR Dept. information Technology Government Engineering col
+
+25_Aqua-Sim-NG_Integration.pdf :: Aqua-Sim Next Generation About Aqua-Sim is a underwater network simulator which supports a vast amount of protocols and features. Originally developed on the basis of NS-2, Aqua-Sim can effectively simulate acoustic signal attenuation and packet collisions in 
+
+2_Heidemann_2011_UWSN_Survey.pdf :: Underwater Sensor Networks: Applications, Advances, and Challenges By John Heidemann1, Milica Stojanovic2, Michele Zorzi3 1University of Southern California, Information Sciences Institute 2Northeastern University, Department of Electrical and Computer Enginee
+
+3_Akyildiz_2008_UWSN_Challenges.pdf :: Underwater Sensor Networks: Applications, Advances, and Challenges By John Heidemann1, Milica Stojanovic2, Michele Zorzi3 1University of Southern California, Information Sciences Institute 2Northeastern University, Department of Electrical and Computer Enginee
+
+4_Mhemed_2022_Void_Avoiding_OR_Survey.pdf :: Citation: Mhemed, R.; Phillips, W.; Comeau, F.; Aslam, N. Void Avoiding Opportunistic Routing Protocols for Underwater Wireless Sensor Networks: A Survey. Sensors 2022, 22, 9525. https://doi.org/10.3390/ s22239525 Academic Editors: Haixin Sun and Xuebo Zhang R
+
+5_Luo_2017_UASN_Routing_Survey.pdf :: Journal of Computer and Communications, 2017, 5, 12-23 http://www.scirp.org/journal/jcc ISSN Online: 2327-5227 ISSN Print: 2327-5219 DOI: 10.4236/jcc.2017.55002 March 14, 2017 A Survey on Underwater Acoustic Sensor Networks: Perspectives on Protocol Design for
+
+6_Haque_2020_UWSN_Routing_Survey.pdf :: Journal of Actuator Networks Sensor and Review Advancement of Routing Protocols and Applications of Underwater Wireless Sensor Network (UWSN)—A Survey Khandaker Foysal Haque 1,* , K. Habibul Kabir 2 and Ahmed Abdelgawad 1 1 College of Science and Engineering, 
+
+7_Yan_2008_DBR.pdf :: DBR: Depth-Based Routing for Underwater Sensor Networks Hai Yan, Zhijie Jerry Shi, and Jun-Hong Cui Department of Computer Science and Engineering University of Connecticut, Storrs, CT 06269-2155 {hay04002,zshi,jcui}@engr.uconn.edu Abstract. Providing scalable
+
+8_Xie_2006_VBF.pdf :: VBF: Vector-Based Forwarding Protocol for Underwater Sensor Networks Peng Xie1, Jun-Hong Cui1, and Li Lao2 1Computer Science & Engineering Dept., University of Connecticut, CT 06029 2Computer Science Dept., University of California, Los Angeles, CA 90095 {xp, 
+
+9_Xie_2010_HH_VBF.pdf :: Hindawi Publishing Corporation EURASIP Journal on Wireless Communications and Networking Volume 2010, Article ID 195910, 13 pages doi:10.1155/2010/195910 Research Article Efﬁcient Vector-Based Forwarding for Underwater Sensor Networks Peng Xie,1 Zhong Zhou,2 N

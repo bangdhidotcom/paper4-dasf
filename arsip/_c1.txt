@@ -1,0 +1,19 @@
+﻿===== A. output eksperimen lama (invalid, akar bug sudah diperbaiki) =====
+3.1M	/mnt/e/paper-4/research/ws_results
+ws_results dikosongkan -> struktur baru dibuat
+
+===== B. arsip draft lama (3 docx usang, konteks ambigu) =====
+total 288
+-rwxrwxrwx 1 xsar xsar 129469 Oct 21 10:37 202310370311484_Bambang Adhi Nurbiyanto.pdf
+-rwxrwxrwx 1 xsar xsar  53230 Nov  5 02:35 draft-tugas-akhir.docx
+-rwxrwxrwx 1 xsar xsar  56054 Nov 10 13:09 laporan-tugas-akhir-lengkap.docx
+-rwxrwxrwx 1 xsar xsar  50826 Nov  7 02:38 laporan-tugas-akhir.docx
+dipindah ke karantina
+
+===== C. skrip scratch root (dibuang, diganti toolchain baru) =====
+35
+
+===== D. WSL /tmp scratch =====
+91M	/tmp
+
+===== SELESAI FASE 1A =====

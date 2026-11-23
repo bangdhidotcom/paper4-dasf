@@ -1,0 +1,39 @@
+﻿===== harness: energy =====
+27:#include "ns3/energy-module.h"
+306:  asHelper.SetEnergyModel("ns3::AquaSimEnergyModel");
+422:  // Energy consumed by every device (initial - residual).
+423:  double totalEnergyConsumed = 0.0;
+427:    if (aquaDev && aquaDev->EnergyModel()) {
+428:      totalEnergyConsumed += aquaDev->EnergyModel()->GetInitialEnergy()
+429:                           - aquaDev->EnergyModel()->GetEnergy();
+491:  const double energyPerDelivered = (delivered == 0) ? 0.0
+492:                                                     : totalEnergyConsumed / delivered;
+541:  jsonFile << "    \"totalEnergyJ\": " << totalEnergyConsumed << ",\n";
+542:  jsonFile << "    \"energyPerDeliveredJ\": " << energyPerDelivered << ",\n";
+545:  jsonFile << "    \"nodesWithEnergyModel\": " << nodeCount << "\n";
+554:            << energyPerDelivered << "," << fallbackSharePct << ","
+
+===== harness: install energy model? =====
+
+===== default energi di model =====
+43:    .AddAttribute ("NetDevice", "The Aqua Sim Net Device this model resides on.",
+47:    .AddAttribute ("RxPower", "Rx power: power consumption for reception (W). Default is 0.395 (1.2W).",
+48-      DoubleValue (0.395),
+51:    .AddAttribute ("TxPower", "Tx power: power consumption for transmission (W). Default is 0.660 (1.6W).",
+52-      DoubleValue (0.660),
+55:    .AddAttribute ("InitialEnergy", "Starting energy",
+56-      DoubleValue (10000.0),
+59:    .AddAttribute ("IdlePower", "Idle power: idle power consumption (W). Default is 0.0 (0.008W)",
+60-      DoubleValue (0.008),
+
+===== apakah DASF baca energi untuk keputusan =====
+236:                  MakeDoubleAccessor(&AquaSimDASF::m_minResidualEnergy),
+361:      m_minResidualEnergy(1.0),
+692:    double residualEnergy = m_device->EnergyModel()->GetEnergy();
+693:    if (residualEnergy < m_minResidualEnergy) {
+994:    double residualEnergy = m_device->EnergyModel()->GetEnergy();
+995:    if (residualEnergy < m_minResidualEnergy) {
+1068:    double e0 = m_device->EnergyModel()->GetInitialEnergy();
+1070:      eRatio = std::max(0.0, std::min(1.0, m_device->EnergyModel()->GetEnergy() / e0));
+
+===== metrik yang ditulis JSON =====

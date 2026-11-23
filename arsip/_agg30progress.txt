@@ -1,0 +1,9 @@
+﻿== NO_VOID
+  DBR   pdr=0.4 avgDelayMs=1738.3 avgHops=2.6 txPerDelivered=36.6 energyPerDeliveredJ=4.2 fallbackSharePct=0.0
+  DASF  pdr=0.5 avgDelayMs=2201.6 avgHops=2.7 txPerDelivered=22.0 energyPerDeliveredJ=3.4 fallbackSharePct=0.1
+== SMALL_VOID
+  DBR   pdr=0.4 avgDelayMs=1909.6 avgHops=2.7 txPerDelivered=39.2 energyPerDeliveredJ=4.4 fallbackSharePct=0.0
+  DASF  pdr=0.5 avgDelayMs=2371.4 avgHops=2.9 txPerDelivered=21.7 energyPerDeliveredJ=3.5 fallbackSharePct=0.1
+== LARGE_VOID
+  DBR   pdr=0.3 avgDelayMs=1981.8 avgHops=2.8 txPerDelivered=42.2 energyPerDeliveredJ=5.1 fallbackSharePct=0.0
+  DASF  pdr=0.4 avgDelayMs=2505.0 avgHops=3.0 txPerDelivered=23.3 energyPerDeliveredJ=3.6 fallbackSharePct=0.2

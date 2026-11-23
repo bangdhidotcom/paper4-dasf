@@ -1,0 +1,11 @@
+﻿===== EEDBR: di mana m_senderDepth di-set =====
+63:    m_senderDepth = start.ReadNtohU64();
+167:    eedbrHdr.m_senderDepth = -pos.z; // depth is negative z
+221:    eedbrHdr.m_senderDepth = -pos.z;
+
+===== EEDBR: blok set =====
+
+===== SDBR / IDBR / DBR-SA: m_senderDepth di-set =====
+--- sdbr ---
+--- idbr ---
+--- dbr-sa ---

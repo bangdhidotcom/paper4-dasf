@@ -1,0 +1,43 @@
+﻿===== file routing di model/ sekarang =====
+aqua-sim-routing-dasf.cc
+aqua-sim-routing-dasf.h
+aqua-sim-routing-dbr-sa.cc
+aqua-sim-routing-dbr-sa.h
+aqua-sim-routing-dbr.cc
+aqua-sim-routing-dbr.h
+aqua-sim-routing-eedbr.cc
+aqua-sim-routing-eedbr.h
+aqua-sim-routing-idbr.cc
+aqua-sim-routing-idbr.h
+aqua-sim-routing-pdbr.cc
+aqua-sim-routing-pdbr.h
+aqua-sim-routing-qdbr.cc
+aqua-sim-routing-qdbr.h
+aqua-sim-routing-sdbr.cc
+aqua-sim-routing-sdbr.h
+
+===== CMakeLists: baris routing =====
+44:    model/aqua-sim-routing-dasf.cc
+45:    model/aqua-sim-routing-eedbr.cc
+46:    model/aqua-sim-routing-idbr.cc
+47:    model/aqua-sim-routing-sdbr.cc
+48:    model/aqua-sim-routing-dbr-sa.cc
+49:    model/aqua-sim-routing-pdbr.cc
+50:    model/aqua-sim-routing-qdbr.cc
+51:    model/aqua-sim-routing-dbr.cc
+119:    model/aqua-sim-routing-dasf.h
+120:    model/aqua-sim-routing-eedbr.h
+121:    model/aqua-sim-routing-idbr.h
+122:    model/aqua-sim-routing-sdbr.h
+123:    model/aqua-sim-routing-dbr-sa.h
+124:    model/aqua-sim-routing-pdbr.h
+125:    model/aqua-sim-routing-qdbr.h
+126:    model/aqua-sim-routing-dbr.h
+
+===== karantina: kandidat restore =====
+aqua-sim-routing-hhvbf.cc
+aqua-sim-routing-hhvbf.h
+aqua-sim-routing-vbf.cc
+aqua-sim-routing-vbf.h
+aqua-sim-routing-vbva.cc
+aqua-sim-routing-vbva.h

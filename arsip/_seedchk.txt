@@ -1,0 +1,7 @@
+﻿PROTO  VOID             s2     s3     s4     s5     s6     MEAN       SD
+DBR    NO_VOID        39.4   48.6   42.2   36.5   45.3     42.4      4.7
+DBR    SMALL_VOID     24.5   47.8   42.2   51.4   43.7     41.9     10.4
+DBR    LARGE_VOID      9.8   31.6   26.5   44.5   41.0     30.7     13.7
+DASF   NO_VOID        39.2   38.0   48.6   36.5   56.5     43.8      8.6
+DASF   SMALL_VOID     24.1   52.9   48.6   44.3   39.2     41.8     11.1
+DASF   LARGE_VOID     20.4   37.3   38.6   20.2   21.6     27.6      9.5

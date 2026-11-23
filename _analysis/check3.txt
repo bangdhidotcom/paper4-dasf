@@ -1,0 +1,8 @@
+===== 21_Oliveira_2025_UWF_RPL.pdf | pages 35
+Adaptive Fuzzy Routing Protocol for Dynamic Underwater Sensor Networks Mariana Oliveira Universidade Estadual de Londrina Rafael Mendes Universidade Estadual de Londrina João Silva Universidade Estadual de Londrina Research Article Keywords: Underwater Wireless Sensor Networks, Fuzzy Logic, Routing Protocol, Energy E­ciency, RPL, Dynamic Decision-Making Posted Date: October 14th, 2025 DOI: https://doi.org/10.21203/rs.3.rs-7847806/v1 License:   This work is licensed under a Creative Commons Attribution 4.0 International License. Read Full License Additional Declarations: The authors declare no competing interests. Adaptive Fuzzy Routing Prot
+
+===== 1_Akyildiz_2002_WSN_Survey.pdf | pages 522
+WIRELESS SENSOR NETWORKS A Networking Perspective Edited by Jun Zheng Abbas Jamalipour A JOHN WILEY & SONS, INC., PUBLICATION
+
+===== 20_Ali_2025_DEEP.pdf | pages 12
+(IJACSA) International Journal of Advanced Computer Science and Applications, Vol. 17, No. 1, 2026 DEEP: A Distributed Energy Efficient Routing Protocol for Internet of Nano-Things Saoucene Mahfoudh1, Areej Omar Balghusoon2 School of Engineering, Computing and Design, Dar Al-Hekma University, Jeddah 34801, Saudi Arabia1 Faculty of Computing and Information Technology, King Abdul Aziz University, Jeddah 21589, Saudi Arabia2 Abstract—Nanotechnology offers transformative capabilities across healthcare, environmental monitoring, and industrial au- tomation. When integrated with modern communication tech- nologies, Wireless Nano Sensor Networks (W

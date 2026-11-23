@@ -1,0 +1,63 @@
+﻿===== depthMargin dipakai di mana =====
+/home/xsar/ns-3.42/src/aqua-sim-ng/model/aqua-sim-routing-dasf.cc:310:                  MakeDoubleAccessor(&AquaSimDASF::m_depthMarginSmall),
+/home/xsar/ns-3.42/src/aqua-sim-ng/model/aqua-sim-routing-dasf.cc:315:                  MakeDoubleAccessor(&AquaSimDASF::m_depthMarginMedium),
+/home/xsar/ns-3.42/src/aqua-sim-ng/model/aqua-sim-routing-dasf.cc:320:                  MakeDoubleAccessor(&AquaSimDASF::m_depthMarginLarge),
+/home/xsar/ns-3.42/src/aqua-sim-ng/model/aqua-sim-routing-dasf.cc:325:                  MakeDoubleAccessor(&AquaSimDASF::m_depthMarginCritical),
+/home/xsar/ns-3.42/src/aqua-sim-ng/model/aqua-sim-routing-dasf.cc:375:      m_depthMarginSmall(5.0),
+/home/xsar/ns-3.42/src/aqua-sim-ng/model/aqua-sim-routing-dasf.cc:376:      m_depthMarginMedium(10.0),
+/home/xsar/ns-3.42/src/aqua-sim-ng/model/aqua-sim-routing-dasf.cc:377:      m_depthMarginLarge(15.0),
+/home/xsar/ns-3.42/src/aqua-sim-ng/model/aqua-sim-routing-dasf.cc:378:      m_depthMarginCritical(15.0),
+/home/xsar/ns-3.42/src/aqua-sim-ng/model/aqua-sim-routing-dasf.cc:1359:      p.depthMargin = m_depthMarginSmall;
+/home/xsar/ns-3.42/src/aqua-sim-ng/model/aqua-sim-routing-dasf.cc:1365:      p.depthMargin = m_depthMarginMedium;
+/home/xsar/ns-3.42/src/aqua-sim-ng/model/aqua-sim-routing-dasf.cc:1371:      p.depthMargin = m_depthMarginLarge;
+/home/xsar/ns-3.42/src/aqua-sim-ng/model/aqua-sim-routing-dasf.cc:1377:      p.depthMargin = m_depthMarginCritical;
+/home/xsar/ns-3.42/src/aqua-sim-ng/model/aqua-sim-routing-dasf.cc:1383:      p.depthMargin = 0.0;
+/home/xsar/ns-3.42/src/aqua-sim-ng/model/aqua-sim-routing-dasf.h:160:  double depthMargin;     // allow up to this many meters deeper than sender
+/home/xsar/ns-3.42/src/aqua-sim-ng/model/aqua-sim-routing-dasf.h:285:  double m_depthMarginSmall;             // 5 m
+/home/xsar/ns-3.42/src/aqua-sim-ng/model/aqua-sim-routing-dasf.h:286:  double m_depthMarginMedium;            // 10 m
+/home/xsar/ns-3.42/src/aqua-sim-ng/model/aqua-sim-routing-dasf.h:287:  double m_depthMarginLarge;             // 15 m
+/home/xsar/ns-3.42/src/aqua-sim-ng/model/aqua-sim-routing-dasf.h:288:  double m_depthMarginCritical;          // 15 m
+
+===== pForward dipakai di mana =====
+/home/xsar/ns-3.42/src/aqua-sim-ng/model/aqua-sim-routing-dasf.cc:912:              << " pForward=" << params.pForward);
+/home/xsar/ns-3.42/src/aqua-sim-ng/model/aqua-sim-routing-dasf.cc:1358:      p.pForward = m_forwardProbSmall;
+/home/xsar/ns-3.42/src/aqua-sim-ng/model/aqua-sim-routing-dasf.cc:1364:      p.pForward = m_forwardProbMedium;
+/home/xsar/ns-3.42/src/aqua-sim-ng/model/aqua-sim-routing-dasf.cc:1370:      p.pForward = m_forwardProbLarge;
+/home/xsar/ns-3.42/src/aqua-sim-ng/model/aqua-sim-routing-dasf.cc:1376:      p.pForward = m_forwardProbCritical;
+/home/xsar/ns-3.42/src/aqua-sim-ng/model/aqua-sim-routing-dasf.cc:1382:      p.pForward = 1.0;
+/home/xsar/ns-3.42/src/aqua-sim-ng/model/aqua-sim-routing-dasf.h:159:  double pForward;        // forwarding probability
+
+===== depthWindow dipakai di mana =====
+93:void DASFHeader::SetDeltaDepth(double delta)        { m_deltaDepth = delta; }
+94:double DASFHeader::GetDeltaDepth() const            { return m_deltaDepth; }
+535:    deltaDepth = params.depthWindow;
+545:  dbrDafHeader.SetDeltaDepth(deltaDepth);
+733:    dbrDafHeader.SetDeltaDepth(params.depthWindow);
+1360:      p.depthWindow = m_fallbackDepthWindowSmall;
+1366:      p.depthWindow = m_fallbackDepthWindowMedium;
+1372:      p.depthWindow = m_fallbackDepthWindowLarge;
+1378:      p.depthWindow = m_fallbackDepthWindowCritical;
+1384:      p.depthWindow = 20.0;
+1440:  dbrDafHeader.SetDeltaDepth(0.0);
+1511:void AquaSimDASF::SetDeltaDepth(double delta)          { m_deltaDepth = delta; }
+1512:double AquaSimDASF::GetDeltaDepth() const              { return m_deltaDepth; }
+
+===== voidClass / VOID_ dibaca untuk keputusan? =====
+104:uint8_t DASFHeader::GetVoidClass() const            { return m_voidClass; }
+713:      cls = VOID_SMALL;   // no shallower neighbour in a populated area is a small void
+902:  uint8_t voidClass = dbrDafHeader.GetVoidClass();
+905:    cls = VOID_SMALL;  // safety fallback
+1243:  if (all == 0) return VOID_LARGE;    // nothing in range at all: full recovery cone
+1244:  if (all <= 2) return VOID_MEDIUM;   // one or two sideways escapes
+1245:  return VOID_SMALL;                  // plenty of neighbours, all of them deeper
+1356:    case VOID_SMALL:
+1362:    case VOID_MEDIUM:
+1368:    case VOID_LARGE:
+1374:    case VOID_CRITICAL:
+
+===== konstanta mati (declared, 0 use di .cc) =====
+DASF_SECTOR_PENALTY        .cc:0
+DASF_BACKUP_OFFSET         .cc:0
+DASF_DETECT_HALFANGLE      .cc:0
+DASF_PROGRESS_EPS          .cc:0
+DASF_T_HOLD_MAX            .cc:1

@@ -1,0 +1,85 @@
+﻿###### VBVA: komentar desain ######
+3: * Copyright (c) 2016 University of Connecticut
+4: *
+5: * This program is free software; you can redistribute it and/or modify
+6: * it under the terms of the GNU General Public License version 2 as
+7: * published by the Free Software Foundation;
+8: *
+9: * This program is distributed in the hope that it will be useful,
+10: * but WITHOUT ANY WARRANTY; without even the implied warranty of
+11: * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+12: * GNU General Public License for more details.
+13: *
+14: * You should have received a copy of the GNU General Public License
+15: * along with this program; if not, write to the Free Software
+16: * Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
+17: *
+18: * Author: Robert Martin <robert.martin@engr.uconn.edu>
+19: */
+59:  */
+88:  */
+94:	//Tcl_HashEntry *entryPtr;
+95:	//neighborhood* hashPtr;
+100:	//entryPtr=Tcl_FindHashEntry(&m_htable, (char *)key);
+112:	//Tcl_HashEntry *entryPtr;
+113:	//neighborhood* hashPtr;
+117:	//entryPtr=Tcl_FindHashEntry(&m_htable, (char *)key);
+131:	//Tcl_HashEntry *entryPtr;
+134:	//unsigned int key[3];
+135:	//int newPtr;
+136:	// unsigned int forwarder_id=forwarder_id;
+140:	//entryPtr = Tcl_CreateHashEntry(&m_htable, (char *)key, &newPtr);
+162:	//Tcl_HashEntry *entryPtr;
+167:	//unsigned int key[3];
+175:	//key[0]=(vbh->sender_id).addr_;
+176:	//key[1]=(vbh->sender_id).port_;
+177:	//key[2]=vbh->pk_num;
+196:	//entryPtr = Tcl_CreateHashEntry(&htable, (char *)key, &newPtr);
+197:	if (!newPtr) {// the record already exist
+198:    //hashPtr=GetHash(vbh->GetSenderAddr(),vbh->GetPkNum());
+250:	// the record does not exist
+272:  //Tcl_SetHashValue(entryPtr, hashPtr);
+
+###### VBVA: atribut ######
+469:    .AddAttribute ("ControlPacketSize", "Size of control packet.",
+470-      IntegerValue(0),
+471-      MakeIntegerAccessor(&AquaSimVBVA::m_controlPacketSize),
+472-      MakeIntegerChecker<int>())
+473:    .AddAttribute ("Width", "Width of VBF. Default is 100.",
+474-      DoubleValue(100),
+475-      MakeDoubleAccessor(&AquaSimVBVA::m_width),
+476-      MakeDoubleChecker<double>())
+
+###### VBVA: enum / mode ######
+21:#ifndef AQUA_SIM_ROUTING_VBVA_H
+22:#define AQUA_SIM_ROUTING_VBVA_H
+230:#endif  /* AQUA_SIM_ROUTING_VBVA_H */
+
+###### VBVA: dependency khusus ######
+872:          double d3=(GetNetDevice()->GetPhy()->GetTransRange())/ns3::SOUND_SPEED_IN_WATER;
+1051:			double d3=GetNetDevice()->GetPhy()->GetTransRange()/ns3::SOUND_SPEED_IN_WATER;
+1076:				double d2=(GetNetDevice()->GetPhy()->GetTransRange()-Distance(pkt))/ns3::SOUND_SPEED_IN_WATER;
+1077:				double d3=(GetNetDevice()->GetPhy()->GetTransRange()/ns3::SOUND_SPEED_IN_WATER);
+1153:  // ash->ptype_==PT_UWVB;
+1439:          double d3=(GetNetDevice()->GetPhy()->GetTransRange())/ns3::SOUND_SPEED_IN_WATER;
+1448:            double d3=(GetNetDevice()->GetPhy()->GetTransRange())/ns3::SOUND_SPEED_IN_WATER;
+1557:      double d3=(GetNetDevice()->GetPhy()->GetTransRange())/ns3::SOUND_SPEED_IN_WATER;
+1684:        double d3=(GetNetDevice()->GetPhy()->GetTransRange())/ns3::SOUND_SPEED_IN_WATER;
+1730:      ptag.SetPacketType(AquaSimPtTag::PT_UWVB);
+1789:    ptag.SetPacketType(AquaSimPtTag::PT_UWVB);
+1850:  ptag.SetPacketType(AquaSimPtTag::PT_UWVB);
+1895:  ptag.SetPacketType(AquaSimPtTag::PT_UWVBVA);
+1923:   double dt=GetNetDevice()->GetPhy()->GetTransRange();
+2183:   double delay=(1.0-(p/m_width)) +((GetNetDevice()->GetPhy()->GetTransRange()-d*cos_theta)/GetNetDevice()->GetPhy()->GetTransRange());
+2240:   double delay=(p/m_width) +((GetNetDevice()->GetPhy()->GetTransRange()-d*cos_theta)/GetNetDevice()->GetPhy()->GetTransRange());
+2340:   double delay=(p/m_width) +((GetNetDevice()->GetPhy()->GetTransRange()-d*cos_theta)/GetNetDevice()->GetPhy()->GetTransRange());
+
+###### VBF: dependency khusus ######
+288:  m_targetPos = Vector();
+312:      MakeVector3DAccessor(&AquaSimVBF::m_targetPos),
+355:    vbh.SetExtraInfo_t(m_targetPos);
+386:            << " target=" << m_targetPos.x << "," << m_targetPos.y << "," << m_targetPos.z
+403:      ptag.SetPacketType(AquaSimPtTag::PT_UWVB);
+831:	//ptag.SetPacketType(PT_UWVB);
+1198:void AquaSimVBF::SetTargetPos(Vector pos)
+1200:  m_targetPos = pos;

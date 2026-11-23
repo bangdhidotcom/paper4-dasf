@@ -1,0 +1,68 @@
+﻿===== AquaSimHeader: Deserialize (apakah m_size di-set?) =====
+AquaSimHeader::Deserialize(Buffer::Iterator start)
+{
+  Buffer::Iterator i = start;
+  m_txTime = Seconds ( (double) (i.ReadU64() / 1e9));
+  m_size = i.ReadU16();
+  m_direction = i.ReadU8();
+  m_numForwards = i.ReadU16();
+  m_nextHop = (AquaSimAddress) i.ReadU16();
+  m_src.addr = (AquaSimAddress) i.ReadU16();
+  m_dst.addr = (AquaSimAddress) i.ReadU16();
+  m_seq = i.ReadU32();
+  m_errorFlag = i.ReadU8();	//wasted space due to only needing 1 bit
+  m_uId = i.ReadU16();
+  m_timestamp = Seconds ( ( (double) i.ReadU32 ()) / 1000.0 );
+
+  return GetSerializedSize();
+}
+
+===== AquaSimHeader: konstruktor m_size =====
+44:    m_size(0), m_timestamp(0), m_seq(0)
+81:  m_size = i.ReadU16();
+112:  i.WriteU16(m_size);
+129:  os << "TxTime=" << m_txTime << " Size=" << m_size << " Direction=";
+153:  return m_size;
+231:  m_size = size;
+
+===== AquaSimHeader::GetSerializedSize =====
+92:  return GetSerializedSize();
+93-}
+94-
+95-uint32_t
+96:AquaSimHeader::GetSerializedSize(void) const
+97-{
+98-  /*Currently can be of arbitrary size
+99-  (say 2 bytes for static header fields + 4 bytes for data)
+100-  this can/SHOULD be changed dependent on protocol constrains.
+101-  example can be seen @ main-packet-header.cc*/
+102-
+103-  //reserved bytes for header
+104-  return (8+2+1+2+1+2+2+2+2+4+4);
+105-}
+106-
+107-void
+108-AquaSimHeader::Serialize(Buffer::Iterator start) const
+109-{
+110-  Buffer::Iterator i = start;
+111-  i.WriteU64((uint64_t)(m_txTime.GetSeconds() * 1e9)); //nanos
+112-  i.WriteU16(m_size);
+113-  i.WriteU8(m_direction);
+114-  i.WriteU16(m_numForwards);
+115-  i.WriteU16(m_nextHop.GetAsInt());
+116-  i.WriteU16(m_src.addr.GetAsInt());
+117-  i.WriteU16(m_dst.addr.GetAsInt());
+118-  i.WriteU32(m_seq);
+119-  i.WriteU8(m_errorFlag);
+120-  i.WriteU16(m_uId);
+121-  //src/dst port
+--
+154:  //return GetSerializedSize();
+155-}
+156-
+157-uint8_t
+158-AquaSimHeader::GetDirection(void)
+159-{
+160-  return m_direction;
+161-}
+162-

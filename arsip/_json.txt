@@ -1,0 +1,36 @@
+﻿file: /tmp/iso/p0.7_LARGE_VOID.json
+[experiment]
+   protocol = DASF
+   density = SPARSE
+   voidType = LARGE_VOID
+   voidRadiusM = 150.0
+   seed = 1
+   simTime = 100.0
+   dataRateBps = 10000.0
+   packetSizeBytes = 100
+[topology]
+   totalNodes = 46
+   numSources = 5
+   numRelays = 40
+   numSinks = 1
+   transmissionRangeM = 250.0
+[metrics]
+   generated = 490
+   delivered = 144
+   pdr = 0.293878
+   avgDelayMs = 3367.997294
+   p50DelayMs = 3403.576412
+   maxDelayMs = 8765.652208
+   avgHops = 2.819444
+   hopsHistogram = {'2': 43, '3': 87, '4': 11, '5': 3}
+   routerTx = 5758
+   dataTx = 5206
+   ctrlTx = 552
+   txPerDelivered = 36.152778
+   ctrlPerDelivered = 3.833333
+   txPerGenerated = 10.62449
+   totalEnergyJ = 709.334396
+   energyPerDeliveredJ = 4.925933
+   fallbackSharePct = 0.694444
+   throughputKbps = 1.152
+   nodesWithEnergyModel = 46

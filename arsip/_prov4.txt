@@ -1,0 +1,94 @@
+﻿########## VERBATIM HEAD (7 baris) ##########
+== aqua-sim-routing-dbr.cc
+   /* -*- Mode:C++; c-file-style:"gnu"; indent-tabs-mode:nil; -*- */
+   /*
+   * Copyright (c) 2016 University of Connecticut
+   *
+   * This program is free software; you can redistribute it and/or modify
+   * it under the terms of the GNU General Public License version 2 as
+   * published by the Free Software Foundation;
+== aqua-sim-routing-eedbr.cc
+   #include "aqua-sim-routing-eedbr.h"
+   #include "aqua-sim-header.h"
+   #include "aqua-sim-header-routing.h"
+   #include "aqua-sim-pt-tag.h"
+   #include "uwsn-app-tag.h"
+   #include "ns3/log.h"
+   #include "ns3/simulator.h"
+== aqua-sim-routing-idbr.cc
+   #include "aqua-sim-routing-idbr.h"
+   #include "aqua-sim-header.h"
+   #include "aqua-sim-pt-tag.h"
+   #include "uwsn-app-tag.h"
+   #include "ns3/log.h"
+   #include "ns3/simulator.h"
+   #include "ns3/buffer.h"
+== aqua-sim-routing-sdbr.cc
+   #include "aqua-sim-routing-sdbr.h"
+   #include "aqua-sim-header.h"
+   #include "aqua-sim-pt-tag.h"
+   #include "uwsn-app-tag.h"
+   #include "ns3/log.h"
+   #include "ns3/simulator.h"
+   #include "ns3/buffer.h"
+== aqua-sim-routing-dbr-sa.cc
+   #include "uwsn-app-tag.h"
+   #include "aqua-sim-routing-dbr-sa.h"
+   #include "aqua-sim-header.h"
+   #include "aqua-sim-pt-tag.h"
+   #include "ns3/log.h"
+   #include "ns3/simulator.h"
+   #include "ns3/buffer.h"
+== aqua-sim-routing-pdbr.cc
+   #include "uwsn-app-tag.h"
+   #include "aqua-sim-routing-pdbr.h"
+   #include "aqua-sim-header.h"
+   #include "aqua-sim-pt-tag.h"
+   #include "ns3/log.h"
+   #include "ns3/simulator.h"
+   #include "ns3/buffer.h"
+== aqua-sim-routing-qdbr.cc
+   #include "uwsn-app-tag.h"
+   #include "aqua-sim-routing-qdbr.h"
+   #include "aqua-sim-header.h"
+   #include "aqua-sim-pt-tag.h"
+   #include "ns3/log.h"
+   #include "ns3/simulator.h"
+   #include "ns3/buffer.h"
+== aqua-sim-routing-dasf.cc
+   /* -*- Mode:C++; c-file-style:"gnu"; indent-tabs-mode:nil; -*- */
+   /*
+    * Copyright (c) 2026 UWSN-B-01 Research
+    *
+    * This program is free software; you can redistribute it and/or modify
+    * it under the terms of the GNU General Public License version 2 as
+    * published by the Free Software Foundation;
+
+########## ADA COPYRIGHT / LICENSE? ##########
+dbr            copyright=1 license=3
+eedbr          copyright=0 license=0
+idbr           copyright=0 license=0
+sdbr           copyright=0 license=0
+dbr-sa         copyright=0 license=0
+pdbr           copyright=0 license=0
+qdbr           copyright=0 license=0
+dasf           copyright=1 license=3
+
+########## HH-VBF vs VBF upstream (ukuran drift) ##########
+hhvbf lokal=726  vbf upstream=1187
+baris beda: 1490
+--- include hhvbf ---
+25:#include "aqua-sim-routing-hhvbf.h"
+26:#include "aqua-sim-header.h"
+27:#include "aqua-sim-header-routing.h"
+28:#include "aqua-sim-pt-tag.h"
+29:#include "aqua-sim-mac.h"
+31:#include "ns3/log.h"
+32:#include "ns3/simulator.h"
+33:#include "ns3/mobility-model.h"
+34:#include "ns3/double.h"
+35:#include "ns3/uinteger.h"
+36:#include "ns3/vector.h"
+37:#include <cmath>
+
+########## VBVA: jalan atau tidak (smoke pernah?) ##########

@@ -1,0 +1,5 @@
+﻿VOID         DBR_MEAN DASF_MEAN   DIFF_PP    WINS
+NO_VOID          39.6     38.8      -0.8    5/10
+   per-seed diff: +6.5 +3.5 -7.3 -12.9 -9.0 +4.7 +10.4 +3.7 -3.5 -3.9
+SMALL_VOID       39.6     30.3      -9.3    1/10
+   per-seed diff: -14.1 -0.4 +3.1 -12.9 -11.8 -5.9 -20.0 -5.9 -18.6 -6.3

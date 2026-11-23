@@ -1,0 +1,3 @@
+﻿NO_VOID      trigger=673   sector_reject=0     budget_spent=0    
+SMALL_VOID   trigger=663   sector_reject=0     budget_spent=0    
+LARGE_VOID   trigger=334   sector_reject=0     budget_spent=0    

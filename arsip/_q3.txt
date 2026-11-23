@@ -1,0 +1,47 @@
+﻿-- aqua-sim-routing-vbf
+     ./model/aqua-sim-mac-goal.cc
+     ./model/aqua-sim-routing-ddos.h
+     ./model/aqua-sim-routing-vbf.cc
+     ./model/aqua-sim-routing-ddbr.cc
+     ./model/aqua-sim-routing-ddbr.h
+     ./model/aqua-sim-routing-flooding.h
+-- aqua-sim-routing-hhvbf
+     ./model/aqua-sim-routing-hhvbf.cc
+-- aqua-sim-routing-vapr
+     ./model/aqua-sim-routing-vapr.cc
+-- aqua-sim-routing-vbva
+     ./model/aqua-sim-routing-vbva.cc
+-- aqua-sim-routing-ddbr
+     ./model/aqua-sim-routing-ddbr.cc
+-- aqua-sim-routing-dummy
+     ./model/aqua-sim-routing-dummy.cc
+-- aqua-sim-routing-dynamic
+     ./model/aqua-sim-routing-dynamic.cc
+-- aqua-sim-routing-static
+     ./model/aqua-sim-routing-static.cc
+-- aqua-sim-routing-flooding
+     ./model/aqua-sim-routing-flooding.cc
+-- aqua-sim-routing-buffer
+     ./model/aqua-sim-routing-vbva.h
+     ./model/aqua-sim-header-mac.h
+     ./model/aqua-sim-routing-ddbr.cc
+     ./model/aqua-sim-routing-buffer.cc
+     ./model/aqua-sim-header-routing.h
+-- aqua-sim-routing-ddos
+     ./model/aqua-sim-routing-ddos.cc
+-- aqua-sim-attack-model
+     ./model/aqua-sim-net-device.h
+     ./model/aqua-sim-attack-model.cc
+-- aqua-sim-routing-pdbr
+     ./model/aqua-sim-routing-pdbr.cc
+-- aqua-sim-routing-qdbr
+     ./model/aqua-sim-routing-qdbr.cc
+
+=== examples referencing protocols ===
+examples/uwsn-microbench.cc
+examples/vapr_vbf_style.cc
+examples/GOAL_string.cc
+examples/VBF.cc
+
+=== model dir file list ===
+69

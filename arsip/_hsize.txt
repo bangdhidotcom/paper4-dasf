@@ -1,0 +1,15 @@
+﻿
+  // 9 * u32 (3 positions ├ù 3 coords) + 2 * u32 (senderDepth, deltaDepth)
+  // + 2 * u8 (fallbackMode, voidDetected) + 2 * u32 (seqNum, pktId)
+  // + u8 (hopCount) + u8 (pktType) + u8 (voidClass) + u8 (recoveryHops)
+  // + u16 (nextHop)
+  return 9 * sizeof(uint32_t)
+       + 2 * sizeof(uint32_t)
+       + 2 * sizeof(uint8_t)
+       + 2 * sizeof(uint32_t)
+       + sizeof(uint8_t)
+       + sizeof(uint8_t)
+       + sizeof(uint8_t)
+       + sizeof(uint8_t)
+       + sizeof(uint16_t);
+TOTAL DASFHeader bytes = 60

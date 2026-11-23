@@ -1,0 +1,40 @@
+{
+  "experiment": {
+    "protocol": "DASF",
+    "density": "SPARSE",
+    "voidType": "NO_VOID",
+    "voidRadiusM": 0.000000,
+    "seed": 27,
+    "simTime": 100.000000,
+    "dataRateBps": 10000.000000,
+    "packetSizeBytes": 100
+  },
+  "topology": {
+    "totalNodes": 46,
+    "numSources": 5,
+    "numRelays": 40,
+    "numSinks": 1,
+    "transmissionRangeM": 250.0
+  },
+  "metrics": {
+    "generated": 490,
+    "delivered": 171,
+    "pdr": 0.348980,
+    "avgDelayMs": 1651.045322,
+    "p50DelayMs": 1356.492198,
+    "maxDelayMs": 3996.058781,
+    "avgHops": 2.263158,
+    "hopsHistogram": {"2": 129, "3": 39, "4": 3},
+    "routerTx": 3920,
+    "dataTx": 3368,
+    "ctrlTx": 552,
+    "txPerDelivered": 19.695906,
+    "ctrlPerDelivered": 3.228070,
+    "txPerGenerated": 6.873469,
+    "totalEnergyJ": 604.715148,
+    "energyPerDeliveredJ": 3.536346,
+    "fallbackSharePct": 0.000000,
+    "throughputKbps": 1.368000,
+    "nodesWithEnergyModel": 46
+  }
+}

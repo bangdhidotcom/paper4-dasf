@@ -1,0 +1,84 @@
+﻿================== eedbr: fungsi prioritas / holding time ==================
+83:    : m_beaconInterval(Seconds(10.0)), m_holdingTimeFactor(1.0), m_voidThreshold(1.0),
+99:        .AddAttribute("HoldingTimeFactor", "Holding time factor",
+101:                      MakeDoubleAccessor(&AquaSimEEDBR::m_holdingTimeFactor),
+308:        double holdingTime = CalculateHoldingTime(&hdr);
+313:        pp.timer = Simulator::Schedule(Seconds(holdingTime),
+315:                this->HoldingTimerExpire(pkt, header);
+324:double AquaSimEEDBR::CalculateHoldingTime(EEDBRHeader* hdr) {
+333:    return m_holdingTimeFactor * (depthDiff / 100.0) * (1.0 / (energyFactor + 0.1));
+347:void AquaSimEEDBR::HoldingTimerExpire(Ptr<Packet> p, EEDBRHeader hdr) {
+--- blok perhitungan ---
+
+================== idbr: fungsi prioritas / holding time ==================
+76:    : m_beaconInterval(Seconds(10.0)), m_holdingTimeFactor(1.0), m_alpha(0.7), m_beta(0.3),
+92:        .AddAttribute("HoldingTimeFactor", "Holding time factor",
+94:                      MakeDoubleAccessor(&AquaSimIDBR::m_holdingTimeFactor),
+96:        .AddAttribute("Alpha", "Weight for depth in priority",
+100:        .AddAttribute("Beta", "Weight for energy in priority",
+291:        double holdingTime = CalculateHoldingTime(&hdr);
+296:        pp.timer = Simulator::Schedule(Seconds(holdingTime),
+298:                this->HoldingTimerExpire(pkt, header);
+307:double AquaSimIDBR::CalculateHoldingTime(IDBRHeader* hdr) {
+319:    // IDBR: priority = alpha * depth_diff + beta * energy
+320:    double priority = m_alpha * (depthDiff / 100.0) + m_beta * energyFactor;
+321:    return m_holdingTimeFactor * (1.0 / (priority + 0.01));
+335:void AquaSimIDBR::HoldingTimerExpire(Ptr<Packet> p, IDBRHeader hdr) {
+348:    double bestPriority = -1;
+--- blok perhitungan ---
+319:     // IDBR: priority = alpha * depth_diff + beta * energy
+320:     double priority = m_alpha * (depthDiff / 100.0) + m_beta * energyFactor;
+356:             double priority = m_alpha * ((hdr->m_senderDepth - nd) / 100.0) + m_beta * (ne / maxE);
+
+================== sdbr: fungsi prioritas / holding time ==================
+75:    : m_beaconInterval(Seconds(10.0)), m_holdingTimeFactor(1.0), m_shiftThreshold(5.0),
+91:        .AddAttribute("HoldingTimeFactor", "Holding time factor",
+93:                      MakeDoubleAccessor(&AquaSimSDBR::m_holdingTimeFactor),
+287:        double holdingTime = CalculateHoldingTime(&hdr);
+292:        pp.timer = Simulator::Schedule(Seconds(holdingTime),
+294:                this->HoldingTimerExpire(pkt, header);
+303:double AquaSimSDBR::CalculateHoldingTime(SDBRHeader* hdr) {
+311:    return m_holdingTimeFactor * (depthDiff / 100.0);
+325:void AquaSimSDBR::HoldingTimerExpire(Ptr<Packet> p, SDBRHeader hdr) {
+--- blok perhitungan ---
+
+================== pdbr: fungsi prioritas / holding time ==================
+25:      m_senderResidualEnergy(0), m_routingFactor(0), m_isPriorityPacket(false),
+42:       << " routingFactor=" << m_routingFactor << " priority=" << m_isPriorityPacket
+53:    start.WriteU8(m_isPriorityPacket);
+66:    m_isPriorityPacket = start.ReadU8();
+76:    // + 1 uint8 (isPriorityPacket) + 2 uint32 (seqNum, pktId)
+85:    : m_beaconInterval(Seconds(10.0)), m_holdingTimeFactor(1.0), m_alpha(0.5), m_beta(0.3), m_gamma(0.2),
+101:        .AddAttribute("HoldingTimeFactor", "Holding time factor",
+103:                      MakeDoubleAccessor(&AquaSimPDBR::m_holdingTimeFactor),
+182:    pdbrHdr.m_isPriorityPacket = false;
+246:    protoHeader.m_isPriorityPacket = false;
+304:        double holdingTime = CalculateHoldingTime(&hdr);
+309:        pp.timer = Simulator::Schedule(Seconds(holdingTime), &AquaSimPDBR::HoldingTimerExpire, this, pp.packet, hdr);
+338:double AquaSimPDBR::CalculateHoldingTime(PDBRHeader* hdr) {
+340:    return m_holdingTimeFactor * (1.0 / (hdr->m_routingFactor + 0.01));
+--- blok perhitungan ---
+42:        << " routingFactor=" << m_routingFactor << " priority=" << m_isPriorityPacket
+
+================== qdbr: fungsi prioritas / holding time ==================
+79:    : m_beaconInterval(Seconds(10.0)), m_holdingTimeFactor(1.0), m_alpha(0.1), m_gamma(0.9),
+95:        .AddAttribute("HoldingTimeFactor", "Holding time factor",
+97:                      MakeDoubleAccessor(&AquaSimQDBR::m_holdingTimeFactor),
+306:        double holdingTime = CalculateHoldingTime(&hdr);
+311:        pp.timer = Simulator::Schedule(Seconds(holdingTime), &AquaSimQDBR::HoldingTimerExpire, this, pp.packet, hdr);
+334:double AquaSimQDBR::CalculateHoldingTime(QDBRHeader* hdr) {
+340:    double ht = m_holdingTimeFactor * 0.1 / (1.0 + q);
+355:void AquaSimQDBR::HoldingTimerExpire(Ptr<Packet> p, QDBRHeader hdr) {
+--- blok perhitungan ---
+
+================== dbr-sa: fungsi prioritas / holding time ==================
+80:    : m_beaconInterval(Seconds(10.0)), m_holdingTimeFactor(1.0), m_voidThreshold(10.0),
+96:        .AddAttribute("HoldingTimeFactor", "Holding time factor",
+98:                      MakeDoubleAccessor(&AquaSimDBRSA::m_holdingTimeFactor),
+291:        double holdingTime = CalculateHoldingTime(&hdr);
+297:        pp.timer = Simulator::Schedule(Seconds(holdingTime), &AquaSimDBRSA::HoldingTimerExpire, this, pp.packet, hdr);
+352:double AquaSimDBRSA::CalculateHoldingTime(DBRSAHeader* hdr) {
+360:    return m_holdingTimeFactor * (depthDiff / 100.0);
+374:void AquaSimDBRSA::HoldingTimerExpire(Ptr<Packet> p, DBRSAHeader hdr) {
+--- blok perhitungan ---
+

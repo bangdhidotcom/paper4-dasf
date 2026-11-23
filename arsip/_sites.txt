@@ -1,0 +1,86 @@
+﻿=========== sekitar baris 575 ===========
+  // relay (ProcessDataPacket). Recovery (FALLBACK) is a broadcast too, so the source
+  // never needs a unicast path.
+  AquaSimAddress firstHop = AquaSimAddress::GetBroadcast();
+  dbrDafHeader.SetNextHop(0);
+  ash.SetNextHop(firstHop);
+
+  uint32_t pktSize = pkt->GetSize() + dbrDafHeader.GetSerializedSize() + ash.GetSize();
+  ash.SetSize(pktSize);
+  if (m_device && m_device->GetPhy()) {
+    ash.SetTxTime(m_device->GetPhy()->CalcTxTime(pktSize));
+  }
+
+  // Add PT_DBR tag
+  AquaSimPtTag ptagOut;
+  ptagOut.SetPacketType(AquaSimPtTag::PT_DBR);
+
+=========== sekitar baris 740 ===========
+    ash.SetDirection(AquaSimHeader::DOWN);
+    ash.SetNextHop(AquaSimAddress::GetBroadcast());
+
+    uint32_t recSize = pkt->GetSize() +
+                       dbrDafHeader.GetSerializedSize() + ash.GetSize();
+    ash.SetSize(recSize);
+    if (m_device && m_device->GetPhy()) {
+      ash.SetTxTime(m_device->GetPhy()->CalcTxTime(recSize));
+    }
+
+    UwsnAppTag appTag;
+    if (pkt->PeekPacketTag(appTag)) {
+      appTag.SetFallback(true);
+      appTag.SetVoidDetected(true);
+      pkt->ReplacePacketTag(appTag);
+
+=========== sekitar baris 848 ===========
+  ash.SetDirection(AquaSimHeader::DOWN);
+  ash.SetNextHop(AquaSimAddress::GetBroadcast());
+
+  uint32_t newPktSize = pkt->GetSize() +
+                        dbrDafHeader.GetSerializedSize() + ash.GetSize();
+  ash.SetSize(newPktSize);
+  if (m_device && m_device->GetPhy()) {
+    ash.SetTxTime(m_device->GetPhy()->CalcTxTime(newPktSize));
+  }
+
+  AquaSimPtTag ptag;
+  ptag.SetPacketType(AquaSimPtTag::PT_DBR);
+  pkt->RemovePacketTag(ptag);
+  pkt->AddPacketTag(ptag);
+
+
+=========== sekitar baris 1040 ===========
+  ash.SetNumForwards(ash.GetNumForwards() + 1);
+  ash.SetDirection(AquaSimHeader::DOWN);
+  ash.SetNextHop(AquaSimAddress::GetBroadcast());
+
+  uint32_t newPktSize = packet->GetSize() +
+                        dbrDafHeader.GetSerializedSize() + ash.GetSize();
+  ash.SetSize(newPktSize);
+  if (m_device && m_device->GetPhy()) {
+    ash.SetTxTime(m_device->GetPhy()->CalcTxTime(newPktSize));
+  }
+
+  packet->AddHeader(dbrDafHeader);
+  packet->AddHeader(ash);
+
+  AquaSimPtTag ptag;
+
+=========== sekitar baris 1452 ===========
+  ash.SetNextHop(AquaSimAddress::GetBroadcast());
+  ash.SetDirection(AquaSimHeader::DOWN);
+  ash.SetTimeStamp(Simulator::Now());
+  ash.SetNumForwards(0);
+  // The frame carries the DASF header only, so the size must cover it; the old
+  // value ignored it and every receiver under-read the packet.
+  ash.SetSize(dbrDafHeader.GetSerializedSize());
+
+  // AddHeader prepends, so the DASF header must be added first and the
+  // AquaSimHeader last to end up at the head of the packet.
+  beacon->AddHeader(dbrDafHeader);
+  beacon->AddHeader(ash);
+
+  NS_LOG_DEBUG("DASF: Sending beacon #" << m_beaconCount
+              << " pos=(" << myPos.x << "," << myPos.y << "," << myPos.z << ")");
+
+=========== CalcTxTime ===========

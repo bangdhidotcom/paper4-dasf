@@ -1,0 +1,3 @@
+﻿NO_VOID      trigger_fallback=0     sector_reject=0    
+SMALL_VOID   trigger_fallback=0     sector_reject=0    
+LARGE_VOID   trigger_fallback=0     sector_reject=0    

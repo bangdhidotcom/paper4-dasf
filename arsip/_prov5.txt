@@ -1,0 +1,97 @@
+﻿===== aqua-sim-routing-eedbr.h (14 baris) =====
+#ifndef AQUA_SIM_ROUTING_EEDBR_H
+#define AQUA_SIM_ROUTING_EEDBR_H
+
+#include "aqua-sim-routing.h"
+#include "aqua-sim-address.h"
+#include "ns3/vector.h"
+#include "ns3/packet.h"
+#include "ns3/header.h"
+#include "ns3/random-variable-stream.h"
+#include "ns3/timer.h"
+#include "ns3/nstime.h"
+#include <map>
+#include <set>
+
+
+===== aqua-sim-routing-idbr.h (14 baris) =====
+#ifndef AQUA_SIM_ROUTING_IDBR_H
+#define AQUA_SIM_ROUTING_IDBR_H
+
+#include "aqua-sim-routing.h"
+#include "aqua-sim-address.h"
+#include "ns3/vector.h"
+#include "ns3/packet.h"
+#include "ns3/header.h"
+#include "ns3/random-variable-stream.h"
+#include "ns3/timer.h"
+#include "ns3/nstime.h"
+#include <map>
+#include <set>
+
+
+===== aqua-sim-routing-sdbr.h (14 baris) =====
+#ifndef AQUA_SIM_ROUTING_SDBR_H
+#define AQUA_SIM_ROUTING_SDBR_H
+
+#include "aqua-sim-routing.h"
+#include "aqua-sim-address.h"
+#include "ns3/vector.h"
+#include "ns3/packet.h"
+#include "ns3/header.h"
+#include "ns3/random-variable-stream.h"
+#include "ns3/timer.h"
+#include "ns3/nstime.h"
+#include <map>
+#include <set>
+
+
+===== aqua-sim-routing-dbr-sa.h (14 baris) =====
+#ifndef AQUA_SIM_ROUTING_DBRS_A_H
+#define AQUA_SIM_ROUTING_DBRS_A_H
+
+#include "aqua-sim-routing.h"
+#include "aqua-sim-address.h"
+#include "ns3/vector.h"
+#include "ns3/packet.h"
+#include "ns3/header.h"
+#include "ns3/random-variable-stream.h"
+#include "ns3/timer.h"
+#include "ns3/nstime.h"
+#include <map>
+
+namespace ns3 {
+
+===== aqua-sim-routing-pdbr.h (14 baris) =====
+#ifndef AQUA_SIM_ROUTING_PDBR_H
+#define AQUA_SIM_ROUTING_PDBR_H
+
+#include "aqua-sim-routing.h"
+#include "aqua-sim-address.h"
+#include "ns3/vector.h"
+#include "ns3/packet.h"
+#include "ns3/header.h"
+#include "ns3/random-variable-stream.h"
+#include "ns3/timer.h"
+#include "ns3/nstime.h"
+#include <map>
+
+namespace ns3 {
+
+===== aqua-sim-routing-qdbr.h (14 baris) =====
+#ifndef AQUA_SIM_ROUTING_QDBR_H
+#define AQUA_SIM_ROUTING_QDBR_H
+
+#include "aqua-sim-routing.h"
+#include "aqua-sim-address.h"
+#include "ns3/vector.h"
+#include "ns3/packet.h"
+#include "ns3/header.h"
+#include "ns3/random-variable-stream.h"
+#include "ns3/timer.h"
+#include "ns3/nstime.h"
+#include <map>
+
+namespace ns3 {
+
+===== cari string referensi di semua header =====

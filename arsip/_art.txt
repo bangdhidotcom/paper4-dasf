@@ -1,0 +1,7 @@
+﻿-rwxr-xr-x 1 xsar xsar 28357160 2026-11-17_21:12:54 /home/xsar/ns-3.42/build/lib/libns3.42-aqua-sim-ng-debug.so
+-rwxr-xr-x 1 xsar xsar  1602296 2026-11-17_20:45:55 /home/xsar/ns-3.42/build/src/aqua-sim-ng/ns3.42-uwsn-microbench-debug
+-rwxr-xr-x 1 xsar xsar    62121 2026-11-17_21:11:08 /home/xsar/ns-3.42/src/aqua-sim-ng/model/aqua-sim-routing-dasf.cc
+-rwxr-xr-x 1 xsar xsar    15524 2026-11-17_20:39:14 /home/xsar/ns-3.42/src/aqua-sim-ng/model/aqua-sim-routing-dasf.h
+--- determinism (2 run identik) ---
+run1: del=150 pdr=0.3061 dtx=32.87 hops=2.373
+run2: del=150 pdr=0.3061 dtx=32.87 hops=2.373

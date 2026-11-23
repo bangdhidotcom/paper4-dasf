@@ -1,0 +1,6 @@
+﻿p=1.0 NO_VOID      DASF    NO_VOID         490    136   27.8%     0.0%   35.75   2.46
+p=0.7 NO_VOID      DASF    NO_VOID         490    173   35.3%     0.0%   35.97   2.51
+p=1.0 SMALL_VOID   DASF    SMALL_VOID      490    124   25.3%    16.9%   42.66   2.89
+p=0.7 SMALL_VOID   DASF    SMALL_VOID      490    196   40.0%    20.4%   40.30   2.95
+p=1.0 LARGE_VOID   DASF    LARGE_VOID      490    115   23.5%     0.0%   36.00   2.69
+p=0.7 LARGE_VOID   DASF    LARGE_VOID      490    144   29.4%     0.7%   36.15   2.82

@@ -1,0 +1,4 @@
+﻿VOID          DBR_MEAN DASF_MEAN   DIFF_PP     WINS WILCOXON_p
+NO_VOID           40.8      48.9      +8.1   21/30      0.0044
+SMALL_VOID        38.1      47.3      +9.2   23/30      0.0015
+LARGE_VOID        33.4      43.9     +10.6   20/30      0.0023

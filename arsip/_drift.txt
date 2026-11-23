@@ -1,0 +1,33 @@
+﻿=== ukuran ===
+  1614 /home/xsar/_karantina_proto_20261117/upstream_ref/aqua-sim-routing-dbr.cc
+  1187 /home/xsar/_karantina_proto_20261117/upstream_ref/aqua-sim-routing-vbf.cc
+  2470 /home/xsar/_karantina_proto_20261117/upstream_ref/aqua-sim-routing-vbva.cc
+  5271 total
+
+=== DIFF aqua-sim-routing-vbf.cc (upstream vs lokal) ===
+upstream=1187 lokal=1227
+baris berbeda: 93
+--- contoh 12 baris diff ---
++  // DEBUG
++  std::cerr << "[VBF::Recv] node=" << AquaSimAddress::ConvertFrom(m_device->GetAddress()).GetAsInt()
++            << " dir=" << (ash.GetDirection() == AquaSimHeader::DOWN ? "DOWN" : "UP")
++            << " forwards=" << ash.GetNumForwards()
++            << " target=" << m_targetPos.x << "," << m_targetPos.y << "," << m_targetPos.z
++            << " myPos=" << GetNetDevice()->GetPosition().x << "," << GetNetDevice()->GetPosition().y << "," << GetNetDevice()->GetPosition().z
++            << " width=" << m_width << std::endl;
++  // DEBUG
++  std::cerr << "[VBF::Recv::Hash] node=" << GetNetDevice()->GetAddress()
++            << " sender=" << vbh.GetSenderAddr()
++            << " pkNum=" << vbh.GetPkNum()
++            << " hashPtr=" << (hashPtr ? "FOUND" : "NULL") << std::endl;
+
+=== DIFF aqua-sim-routing-vbva.cc (upstream vs lokal) ===
+upstream=2470 lokal=2470
+baris berbeda: 2
+--- contoh 12 baris diff ---
+-  AquaSimHeader(ash);
++  AquaSimHeader ash;
+
+=== DIFF dbr.cc (upstream vs lokal) ===
+upstream=1614 lokal=1653
+baris berbeda: 46

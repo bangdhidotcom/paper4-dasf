@@ -1,0 +1,30 @@
+﻿=== nama kelas yang disebut di luar model/aqua-sim-routing-<x>.* ===
+-- AquaSimVBF
+     /home/xsar/ns-3.42/src/aqua-sim-ng/examples/uwsn-microbench.cc:233:    {"VBF", "ns3::AquaSimVBF"},
+     /home/xsar/ns-3.42/src/aqua-sim-ng/examples/vapr_vbf_style.cc:80:  asHelper.SetRouting("ns3::AquaSimVBF", "Width", DoubleValue(100), "TargetPos", Vector3DValue(Vector(190,190,0)));
+     /home/xsar/ns-3.42/src/aqua-sim-ng/examples/GOAL_string.cc:104:  asHelper.SetRouting("ns3::AquaSimVBF",
+     /home/xsar/ns-3.42/src/aqua-sim-ng/examples/VBF.cc:80:  asHelper.SetRouting("ns3::AquaSimVBF", "Width", DoubleValue(100), "TargetPos", Vector3DValue(Vector(190,190,0)));
+-- AquaSimHHVBF
+     /home/xsar/ns-3.42/src/aqua-sim-ng/examples/uwsn-microbench.cc:234:    {"HHVBF", "ns3::AquaSimHHVBF"},
+-- AquaSimVAPR
+     /home/xsar/ns-3.42/src/aqua-sim-ng/examples/uwsn-microbench.cc:235:    {"VAPR", "ns3::AquaSimVAPR"},
+-- AquaSimVBVA
+-- AquaSimDDBR
+     /home/xsar/ns-3.42/src/aqua-sim-ng/examples/floodMac.cc:99:  asHelper.SetRouting("ns3::AquaSimDDBR");
+-- AquaSimRoutingStatic
+-- AquaSimRoutingDynamic
+-- AquaSimFloodingRouting
+     /home/xsar/ns-3.42/src/aqua-sim-ng/examples/floodtest.cc:93:  asHelper.SetRouting("ns3::AquaSimFloodingRouting");
+-- AquaSimDDOS
+     /home/xsar/ns-3.42/src/aqua-sim-ng/examples/ddos.cc:110:  asHelper.SetRouting("ns3::AquaSimDDOS");
+     /home/xsar/ns-3.42/src/aqua-sim-ng/examples/ddos.cc:272:  asHelper.SetRouting("ns3::AquaSimDDOS", "Attacker", BooleanValue(true));
+-- AquaSimRoutingDummy
+     /home/xsar/ns-3.42/src/aqua-sim-ng/examples/sfama_grid_test.cc:98:  asHelper.SetRouting("ns3::AquaSimRoutingDummy");
+     /home/xsar/ns-3.42/src/aqua-sim-ng/examples/broadcastMAC_example.cc:78:  asHelper.SetRouting("ns3::AquaSimRoutingDummy");
+     /home/xsar/ns-3.42/src/aqua-sim-ng/examples/libra_grid_test.cc:108:  asHelper.SetRouting("ns3::AquaSimRoutingDummy");
+     /home/xsar/ns-3.42/src/aqua-sim-ng/examples/trumac_test.cc:149:  asHelper.SetRouting("ns3::AquaSimRoutingDummy");
+     /home/xsar/ns-3.42/src/aqua-sim-ng/examples/aloha_grid_test.cc:99:  asHelper.SetRouting("ns3::AquaSimRoutingDummy");
+     /home/xsar/ns-3.42/src/aqua-sim-ng/examples/jmac_test.cc:194:  asHelper.SetRouting("ns3::AquaSimRoutingDummy");
+     /home/xsar/ns-3.42/src/aqua-sim-ng/examples/bMAC.cc:99:  asHelper.SetRouting("ns3::AquaSimRoutingDummy"); //XXX
+
+=== aqua-sim.h: daftar header yang diekspor ===

@@ -1,0 +1,11 @@
+﻿PROTO    VOID             PDR DELAY_MS       DTX       HOP       E_J
+DBR      NO_VOID        46.1%     1284     26.09      2.24     726.6
+DBR      SMALL_VOID     43.5%     2015     34.29      2.87     691.9
+EEDBR    NO_VOID        41.6%     1437     43.69      3.04     716.0
+EEDBR    SMALL_VOID     38.0%     1455     44.61      3.13     687.6
+IDBR     NO_VOID        31.2%     1558     48.78      3.41     707.8
+IDBR     SMALL_VOID     36.5%     1462     49.14      3.21     728.1
+SDBR     NO_VOID        40.4%      927     32.17      2.00     548.8
+SDBR     SMALL_VOID     12.0%      953    124.58      2.00     538.8
+DASF     NO_VOID        30.6%     2246     32.87      2.37     609.6
+DASF     SMALL_VOID     30.4%     3165     31.04      2.97     614.7

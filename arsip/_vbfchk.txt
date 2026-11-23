@@ -1,0 +1,67 @@
+﻿###### atribut wajib VBF ######
+298:    .AddAttribute ("HopByHop", "Hop by hop VBF setting. Default 0 is false.",
+299-      IntegerValue(0),
+302:    .AddAttribute ("EnableRouting", "Enable routing VBF setting. Default 1 is true.",
+303-      IntegerValue(1),
+306:    .AddAttribute ("Width", "Width of VBF. Default is 100.",
+307-      DoubleValue(100),
+310:    .AddAttribute ("TargetPos", "Position of target sink (x,y,z).",
+311-      Vector3DValue(),
+
+###### atribut wajib VBVA ######
+469:    .AddAttribute ("ControlPacketSize", "Size of control packet.",
+470-      IntegerValue(0),
+473:    .AddAttribute ("Width", "Width of VBF. Default is 100.",
+474-      DoubleValue(100),
+
+###### harness: apakah masih ada jejak VBF / TargetPos ######
+313:    asHelper.SetRouting(protocolClass, "TargetPos", VectorValue(topo.sinks[0].position),
+355:  // === SET CORRECT TargetPos PER NODE (nearest sink) ===
+374:      r->SetTargetPos(bestSink);
+
+###### harness SetRouting sekarang ######
+    asHelper.SetRouting(protocolClass, "TargetPos", VectorValue(topo.sinks[0].position),
+                        "ForwardProbabilityNormal", DoubleValue(pNormal),
+                        "EnableFallback", BooleanValue(!noFallback));
+  } else {
+    // DBR, EEDBR, IDBR, SDBR, DBR-SA, PDBR, QDBR: plain greedy/depth protocols.
+    // (Previously these fell through with NO routing installed and silently ran
+    // the helper default AquaSimStaticRouting, which is why they delivered 0 packets.)
+    asHelper.SetRouting(protocolClass);
+  }
+
+  // Install devices using Create method (like original working code)
+  NetDeviceContainer devices;
+  Ptr<ListPositionAllocator> positions = CreateObject<ListPositionAllocator>();
+
+  auto CreateDeviceWithPosition = [&](NodeContainer &nc, uint32_t idx,
+                                      const Vector &pos) -> Ptr<AquaSimNetDevice> {
+    Ptr<AquaSimNetDevice> device = CreateObject<AquaSimNetDevice>();
+    positions->Add(pos);
+    devices.Add(asHelper.Create(nc.Get(idx), device));
+    device->GetPhy()->SetTransRange(250.0);
+    return device;
+  };
+
+  for (size_t i = 0; i < topo.sources.size(); ++i) {
+    CreateDeviceWithPosition(sourceNodes, i, topo.sources[i].position);
+  }
+  for (size_t i = 0; i < topo.relays.size(); ++i) {
+    CreateDeviceWithPosition(relayNodes, i, topo.relays[i].position);
+  }
+  Ptr<AquaSimNetDevice> sinkDevice = CreateDeviceWithPosition(sinkNodes, 0, topo.sinks[0].position);
+  sinkDevice->SetSinkStatus();  // Mark as sink for packet delivery
+
+  // NOTE: no oracle is injected here. Protocols must discover the void from
+  // neighbour information only (previously InVoidCondition was pushed into
+  // every DASF instance, which is a ground-truth leak).
+
+  // Install mobility (static)
+  mobility.SetPositionAllocator(positions);
+  mobility.Install(sourceNodes);
+  mobility.Install(relayNodes);
+  mobility.Install(sinkNodes);
+
+  // === SET CORRECT TargetPos PER NODE (nearest sink) ===
+  if (protocol == "DASF") {
+    for (int i = 0; i < numSources + numRelays; ++i) {

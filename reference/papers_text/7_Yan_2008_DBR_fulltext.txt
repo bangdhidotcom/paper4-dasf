@@ -1,0 +1,777 @@
+
+--- PAGE 1 ---
+DBR: Depth-Based Routing for Underwater
+Sensor Networks
+Hai Yan, Zhijie Jerry Shi, and Jun-Hong Cui
+Department of Computer Science and Engineering
+University of Connecticut, Storrs, CT 06269-2155
+{hay04002,zshi,jcui}@engr.uconn.edu
+Abstract. Providing scalable and efficient routing services in under-
+water sensor networks (UWSNs) is very challenging due to the unique
+characteristics of UWSNs. Firstly, UWSNs often employ acoustic chan-
+nelsforcommunicationsbecauseradiosignalsdonotworkwellinwater.
+Comparedwithradio-frequencychannels,acousticchannelsfeaturemuch
+lower bandwidths and several orders of magnitudes longer propagation
+delays.Secondly,UWSNsusuallyhaveverydynamictopologyassensors
+move passively with water currents. Some routing protocols have been
+proposed toaddressthechallengingproblem inUWSNs.However,most
+ofthemassumethatthefull-dimensionallocationinformationofallsen-
+sor nodes in a network is known in prior through a localization process,
+which is yet another challenging issue to be solved in UWSNs. In this
+paper,weproposeadepth-basedrouting(DBR)protocol.DBRdoesnot
+requirefull-dimensionallocation information ofsensornodes.Instead,it
+needs only local depth information, which can be easily obtained with
+an inexpensive depth sensor that can be equipped in every underwater
+sensor node. A key advantage of our protocol is that it can handle net-
+workdynamicsefficientlywithouttheassistanceofalocalizationservice.
+Moreover,ourroutingprotocolcantakeadvantageofamultiple-sinkun-
+derwatersensornetworkarchitecturewithoutintroducingextracost.We
+conduct extensive simulations. The results show that DBR can achieve
+very high packet delivery ratios (at least 95%) for dense networks with
+only small communication cost.
+1 Introduction
+Wireless sensor networks have been used extensively in many land-based appli-
+cations.Recentseveralyearshavealsoseenarapidlygrowingtrendtowardsthe
+applicationofsensornetworksinunderwaterenvironments,i.e.,building under-
+water sensor networks (UWSNs) [1] [4] [6] [13] [14] [16]. Among many research
+issues in this new and promising area, delivering packets from a source node to
+a destination, namely routing, is one of the fundamental problems that need to
+be studied for constructing the UWSN protocol stack.
+In fact, providing scalable and efficient routing service in UWSNs is very
+challenging due to the unique characteristics of underwater sensor networks.
+A.Dasetal.(Eds.):NETWORKING2008,LNCS4982,pp.72–86,2008.
+(cid:2)c IFIPInternationalFederationforInformationProcessing2008
+--- PAGE 2 ---
+DBR: Depth-Based Routingfor UnderwaterSensor Networks 73
+First of all, radio does not work well in water because of its rapid attenua-
+tion.Thus acousticcommunicationsare usuallyadoptedinunderwaterenviron-
+ments. Acoustic channels often feature low bandwidths and long propagation
+delays. Thus a routing protocol with long end-to-end delays or high bandwidth
+requirements is not a good choice. Secondly, most nodes in a UWSN can move
+passively with water currents (except that some gateway nodes are fixed at the
+water surface or anchored at the bottom), resulting in highly dynamic network
+topology.Tohandledynamicnetworks,existingroutingprotocolsforland-based
+(static) sensor networks need to update routing information periodically, which
+introduces significant communication overhead. Thirdly, similar to land-based
+sensor nodes, underwater sensor nodes are usually powered by batteries, which
+are even harder to recharge or replace in hash underwater environments. Thus,
+energy efficiency is another important concern for UWSN routing. In short, a
+routingprotocoldesignedforUWSNsshouldconsiderallthesefactors:longprop-
+agation delays, low communication bandwidths, dynamic topology, and energy
+efficiency.
+Recently,thereareacoupleofproposalsforUWSNrouting,suchasVBF[17]
+andHHVBF [11]. Allof them belongto geographic-basedroutingprotocolsand
+thus require full-dimensional location information of all sensor nodes. This is a
+tough requirement since localization in UWSNs is another challenging research
+issue yet to be solved.
+In this paper, we propose a novel protocol, called depth-based routing
+(DBR), for underwater sensor networks. DBR well utilizes the general under-
+water sensor network architecture: data sinks are usually situated at the water
+surface. Thus based on the depth information of each sensor, DBR forwards
+datapacketsgreedilytowardsthewatersurface(i.e.,theplaneofdatasinks).In
+DBR, a data packet has a field that records the depth information of its recent
+forwarder and is updated at every hop. The basic idea of DBR is as follows.
+When a node receives a packet, it forwards the packet if its depth is smaller
+thanthatembeddedinthe packet.Otherwise,itdiscardsthe packet.Obviously,
+iftherearemultipledatasinksdeployedatthewatersurface,asinthe multiple-
+sink underwater sensor architecture [4] [15], DBR can naturally take advantage
+of them. Packets reach any of the sinks are treated as successfully delivered to
+the final destination since these water-surfacesinks can communicate with each
+other efficiently through radio channels, which have much higher bandwidths
+and much lower propagationdelays.
+To summarize,the main advantages of DBR are as follows.1) It does not re-
+quire full-dimensional location information. 2) It can handle dynamic networks
+withgoodenergyefficiency.3)Ittakesadvantageofmultiple-sinknetworkarchi-
+tecture without introducing extra cost. We will show the performance of DBR
+using extensive simulations.
+The rest of the paper is organized as follows. Section 2 briefly reviews some
+relatedwork.Section 3 presents the DBR protocolin detail. Section4 evaluates
+the performance of DBR through simulations. Finally, Section 5 concludes the
+paper and discusses some future work.
+--- PAGE 3 ---
+74 H. Yan,Z.J. Shi,and J.-H.Cui
+2 Related Work
+In this section, we review several existing routing protocols for wireless sensor
+networks and underwater sensor networks, which are categorized roughly into
+two classes.
+Routing Protocols for Land-based Sensor Networks. Many routing pro-
+tocols [3] [7] [8] [18] [19] have been proposed for land-based sensor networks.
+However, most of these protocols are proposed for static or low dynamic net-
+works. For example, in Directed Diffusion [8], routing is initialized by a sink.
+A sink first floods its interest for data across the network. Upon receiving an
+interest,a sensornode responds with data alongallpossible paths. Thenanop-
+timal path is enforced from the sensor node to the sink. In SPIN [7], routing is
+initializedbysensornodes.Whenanodewantstosenddata,itfirstbroadcastsa
+descriptionofthe data.Aneighboringnode decideswhether torequestthe data
+basedonitslocalresource.Clearly,adirectapplicationoftheseroutingprotocols
+proposedforstaticsensornetworksinUWSNs withdynamictopologiesrequires
+frequent routing information updates, which lead to significant communiation
+overhead,low energy efficiency, and high end-to-end delays.
+Geographic-based Routing Protocols. Geographic-basedroutingprotocols
+[2][5][9] leverage the location information of sensor nodes to forward packets
+from a source node to a destination node. For example, GPSR [9], is a typi-
+calgeographic-basedroutingprotocolforland-basedsensornetworks.Thebasic
+idea is that given the location information of all nodes, a sensor node can for-
+wardpacketstoapropernexthopnode.AGPSRprotocolhastwocomponents:
+a greedy algorithm, and a recovery algorithm. In the greedy algorithm, a for-
+warding node tries to forward packets to one of its one-hop neighboring nodes
+which has the shortest distance to the destination node. It is possible that a
+forwarding node itself has the shortest distance to the destination, resulting in
+a “void” zone between the forwarder and the destination in which none of the
+forwarders’ neighbors resides. In such cases, a recovery algorithm is performed
+toroutethe packetaroundthe “void”zoneuntilthe routingcancontinueinthe
+greedy mode.
+VBF[17]isageographic-basedroutingprotocoldesignedforunderwatersen-
+sor networks. In VBF, the packet delivery is guided by the vector from the
+source to the destination. Only those sensor nodes that are within a range R
+of the vector will forward packets, where R is a system parameter that can be
+tuned. The forwarding process of VBF can be seen as to build a routing pipe
+between the source node and the destination node so that packets are delivered
+throughthenodesinthepipe.Toachievehighenergyefficiency,multi-pathelim-
+ination based on a desirableness factor is considered. Namely, an intermediate
+node onlyforwardsa packetto oneofits neighboringnodes,whichis the closest
+to the vector.
+VBF works well for underwater sensor networks. However, it makes the as-
+sumption that the location information of each sensor node can be obtained
+through a localization service, which is another difficult issue in UWSNs.
+--- PAGE 4 ---
+DBR: Depth-Based Routingfor UnderwaterSensor Networks 75
+The main difference between our proposal,DBR, and geographic-basedrout-
+ing protocols is that DBR does not need full-dimensional location informa-
+tion. Instead, only local depth information of each node is required in packet
+forwarding.
+3 Depth-Based Routing Protocol
+In this section, we present our DBR protocol in detail.
+3.1 Network Architecture
+As mentioned earlier, DBR can naturally take advantage of the multiple-sink
+underwatersensornetworkarchitecture [4] [15]. Anexample ofsuchnetworksis
+illustrated in Fig. 1. In the network, multiple sinks equipped with both radio-
+frequency (RF) and acoustic modems are deployed at the water surface. Un-
+derwater sensor nodes with acoustic modems are distributed in the interested
+3-D area, with each likely to be a data source. They can collect data and also
+helprelaydata tothe sinks.Since allthe sinks haveRFmodems,they cancom-
+municate with each other very efficiently via radio channels. Hence, if a data
+packet arrives at any sink, we assume it can be delivered to other sinks or re-
+mote data centers efficiently. This assumption can be easily validated by the
+fact that sound propagates (at a speed of 1.5×103 m/s in water) five orders of
+magnitudes slower than radio (with a propagationspeed of 3×108 m/s in air).
+To be more focused, we do not consider communications between surface sinks
+in this paper. Instead, we assume that a packet reaches the destination as long
+as it is successfully delivered to one of the sinks.
+Furthermore,weassumethateachunderwaternodeknowsitsdepthinforma-
+tion, namely the vertical distance from itself to the water surface. In practice,
+depth information can be obtained easily with a depth sensor. In comparison,
+obtaining full-dimensional location information is much more difficult.
+3.2 Protocol Overview
+DBR is a greedy algorithm that tries to deliver a packet from a source node
+to sinks. During the course, the depth of forwarding nodes decreases while the
+packetapproachesthedestination.Ifwereducethedepthoftheforwardingnode
+in each step, a packet can be delivered to the water surface (if no “void” zone
+is present). In DBR, a sensor node distributively makes its decision on packet
+forwarding, based on its own depth and the depth of the previous sender. This
+is the key idea of DBR.
+In DBR, upon receiving a packet, a node first retrieves the depth d of the
+p
+packet’sprevioushop,whichisembeddedinthepacket.Thereceivingnodethen
+compares its own depth d with d . If the node is closer to the water surface,
+c p
+i.e.,d <d ,itwillconsideritselfasaqualifiedcandidatetoforwardthepacket.
+c p
+Otherwise, it just simply drops the packet because the packet comes from a
+--- PAGE 5 ---
+76 H. Yan,Z.J. Shi,and J.-H.Cui
+Water surface
+Radio signals
+Acoustic signals
+Sink node
+Sensor node
+Fig.1. Multiple-sink underwater sensor network architecture
+(better) node which is closer to the surface. It is not desirable for the receiving
+node to forward the packet.
+Itisverylikelythatmultipleneighboringnodesofaforwardingnodearequal-
+ified candidates to forwarda packet at the next hop. If all these qualified nodes
+try to broadcast the packet, high collision and high energy consumption will
+result. Therefore, to reduce collision as well as energy consumption, the num-
+ber of forwarding nodes needs to be controlled. Moreover, due to the inherited
+multiple-path feature of DBR (in which each sensor node forwards packets in
+a broadcasting fashion using an omnidirectional acoustic channel), a node may
+receive the same packet multiple times. Consequently, it may send the packet
+multiple times. To improve energy efficiency, ideally a node needs to send the
+samepacketonlyonce.We willaddressthe techniquesofsuppressingredundant
+packets in the next section.
+3.3 Protocol Design
+Packet Format. ThepacketformatinDBRisillustratedinFig.2.Thepacket
+headerconsistsofthreefields:Sender ID,PacketSequence Number,andDepth.
+“Sender ID” is the identifier of the source node. “Packet Sequence Number” is
+a unique sequence number assigned by the source node to the packet. Together
+withSenderID,PacketSequenceNumberisusedtodifferentiatepacketsinlater
+dataforwarding.“Depth”isthedepthinformationoftherecentforwarder,which
+is updated hop-by-hop when the packet is forwarded.
+Redundant Packet Suppression. To save energy as well as reduce collision,
+redundantpacketsneedtobesuppressed.Therearetwomajorreasonsforredun-
+dant packets. One is that multiple paths are naturally used to forward packets.
+Theotheristhatanodemaysendapacketmanytimes.Althoughmultiplepaths
+inDBR cannot be completely eliminated,we use a priority queueto reducethe
+number of forwarding nodes, and thus control the number of forwarding paths.
+To solve the second problem, a packet history buffer is used in DBR to ensures
+that a node forwards the same packet only once in a certain time interval.
+--- PAGE 6 ---
+DBR: Depth-Based Routingfor UnderwaterSensor Networks 77
+Sender IDPacket Sequence Number Depth Data
+Packet Header
+Fig.2. DBR packet format
+In DBR, eachnode maintains a priority queueQ1 and a packet history buffer
+Q2. An item in Q2 is a unique packet ID, which is composed of Sender ID and
+PacketSequenceNumber.Whenanodesuccessfullysendsoutapacket,itinserts
+the unique ID of the packet into Q2. When Q2 is full, the new item will replace
+theLeastRecentlyAccessed(LRA)item.Inotherwords,Q2maintainsarecent
+history of the packets the node has sent.
+An item in Q1 includes two components: a packetand the scheduled sending
+timeforthepacket.ThepriorityofaniteminQ1isrepresentedbythescheduled
+sending time. More specifically, an item with earlier sending time has a higher
+priority. When a node receives a packet, instead of sending the packet immedi-
+ately, it first holds the packet for a certain amount of time, called holding time.
+Thescheduledsendingtimeofapacketiscomputedbasedonthetimewhenthe
+packet is received and the holding time for the packet.
+At a node, an incoming packet is inserted into Q1 if it has not been sent by
+the node before (i.e., its unique ID is not in Q2) and it was sent from a lower
+node (i.e., a node with a larger depth, d > d ). If a packet currently in Q1 is
+p c
+received again during the holding time, the packet will be removed from Q1 if
+the new copy is from a node with a smaller or similar depth (d ≤ d ), or its
+p c
+scheduled sending time will be updated if the new copy is from a lower node
+(d > d ). After a node sends out a packet as scheduled, the packet is removed
+p c
+from Q1 and its unique ID inserted into Q2.
+HoldingTimeCalculation. Asmentionedearlier,anodeusesholding timeto
+schedulepacketforwarding.Atanode,theholdingtimeforapacketiscalculated
+basedond,thedifferencebetweenthedepthofthepacket’sprevioushopandthe
+depthofthecurrentnode.Nodeswithdifferentdepthswillhavedifferentholding
+times even for the same packet. In order to reduce the number of hops along
+the forwarding paths to the water surface, DBR tries to select the neighboring
+nodewiththeminimaldepthtobe thefirstonetoforwardapacket.Italsotries
+to prevent other neighboring nodes from forwarding the same packet to reduce
+energy consumption.
+Fig.3showsanexample.NodeS isthesender,andnodesn ,n ,andn areall
+1 2 3
+its one-hop neighboring nodes. The solid line circle represents the transmission
+range of node S. When node S broadcasts a packet, all neighboring nodes will
+receivethispacket.Noden isbelowS soitdiscardsthepacket.Althoughnodes
+3
+n and n are both qualified forwarding nodes, node n is preferred to forward
+1 2 1
+the packet.Theforwardingofnode n ispreventedifitreceivesthe packetfrom
+2
+n before its own scheduled sending time for the packet.
+1
+--- PAGE 7 ---
+78 H. Yan,Z.J. Shi,and J.-H.Cui
+n1
+n2
+d1
+d2
+S
+n3
+Fig.3. Forwarding node selection
+Based on the above analysis, we can see that the holding time must satisfy
+two conditions: (1) the holding time should decrease with the increase of d; and
+(2) the difference between the holding times of two neighboring nodes should
+be long enough so that the forwarding of the node with the smaller depth can
+be heard by the other node timely (before the lower node starts its own packet
+forwarding).
+Let us still take Fig. 3 as an example to show how we calculate the holding
+time. We express the holding time using a linear function of d as follows, where
+d is the depth difference of the current node and the previous one.
+f(d)=α·d+β (1)
+Let d and d be the depth difference at nodes n and n , respectively. Let us
+1 2 1 2
+assumethatn receivesapacketfromS attimet ,n receivesthepacketattime
+1 1 2
+t ,andt isthe propagationdelaybetweenn andn .Thenthetwoconditions
+2 12 1 2
+can be represented by the following inequalities:
+f(d )<f(d ), (2)
+1 2
+and
+t +f(d )+t ≤t +f(d ). (3)
+1 1 12 2 2
+Substituting f(d) with our linear expression, we have
+(t −t )−t
+α≤ 2 1 12,(α<0).
+d −d
+1 2
+Here α is negative. As long as |α| ≥ (t1 −t2)+t12, both conditions can be met.
+d1 −d2
+Consideringtheworstpositionsforn andn ,wecanchoose|α|= 2τ ,where
+1 2 d1 −d2
+τ = R/v is the maximal propagation delay of one hop (R is the maximal
+0
+--- PAGE 8 ---
+DBR: Depth-Based Routingfor UnderwaterSensor Networks 79
+transmission range of a sensor node and v is the sound propagation speed in
+0
+water).
+The value of α depends on (d −d ), the depth difference of nodes n and
+1 2 1
+n . For a node’s one-hop neighbors, α can vary between 0 and R, the maximal
+2
+transmissionrangeof a sensor node. When (d −d ) approaches0, α→−∞.It
+1 2
+shows that we cannot find a constant α to make condition (2) always satisfied.
+Instead, we use a global parameter δ to replace (d −d ) for the holding time
+1 2
+calculation.Thereforeα=−2τ.Weguaranteethatnoden willforwardapacket
+δ 1
+first and prevent the forwarding of node n if d −d ≥δ.
+2 1 2
+Let the node with the minimal depth have holding time 0. We can compute
+β by solving the following equation:
+2τ
+− R+β =0
+δ
+Substituding α and β in the linear function (1), we have the definition of f(d)
+as follows:
+2τ
+f(d)= ·(R−d),δ ∈(0,R]. (4)
+δ
+When a small δ is chosen, nodes have longer holding times (if their depth
+differences with the previous forwarder are not exactly R). This may result in
+longer end-to-end delays. At the same time, the forwarding at these nodes is
+more likely to be suppressed by the forwarding from a neighboring node closer
+to the water surface, which results in lower energy consumption. In Section 4,
+we will study the impact of δ on DBR’s performance through simulations.
+Depth Threshold. In order to further control the number of nodes involved
+in packet forwarding, we introduce another global parameter, Depth Threshold
+d , in DBR. A node will forward a packet only if the difference between the
+th
+depth of the packet’s previous hop d and the depth of the current node d is
+p c
+largerthanthethresholdd .d canbepositive,0,ornegative.Ifd issetto0,
+th th th
+allthenodeswithsmallerdepths thanthe currentnode arequalifiedforwarding
+candidates. If d is set to −R, where R is the maximal transmission range of a
+th
+sensor node, DBR becomes the flooding protocol.
+Clearly, the depth threshold represents the tradeoff between packet delivery
+ratio and energy consumption. With a larger threshold, less nodes will be in-
+volved in packet forwarding, and thus less energy is consumed; but the packet
+delivery ratio will be lower. On the other hand, with a smaller threshold, more
+nodes will participate in packetdelivery,and thus a higher packetdelivery ratio
+can be achieved; but the energy consumption will be higher.
+Summary. We summarize the packet forwarding algorithm in Fig. 4.
+Uponreceivingapacket,anodefirstchecksifitisaqualifiedforwarderforthe
+packetbasedonthedepthinformationandthedepththresholdd .Ifitisnota
+th
+qualifiedforwarder,itsearchesthepacketinQ1andremovesthepacketwiththe
+same packet ID since another (better) node has already forwarded the packet.
+If the node is a qualified forwarder, it searches the packet in the packet history
+--- PAGE 9 ---
+80 H. Yan,Z.J. Shi,and J.-H.Cui
+Algorithm 1Algorithm for packet forwarding in DBR
+ForwardPacket(p)
+1: Get previous depth d from p
+p
+2: Get node’s current depth d
+c
+3: Compute (cid:141)d= (d –d)
+p c
+4:IF(cid:141)d< Depth Threshold d THEN
+th
+5: IFp is in Q1THEN
+6: Remove p from Q1
+7: ENDIF
+8: Drop p
+9: return
+10:ENDIF
+11:IFpis in Q2THEN
+12: Drop p
+13: return
+14:ENDIF
+15: Update p with current depth d
+c
+16: Compute holding time HT
+17: Compute sending time ST
+18:IFpis in Q1THEN
+19: Get previous sending time of p ST
+p
+20: Update p’ssending time with min(ST,ST)
+p
+21:ELSE
+22: Add the item <p, ST> into Q1
+23:ENDIF
+Fig.4. DBR packet forwarding algorithm
+buffer Q2. If the packet is found in Q2, it is dropped as it has been forwarded
+recently. Otherwise, the node calculates the sending time for the packet based
+onthe currentsystemtime andthe holding time andinserts the packetinto the
+priority queue Q1. Note that if the packet is already in Q1, the sending time is
+updated to the earlier time. Later, the packets enqueued in Q1 will be sent out
+according to their scheduled sending times.
+4 Performance Evaluation
+In this section, we evaluate the performance of DBR and compare it with the
+Vector Based Forwarding (VBF) protocol[17].
+4.1 Simulation Settings
+All simulations are performed using the Network Simulator (ns2) [12] with an
+underwater sensor network simulation package (called Aqua-Sim) extension. In
+our simulations, sensornodes are randomly deployedin a 500m×500m×500m
+--- PAGE 10 ---
+DBR: Depth-Based Routingfor UnderwaterSensor Networks 81
+3-D area. Multiple sinks are randomly deployed at the water surface. While we
+assume that the sinks are stationary once deployed, the sensor nodes follow the
+random-walk mobility pattern. Each sensor node randomly selects a direction
+andmovestothe new positionwitharandomspeedbetweenthe minimalspeed
+and maximal speed, which are 1 m/s and 5 m/s respectively unless specified
+otherwise. Although the source node can be anywhere in the network, for easy
+simulations, we place it at a random position at the bottom layer in our exper-
+iment. The data generating rate at the source node is one packet per second,
+with a packet size of 50 bytes. The communication parameters are similar to
+those on a commercialacoustic modem, LinkQuest UWM1000 [10]: the bit rate
+is10k bps;the maximaltransmissionrangeis100meters(in alldirections);and
+thepowerconsumptioninsending,receiving,andidlingmodeare2w,0.1w,and
+10mw,respectively.The same broadcastMedia Access Control(MAC) protocol
+as in [17] is used in our simulations. In this MAC protocol, when a node has a
+packet to send, it first senses the channel. If the channel is free, it continues to
+broadcastthe packet. Otherwise, it backs off. The packet will be dropped if the
+maximal number of backoffs have been reached.
+Weusethefollowingmetricstoevaluatetheperformanceofroutingprotocols.
+– PacketDeliveryRatio isdefinedastheratioofthenumberofdistinctpackets
+received successfully at the sinks to the total number of packets generated
+at the source node. Although a packet may reach the sinks multiple times,
+these redundant packets are considered as only one distinct packet.
+– Average End-to-end Delay represents the averagetime taken by a packet to
+travel from the source node to any of the sinks.
+– Total Energy Consumption represents the total energy consumed in packet
+delivery,includingtransmitting,receiving,andidlingenergyconsumptionof
+all nodes in the network.
+4.2 Impact of Design Parameters
+Nowwe examine howthe performanceofDBR is affectedbyalgorithmparame-
+ters and network settings: parameter δ, depth threshold d , node mobility, and
+th
+number of sinks.
+Parameter δ. The parameter δ decides the holding time of packets at each
+node. With a larger δ, each node has a shorter holding time and hence the
+averageend-to-enddelaywill be reduced;but more nodes willforwardthe same
+packet, which results in more energy consumption. On the other hand, with a
+smallerδ,anodewillhavelongerholdingtimeandhencetheaverageend-to-end
+delayisincreased;butlessnodeswillforwardthesamepacket,ashelpstoreduce
+energy consumption.
+Fig.5showshowtheenergyconsumptionandaverageend-to-enddelaychange
+with three different values of δ: R/4, R/2, and R, where R is the maximal
+transmission range. In this set of simulations, the number of sinks is set to 5
+and the depth thresholdis set to 0.From Fig.5(a), we observethat the average
+--- PAGE 11 ---
+82 H. Yan,Z.J. Shi,and J.-H.Cui
+6
+5
+4
+3
+2
+1
+0
+200 300 400 500 600 700 800
+Number of Nodes
+)ces(
+yaleDE2EegarevA
+14000
+R/4 12000
+R/2
+R 10000
+8000
+6000
+4000
+2000
+0
+200 300 400 500 600 700 800
+Number of Nodes
+(a) Average end-to-enddelay
+noitpmusnoCygrenElatoT R/4
+R/2
+R
+(b) Energy consumption
+Fig.5. DBR’sperformance with different δ values
+1
+0.9
+0.8
+0.7
+0.6
+0.5
+0.4
+0.3 0.2
+0.1
+0
+200 300 400 500 600 700 800
+Number of Nodes
+oitaRyrevileDtekcaP
+16000
+14000
+12000
+10000
+8000
+0 6000
+2 4 0 0 4000
+2000
+0
+200 300 400 500 600 700 800
+Number of Nodes
+(a) Packet delivery ratio
+noitpmusnoCygrenElatoT 0
+20
+40
+(b) Energy consumption
+Fig.6. DBR’s performance with different depth thresholds
+end-to-end delay when δ = R is about three times of the delay when δ = R.
+4
+Fig.5(b)showsthattheenergyconsumptiondoesincreaseasδ islifted,butnot
+significantly (less than 5%). Hence, we choose δ =R in later simulations.
+Depth Threshold. Fig. 6 shows how the depth threshold, d , affects the
+th
+packet delivery ratio and energy consumption. In this set of simulations, the
+number of sinks is set to 5.
+FromFig.6,we see thatwhen the depth thresholdincreases,boththe packet
+deliveryratioandthetotalenergyconsumptiondecrease.Thisisbecauseincreas-
+ing the depth threshold has a similar effect to reducing the number of available
+nodes in the network. Therefore, the number of forwarding nodes will decrease.
+Consequently, the packet delivery ratio decreases and less energy is consumed.
+Node Mobility. To evaluate how node mobility affects the performance of
+DBR, we simulate DBR with different fixed node speeds at 1 m/s, 5 m/s, and
+10 m/s. The depth threshold is set to 0 and the total number of sinks deployed
+is 5. The simulation results are plotted in Fig. 7.
+FromFig.7,weobservethatthepacketdeliveryratio,totalenergyconsump-
+tion,andaveragedelaydonotchangemuchwithnodespeed.Thereasonisthat
+all routing decisions in DBR are made locally based on a node’s depth informa-
+tion.Notopologyorrouteinformationneedstobeexchangedamongneighboring
+--- PAGE 12 ---
+DBR: Depth-Based Routingfor UnderwaterSensor Networks 83
+1 0.98 0.96
+0.94
+0.92
+0.9
+0.88 0.86 0.84 0.82
+0.8
+200 300 400 500 600 700 800 Number of Nodes
+oitaRyrevileDtekcaP
+4
+16000 3.5 14000 1 m/s 5 m/s 3
+12000 10 m/s 2.5
+10000 2
+8000
+1.5 1 m/s 6000 5 1 0 m m /s /s 2 4 0 0 0 0 0 0 0.5 1
+0 0
+200 300 400 500 600 700 800 200 300 400 500 600 700 800 Number of Nodes Number of Nodes
+(a) Packet delivery ratio (b) Energy consumption
+)ces(yaleDE2EegarevA
+1 m/s 5 m/s 10 m/s
+(c) Averageend-to-end
+delay
+Fig.7. DBR’s performance with different nodemobility
+nodes. Therefore, DBR can handle dynamic network topologies well. For exam-
+ple,Fig.7(a)showsthatDBRsuccessfullydeliversatleast88%ofthepacketsin
+all cases.When the total number of nodes is largerthan 400,almost all packets
+can be successfully delivered.
+FromFig.7wecanalsoseehownodedensityaffectstheperformanceofDBR.
+The figure shows that the packet delivery ratio and the energy consumption in-
+creaseasthenumberofnodesincreases.Theaverageend-to-enddelay,however,
+decreases. This is because when the number of nodes increases, the number of
+forwardingnodesalsoincreases,whichleadstoahigherpacketdeliveryratioand
+higherenergyconsumption.Atthe sametime,theprobabilitythataforwarding
+node has a shorter distance to the sinks increases as more nodes participate in
+packet forwarding. As a result, the average end-to-end delay decreases.
+Number of Sinks. Fig.8(a) showshowthe packetdeliveryratio changeswith
+different number of sinks. DBR with multiple sinks has a better packet delivery
+ratio than DBR with only one sink. Since DBR is a greedy algorithm trying to
+deliver data packets to the water surface, increasing the number of sinks at the
+water surface will increase the chance that a packet is received by a sink. This
+explains the higher delivery ratio when multiple sinks are deployed.
+The total energy consumption for different number of sinks is shown in
+Fig. 8(b). We observe that the energy consumption is almost the same for dif-
+ferentnumberofsinks.ThereasonisthatinDBR,the numberofsinksdoesnot
+affect the forwarding process. Therefore, all different settings have almost the
+same energy consumption.
+From Fig. 8(c), we observe that DBR with multiple sinks has a slightly
+better average end-to-end delay than DBR with one sink. This is because in
+the multiple-sink case, a packet is considered successfully delivered whenever it
+reaches any of the sinks.
+4.3 Comparison with VBF
+Now we compare DBR with VBF [17]. In this set of simulations, we consider
+twosettings forDBR:onesinkandmultiplesinks.Forone-sinkDBR,the depth
+threshold is set to 0. In multiple-sink DBR, 5 sinks are randomly deployed at
+--- PAGE 13 ---
+84 H. Yan,Z.J. Shi,and J.-H.Cui
+1
+0.9 0.8 0.7
+0.6
+0.5 0.4
+0.3
+0.2
+0.1
+0
+200 300 400 500 600 700 800
+Number of Nodes
+oitaRyreviledtekcaP
+12000
+10000 8000
+6000 1 sink
+3 sinks 4000
+5 sinks 10 sinks
+2000
+0
+200 300 400 500 600 700 800 Number of Nodes
+(a) Packet delivery ratio
+noitpmusnoCygrenElatoT
+3
+1 sink 2.5 3 sinks 5 sinks 2 10 sinks
+1.5 1
+0.5
+0
+200 300 400 500 600 700 800
+Number of Nodes
+(b) Energy consumption
+)ces(yaleDE2EegarevA
+1 sink 3 sinks
+5 sinks
+10 sinks
+(c) Averageend-to-end
+delay
+Fig.8. DBR’s performance with different numberof sinks
+the water surface and the depth threshold is set to 20 meters. For VBF, we set
+the routingpipe radiusto 100meters,whichis the maximaltransmissionrange.
+Fig. 9 compares DBR and VBF with respect to the three metrics. Fig. 9(a)
+showsthatfortheone-sinksetting,DBRachievesasimilarpacketdeliveryratio
+to VBF. With the multi-sink setting, however, DBR can achieve a much better
+delivery ratio, especially for sparse networks. For example, in a network with
+200nodes,DBRwithfivesinkshasapacketdeliveryratioofaround70%,which
+is more than four times larger than 15%, the delivery ratio of VBF.
+Fig.9(b)showsthatDBRhasbetterenergyefficiencycomparedwithVBF.In
+allcases,thetotalenergyconsumptionofDBRisabouthalfthatofVBF.Thisis
+mainlyduetothetheredundantpacketsuppressiontechniquesadoptedbyDBR.
+The two-queue mechanism in DBR has greatly reduced the redundant packet
+transmissionsinthe network.Itshouldbe noted,however,that this comparison
+ismadebasedonthebasicsettingsofVBF.VBFmaygetbetterenergyefficiency
+when advanced adaptation algorithms are applied and optimal parameters are
+chosen.
+Fig. 9(c) shows that the best end-to-end delay is achieved in multiple-sink
+DBR while VBF has a better end-to-end delay than one-sink DBR. This is
+because VBF tries to find the shortest path from the source node to the sink
+along the virtual vector between them. Thus the delay in VBF is shorter than
+that in one-sink DBR. In multiple-sink DBR, however,packets can be delivered
+to any sink, instead of a fixed sink as in VBF.
+It should be noted that DBR and VBF target different network settings and
+have quite different network assumptions. For example, VBF is designed for
+networks with a single sink. Although DBR can work in one-sink networks, it
+has better performance in multiple-sink settings.
+4.4 Summary
+The simulation results show that DBR protocol works well for dense networks.
+However,thedeliveryratioinsparsenetworksisrelativelylow.Thereasonisthat
+DBR has only a greedy mode. The greedy method alone is not able to achieve
+high delivery ratios in sparse networks. We will investigate recovery algorithms
+for DBR in the future.
+--- PAGE 14 ---
+DBR: Depth-Based Routingfor UnderwaterSensor Networks 85
+1
+0.9 0.8
+0.7
+0.6
+0.5
+0.4
+0.3 0.2
+0.1 0 200 300 400 500 600 700 800 Number of Nodes
+oitaRyrevileDtekcaP
+25000
+20000
+15000
+10000 one-sink
+multiple-sink 5000 VBF
+0 200 300 400 500 600 700 800 Number of Nodes
+(a) Packet delivery ratio
+noitpmusnoCygrenElatoT
+6
+one-sink 5 multiple-sink
+VBF 4
+3
+2
+1
+0 200 300 400 500 600 700 800 Number of Nodes
+(b) Energy consumption
+)ces(yaleDE2EegarevA
+one-sink
+multiple-sink VBF
+(c) Averageend-to-end
+delay
+Fig.9. Comparison of DBR and VBF
+The DBR protocol requires more memory in sensor nodes to maintain two
+buffers. Since the underwater sensor nodes normally are equipped with more
+resources than land-based sensor nodes, the memory overhead is not significant
+in most systems. Moreover, the applications for underwater sensor networks
+have relatively low data rate so only small buffers need to be maintained. For
+example, we observed in our simulations that the average number of packets in
+the sending queue of each node is less than 10. As a result, the cost of extra
+memory is affordable for underwater sensor nodes.
+5 Conclusions and Future Work
+In this paper, we presented Depth Based Routing (DBR), a routing protocol
+based on the depth information of nodes, for underwater sensor networks.DBR
+usesagreedyapproachtodeliverpacketstothesinksatthewatersurface.Differ-
+entfromothergeographical-basedroutingprotocolsthatrequirefull-dimensional
+locationinformationofnodes,DBRonlyneedsthedepthinformation,whichcan
+beeasilyobtainedlocallyateachsensornode.Further,DBRcannaturallytakes
+advantagesofthe multiple-sink underwatersensornetworkarchitecturewithout
+introducingextracost.OursimulationresultshaveshownthatDBRcanachieve
+high packet delivery ratios (at least 95%) for dense networks, with reasonable
+energy consumption.
+To achieve better performance for sparse networks, recovery algorithms need
+to be explored to avoid the “void” areas where the greedy strategy fails. Ad-
+vancedrecoveryalgorithmsshouldbe developedforhigherenergyefficiencyand
+delivery ratio.
+DBR provides a distributed routing protocol based on local information of
+the sensor nodes. Besides the depth information, other information, such as the
+residualenergylevelandestimateddistance toneighboringnodes,couldalsobe
+useful in making routing decisions that can further reduce energy consumption
+and extend the network’s life time.
+For multiple-sink network settings, we only consider some simple cases in
+whichthesinksarerandomly,uniformlydeployedonthewatersurface.Giventhe
+routingprotocolandthenodedeploymentmodel,wemayfindbetterdeployment
+locations for the multiple sinks to achieve better performance.
+--- PAGE 15 ---
+86 H. Yan,Z.J. Shi,and J.-H.Cui
+References
+1. Akyildiz,I.F., Pompili, D., Melodia, T.: Challenges for efficient communication in
+underwater acoustic sensor networks. ACM SIGBED Review1(1) (July 2004)
+2. Basagni, S., Chlamtac, I., Syrotiuk, V.R., Woodward, B.A.: A distance routing
+effect algorithm for mobility (dream).In: MOBICOM 1998 (1998)
+3. Braginsky,D.,Estrin,D.:Rumorroutingalgorithmforsensornetworks.In:WSNA
+2002 (September2002)
+4. Cui, J.H., Kong, J., Gerla, M., Zhou, S.: Challenges: Building scalable mobile
+underwaterwirelesssensornetworksforaquaticapplications.SpecialIssueofIEEE
+Network on Wireless SensorNetworking (May 2006)
+5. Grossglauser, M.,Vetterli,M.:Locatingnodeswithease:Mobility diffusionoflast
+encounters in ad hoc networks. In:IEEE INFOCOM2003 (March 2003)
+6. Heidemann, J., Ye, W., Wills, J., Syed,A., Li, Y.: Research challenges and appli-
+cationsforunderwatersensornetworking.In:IEEEWirelessCommunicationsand
+Networking Conference (April2006)
+7. Heinzelman,W.R.,Kulik,J.,Balakrishnan,H.:Adaptiveprotocolsforinformation
+dissemination in wireless sensor networks. In:Mobicom 1999 (August1999)
+8. Intanagonwiwat, C., Govindan, R., Estrin, D.: Directed diffusion: A scalable and
+roust communication paradigm forsensornetworks.In:MOBICOM2000(August
+2000)
+9. Karp, B., Kung, H.T.: Gpsr: Greedy perimeter stateless routing for wireless net-
+works. In:Proc. Mobicom (2000)
+10. Linkquest,http://www.link-quest.com/
+11. Nicolaou,N.,See,A.,Xie,P.,Cui,J.-H.,Maggiorini,D.:Improvingtherobustness
+oflocation-basedroutingforunderwatersensornetworks.In:ProceedingsofIEEE
+OCEANS 2007 (June 2007)
+12. The ns mannual(2002), http://www.isi.edu/nsnam/ns/doc/index.html
+13. Partan, J., Kurose, J., Levine, B.N.: A survey of practical issues in underwater
+networks. In: Proc. of ACM International Workshop on UnderWater Networks
+(WUWNet),September2006, pp.17–24 (2006)
+14. Proakis, J., Sozer, E.M., Rice, J.A., Stojanovic, M.: Shallow water acoustic net-
+works. IEEE Communications Magazines, 114–119 (2001)
+15. Seach,W.K.,Tan,H.X.:Multipathvirtualsinkarchitectureforunderwatersensor
+networks. In: OCEANS (May 2006)
+16. Xie, G.G., Gibson, J.: A networking protocol for underwater acoustic networks.
+Technical Report TR-CS-00-02 (2000)
+17. Xie, P., Cui, J.-H., Lao, L.: Vbf:Vector-based forwarding protocol for underwater
+sensor networks. In:Proceedings of IFIPNetworking (May 2006)
+18. Ye,F.,Luo,H.,Cheng,J.,Lu,S.,Zhang,L.:Atwo-tierdatadissemination model
+for large-scale wireless sensor networks. In:MOBICOM 2002 (September2002)
+19. Ye, F., Zhong, G., lu, S., Zhang, L.: Gradient broadcast: A robust data delivery
+protocol for large scale sensor networks. ACM Wireless Networks(WINET) 11(2)
+(2005)

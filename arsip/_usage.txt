@@ -1,0 +1,71 @@
+﻿DASF_SECTOR_PENALTY            dipakai 0 x
+DASF_BACKUP_OFFSET             dipakai 0 x
+DASF_DETECT_HALFANGLE          dipakai 0 x
+DASF_PROGRESS_EPS              dipakai 0 x
+m_sectorHalfAngleSmall         dipakai 5 x
+      263:                  MakeDoubleAccessor(&AquaSimDASF::m_sectorHalfAngleSmall),
+      366:      m_sectorHalfAngleSmall(22.5),
+      817:      inSector = (cosA >= std::cos(m_sectorHalfAngleSmall * M_PI / 180.0));
+      1344:      if (cosAngle < std::cos(m_sectorHalfAngleSmall * M_PI / 180.0)) {
+      1357:      p.halfSectorDeg = m_sectorHalfAngleSmall;
+m_sectorHalfAngleMedium        dipakai 3 x
+      268:                  MakeDoubleAccessor(&AquaSimDASF::m_sectorHalfAngleMedium),
+      367:      m_sectorHalfAngleMedium(22.5),
+      1363:      p.halfSectorDeg = m_sectorHalfAngleMedium;
+m_sectorHalfAngleLarge         dipakai 3 x
+      273:                  MakeDoubleAccessor(&AquaSimDASF::m_sectorHalfAngleLarge),
+      368:      m_sectorHalfAngleLarge(30.0),
+      1369:      p.halfSectorDeg = m_sectorHalfAngleLarge;
+m_sectorHalfAngleCritical      dipakai 3 x
+      278:                  MakeDoubleAccessor(&AquaSimDASF::m_sectorHalfAngleCritical),
+      369:      m_sectorHalfAngleCritical(30.0),
+      1375:      p.halfSectorDeg = m_sectorHalfAngleCritical;
+m_forwardProbSmall             dipakai 3 x
+      289:                  MakeDoubleAccessor(&AquaSimDASF::m_forwardProbSmall),
+      371:      m_forwardProbSmall(0.8),
+      1358:      p.pForward = m_forwardProbSmall;
+m_forwardProbMedium            dipakai 3 x
+      294:                  MakeDoubleAccessor(&AquaSimDASF::m_forwardProbMedium),
+      372:      m_forwardProbMedium(0.6),
+      1364:      p.pForward = m_forwardProbMedium;
+m_forwardProbLarge             dipakai 3 x
+      299:                  MakeDoubleAccessor(&AquaSimDASF::m_forwardProbLarge),
+      373:      m_forwardProbLarge(0.4),
+      1370:      p.pForward = m_forwardProbLarge;
+m_forwardProbNormal            dipakai 2 x
+      284:                  MakeDoubleAccessor(&AquaSimDASF::m_forwardProbNormal),
+      370:      m_forwardProbNormal(0.7),
+m_depthMarginSmall             dipakai 3 x
+      310:                  MakeDoubleAccessor(&AquaSimDASF::m_depthMarginSmall),
+      375:      m_depthMarginSmall(5.0),
+      1359:      p.depthMargin = m_depthMarginSmall;
+m_depthMarginMedium            dipakai 3 x
+      315:                  MakeDoubleAccessor(&AquaSimDASF::m_depthMarginMedium),
+      376:      m_depthMarginMedium(10.0),
+      1365:      p.depthMargin = m_depthMarginMedium;
+m_depthMarginLarge             dipakai 3 x
+      320:                  MakeDoubleAccessor(&AquaSimDASF::m_depthMarginLarge),
+      377:      m_depthMarginLarge(15.0),
+      1371:      p.depthMargin = m_depthMarginLarge;
+m_fallbackDepthWindowSmall     dipakai 3 x
+      331:                  MakeDoubleAccessor(&AquaSimDASF::m_fallbackDepthWindowSmall),
+      379:      m_fallbackDepthWindowSmall(20.0),
+      1360:      p.depthWindow = m_fallbackDepthWindowSmall;
+m_forwardProbCritical          dipakai 3 x
+      304:                  MakeDoubleAccessor(&AquaSimDASF::m_forwardProbCritical),
+      374:      m_forwardProbCritical(0.4),
+      1376:      p.pForward = m_forwardProbCritical;
+m_depthMarginCritical          dipakai 3 x
+      325:                  MakeDoubleAccessor(&AquaSimDASF::m_depthMarginCritical),
+      378:      m_depthMarginCritical(15.0),
+      1377:      p.depthMargin = m_depthMarginCritical;
+
+===== params.pForward / params.depthMargin / params.depthWindow pemakaian =====
+533:  VoidParams params = GetVoidParams(cls);
+535:    deltaDepth = params.depthWindow;
+728:    VoidParams params = GetVoidParams(cls);
+733:    dbrDafHeader.SetDeltaDepth(params.depthWindow);
+907:  VoidParams params = GetVoidParams(cls);
+912:              << " pForward=" << params.pForward);
+962:    inSector = (cosA >= std::cos(params.halfSectorDeg * M_PI / 180.0));
+1353:VoidParams AquaSimDASF::GetVoidParams(VoidClass c) const {

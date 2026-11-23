@@ -1,0 +1,28 @@
+﻿
+===== NO_VOID : 673 trigger =====
+x  : min     57 med    702 max    913
+y  : min     67 med    385 max    436
+z  : min  -66.6 med  -27.1 max  -20.1
+sinkDist: min   254 med   357 max   571
+neigh   : min 3 med 8 max 14, dist {3: 45, 4: 69, 5: 67, 6: 81, 7: 71, 8: 47, 9: 15, 10: 91, 11: 18, 12: 131, 14: 38}
+y hist: {0: 88, 100: 142, 200: 49, 300: 277, 400: 117}
+
+===== SMALL_VOID : 663 trigger =====
+x  : min     93 med    538 max    819
+y  : min    108 med    340 max    444
+z  : min  -36.9 med  -23.6 max  -21.8
+sinkDist: min   314 med   391 max   475
+neigh   : min 3 med 12 max 14, dist {3: 10, 5: 30, 6: 67, 7: 54, 8: 11, 9: 52, 10: 37, 11: 21, 12: 56, 13: 126, 14: 199}
+ke hole: inside 0 edge(<=+250) 373 far 290
+        med dist hole 305
+y hist: {100: 100, 300: 405, 400: 158}
+
+===== LARGE_VOID : 334 trigger =====
+x  : min     52 med    819 max    819
+y  : min     55 med    340 max    361
+z  : min  -32.6 med  -22.5 max  -22.5
+sinkDist: min   267 med   475 max   512
+neigh   : min 3 med 9 max 14, dist {3: 66, 4: 12, 5: 57, 7: 20, 9: 38, 10: 79, 14: 62}
+ke hole: inside 0 edge(<=+250) 315 far 19
+        med dist hole 339
+y hist: {0: 116, 300: 218}

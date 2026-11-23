@@ -1,0 +1,208 @@
+﻿########## 1. DENSITAS & GEOMETRI ##########
+100:  static Topology Generate(int numSources, int numRelays, int numSinks,
+101:                           double areaX, double areaY, double areaZ,
+108:    double voidCenterX = areaX / 2.0;
+109:    double voidCenterY = areaY / 2.0;
+117:    voidCenterY = areaY * 0.45;
+120:    for (int i = 0; i < numSources; ++i) {
+125:        x = rv->GetValue(50.0, areaX - 50.0);
+126:        y = rv->GetValue(areaY * 0.6, areaY - 50.0);
+134:      if (!valid) { x = 100.0 + i * 50.0; y = areaY * 0.8; }
+141:    for (int i = 0; i < numRelays; ++i) {
+146:        x = rv->GetValue(50.0, areaX - 50.0);
+147:        y = rv->GetValue(50.0, areaY - 50.0);
+155:      if (!valid) { x = rv->GetValue(50.0, areaX - 50.0); y = rv->GetValue(50.0, areaY - 50.0); }
+157:      ni.id = numSources + i;
+165:    // sink at the far edge puts the void between the sources (y >= 0.6*areaY) and
+169:      double x = areaX / 2.0 + (i - numSinks/2.0) * 100.0;
+170:      double y = areaY * 0.08;
+172:      ni.id = numSources + numRelays + i;
+182:  int numSources = 5;
+183:  int numRelays = 40;
+185:  double areaX = 1000.0;
+186:  double areaY = 500.0;
+187:  double areaZ = 100.0;
+190:  std::string density = "SPARSE";
+201:  cmd.AddValue("numSources", "Number of source nodes", numSources);
+202:  cmd.AddValue("numRelays", "Number of relay nodes", numRelays);
+204:  cmd.AddValue("areaX", "Area X dimension", areaX);
+205:  cmd.AddValue("areaY", "Area Y dimension", areaY);
+206:  cmd.AddValue("areaZ", "Area Z dimension (depth)", areaZ);
+209:  cmd.AddValue("density", "Density (SPARSE, MEDIUM, DENSE)", density);
+221:  if (density == "MEDIUM") { numSources = 10; numRelays = 80; }
+222:  else if (density == "DENSE") { numSources = 15; numRelays = 120; }
+261:  Topology topo = BenchTopologyGenerator::Generate(numSources, numRelays, numSinks,
+262:                                                   areaX, areaY, areaZ, voidEnum, seed);
+266:  allNodes.Create(numSources + numRelays + numSinks);
+268:  for (int i = 0; i < numSources; ++i) sourceNodes.Add(allNodes.Get(i));
+269:  for (int i = 0; i < numRelays; ++i) relayNodes.Add(allNodes.Get(numSources + i));
+270:  for (int i = 0; i < numSinks; ++i) sinkNodes.Add(allNodes.Get(numSources + numRelays + i));
+357:    for (int i = 0; i < numSources + numRelays; ++i) {
+381:  socket.SetPhysicalAddress(devices.Get(numSources + numRelays)->GetAddress());
+
+########## 2. VOID GEOMETRI ##########
+96:enum VoidTypeEnum { NO_VOID = 0, SMALL_VOID = 1, LARGE_VOID = 2 };
+102:                           VoidTypeEnum voidType, int seed) {
+108:    double voidCenterX = areaX / 2.0;
+109:    double voidCenterY = areaY / 2.0;
+110:    double voidRadius = 0.0;
+112:    if (voidType == SMALL_VOID) voidRadius = 80.0;
+113:    else if (voidType == LARGE_VOID) voidRadius = 150.0;
+117:    voidCenterY = areaY * 0.45;
+127:        if (voidType != NO_VOID) {
+128:          double dx = x - voidCenterX;
+129:          double dy = y - voidCenterY;
+130:          if (dx*dx + dy*dy < (voidRadius + 20.0)*(voidRadius + 20.0)) continue;
+148:        if (voidType != NO_VOID) {
+149:          double dx = x - voidCenterX;
+150:          double dy = y - voidCenterY;
+151:          if (dx*dx + dy*dy < voidRadius*voidRadius) continue;
+191:  std::string voidType = "NO_VOID";
+210:  cmd.AddValue("voidType", "Void type (NO_VOID, SMALL_VOID, LARGE_VOID)", voidType);
+245:  if (voidType == "NO_VOID") voidEnum = NO_VOID;
+246:  else if (voidType == "SMALL_VOID") voidEnum = SMALL_VOID;
+247:  else if (voidType == "LARGE_VOID") voidEnum = LARGE_VOID;
+249:    std::cerr << "Error: Unknown void type " << voidType << std::endl;
+505:  jsonFile << "    \"voidType\": \"" << voidType << "\",\n";
+506:  jsonFile << "    \"voidRadiusM\": " << (voidType == "SMALL_VOID" ? 80.0 : (voidType == "LARGE_VOID" ? 150.0 : 0.0)) << ",\n";
+550:  std::cout << protocol << "," << density << "," << voidType << "," << seed
+
+########## 3. TRAFIK ##########
+134:      if (!valid) { x = 100.0 + i * 50.0; y = areaY * 0.8; }
+135:      ni.position = Vector(x, y, -rv->GetValue(80.0, 100.0));
+169:      double x = areaX / 2.0 + (i - numSinks/2.0) * 100.0;
+187:  double areaZ = 100.0;
+188:  double simTime = 100.0;
+194:  double dataRate = 10000; // 10 kbps
+195:  uint32_t packetSize = 100;
+213:  cmd.AddValue("dataRate", "Data rate (bps)", dataRate);
+214:  cmd.AddValue("packetSize", "Packet size (bytes)", packetSize);
+385:  // OnTime must equal packetSize*8/dataRate (= 0.08 s); a shorter OnTime makes
+389:  app.SetAttribute("OnTime",   StringValue("ns3::ConstantRandomVariable[Constant=0.08]"));
+390:  app.SetAttribute("OffTime",  StringValue("ns3::ConstantRandomVariable[Constant=0.92]"));
+391:  app.SetAttribute("DataRate",  DataRateValue(dataRate));
+392:  app.SetAttribute("PacketSize", UintegerValue(packetSize));
+494:                                                   : 100.0 * fallbackDelivered / delivered;
+496:      ? (static_cast<double>(delivered) * packetSize * 8.0) / simTime / 1000.0 : 0.0;
+509:  jsonFile << "    \"dataRateBps\": " << dataRate << ",\n";
+510:  jsonFile << "    \"packetSizeBytes\": " << packetSize << "\n";
+
+########## 4. MAC & PROPAGASI & PHY ##########
+302:  channel.SetPropagation("ns3::AquaSimRangePropagation");
+305:  asHelper.SetMac("ns3::AquaSimBroadcastMac");
+332:    device->GetPhy()->SetTransRange(250.0);
+
+########## 5. SINK & SUMBER POSISI ##########
+58:// key = (srcId << 32) | seq  -> first arrival record at the sink
+59:std::map<uint64_t, SinkRecord> g_sinkDelivered;
+64:// Callback dipasang pada trace PHY "MacRx" milik node sink.
+73:  if (g_sinkDelivered.find(key) != g_sinkDelivered.end()) return;  // duplicate copy
+79:  g_sinkDelivered[key] = rec;
+92:  std::vector<NodeInfo> sinks;
+115:    // Void centre sits between the sources (far y) and the sink (near y), not on
+117:    voidCenterY = areaY * 0.45;
+161:    // Generate sinks (far side of the area).
+162:    // The sink must NOT sit inside the void: that made the "void" scenarios
+163:    // degenerate -- every relay within 150 m of the sink delivered in one hop, so
+165:    // sink at the far edge puts the void between the sources (y >= 0.6*areaY) and
+166:    // the sink, which is the geometry the void-handling comparison is about.
+170:      double y = areaY * 0.08;
+173:      topo.sinks.push_back(ni);
+203:  cmd.AddValue("numSinks", "Number of sink nodes", numSinks);
+206:  cmd.AddValue("areaZ", "Area Z dimension (depth)", areaZ);
+267:  NodeContainer sourceNodes, relayNodes, sinkNodes;
+270:  for (int i = 0; i < numSinks; ++i) sinkNodes.Add(allNodes.Get(numSources + numRelays + i));
+276:  socketHelper.Install(sinkNodes);
+294:  for (uint32_t i = 0; i < topo.sinks.size(); ++i) {
+295:    Ptr<Node> node = sinkNodes.Get(i);
+297:    mob->SetPosition(topo.sinks[i].position);
+313:    asHelper.SetRouting(protocolClass, "TargetPos", VectorValue(topo.sinks[0].position),
+317:    // DBR, EEDBR, IDBR, SDBR, DBR-SA, PDBR, QDBR: plain greedy/depth protocols.
+342:  Ptr<AquaSimNetDevice> sinkDevice = CreateDeviceWithPosition(sinkNodes, 0, topo.sinks[0].position);
+343:  sinkDevice->SetSinkStatus();  // Mark as sink for packet delivery
+353:  mobility.Install(sinkNodes);
+355:  // === SET CORRECT TargetPos PER NODE (nearest sink) ===
+366:      Vector bestSink = topo.sinks[0].position;
+
+########## 6. KONSTANTA DASF ##########
+33:#ifndef AQUA_SIM_ROUTING_DASF_H
+34:#define AQUA_SIM_ROUTING_DASF_H
+322:  static constexpr double DASF_MAX_DELAY       = 0.2;    // maximal propagation delay per hop (s)
+323:  static constexpr double DASF_MIN_BACKOFF     = 0.0;    // minimal backoff time (s)
+324:  static constexpr double DASF_MAX_RANGE       = 100.0;  // max range for depth normalization (m)
+325:  static constexpr double DASF_JITTER          = 0.005;  // tie-break jitter; must stay
+329:  static constexpr double DASF_BACKUP_OFFSET   = 0.6;    // extra hold for the backup copy (s)
+330:  static constexpr double DASF_SECTOR_PENALTY  = 0.05;   // hold added outside the
+332:                                                          // below DASF_BACKUP_OFFSET so an
+336:  static constexpr double DASF_DEPTH_THRESH    = 0.0;    // must be strictly shallower
+337:  static constexpr double DASF_DETECT_HALFANGLE = 60.0; // void-detection wedge half angle (deg)
+338:  static constexpr double DASF_PROGRESS_EPS     = 5.0;  // min sink-progress to count as forwarder (m)
+339:  static constexpr double Z_BIAS               = 10000.0; // Z-coordinate serialization bias
+340:  static constexpr uint8_t DASF_RECOVERY_HOPS  = 3;      // recovery budget, DBR's DBR_MAX_HOPS
+346:  static constexpr int DASF_VOID_MIN_NEIGHBOURS = 3;
+351:  static constexpr double DASF_T_HOLD_MAX = 0.2;
+356:#endif /* AQUA_SIM_ROUTING_DASF_H */
+
+########## 7. ATRIBUT DASF ##########
+218:    .AddAttribute("BeaconInterval",
+220-                  DoubleValue(10.0),
+223:    .AddAttribute("NeighborTimeout",
+225-                  DoubleValue(30.0),
+228:    .AddAttribute("TransmissionRange",
+230-                  DoubleValue(250.0),
+233:    .AddAttribute("MinResidualEnergy",
+235-                  DoubleValue(1.0),
+238:    .AddAttribute("TargetPos",
+240-                  Vector3DValue(Vector(0, 0, 0)),
+244:    .AddAttribute("DeltaDepth",
+246-                  DoubleValue(20.0),
+249:    .AddAttribute("VoidRadiusThreshold",
+251-                  DoubleValue(300.0),
+254:    .AddAttribute("InVoidCondition",
+256-                  BooleanValue(false),
+260:    .AddAttribute("SectorHalfAngleSmall",
+262-                  DoubleValue(22.5),
+265:    .AddAttribute("SectorHalfAngleMedium",
+267-                  DoubleValue(22.5),
+270:    .AddAttribute("SectorHalfAngleLarge",
+272-                  DoubleValue(30.0),
+275:    .AddAttribute("SectorHalfAngleCritical",
+277-                  DoubleValue(30.0),
+281:    .AddAttribute("ForwardProbabilityNormal",
+283-                  DoubleValue(0.7),
+286:    .AddAttribute("ForwardProbabilitySmall",
+288-                  DoubleValue(0.8),
+291:    .AddAttribute("ForwardProbabilityMedium",
+293-                  DoubleValue(0.6),
+
+########## 8. protocolMap ##########
+  std::map<std::string, std::string> protocolMap = {
+    {"DBR", "ns3::AquaSimDBR"},
+    {"EEDBR", "ns3::AquaSimEEDBR"},
+    {"IDBR", "ns3::AquaSimIDBR"},
+    {"SDBR", "ns3::AquaSimSDBR"},
+    {"DBR-SA", "ns3::AquaSimDBRSA"},
+    {"PDBR", "ns3::AquaSimPDBR"},
+    {"QDBR", "ns3::AquaSimQDBR"},
+    {"DASF", "ns3::AquaSimDASF"}
+  };
+  if (protocolMap.find(protocol) == protocolMap.end()) {
+    std::cerr << "Error: Unknown protocol " << protocol << std::endl;
+    return 1;
+  }
+  std::string protocolClass = protocolMap[protocol];
+  g_protocolName = protocol;
+
+  // Map void type
+  VoidTypeEnum voidEnum;
+  if (voidType == "NO_VOID") voidEnum = NO_VOID;
+  else if (voidType == "SMALL_VOID") voidEnum = SMALL_VOID;
+  else if (voidType == "LARGE_VOID") voidEnum = LARGE_VOID;
+  else {
+    std::cerr << "Error: Unknown void type " << voidType << std::endl;
+    return 1;
+  }
+
+  // Enable logging (WARN only: stdout/stderr must stay clean for the runner)
+  LogComponentEnable("UWSNMicroBench", LOG_LEVEL_WARN);
+

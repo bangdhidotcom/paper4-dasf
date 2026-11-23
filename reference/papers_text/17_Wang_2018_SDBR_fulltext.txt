@@ -1,0 +1,674 @@
+
+--- PAGE 1 ---
+ReceivedJanuary7,2018,acceptedFebruary6,2018,dateofpublicationFebruary13,2018,dateofcurrentversionMarch12,2018.
+DigitalObjectIdentifier10.1109/ACCESS.2018.2805804
+An Energy-Aware and Void-Avoidable Routing
+Protocol for Underwater Sensor Networks
+ZHUOWANG1,GUANGJIEHAN 2,3,(Member,IEEE),HONGDEQIN1,
+SUPINGZHANG4,ANDYANCHENGSUI1
+1ScienceandTechnologyonUnderwaterVehicleLaboratory,HarbinEngineeringUniversity,Harbin150001,China
+2KeyLaboratoryforUbiquitousNetworkandServiceSoftwareofLiaoningProvince,SchoolofSoftware,DalianUniversityofTechnology,Dalian116023,China
+3StateKeyLaboratoryofAcoustics,InstituteofAcoustics,ChineseAcademyofSciences,Beijing101408,China
+4CollegeofComputerScienceandTechnology,HarbinEngineeringUniversity,Harbin150001,China
+Correspondingauthor:GuangjieHan(hanguangjie@gmail.com)
+ThisworkwassupportedinpartbytheNationalNaturalScienceFoundationofChinaunderGrant51509057,Grant61572172,and
+Grant51779058,inpartbytheNationalMajorProjectssomeintelligentcontrolandsupportsoftware,NationalScienceandTechnology
+MajorProjectunderGrant2015ZX01041101-002,andinpartbytheFundamentalResearchFundsfortheCentralUniversitiesunder
+GrantDUT17RC(3)094.
+ABSTRACT Underwatersensornetworksarefacingagreatchallengeindesigningaroutingprotocolwith
+longernetworklifetimeandhigherpacketdeliveryrateunderthecomplexunderwaterenvironment.Inthis
+paper, we propose an energy-aware and void-avoidable routing protocol (EAVARP). EAVARP includes
+layering phase and data collection phase. During the layering phase, concentric shells are built around
+sink node, and sensor nodes are distributed on different shells. Sink node performs hierarchical tasks
+periodicallytoensurethevalidityandreal-timeofthetopology.ItmakesEAVARPapplytodynamicnetwork
+environment. During the data collection phase, data packets are forwarded based on different concentric
+shells through opportunistic directional forwarding strategy (ODFS), even if there are voids. The ODFS
+takesintoaccounttheremainingenergyanddatatransmissionofnodesinthesameshell,andavoidscyclic
+transmission,flooding,andvoids.Theverificationandanalysisofsimulationresultsshowtheeffectiveness
+of our proposed EAVARP in terms of selecting performance matrics in comparison to existing routing
+protocols.
+INDEXTERMS Underwatersensornetwork,routingprotocol,energy-aware,void-avoidable.
+I. INTRODUCTION cast routing by assigning a single virtual node ID to all
+UWSNs have lately been suggested as a potent means of sonobuoys [7]. Acoustic communication has large latency,
+supportingaquaticapplicationsrangingfromenvironmental low bandwidth and high error-rate which have to be con-
+monitoring to intrusion detection [1]–[3]. It is used in envi- sidered in underwater modeling [8]. In UWSNs, communi-
+ronmental, industrial and military domains for applications cations have to be done through acoustic channels, because
+thatvaryinmonitoring,navigation,surveillanceandtracking, electromagnetic radio signals attenuate quickly. The signal
+etc. [4], [5]. Submarine observation system (SOS) is one of propagationspeedintheacousticchannelism/s.Thishuge
+themostimportantpremisesofmarineexploration,develop- propagation latency has great impact on networks protocol
+ment and utilization of submarine resource. The main task design. The bandwidth of an acoustic channel is low (up to
+of SOS is to explore the influence of the unknown world, 20kbps),andtheerrorrateishigh[9].Manytraditionalnet-
+submarineresourcesandhumanactivitiesontheocean.There work protocols for terrestrial sensor networks are infeasible
+arecharacteristicsofhighenergyconsumption,high-latency for UWSNs. In addition, time synchronization and location
+andlow-bandwidthintheUWSNs.UWSNsisfacingagreat services based on geo-routing protocols are often not avail-
+challengeindesigningaroutingprotocolwithpower,topol- ableinUWSNs.Themobilityofsensornodesinsuchthree-
+ogy,scalability,addressingtechnology,robustness,etc.[6]. dimensionalcontextresultsindynamicallychangingnetwork
+Some researchers may modify existing terrestrial routing topologies,whichcompoundsthedesignofnetworkingpro-
+protocols in mobile underwater networks to support any tocolsandalgorithmsforUWSNs[10].
+2169-3536 2018IEEE.Translationsandcontentminingarepermittedforacademicresearchonly.
+7792 Personaluseisalsopermitted,butrepublication/redistributionrequiresIEEEpermission. VOLUME6,2018
+Seehttp://www.ieee.org/publications_standards/publications/rights/index.htmlformoreinformation.
+--- PAGE 2 ---
+Z.Wangetal.:EAVARPforUWSNs
+AutonomousUnderwaterVehicle(AUV)hasawiderange II. RELATEDWORK
+of applications in marine geoscience, and is increasingly In this section, we first review some related works on rout-
+used in the scientific, military, commercial, and policy sec- ing protocols in UWSNs, and summarize their advantages,
+tors[11].ThemostcommonAUVconfigurationisatorpedo- disadvantages and existing problems. In UWSNs, routing
+like vehicle with a streamlined body which has a propeller protocolscanbeclassifiedintolocation-basedandlocation-
+andcontrolsurfacesatthestern[12].Anotherconfiguration freerouting.However,locationservicesbasedongeo-routing
+isaglider(e.g.,Seagliders[13])thatusessmallchangesin protocols are often not available in UWSNs. Location-
+itsbuoyancyinconjunctionwithwingstomakeup-and-down free routing can be classified into layer-based, depth-based,
+sawtooth-likemovements.AUViseasiertoloseundercom- machine-learning-basedandcooperativerouting.
+plex underwater environment, and its mobile speed is very Layer-basedroutingincludeslayeringphaseandcommu-
+slow.UnlikeAUV,underwaterfloats(suchasUCSDDrogues nication phase. During layering phase, different layers are
+and ARGO [14]) primarily use a buoyancy controller for formedaroundsinknode.Duringcommunicationphase,data
+depth adjustments and move passively along with the water packetsareforwardedbasedontheselayers.APCRP[17]can
+current[15]. adaptively adjust power level of nodes to cater for network
+In [17] and [18], routing strategies start from the sink on mobility. However, the self-adjusting of each node’s power
+the surface of water to sensor nodes deployed at various levelleadstotheproblemofexcessiveenergyconsumption,
+depths, and data packets are forwarded from sensor nodes thenon-uniformenergydistributionandtheshorternetwork
+deployedatvariousdepthstosinkonthesurfaceofwater.The lifetime.E-PULRP[18]implementsenergyoptimizationand
+sensornodeswhichareclosertothesurfaceofwatertransmit dynamicrouting.Itappliestothenetworkenvironmentwith
+datapacketsfrequently,andthatistheproblemofhotzone. astaticsinkascenter.E-PULRPdoesn’tapplytothenetwork
+Theroutingprotocolsleadtotheproblemofmoreexcessive environmentwithmultipleormobilesinknodes.PULRP[19]
+energy consumption, longer end-to-end delay and heavier is proposed for a 3D UWSN with a uniform distribution of
+node load. There is flooding phenomenon in the process of sensornodes,anditdoesn’tincorporateenergyinthedesign
+data forwarding which increases the network load and the oftheroutingprotocol.InMRP[20],senderbroadcastsdata
+total energy consumption. As the nodes are affected by the packets,andreceiverwhichLayerIDislessthanthesenders
+waterflowandotherfactors,thedataforwardingprocessmay Layer ID competes for relay node through having higher
+not find the better node to forward data packet, and which energy. The super node can overcome voids and responses
+leadstothefailureofdatatransmissionandreducesthePDR. tothedynamicnetworktopology.However,oncetheenergy
+Ourgoalinthispaperistoachieveenergybalancedistri- of the super node runs out, the local network topology of
+bution, higher PDR, lower latency, longer network lifetime, thenodewillcollapse,andthatresultsintheparalysisofthe
+etc.Weproposeanenergy-awareandvoid-avoidablerouting entirenetwork.
+protocol(EAVARP). EAVARP is designed for a mobile 3D Every node needs pressure gauge to acquire depth infor-
+deploymentanddoesn’trequiresynchronizationand/orlocal- mation, and relay node for forwarding data is selected
+izationtechniques,anditconsistsoftwophases.Duringthe based on the pressure information in depth-based routing.
+layeringphase,concentricshellsarebuiltaroundsinknodes, InVAPR[16],whensensornodessenddatapackets,theyare
+and sensor nodes are distributed on different shells. During alwaysselectingrelaynodewhichisclosertothesurfaceof
+data collection phase, data packets are forwarded based on water. So VAPR leads to excessive energy consumption of
+concentricshellsthroughODFS,eveniftherearevoids.Our somenodes,whichresultsinthenon-uniformenergydistri-
+maincontributionsarehighlightedasfollows: butionandshorteningnetworklifetime.In[15],whenanode
+• Each sensor node’s identification takes into account failstosenddatapackets,onlythenodesonthesurfacenear
+transmission capacity of parent and brother nodes, voidperformthefallbackalgorithm,whichreducesthePDR.
+so that it provides the efficient routing information. OUSCRP[21]appliestoaspecificnetworkenvironment,but
+If a sensor node is identified as ‘‘11’’, it will never be itdoesnotapplytonetworkenvironmentwithmulti-mobile
+selectedasrelaynode. sinknodes.EEBET[22]canadjustthenode’sdepththresh-
+• The ODFS takes into account the remaining energy of old to avoid energy consumption caused by retransmission
+nodes and data transmission in the same shell, which packets.
+avoidscyclictransmission,flooding,andvoids. Machine-learning-based routing adopts Q-learning tech-
+The rest of this paper is organized as follows. Section 2 nique, which is a reinforcement learning technique that
+describesrelatedworkonroutingprotocols.Section3intro- solves decision problems. QELAR [10] can reduce the cost
+duces UWSNs propagation model. Section 4 provides sys- of transmission and computation, which achieves uniform
+tem model of EAVARP. Section 5 discusses the detailed energydistributionandprolongsnetworklifetime.However,
+descriptionofEAVARP.Section6validatesandanalysesthe QELAR doesn’t apply to large-scale network environment,
+performanceofEAVARPincomparisontoAPCRP[17]and becauseconvergencespeedofiterativelearningisveryslow,
+E-PULRP [18]. Section 7 concludes the paper and gives andsothatroutingselectioncannotkeeppacewiththechange
+future work. Finally, references are given at the end of the ofdynamicnetworktopology.MURAO[23]ismorerobust
+paper. to changes of network topology, and achieves much higher
+VOLUME6,2018 7793
+--- PAGE 3 ---
+Z.Wangetal.:EAVARPforUWSNs
+deliveryratesaswellasshorterdelays.Butsensornodesdis- thatrepresentsfixedlosses;a(f)denotestheabsorptioncoef-
+tributeuniformlyinthenetwork,transmissionrangeofeach ficient and k denotes the spreading factor defined as 1 for
+clusterintersectswitheachother,andatleastonenode(gate- cylindrical,2forsphericaland1.5forpracticalspreading.
+way node) is located in the intersection area. The proposed The signal to noise ratio at the receiver side can be
+protocol is based on a distributed machine learning tech- expressedas:
+nique, Q-learning, which aims to select the most promising
+SNR(f,(cid:96))=P(f)−A((cid:96),f)−N(f)+D (3)
+forwarderssoastominimizetheend-to-enddelay[24],[25]. I
+When a node sends data packets, its one-hop neighbor WhereP(f)representsthepowerofreceiverside,D rep-
+I
+nodes cooperate with each other and send the data packets resentsthedirectivityindexoftheantennawhichiszerofor
+to the terminal nodes or sink node in cooperative routing. omnidirectionalantenna,(cid:96)representspropagationdistance.
+In [26], the routing considers source node’s depth thresh- Acousticsignalmodel[34]canbeexpressedas:
+old,potentialrelay/destinationnodes’depth,residualenergy N(f)
+and signal to noise ratio of the link connecting source node S(cid:96)(f)=SNR((cid:96),f) A−1((cid:96),f) (4)
+withpotentialrelay/destinationnodeasselectionparameters.
+Acousticalpower[33]canbeexpressedas:
+The proposed protocol reduces end-to-end delay and PDR.
+(cid:90)
+Co-UWSN [27] is a reliable, energy efficient and high
+P(f)= S(cid:96)(f)df (5)
+throughput routing protocol. Co-UWSN contributes to suf- B((cid:96))
+ficient decrease in path-losses occurring in the links con- Where,B((cid:96))representsbandwidthofcoverageradius(cid:96).
+necting sensors in UWSNs and transferring of data with
+Power consumed of acoustic signal [35] can be
+much reduced path-loss. DEAD [28] pay more attention to
+expressedas:
+depth threshold, energy and link quality. But it has retrans-
+mission packet. What’s more, there is no feedback mech- −10log(ηP t ((cid:96)))=170.8−10logP((cid:96))+DI (6)
+anism to ensure reliable data transmission, so that DEAD Where,ηisaconstant.
+increases energy consumption and reduces resource utiliza-
+The energy consumed of each packet P [17] can be
+tion. MobiSink [29], in which the mobile sink nodes move
+expressedas:
+in their own region to collect data packets. In MobiSink,
+(P +P ((cid:96)))L
+nodes take help of transmission range neighbours to com- E ((cid:96))= r t (7)
+p
+municate with sink cooperatively, if sink is out of range. B
+MobiSink achieves higher throughput and extends network Where,L representsthelengthofthepacket,Brepresents
+lifetime. DEADS [30] doesn’t consider the link quality. channelbandwidth(transmissionrate),theacousticpowerP r
+But it has duplicate and unreliable packet transmission. emittedforreceivingonebitofinformation.
+DEADS increases the propagation delay and packet error
+rate. SMIC [31] makes efficient use of limited resources B. RELATIONSHIPBETWEENTRANSMISSIONDISTANCE
+through controlling retransmission packet and link quality. ANDACOUSTICPRESSURE
+SMICachieveslowerenergyconsumption,higherthroughput Figure 1 illustrates relationship between transmission dis-
+andPDR.However,SMICdoesn’treallyavoidfloodingand tance and acoustic pressure. As the acoustic signal inten-
+increasestransmissiondelay. sity increases, the maximum propagation distance starts to
+increase.Underwateracousticchannelisaffectedbyacoustic
+III. UWSNs:PROPAGATIONMODEL path loss, noise, multipath effect and other factors, so that
+Propagation model includes the following section: energy theacousticsignalstrengthisattenuatedbyincreasingprop-
+consumption model and relationship between transmission agation distance. Simulation verification can be based on
+distanceandacousticpressure. the relationship between transmission distance and acoustic
+pressuretosetacousticpressure.
+A. ENERGYCONSUMPTIONMODEL
+Underwaterambientnoisemodel[32]canbeexpressedas: IV. NETWORKMODEL
+Inthissection,wefirstpresentthetermsthatwillbeusedfor
+N(f)=N (f)+N (f)+N (f)+N (f) (1)
+t s w th therestofthepaper.Thenwepresenttheproposednetwork
+Where,N (f)denotesturbulencenoise,N (f)denotesship- model.
+t s
+pingnoise,N (f)denoteswindnoise,N (f)denotesthermal Thetermsaredefinedasfollows:
+w th
+noise.f denotesacousticsignalfrequency. • Sinknode–anodenodethathastheadditionalrespon-
+Energy attenuation model of underwater acoustic sibilitytocollectinformationfromallsensornodesand
+signal[33]canbeexpressedas: sendthisinformationtothemonitoringcenter.
+10log(A((cid:96),f)/A )=k ∗10log(cid:96)+(cid:96)∗10loga(f) (2) • Sourcenode–anysensornodeexceptthesinknode.
+0 • Relay node – a sensor node that receives information
+where, k ∗10log(cid:96) denotes diffusion loss; (cid:96)∗10loga(f) fromasourcenodeoranotherrelaynodeandforwards
+denotesabsorptionloss;A denotesaunitnormalizingfactor thisinformationtothesinknodeoranotherrelaynode.
+0
+7794 VOLUME6,2018
+--- PAGE 4 ---
+Z.Wangetal.:EAVARPforUWSNs
+V. EAVARP:ENERGY-AWAREANDVOID-AVOIDABLE
+ROUTINGPROTOCOL
+This section discusses the detail of EAVARP. EAVARP is
+designed for a mobile 3D deployment and doesn’t require
+synchronization and/or localization techniques. EAVARP
+includeslayeringphaseanddatacollectionphase.Duringthe
+layeringphase,concentricshellsarebuiltaroundsinknodes,
+and sensor nodes are distributed on different shells. During
+the data collection phase, data packets are forwarded based
+onconcentricshellsthroughODFS.
+A. LAYERINGPHASE
+Inthissection,firstly,wedescribethepacketstructure;sec-
+FIGURE1. Relationshipbetweentransmissiondistanceandacoustic ondly,wedescribetheroutingtablestructure;lastly,thelay-
+pressure.
+eringphasewillbeelaborated.
+• Sending node – a source or relay node that is sending
+1) PACKETSTRUCTURE
+informationtoarelaynodeorsinknode.
+The packet structure consists of Packet Header and Data,
+• Receivingnode–asinkorrelaynodethatisreceiving
+as shown in Figure 3. Packet Header includes Node ID,
+informationfromarelayorsourcenode.
+SourceAddress,DestinationAddress,Type,Layer,Identifi-
+• One-hop node – a sensor node that is within the trans-
+cationandResidualEnergy,asshowninFigure4.
+missionrangeofthesinknode.
+Figure 2 illustrates our proposed network model. The
+whole network environment consists of two different types
+of nodes, i.e. ordinary sensor nodes and sink node. The
+Monitoring center is anchored to the surface of water and
+collects information from sink node. Ordinary sensor nodes FIGURE3. Packetstructure.
+are randomly distributed in underwater and don’t need to
+knowtheirpositions.Eachsensornodedoesnotneedexternal
+hardwaredevices(suchaspressuregauge,RSSI[18])tosense
+theenvironment,andhassamecapabilityofpower,process-
+ing and transmitting data. Every sensor node periodically
+FIGURE4. Packetheader.
+monitors information of interest and stores the information
+initsbufferorreplacestheoldestinformationwiththelatest Where, the Node ID uniquely identifies each sensor
+information.Thesinknodefloatsonthesurfaceofthewater node. The Source Address is the physical address of
+andforwardsinformationtomonitoringcenterbyradiotrans- each sensor node. The Destination Address is physical
+mission. address of sink node or relay node. The Residual Energy
+represents remaining energy of each sensor node. The
+Layer is hop count between the sensor node and sink
+node.TheTypeincludesLAYER_BUILD,DATA_TO_SINK
+and DATA_COLLECTION. LAYER_BUILD indicates lay-
+ering packet and is carried out in the layering phase.
+DATA_COLLECTION indicates data collection signal and
+iscarriedoutinthedatacollectionphase.DATA_TO_SINK
+indicates data packet and the packet will be sent to sink or
+relay node directly. Identification consists of two bits. The
+firstbitindicateswhethertheparentnodeofthesensornode
+hastheabilitytotransmitdatapacketsornot,andthesecond
+bitindicateswhetherthebrothernodeofthesensornodehas
+the ability to transmit data packets or not. ‘‘0’’ represents
+there is transmission capability, and ‘‘1’’ represents there is
+nottransmissioncapability.
+A void node is defined as a node that does not have
+sufficient energy for data transmission or an isolated node.
+A void node also is defined as a node that the parent nodes
+FIGURE2. Networkmodel. and the brother nodes are void nodes. A parent node with
+VOLUME6,2018 7795
+--- PAGE 5 ---
+Z.Wangetal.:EAVARPforUWSNs
+transmissioncapacityisdefinedasanodethathassufficient nodeandsensornodes.Thedetailoflayeringestablishment
+energy for data transmission and the node that is not void phaseisshowninAlgorithm1.Firstly,sinknodebroadcasts
+node,identifiedas‘‘00’’,‘‘01’’,or‘‘10’’.Aparentnodewith layering packet which contains Node ID, Residual Energy,
+notransmissioncapacityisdefinedasvoidnode,identifiedas Identification, Layer and type of layering packet. Secondly,
+‘‘11’’.Abrothernodewithtransmissioncapacityisdefined ifreceivingnodereceivesthepacketthattypeofthepacketis
+as a node that has sufficient energy for data transmission LAYER_BUILDandthelayerofthepacketislessthanthe
+and the node that the first bit of the node’s identification is layerofthereceivingnode,thelayersofthereceivingnode
+‘‘0’’, identified as ‘‘00’’ or ‘‘01’’. A brother node with no will be the layer of the packet increased 1, and the routing
+transmissioncapacityisdefinedasanodethatthesecondbit table of the receiving node will be updated to store parent
+of the node’s identification is ‘‘1’’ or the node that is void node. The parent node has maximum residual energy com-
+node,identifiedas‘‘10’’or‘‘11’’. paring with other parent nodes with identification as ‘‘00’’
+Anodeidentifiedas‘‘11’’willneverbeselectedasrelay (‘‘01’’)and‘‘10’’respectively.Thereceivingnodebroadcasts
+node, because the node identified as ‘‘11’’ is void node, layering packet, after waiting for the time [20]. If the layer
+sothattheidentificationinformationeffectivelyavoidsvoids. oflayeringpacketisequaltothelayerofthereceivingnode,
+theroutingtableofthereceivingnodewillbeupdatedtostore
+2) ROUTINGTABLESTRUCTURE brother node that has maximum residual energy comparing
+Figure5showstheroutingtablestructure.Eachnodemain- withotherbrothernodeswithidentificationas‘‘00’’(‘‘01’’).
+tainsaroutingtable.RoutingtableincludesnodeID,Identi- If the layer of layering packet is more than the layer of the
+fication,ResidualEnergy,Layer,Buffer,TimerandNeighbor receivingnode,thelayeringpacketwillbedropped.
+List.NeighborlistincludesnodeID,Identification,Residual
+EnergyandLayer. Algorithm1LayeringPhase
+1:procedureBroadcastLayer(node,packet)
+2:ifnode∈sinknodethen
+3: setPacket()
+FIGURE5. Routingtable. 4: broadcastpacket
+5:endif
+Where, Neighbor List stores one-hop neighbor node
+6:endprocedure
+information; Buffer stores the data detected by sensor
+7:
+nodes or failed to send; Timer periodically controls sensor
+8:hearing(packet)
+nodestomonitorthedataofinterest.
+9:procedureReceiveLayerPacket(node,packet)
+TheNeighborListisdividedintoaparentliststructureand
+10:iftypeofpacketisLAYERBUILD
+abrotherliststructure.Thereareatmostinformationoftwo
+11: iftypeofpacketislessthanthetypeofthenode
+sensor nodes in the parent list structure, and their identifi-
+then
+cationareidentifiedas‘‘00’’(‘‘01’’)and‘‘10’’respectively.
+12: thetypeofnodeisthelayerofpacket
+Thelayerofthetwosensornodesisonelessthanthelayerof
+increased1
+theroutingtable.Parentliststructurestoresnodesthathave
+13: updateRoutingTable()
+maximumresidualenergycomparedwithotherparentnodes
+14: setPacket()
+with identification as ‘‘00’’ (‘‘01’’) and ‘‘10’’ respectively.
+15: waitTime(κ)
+The brother list structure stores at most information of one
+16: BroadcastLayer(node,packet)
+node, and its identification is identified as ‘‘00’’ or ‘‘01’’.
+17: elseiftypeofpacketisequaltothetypeofthe
+Its layer is equal to the layer of the routing table. Brother
+nodethen
+list structure stores node that has maximum residual energy
+18: updateRoutingTable()
+compared with other brother nodes with identification as
+21: else
+‘‘00’’or‘‘01’’.Eachnodemaintainsasmallamountofneigh-
+20 drop(packet)
+bor node information to reduce cost of maintaining routing
+21: endif
+table.It improvesthe resourceutilization. Theroutingtable
+22: endif
+is always dynamically maintaining the nodes that have the
+23:endif
+mostremainingenergyandtransmissioncapability.EAVARP
+24:endprocedure
+achieves energy balance distribution in the whole network,
+andreducesthenetworkloadandcostofmaintainingrouting
+table,andimprovestheresourceutilization. During the layering phase, concentric shells are built
+aroundsinknode,andsensornodesaredistributedondiffer-
+3) THEDETAILOFLAYERINGPHASE entshells.Thephaseestablishes3Dnetworkconcentricshells
+Initialization phase is performed before the layering structure.Thesinknodeperformshierarchicaltasksperiod-
+phase, and the purpose of initialization phase initializes ically to ensure the validity and real-time of the topology.
+identification, energy, layer, timer and routing table of sink ItmakesEAVARPapplytodynamicnetworkenvironment.
+7796 VOLUME6,2018
+--- PAGE 6 ---
+Z.Wangetal.:EAVARPforUWSNs
+B. DATACOLLECTIONPHASE
+Sending node sends data packet to sink node or the best
+relay node based on one-hop neighbor node’s identifi-
+cation through ODFS, instead of actually sending data
+packetorprobepackettoselectthebestrelaynode,andthat
+aimstoshortenend-enddelayandavoidvoids.Eachnode’s
+identificationtakesintoaccounttransmissioncapacityofthe
+parent and brother nodes. If a node is identified as ‘‘11’’,
+it will never be selected as relay node. So that EAVARP
+effectively avoids voids. The ODFS takes into account the
+remainingenergyofnodesanddatatransmissioninthesame
+shell,whichavoidscyclictransmission,flooding,andvoids.
+The detail of data collection phase is as follows: when
+receivingnodereceivesdatacollectionsignal,itwillbroad-
+castthesignalwaitingforsometime.Ifthereisaparentnode
+identifiedas‘‘00’’or‘‘01’’inthenode’sparentlist,thenode
+willsenddatapacketstotheparentnodedirectly.Ifthereis
+onlyaparentnodeidentifiedas‘‘10’’inthenode’sparentlist,
+the node will send data packets to the parent node directly.
+If the node’s parent list is null and there is a brother node
+identified as ‘‘00’’ or ‘‘01’’ in its brother list, the node will
+sendthedatapacketstothebrothernodedirectly.Ifthenode’s
+parentandbrotherlistarenull,itwillinsertthedatapackets
+into its buffer or replaces the oldest record with the data
+packets. The node which receives data packets will become
+sending node and forward the data packets through ODFS,
+until the data packets are forwarded to the one-hop node.
+Iftheone-hopnodeswilldetectthemselvesbeenwithinthe
+transmissionrangeofthesinknode,theywillsendtheirdata
+packets to sink node directly. It avoids the failure of data
+transmissioncausedbysinknodethatmoves.
+Figure6illustratestheopportunisticdirectionalforwarding
+path(ODFP).ThesensornodeAstartstosenddatapackets.
+IfparentnodesofAareidentifiedas‘‘00’’or‘‘01’’,theODFP
+willbeA-B-C,asshowninFigure6(a).Thereasonisthatthe
+residualenergyofBismorethanD.Whentheresidualenergy FIGURE6. Opportunisticdirectionalforwardingpath.(a)Parentnodes
+of D is greater than B, the ODFP will be A-D-C. EAVARP andbrothernodesofAareidentifiedas‘‘00’’or‘‘01’’;(b)Parentnodesof
+Aareidentifiedas‘‘00’’(‘‘01’’)and‘‘10’’,andbrothernodesofAare
+makes energy balance distribute in the network. If parent identifiedas‘‘00’’or‘‘01’’;(c)ParentnodesofAareidentifiedas
+nodesofAareidentifiedas‘‘00’’(‘‘01’’)and‘‘10’’,theODFP ‘‘00’’(‘‘01’’)and‘‘11’’,andbrothernodesofAareidentifiedas
+‘‘00’’or‘‘01’’;(d)ParentnodesofAareidentifiedas‘‘10’’and‘‘11’’,and
+will be A-D-M, as shown in Figure 6(b). The reason is that
+brothernodesofAareidentifiedas‘‘00’’or‘‘01’’;(e)ParentnodesofA
+theparentnodeofBisavoidnode.EAVARPavoidsvoids, areidentifiedas‘‘11’’,andbrothernodesofAareidentifiedas
+‘‘00’’or‘‘01’’;(f)ParentnodesofAareidentifiedas‘‘11’’andbrother
+improves the PDR and reduces the energy consumption.
+nodesofAareidentifiedas‘‘10’’or‘‘11’’.
+IfparentnodesofAareidentifiedas‘‘00’’(‘‘01’’)and‘‘11’’,
+theODFPwillbeA-D-M,asshowninFigure6(c).Thereason
+is that B is a void node. If parent nodes of A are identified
+than E, the ODFP will be A-L-H-M. If parent nodes of A
+as ‘‘10’’ and ‘‘11’’, the ODFP will be A-D-H-M, as shown
+areidentifiedas‘‘11’’andbrothernodesofAareidentified
+inFigure6(d).Thereasonisthattheparentnode(C)ofDand
+as ‘‘10’’ and ‘‘11’’, the data packets will be inserted into
+the parent node (B) of A are void nodes, but brother node
+the buffer of A or replace the oldest record of A, as shown
+(H)ofDisidentifiedas‘‘00’’or‘‘01’’toensurereliabledata
+inFigure6(f).
+transmission.IfparentnodesofAareidentifiedas‘‘11’’and
+brothernodesofAareidentifiedas‘‘00’’or‘‘01’’,theODFP
+willbeA-E-F-P,asshowninFigure6(e).Thereasonisthat VI. SIMULATIONRESULTSANDDISCUSSIONS
+thebrothernodeE(L)ofAisidentifiedas‘‘00’’or‘‘01’’to Thissectionisorganizedasfollows:simulation,performance
+ensure reliable data transmission and the residual energy of metrics,resultsandanalysis.Wewillverifyandanalyzethe
+E is more than L. When the residual energy of L is greater performanceofEAVARPinthissectionunderNS–3.
+VOLUME6,2018 7797
+--- PAGE 7 ---
+Z.Wangetal.:EAVARPforUWSNs
+TABLE1. Simulationsettings. consumedbydatatransmission,sothatthetotalenergy
+consumptiondon’tincludethisfactorinevaluation.
+Totalenergyconsumptioncanbeexpressedas:
+0 1
+(cid:88)(cid:88)
+E total = E j (h i −h i−1 ) (8)
+j=p i=n
+Where,h i −h i−1 representsthedistancebetweenlayer
+i−1andlayeri,jrepresentsthelastpacket,irepresents
+whichlayerjis.
+Theenergydistributioninnetworkcanbeexpressedas:
+(cid:118)
+1 (cid:117) (cid:117) n (cid:88)nodes 1 n (cid:88)nodes
+a n = (cid:116) (E res (m i )− E res (n j ))2
+n n
+nodes i=1 nodes j=1
+(9)
+Where,n indicatesthetotalnumberofsensornodes
+nodes
+inthenetwork;E (m)indicatesresidualenergyofsen-
+res i
+sor node m; n indicates one of the sensor nodes. The
+i j
+larger the difference between the residual energy of
+a node and the average residual energy of the whole
+network, the more balanced the energy distribution in
+thenetworkis,andthesmallera is.
+n
+• The average end-to-end delay: The sum of the time
+required for all data packets to be received from the
+beginningofthetransmissiontothereceptionbythesink
+nodes which is proportional to the number of packets
+successfullyreceivedbythesinknodes.
+The total time T of sensor node sending a packet to
+i
+sinknodecanbeapproximatedbythesumofthetrans-
+missiondelay,thepropagationdelayandtheadditional
+delay.ThetotaltimeT canbeexpressedas:
+i
+T = (cid:88) 1 ( L packet + d i −d i−1 +ς) (10)
+i
+B v
+A. SIMULATION
+i=n
+In the simulation experiment, 100∼400 sensor nodes where,L packet indicatesthelengthofdatapacket,iindi-
+are randomly deployed in a 3D monitoring space of cates the layer of sensor node that sends data packet;
+1km×1km×1km. B indicates bandwidth of channel; d i − d i−1 indicates
+The maximum width of layer and communication radius thedistancefromlayeritolayeri−1;vindicatesspeed
+is 200m and 250m respectively. Acoustic pressure is set ofsoundinUWSNs(≈1500m/s);ς indicatesadditional
+basedontherelationshipbetweentransmissiondistanceand delay.
+acousticpressure.Thedetailedparametersettingsareshown • PDRPacketDeliveryRatio:PDRistheratioofthedata
+inTable1. packetsreceivedbysinknodestoalldatapacketssentby
+sensornodes.
+B. PERFORMANCEMETRICS • Network lifetime: The ratio of the total number of
+The total energy consumption, average end-to-end delay, energy-exhaustedsensornodestothetotalnumberofall
+PDR,andnetworklifetimeareimportantindicatorstomea- sensornodes.
+suretheperformanceofroutinginUWSNs.Theperformance
+indicatorsaredefinedasfollows: C. RESULTSANDANALYSIS
+• Thetotalenergyconsumption:Thesumoftheenergy Figure7illustratestherelationshipbetweenthetotalenergy
+isconsumedbyallpacketsintheentirenetwork.Main- consumption and the number of sensor nodes. The number
+taining the routing table in the layering phase also of sensor nodes increases and the total energy consump-
+contributes to increasing the energy consumption. The tion will start to increase. The total energy consumption of
+totalenergyconsumptionconsumedbymaintainingthe APCRPismorethanE-PULRPandEAVARP.WhenAPCRP
+routingtableisfarlessthanthetotalenergyconsumption fails to find relay node before sending data packets, it will
+7798 VOLUME6,2018
+--- PAGE 8 ---
+Z.Wangetal.:EAVARPforUWSNs
+delayofE-PULRPisgreaterthanAPCRP.Thereasonisthat
+E-PULRP broadcasts probe packet repeatedly to find relay
+nodeuntilfindingappropriaterelaynode,butAPCRPselects
+relaynodebyadjustingsensornodesathighpowerlevelsto
+decreasetheaverageend-to-enddelayofsensornodes.
+FIGURE7. Totalenergyconsumption.
+adjust power level of sensor nodes at high power level, and
+whichincreasesenergyconsumption.Thecollisionofpack-
+ets results in the cross layer node selected as relay node,
+sothatAPCRPincreasesthetotalenergyconsumption.The
+totalenergyconsumptionofAPCRPandE-PULRPismore FIGURE9. Deathrate.
+than EAVARP. The reason is that sensor nodes broadcast
+probe packet to find relay node before sending data pack- Figure 9 illustrates the relationship between death rate of
+ets in APCRP and E-PULRP, and which increases energy sensor nodes and simulation time. As simulation time goes
+expenditure. However, EAVARP adopts ODFS to select the on, death rate of sensor nodes starts to increase. In APCRP,
+bestrelaynodetoavoidflooding,sothatitdecreasesenergy whenthesimulationtimeislessthan1000s,deathrateofsen-
+expenditure.Moreover,EAVARPavoidscyclictransmission sornodesisfasterthanE-PULRPandEAVARP.InAPCRP,
+todecreasetotalenergyconsumption. senor nodes do not find relay nodes before sending data
+packets, their power will be frequently increased until the
+best relay node would be found. Moreover, the collision of
+packets will result in the cross layer node selected as relay
+nodeinAPCRP.Theabovereasonsleadtoexcessiveenergy
+consumption of some nodes and arouse larger difference
+between the residual energy of some nodes and the aver-
+age residual energy of the network, so that energy of some
+nodes are exhausted quickly to make death rate of sensor
+nodes increase quickly. By the end of 1900s, death rate of
+EAVARPislessthan20%andnetworklifetimeofEAVARPis
+higherthanthatofAPCRPandE-PULRP.Thereasonisthat
+EAVARPtakesintoaccounttheremainingenergyofsensor
+nodesandavoidscyclictransmission,sothatitmakesenergy
+balance distribution to extend network lifetime. When the
+time is gone from 1900s to 2000s, death rate of EAVARP
+FIGURE8. Averageend–to–enddelay. increasesexponentiallyfrom20%to1.Attheendofnetwork
+lifetime, the remaining energy of each node is quickly less
+Figure8illustratestherelationshipbetweenaverageend- than the minimum energy to make network to paralyze in
+to-enddelayandthenumberofsensornodes.Itcanbeseen EAVARP. It can be seen energy distribution of EAVARP is
+thattheaverageend-to-enddelayofAPCRPandE-PULRPis morebalancedthanthatofAPCRPandE-PULRP.
+longerthanEAVARP.InEAVARP,sensornodesdirectlysend Figure 10 illustrates the relationship between the PDR
+datapacketstothereliablerelaynodebyODFS,sothatthe and the number of sensor nodes. As the number of sensor
+averageend-to-enddelayofsensornodesisgreatlyreduced. nodesincreases,thePDRstartstoincrease.Whenthenumber
+Moreover,EAVARPavoidscyclictransmissiontoreducethe of sensor nodes reaches a certain level, the PDR starts to
+averageend-to-enddelay.WhenAPCRPorE-PULRPcannot decrease. When the number of sensor nodes is less than
+findtheappropriaterelaynodebeforesendingdatapackets, 90, the PDR of APCRP is higher than that of E-PULRP
+itwillbroadcastprobepacketrepeatedlyuntilfindingappro- and EAVARP. The reason is that APCRP applies to the
+priate relay node, and so that the average end-to-end delay sparse environment by adjusting each node’s power at high
+ofsensornodesisgreatlyincreased.Theaverageend-to-end powerlevel,andsothatAPCRPimprovesthePDRandalso
+VOLUME6,2018 7799
+--- PAGE 9 ---
+Z.Wangetal.:EAVARPforUWSNs
+[5] N.Meratniaetal.,‘‘CLAM—Collaborativeembeddednetworksforsub-
+marinesurveillance:Anoverview,"inProc.OCEANS,2011,pp.1–4.
+[6] J.J.KarthaandL.Jacob,‘‘Delayandlifetimeperformanceofunderwater
+wirelesssensornetworkswithmobileelementbaseddatacollection,’’Int.
+J.Distrib.SensorNetw.,vol.11,no.5,p.128757,2015.
+[7] V.D.ParkandJ.P.Macker,‘‘Anycastroutingformobilenetworking,’’in
+Proc.IEEEMilitaryCommun.Conf.,Oct.1999,pp.1–5.
+[8] J.-H.Cui,J.Kong,M.Gerla,andS.Zhou,‘‘Thechallengesofbuilding
+mobile underwater wireless networks for aquatic applications,’’ IEEE
+Netw.,vol.20,no.3,pp.12–18,May/Jun.2006.
+[9] J.Heidemann,W.Ye,J.Wills,A.Syed,andY.Li,‘‘Researchchallenges
+andapplicationsforunderwatersensornetworking,’’inProc.IEEEWire-
+lessCommun.Netw.Conf.(WCNC),vol.1.Apr.2006,pp.228–235.
+[10] T. Hu and Y. Fei, ‘‘QELAR: A machine-learning-based adaptive rout-
+ingprotocolforenergy-efficientandlifetime-extendedunderwatersensor
+networks,’’ IEEE Trans. Mobile Comput., vol. 9, no. 6, pp. 796–809,
+Jun.2010.
+FIGURE10. PDR.
+[11] R. B. Wynn et al., ‘‘Autonomous underwater vehicles (AUVs): Their
+mitigatestheinfluenceofvoidsinUWSNs.Whenthenumber past,presentandfuturecontributionstotheadvancementofmarinegeo-
+of sensor nodes is more than 90, the PDR of EAVARP is science,’’MarineGeol.,vol.352,pp.451–468,Jun.2014.
+[12] J.Bellingham,‘‘Autonomousunderwatervehicles(AUVs),’’Encyclopedia
+higherthanthatoftheothertworouting.Eachnode’sidentifi-
+OceanSci.,vol.28,pp.212–216,Jun.2001.
+cationtakesintoaccounttransmissioncapacityofparentand [13] S.Roy,P.Arabshahi,D.Rouseff,andW.Fox,‘‘Wideareaoceannetworks:
+brothernodesinEAVARP,andwhichavoidsvoidstoimprove architectureandsystemdesignconsiderations,’’inProc.WUWNet,2015,
+pp.25–32.
+the PDR. Furthermore, EAVARP takes into account data
+[14] W.J.GouldandJ.Turton,‘‘Argo–soundingtheoceans,’’Weather,vol.61,
+transmissioninthesameshellandavoidscyclictransmission no.1,pp.17–21,2006.
+toimprovethePDR. [15] Y.Nohetal.,‘‘HydroCast:Pressureroutingforunderwatersensornet-
+works,’’IEEETrans.Veh.Technol.,vol.65,no.1,pp.333–347,Jan.2010.
+[16] Y.Noh,U.Lee,P.Wang,B.S.C.Choi,andM.Gerla,‘‘VAPR:Void-aware
+VII. SIMULATIONRESULTSANDDISCUSSIONS pressureroutingforunderwatersensornetworks,’’IEEETrans.Mobile
+In this paper, we have presented the EAVARP for UWSNs. Comput.,vol.12,no.5,pp.895–908,May2013.
+[17] M.Al-Bzoor,Y.Zhu,J.Liu,R.Ammar,J.-H.Cui,andS.Rajasekaran,
+EAVARP includes the layering and data collection phases.
+‘‘An adaptive power controlled routing protocol for underwater sensor
+Concentric shells are built around sink nodes, and sensor network,’’Int.J.SensorNetw.,vol.18,nos.3–4,pp.238–249,2015.
+nodesaredistributedondifferentshellsinthelayeringphase. [18] S. Gopi, K. Govindan, D. Chander, U. B. Desai, and S. N. Merchant,
+EAVARP ensures the validity and real-time of the topology ‘‘E-PULRP:Energyoptimizedpathunawarelayeredroutingprotocolfor
+underwater sensor networks,’’ IEEE Trans. Wireless Commun., vol. 9,
+and applies to dynamic network environment. Each node’s
+no.11,pp.3391–3401,Nov.2010.
+identification takes into account transmission capacity of [19] S. Gopi, G. Kannan, D. Chander, U. B. Desai, and S. N. Merchant,
+parent and brother nodes, and which avoids voids and pro- ‘‘PULRP:Pathunawarelayeredroutingprotocolforunderwatersensor
+networks,’’inProc.IEEEInt.Conf.Commun.,vol.9.May2008,pp.3141–
+vides the efficient routing. EAVARP adopts ODFS in data
+3145.
+collectionphase.TheODFStakesintoaccounttheremaining [20] A.Wahid,S.Lee,D.Kim,K.-S.Lim,‘‘MRP:Alocalization-freemulti-
+energy of nodes and data transmission in the same shell, layeredroutingprotocolforunderwaterwirelesssensornetworks,’’Wire-
+lessPers.Commun.,vol.77,no.4,pp.2997–3012,2014.
+whichavoidscyclictransmission,floodingandvoids.More-
+[21] Z.urRahmanetal.,‘‘Onutilizingstaticcouriernodestoachieveenergy
+over, EAVARP makes energy balance distribute in the net- efficiencywithdepthbasedroutingforunderwaterwirelesssensornet-
+worktoextendnetworklifetime. works,’’ in Proc. IEEE 30th Int. Conf. Adv. Inf. Netw. Appl. (AINA),
+Mar.2016,pp.1184–1191.
+Inthenearfuture,theoptimaltrajectoryofsinknodecan
+[22] N.Javaid,M.Shah,A.Ahmad,M.Imran,M.I.Khan,andA.V.Vasilakos,
+be optimized in UWSNs, and which aims to improve the ‘‘Anenhancedenergybalanceddatatransmissionprotocolforunderwater
+performanceofrouting.Moreover,wewillproposethebest acousticsensornetworks,’’Sensors,vol.16,no.4,p.487,2016.
+[23] T.HuandY.Fei,‘‘MURAO:Amulti-levelroutingprotocolforacoustic-
+datacollectionschemebasedonmulti-mobilesinknodesin
+opticalhybridunderwaterwirelesssensornetworks,’’inProc.IEEECom-
+aharshunderwaterenvironment. mun.Soc.Conf.Sensor,MeshAdHocCommun.Netw.,vol.1.Jun.2012,
+pp.218–226.
+[24] T.HuandY.Fei,‘‘Anadaptiveandenergy-efficientroutingprotocolbased
+REFERENCES on machine learning for underwater delay tolerant networks,’’ in Proc.
+[1] I.F.Akyildiz,D.Pompili,andT.Melodia,‘‘Underwateracousticsensor IEEEInt.Symp.Modeling,Anal.SimulationComput.Telecommun.Syst.,
+networks:Researchchallenges,’’AdHocNetw.,vol.3,no.3,pp.257–279, Aug.2010,pp.381–384.
+2005. [25] T.HuandY.Fei,‘‘Anadaptiveroutingprotocolbasedonconnectivity
+[2] J.Kong,J.-H.Cui,D.Wu,andM.Gerla,‘‘Buildingunderwaterad-hocnet- predictionforunderwaterdisruptiontolerantnetworks,’’inProc.IEEE
+worksandsensornetworksforlargescalereal-timeaquaticapplications,’’ GlobalCommun.Conf.(GLOBECOM),Dec.2013,pp.65–71.
+in Proc. IEEE Military Commun. Conf. (MILCOM), vol. 3. Oct. 2005, [26] A. Umar, M. Akbar, Z. Iqbal, Z. A. Khan, U. Qasim, and N. Javaid,
+pp.1535–1541. ‘‘Cooperativepartnernodesselectioncriteriaforcooperativeroutingin
+[3] I.Vasilescu,K.Kotay,D.Rus,M.Dunbabin,andP.Corke,‘‘Datacollec- underwaterWSNs,’’inProc.5thNat.Symp.Inf.Technol.,TowardsNew
+tion,storage,andretrievalwithanunderwatersensornetwork,’’inProc. SmartWorld,Feb.2015,pp.1–7.
+Int. Conf. Embedded Netw. Sensor Syst., San Diego, CA, USA, 2005, [27] S.Ahmedetal.,‘‘Co-UWSN:Cooperativeenergy-efficientprotocolfor
+pp.154–165. underwaterWSNs,’’Int.J.Distrib.SensorNetw.,vol.11,no.4,p.891410,
+[4] A.Umar,M.Akbar,S.Ahmed,N.Javaid,Z.A.Khan,andU.Qasim, 2015.
+‘‘Underwaterwirelesssensornetwork’sperformanceenhancementwith [28] K.Pervaizetal.,‘‘DEAC:Depthandenergyawarecooperativerouting
+cooperative routing and sink mobility,’’ in Proc. Int. Conf. Broadband protocol for underwater wireless sensor networks,’’ in Proc. IEEE Int.
+WirelessComput.,2014,pp.26–33. Conf.Complex,Intell.,Softw.IntensiveSyst.,Jul.2016,pp.150–158.
+7800 VOLUME6,2018
+--- PAGE 10 ---
+Z.Wangetal.:EAVARPforUWSNs
+[29] P.M.Shahetal.,‘‘MobiSink:Cooperativeroutingprotocolforunderwater GUANGJIEHAN(S’01–M’05)receivedthePh.D.
+sensornetworkswithsinkmobility,’’inProc.IEEEInt.Conf.Adv.Inf. degree from Northeastern University, Shenyang,
+Netw.Appl.,Mar.2016,pp.189–197. China,in2004.From2004to2006,hewasaProd-
+[30] A.Umaretal.,‘‘DEADS:Depthandenergyawaredominatingsetbased uct Manager for ZTE Company. Until 2008, he
+algorithmforcooperativeroutingalongwithsinkmobilityinunderwater wasaPost-DoctoralResearcherwiththeDepart-
+WSNs,’’Sensors,vol.15,no.6,pp.14458–14486,2015. ment of Computer Science, Chonnam National
+[31] M.Sajidetal.,‘‘SMIC:Sinkmobilitywithincrementalcooperativerouting
+University,Gwangju,SouthKorea.From2010to
+protocol for underwater wireless sensor networks,’’ in Proc. IEEE Int.
+2011, he was a Visiting Research Scholar with
+Conf.Complex,Intell.,Softw.IntensiveSyst.,Jul.2016,pp.256–263.
+Osaka University, Suita, Japan. He is currently
+[32] H.Yu,N.Yao,andJ.Liu,‘‘Anadaptiveroutingprotocolinunderwater
+a Professor with the Department of Information
+sparseacousticsensornetworks,’’AdHocNetw.,vol.34,pp.121–143,
+and Communication System, Hohai University, Changzhou, China, and a
+Nov.2015.
+[33] M. Stojanovic, ‘‘On the relationship between capacity and distance in DistinguishedProfessorofDalianUniversityofTechnology,Dalian,China.
+anunderwateracousticcommunicationchannel,’’inProc.1stACMInt. Hehasauthoredover270paperspublishedinrelatedinternationalconfer-
+Workshop Underwater Netw., vol. 25. Los Angeles, CA, USA, 2006, enceproceedingsandjournals,andholds110patents.Hiscurrentresearch
+pp.41–45. interestsincludesensornetworks,computercommunications,mobilecloud
+[34] H.Yan,Z.J.Shi,andJ.-H.Cui,‘‘DBR:Depth-basedroutingforunderwater computing,andmultimediacommunicationandsecurity.Heisamember
+sensornetworks,’’inProc.7thInt.IFIP-TC6Netw.Conf.,2008,pp.72–86. ofACM.HewasarecipientoftheComManTel2014,ComComAP2014,
+[35] K. A. Johannesson and R. B. Mitson, Fisheries Acoustics. A Practical Chinacom2014,andQshine2016BestPaperAwards.Hehasservedasa
+ManualforAquaticBiomassEstimation(FAOFisheriesTechnicalPaper). Co-Chairforover50internationalconferences/workshopsandasaTechnical
+[Online].Available:http://www.fao.org/docrep/X5818E/X5818E00.htm Program Committee Member of over 150 conferences. He has served on
+[36] G.Han,C.Zhang,L.Shu,andJ.J.P.C.Rodrigues,‘‘Impactsofdeploy- theEditorialBoardsofupto14internationaljournals,includingtheIEEE
+mentstrategiesonlocalizationperformanceinunderwateracousticsensor
+ACCESS, the Telecommunication Systems, the International Journal of Ad
+networks,’’ IEEE Trans. Ind. Electron., vol. 62, no. 3, pp. 1725–1733,
+HocandUbiquitousComputing,theJournalofInternetTechnology,andthe
+Mar.2015.
+onKSIITransactionsInternetandInformationSystems.Heguestediteda
+[37] G.Han,J.Jiang,N.Bao,L.Wan,andM.Guizani,‘‘Routingprotocols
+numberofspecialissuesintheIEEEjournalsandmagazines.Hehasserved
+forunderwaterwirelesssensornetworks,’’IEEECommun.Mag.,vol.53,
+asaReviewerofover50journals.
+no.11,pp.72–78,Nov.2015.
+[38] G.Han,J.Jiang,N.Sun,andL.Shu,‘‘Securecommunicationforunder-
+wateracousticsensornetworks,’’IEEECommun.Mag.,vol.53,no.8, HONGDE QIN was born in 1976. He received
+pp.54–60,Aug.2015.
+the Ph.D. degree in design and construction of
+[39] G.Han,J.Jiang,L.Shu,andM.Guizani,‘‘Anattack-resistanttrustmodel
+navalarchitectureandoceanstructurefromHarbin
+based on multidimensional trust metrics in underwater acoustic sensor
+EngineeringUniversity.HeiscurrentlyaProfes-
+network,’’IEEETrans.MobileComput.,vol.14,no.12,pp.2447–2459,
+sor in naval architecture and ocean engineering
+Dec.2015.
+fromHarbinEngineeringUniversity,theDirector
+of science and technology with the Underwater
+Vehicle Laboratory. His research interests focus
+onautonomousunderwatervehicletechnique,off-
+shorestructurehydrodynamics,andshipstrength
+analysis.
+SUPING ZHANG received the M.S. degree in
+computer science and technology from Harbin
+EngineeringUniversity,China,in2017,withthe
+focus on specialization area belonging to under-
+waterwirelessnetworkandcommunication.Her
+research interests include underwater location,
+routingprotocols,andunderwateracousticsensor
+networks.
+ZHUOWANGreceivedtheB.S.,M.S.,andPh.D. YANCHENGSUIreceivedtheB.S.degreeinnaval
+degreesincomputerscienceandtechnologyfrom architectureandmarineengineeringfromHarbin
+HarbinEngineeringUniversity.Sheiscurrentlyan Engineering University in 2016, where he cur-
+AssociateProfessorwiththeCollegeofShipbuild- rentlypursuingthemaster’sdegreeindesignand
+ing Engineering, Harbin Engineering University. manufactureofmarinestructures.Heisinvolved
+Her research includes autonomous underwater in the research about communication protocols
+vehicleandunderwateracousticnetworks. ofunderwaterwirelesssensornetworksandpath
+planning strategies for autonomous underwater
+vehicles.
+VOLUME6,2018 7801

@@ -1,0 +1,76 @@
+﻿===== PDBR: routingFactor =====
+    double maxEnergy = m_energyModel ? m_energyModel->GetInitialEnergy() : 100.0;
+    
+    Ptr<MobilityModel> mobility = m_device->GetNode()->GetObject<MobilityModel>();
+    if (mobility) myDepth = -mobility->GetPosition().z;
+    
+    double depthDiff = myDepth - hdr->m_senderDepth;
+    if (depthDiff <= 0) depthDiff = 0;
+    
+    double energyFactor = myEnergy / maxEnergy;
+    double linkQuality = 1.0; // Simplified
+    
+    // PDBR: routing factor = alpha * depth_norm + beta * energy + gamma * link_quality
+    double depthNorm = depthDiff / 100.0;
+    if (depthNorm > 1.0) depthNorm = 1.0;
+    
+    return m_alpha * depthNorm + m_beta * energyFactor + m_gamma * linkQuality;
+}
+
+double AquaSimPDBR::CalculateHoldingTime(PDBRHeader* hdr) {
+    // Higher routing factor = lower holding time (forward sooner)
+    return m_holdingTimeFactor * (1.0 / (hdr->m_routingFactor + 0.01));
+}
+
+bool AquaSimPDBR::IsEligibleForwarder(PDBRHeader* hdr) {
+    double myDepth = 0;
+    Ptr<MobilityModel> mobility = m_device->GetNode()->GetObject<MobilityModel>();
+
+===== PDBR: depthNorm definition =====
+332:    double depthNorm = depthDiff / 100.0;
+333:    if (depthNorm > 1.0) depthNorm = 1.0;
+335:    return m_alpha * depthNorm + m_beta * energyFactor + m_gamma * linkQuality;
+375:            double depthNorm = (hdr->m_senderDepth - nd) / 100.0;
+376:            if (depthNorm > 1.0) depthNorm = 1.0;
+380:            double factor = m_alpha * depthNorm + m_beta * energyFactor + m_gamma * linkQuality;
+
+===== QDBR: q learning delay =====
+    if (bestQ == -std::numeric_limits<double>::infinity()) return 0.0;
+    return bestQ;
+}
+
+double AquaSimQDBR::CalculateHoldingTime(QDBRHeader* hdr) {
+    // Higher Q means a more trusted path, so the packet is held for less time.
+    // The value is bounded to [1 ms, 500 ms]: the previous unbounded 1/Q form
+    // produced holding times of tens of seconds while the Q table was still
+    // empty, which starved delivery completely.
+    double q = std::max(0.0, hdr->m_qValue);
+    double ht = m_holdingTimeFactor * 0.1 / (1.0 + q);
+    return std::max(0.001, std::min(0.5, ht));
+}
+
+bool AquaSimQDBR::IsEligibleForwarder(QDBRHeader* hdr) {
+    double myDepth = 0;
+    Ptr<MobilityModel> mobility = m_device->GetNode()->GetObject<MobilityModel>();
+    if (mobility) myDepth = -mobility->GetPosition().z;
+    
+
+===== DBR-SA =====
+
+    SendDown(recPkt, AquaSimAddress::GetBroadcast(), Seconds(m_rand->GetValue() * 0.1));
+}
+
+double AquaSimDBRSA::CalculateHoldingTime(DBRSAHeader* hdr) {
+    double myDepth = 0;
+    Ptr<MobilityModel> mobility = m_device->GetNode()->GetObject<MobilityModel>();
+    if (mobility) myDepth = -mobility->GetPosition().z;
+    
+    double depthDiff = myDepth - hdr->m_senderDepth;
+    if (depthDiff <= 0) return 0;
+    
+    return m_holdingTimeFactor * (depthDiff / 100.0);
+}
+
+bool AquaSimDBRSA::IsEligibleForwarder(DBRSAHeader* hdr) {
+    double myDepth = 0;
+    Ptr<MobilityModel> mobility = m_device->GetNode()->GetObject<MobilityModel>();

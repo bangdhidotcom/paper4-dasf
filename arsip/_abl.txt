@@ -1,0 +1,7 @@
+﻿VOID         FALLBACK       PDR DELAY_MS      HOP       DTX     E_J
+NO_VOID      on           40.8%     1539     2.25     27.36   768.5
+NO_VOID      off          48.6%     1498     2.24     25.14   705.6
+SMALL_VOID   on           31.0%     2010     3.11     36.86   748.4
+SMALL_VOID   off          14.1%     2771     3.28     61.14   565.2
+LARGE_VOID   on           37.6%     2077     2.78     34.09   733.4
+LARGE_VOID   off          32.2%     1864     2.47     31.86   567.4

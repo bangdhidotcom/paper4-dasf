@@ -1,0 +1,40 @@
+{
+  "experiment": {
+    "protocol": "DBR",
+    "density": "DENSE",
+    "voidType": "SMALL_VOID",
+    "voidRadiusM": 80.000000,
+    "seed": 8,
+    "simTime": 100.000000,
+    "dataRateBps": 10000.000000,
+    "packetSizeBytes": 100
+  },
+  "topology": {
+    "totalNodes": 136,
+    "numSources": 15,
+    "numRelays": 120,
+    "numSinks": 1,
+    "transmissionRangeM": 250.0
+  },
+  "metrics": {
+    "generated": 1470,
+    "delivered": 552,
+    "pdr": 0.375510,
+    "avgDelayMs": 1751.411442,
+    "p50DelayMs": 2103.205458,
+    "maxDelayMs": 3425.003997,
+    "avgHops": 2.570652,
+    "hopsHistogram": {"2": 250, "3": 289, "4": 13},
+    "routerTx": 63093,
+    "dataTx": 63093,
+    "ctrlTx": 0,
+    "txPerDelivered": 114.298913,
+    "ctrlPerDelivered": 0.000000,
+    "txPerGenerated": 42.920408,
+    "totalEnergyJ": 4351.112771,
+    "energyPerDeliveredJ": 7.882451,
+    "fallbackSharePct": 0.000000,
+    "throughputKbps": 4.416000,
+    "nodesWithEnergyModel": 136
+  }
+}

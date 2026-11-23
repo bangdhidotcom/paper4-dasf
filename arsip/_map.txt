@@ -1,0 +1,37 @@
+﻿507:void AquaSimDASF::HandleSourcePacket(Ptr<Packet> pkt) {
+526:  VoidClass cls = ClassifyVoid(DistanceToSink(myPos));
+604:void AquaSimDASF::ProcessDataPacket(Ptr<Packet> pkt) {
+625:  // --- CHECK 1: Shallower than sender (depth rule, DBR core) ---
+633:  // --- CHECK 2: Am I the designated forwarder of this hop? ---
+680:  // --- CHECK 3: Duplicate detection (DBR's ASPktCache::AccessPacket) ---
+690:  // --- CHECK 4: Energy-aware forwarding ---
+699:  // --- CHECK 5: Dead-end detection -> recovery ---
+708:  if (CountShallowerCandidates() == 0 &&
+710:      CountInRangeNeighbours() >= DASF_VOID_MIN_NEIGHBOURS) {
+711:    VoidClass cls = m_enableFallback ? ClassifyVoid(DistanceToSink(fwdPos)) : VOID_NONE;
+723:                << ", neighbours=" << CountInRangeNeighbours() << ") -> FALLBACK");
+794:  // --- CHECK 5 (energy-aware probabilistic priority, naskah 2.6: p = 0.7) ---
+886:void AquaSimDASF::ProcessFallbackPacket(Ptr<Packet> packet) {
+914:  // --- CHECK 0: recovery-hop budget (DBR's DBRH_DATA_RECOVER nhops analogue) ---
+926:  // --- CHECK 1: No depth veto in fallback mode (design intent) ---
+933:  // --- CHECK 3: Receiver-side sectorisation = FILTER ---
+970:  // --- CHECK 4: Cancellation + purge (collision avoidance) ---
+986:  // --- CHECK 5: Duplicate detection ---
+992:  // --- CHECK 6: Energy veto ---
+1091:void AquaSimDASF::ProcessBeacon(Ptr<Packet> packet) {
+1190:VoidClass AquaSimDASF::ClassifyVoid(double /*refDist*/) const {
+1232:  const int cands = CountShallowerCandidates();
+1233:  const int all   = CountInRangeNeighbours();
+1248:bool AquaSimDASF::SelectForwarder(AquaSimAddress prevHop, int& outAddr) const {
+1289:int AquaSimDASF::CountInRangeNeighbours() const {
+1308:int AquaSimDASF::CountShallowerCandidates(bool sectorOnly) const {
+1420:void AquaSimDASF::SendBeacon() {
+1470:void AquaSimDASF::BeaconCallback() {
+1483:void AquaSimDASF::StartBeacons() {
+1498:void AquaSimDASF::DoDispose() {
+1511:void AquaSimDASF::SetDeltaDepth(double delta)          { m_deltaDepth = delta; }
+1513:void AquaSimDASF::SetTargetPos(Vector pos)             { m_targetPos = pos; }
+1515:void AquaSimDASF::SetTransmissionRange(double range)   { m_transmissionRange = range; }
+1517:void AquaSimDASF::SetVoidRadiusThreshold(double r)     { m_voidRadiusThreshold = r; }
+1519:void AquaSimDASF::SetInVoidCondition(bool v)           { m_inVoidCondition = v; }
+1523:void AquaSimDASF::AddNeighbor(AquaSimAddress addr, Vector pos, double depth) {

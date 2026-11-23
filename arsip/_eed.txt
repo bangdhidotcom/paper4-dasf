@@ -1,0 +1,25 @@
+﻿===== EEDBR IsEligibleForwarder =====
+bool AquaSimEEDBR::IsEligibleForwarder(EEDBRHeader* hdr) {
+    double myDepth = 0;
+    Ptr<MobilityModel> mobility = m_device->GetNode()->GetObject<MobilityModel>();
+    if (mobility) myDepth = -mobility->GetPosition().z;
+    
+    if (myDepth >= hdr->m_senderDepth) return false;
+    if (hdr->m_hopCount >= m_maxHops) return false;
+    
+    return true;
+}
+
+===== EEDBR HoldingTimerExpire (siapa kirim) =====
+void AquaSimEEDBR::HoldingTimerExpire(Ptr<Packet> p, EEDBRHeader hdr) {
+    auto it = std::find_if(m_pending.begin(), m_pending.end(),
+        [p](const PendingPacket& pp) { return pp.packet == p; });
+    if (it != m_pending.end()) {
+        it->timer.Cancel();
+        m_pending.erase(it);
+    }
+
+    ForwardPacket(p, hdr);
+}
+
+===== EEDBR RecalculateDelay / update =====

@@ -1,0 +1,71 @@
+﻿===== DBR: perhitungan delta & syarat lolos =====
+1227:	double delta;
+1275:		delta = model->GetPosition().z - dbrh.GetDepth();
+1278:		if (delta < DBR_DEPTH_THRESHOLD)
+1291:      ", delta=" << delta);
+1297:		//delay = DBR_DEPTH_THRESHOLD / delta * DBR_SCALE;
+1298:		delta = 1.0 - delta / DBR_MAX_RANGE;
+1299:		delay = DBR_MIN_BACKOFF + 4.0 * delta * DBR_MAX_DELAY;
+
+===== DBR: purge / dedup =====
+166:MyPacketQueue::purge(Ptr<Packet> p)
+582:ASPktCache::AccessPacket(int p)
+646:	pc.AccessPacket(&p1);
+664:	m_pc = new ASPktCache();
+683:	delete m_pc;
+790:	m_pc->AddPacket(dbrh.GetPacketID());
+897:		if (m_pc->AccessPacket(dbrh.GetPacketID()))
+906:			m_pc->AddPacket(dbrh.GetPacketID());
+1184:	if (m_pc->AccessPacket(dbrh.GetPacketID()))
+1191:		m_pc->AddPacket(dbrh.GetPacketID());
+1253:	if (m_pq.purge(p))
+1283:			m_pq.purge(p);
+
+===== baris file (klaim dokumen) =====
+ 1530 /home/xsar/ns-3.42/src/aqua-sim-ng/model/aqua-sim-routing-dasf.cc
+  355 /home/xsar/ns-3.42/src/aqua-sim-ng/model/aqua-sim-routing-dasf.h
+ 1885 total
+
+===== EEDBR / SDBR / IDBR formula (verifikasi kutipan) =====
+    double myDepth = 0;
+    Ptr<MobilityModel> mobility = m_device->GetNode()->GetObject<MobilityModel>();
+    if (mobility) myDepth = -mobility->GetPosition().z;
+    
+    double depthDiff = myDepth - hdr->m_senderDepth;
+    if (depthDiff <= 0) return 0;
+    
+    double energyFactor = hdr->m_senderResidualEnergy / hdr->m_senderInitialEnergy;
+    return m_holdingTimeFactor * (depthDiff / 100.0) * (1.0 / (energyFactor + 0.1));
+}
+
+bool AquaSimEEDBR::IsEligibleForwarder(EEDBRHeader* hdr) {
+--- sdbr ---
+double AquaSimSDBR::CalculateHoldingTime(SDBRHeader* hdr) {
+    double myDepth = 0;
+    Ptr<MobilityModel> mobility = m_device->GetNode()->GetObject<MobilityModel>();
+    if (mobility) myDepth = -mobility->GetPosition().z;
+    
+    double depthDiff = myDepth - hdr->m_senderDepth;
+    if (depthDiff <= 0) return 0;
+    
+    return m_holdingTimeFactor * (depthDiff / 100.0);
+}
+
+--- idbr ---
+double AquaSimIDBR::CalculateHoldingTime(IDBRHeader* hdr) {
+    double myDepth = 0;
+    Ptr<MobilityModel> mobility = m_device->GetNode()->GetObject<MobilityModel>();
+    if (mobility) myDepth = -mobility->GetPosition().z;
+    
+    double depthDiff = myDepth - hdr->m_senderDepth;
+    if (depthDiff <= 0) return 0;
+    
+    double energy = GetResidualEnergy();
+    double maxEnergy = m_energyModel ? m_energyModel->GetInitialEnergy() : 100.0;
+    double energyFactor = energy / maxEnergy;
+    
+    // IDBR: priority = alpha * depth_diff + beta * energy
+    double priority = m_alpha * (depthDiff / 100.0) + m_beta * energyFactor;
+    return m_holdingTimeFactor * (1.0 / (priority + 0.01));
+}
+

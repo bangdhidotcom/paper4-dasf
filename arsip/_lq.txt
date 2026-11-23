@@ -1,0 +1,6 @@
+﻿133:    m_neighborLinkQuality.clear();
+215:    m_neighborLinkQuality[senderAddr] = 1.0; // Simplified: assume good link quality
+329:    double linkQuality = 1.0; // Simplified
+335:    return m_alpha * depthNorm + m_beta * energyFactor + m_gamma * linkQuality;
+378:            double linkQuality = m_neighborLinkQuality[kv.first];
+380:            double factor = m_alpha * depthNorm + m_beta * energyFactor + m_gamma * linkQuality;

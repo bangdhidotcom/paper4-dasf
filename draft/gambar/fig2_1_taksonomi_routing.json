@@ -1,0 +1,803 @@
+{
+  "name": "Gambar 2.1 Taksonomi Routing",
+  "canvas_cm": [
+    14.0,
+    8.0
+  ],
+  "emitter": "DrawingML wps:wsp",
+  "renderer": "PIL 200 dpi (same display list)",
+  "ops": [
+    {
+      "k": "shape",
+      "geom": "rect",
+      "box": [
+        0,
+        0,
+        14,
+        8
+      ],
+      "fill": "FAFCFE",
+      "line": null,
+      "lw": 0,
+      "dash": null,
+      "radius": null
+    },
+    {
+      "k": "shape",
+      "geom": "roundRect",
+      "box": [
+        5.1,
+        0.3,
+        3.8,
+        1.05
+      ],
+      "fill": "174EA6",
+      "line": "174EA6",
+      "lw": 1.6,
+      "dash": null,
+      "radius": 0.18
+    },
+    {
+      "k": "text",
+      "x": 5.666499999999999,
+      "y": 0.6205652777777778,
+      "w": 2.6670000000000003,
+      "h": 0.4088694444444444,
+      "lines": [
+        "ROUTING UWSN"
+      ],
+      "pt": 9.5,
+      "color": "FFFFFF",
+      "bold": true,
+      "align": "center",
+      "valign": "center",
+      "pad": 0.1,
+      "box": [
+        5.1,
+        0.3,
+        3.8,
+        1.05
+      ]
+    },
+    {
+      "k": "shape",
+      "geom": "roundRect",
+      "box": [
+        0.35,
+        2.15,
+        3.05,
+        3.35
+      ],
+      "fill": "FFFFFF",
+      "line": "6A1B9A",
+      "lw": 1.8,
+      "dash": null,
+      "radius": 0.16
+    },
+    {
+      "k": "shape",
+      "geom": "roundRect",
+      "box": [
+        0.43,
+        2.23,
+        2.89,
+        0.66
+      ],
+      "fill": "6A1B9A",
+      "line": null,
+      "lw": 1.2,
+      "dash": null,
+      "radius": 0.1
+    },
+    {
+      "k": "text",
+      "x": 0.8210984374999999,
+      "y": 2.409363888888889,
+      "w": 2.107803125,
+      "h": 0.3012722222222222,
+      "lines": [
+        "LOCATION-BASED"
+      ],
+      "pt": 7.0,
+      "color": "FFFFFF",
+      "bold": true,
+      "align": "center",
+      "valign": "center",
+      "pad": 0.1,
+      "box": [
+        0.43,
+        2.23,
+        2.89,
+        0.66
+      ]
+    },
+    {
+      "k": "path",
+      "pts": [
+        [
+          7.0,
+          1.35
+        ],
+        [
+          1.875,
+          1.78
+        ],
+        [
+          1.875,
+          2.15
+        ]
+      ],
+      "color": "80868B",
+      "lw": 1.4,
+      "dash": null,
+      "arrow": null,
+      "arrow0": null
+    },
+    {
+      "k": "shape",
+      "geom": "roundRect",
+      "box": [
+        0.6,
+        3.1,
+        2.55,
+        0.62
+      ],
+      "fill": "F3E8FD",
+      "line": "6A1B9A",
+      "lw": 1.4,
+      "dash": null,
+      "radius": 0.14
+    },
+    {
+      "k": "text",
+      "x": 1.6421666666666668,
+      "y": 3.2550600000000003,
+      "w": 0.4656666666666666,
+      "h": 0.30988000000000004,
+      "lines": [
+        "VBF"
+      ],
+      "pt": 7.2,
+      "color": "6A1B9A",
+      "bold": true,
+      "align": "center",
+      "valign": "center",
+      "pad": 0.1,
+      "box": [
+        0.6,
+        3.1,
+        2.55,
+        0.62
+      ]
+    },
+    {
+      "k": "shape",
+      "geom": "roundRect",
+      "box": [
+        0.6,
+        3.88,
+        2.55,
+        0.62
+      ],
+      "fill": "F3E8FD",
+      "line": "6A1B9A",
+      "lw": 1.4,
+      "dash": null,
+      "radius": 0.14
+    },
+    {
+      "k": "text",
+      "x": 1.3966333333333334,
+      "y": 4.03506,
+      "w": 0.9567333333333333,
+      "h": 0.30988000000000004,
+      "lines": [
+        "HH-VBF"
+      ],
+      "pt": 7.2,
+      "color": "6A1B9A",
+      "bold": true,
+      "align": "center",
+      "valign": "center",
+      "pad": 0.1,
+      "box": [
+        0.6,
+        3.88,
+        2.55,
+        0.62
+      ]
+    },
+    {
+      "k": "shape",
+      "geom": "roundRect",
+      "box": [
+        0.6,
+        4.66,
+        2.55,
+        0.62
+      ],
+      "fill": "F3E8FD",
+      "line": "6A1B9A",
+      "lw": 1.4,
+      "dash": null,
+      "radius": 0.14
+    },
+    {
+      "k": "text",
+      "x": 1.536465625,
+      "y": 4.81506,
+      "w": 0.67706875,
+      "h": 0.30988000000000004,
+      "lines": [
+        "VBVA"
+      ],
+      "pt": 7.2,
+      "color": "6A1B9A",
+      "bold": true,
+      "align": "center",
+      "valign": "center",
+      "pad": 0.1,
+      "box": [
+        0.6,
+        4.66,
+        2.55,
+        0.62
+      ]
+    },
+    {
+      "k": "shape",
+      "geom": "roundRect",
+      "box": [
+        3.68,
+        2.15,
+        3.05,
+        3.35
+      ],
+      "fill": "FFFFFF",
+      "line": "174EA6",
+      "lw": 1.8,
+      "dash": null,
+      "radius": 0.16
+    },
+    {
+      "k": "shape",
+      "geom": "roundRect",
+      "box": [
+        3.7600000000000002,
+        2.23,
+        2.89,
+        0.66
+      ],
+      "fill": "174EA6",
+      "line": null,
+      "lw": 1.2,
+      "dash": null,
+      "radius": 0.1
+    },
+    {
+      "k": "text",
+      "x": 4.375266666666667,
+      "y": 2.409363888888889,
+      "w": 1.6594666666666666,
+      "h": 0.3012722222222222,
+      "lines": [
+        "DEPTH-BASED"
+      ],
+      "pt": 7.0,
+      "color": "FFFFFF",
+      "bold": true,
+      "align": "center",
+      "valign": "center",
+      "pad": 0.1,
+      "box": [
+        3.7600000000000002,
+        2.23,
+        2.89,
+        0.66
+      ]
+    },
+    {
+      "k": "path",
+      "pts": [
+        [
+          7.0,
+          1.35
+        ],
+        [
+          5.205,
+          1.78
+        ],
+        [
+          5.205,
+          2.15
+        ]
+      ],
+      "color": "80868B",
+      "lw": 1.4,
+      "dash": null,
+      "arrow": null,
+      "arrow0": null
+    },
+    {
+      "k": "shape",
+      "geom": "roundRect",
+      "box": [
+        3.93,
+        3.1,
+        2.55,
+        0.62
+      ],
+      "fill": "E8F0FE",
+      "line": "174EA6",
+      "lw": 1.4,
+      "dash": null,
+      "radius": 0.14
+    },
+    {
+      "k": "text",
+      "x": 4.946766666666667,
+      "y": 3.2550600000000003,
+      "w": 0.5164666666666667,
+      "h": 0.30988000000000004,
+      "lines": [
+        "DBR"
+      ],
+      "pt": 7.2,
+      "color": "174EA6",
+      "bold": true,
+      "align": "center",
+      "valign": "center",
+      "pad": 0.1,
+      "box": [
+        3.93,
+        3.1,
+        2.55,
+        0.62
+      ]
+    },
+    {
+      "k": "shape",
+      "geom": "roundRect",
+      "box": [
+        3.93,
+        3.88,
+        2.55,
+        0.62
+      ],
+      "fill": "E8F0FE",
+      "line": "174EA6",
+      "lw": 1.4,
+      "dash": null,
+      "radius": 0.14
+    },
+    {
+      "k": "text",
+      "x": 4.8113,
+      "y": 4.03506,
+      "w": 0.7874,
+      "h": 0.30988000000000004,
+      "lines": [
+        "EEDBR"
+      ],
+      "pt": 7.2,
+      "color": "174EA6",
+      "bold": true,
+      "align": "center",
+      "valign": "center",
+      "pad": 0.1,
+      "box": [
+        3.93,
+        3.88,
+        2.55,
+        0.62
+      ]
+    },
+    {
+      "k": "shape",
+      "geom": "roundRect",
+      "box": [
+        3.93,
+        4.66,
+        2.55,
+        0.62
+      ],
+      "fill": "FEF9E7",
+      "line": "FEF9E7",
+      "lw": 2.0,
+      "dash": null,
+      "radius": 0.14
+    },
+    {
+      "k": "text",
+      "x": 4.768966666666667,
+      "y": 4.81506,
+      "w": 0.8720666666666667,
+      "h": 0.30988000000000004,
+      "lines": [
+        "DASF ★"
+      ],
+      "pt": 7.2,
+      "color": "7D6608",
+      "bold": true,
+      "align": "center",
+      "valign": "center",
+      "pad": 0.1,
+      "box": [
+        3.93,
+        4.66,
+        2.55,
+        0.62
+      ]
+    },
+    {
+      "k": "shape",
+      "geom": "roundRect",
+      "box": [
+        7.01,
+        2.15,
+        3.05,
+        3.35
+      ],
+      "fill": "FFFFFF",
+      "line": "8A4B00",
+      "lw": 1.8,
+      "dash": null,
+      "radius": 0.16
+    },
+    {
+      "k": "shape",
+      "geom": "roundRect",
+      "box": [
+        7.09,
+        2.23,
+        2.89,
+        0.66
+      ],
+      "fill": "8A4B00",
+      "line": null,
+      "lw": 1.2,
+      "dash": null,
+      "radius": 0.1
+    },
+    {
+      "k": "text",
+      "x": 7.6333661458333335,
+      "y": 2.409363888888889,
+      "w": 1.8032677083333335,
+      "h": 0.3012722222222222,
+      "lines": [
+        "VECTOR-BASED"
+      ],
+      "pt": 7.0,
+      "color": "FFFFFF",
+      "bold": true,
+      "align": "center",
+      "valign": "center",
+      "pad": 0.1,
+      "box": [
+        7.09,
+        2.23,
+        2.89,
+        0.66
+      ]
+    },
+    {
+      "k": "path",
+      "pts": [
+        [
+          7.0,
+          1.35
+        ],
+        [
+          8.535,
+          1.78
+        ],
+        [
+          8.535,
+          2.15
+        ]
+      ],
+      "color": "80868B",
+      "lw": 1.4,
+      "dash": null,
+      "arrow": null,
+      "arrow0": null
+    },
+    {
+      "k": "shape",
+      "geom": "roundRect",
+      "box": [
+        7.26,
+        3.1,
+        2.55,
+        0.62
+      ],
+      "fill": "FEF7E0",
+      "line": "8A4B00",
+      "lw": 1.4,
+      "dash": null,
+      "radius": 0.14
+    },
+    {
+      "k": "text",
+      "x": 7.929633333333333,
+      "y": 3.2550600000000003,
+      "w": 1.2107333333333334,
+      "h": 0.30988000000000004,
+      "lines": [
+        "Hydrocast"
+      ],
+      "pt": 7.2,
+      "color": "8A4B00",
+      "bold": true,
+      "align": "center",
+      "valign": "center",
+      "pad": 0.1,
+      "box": [
+        7.26,
+        3.1,
+        2.55,
+        0.62
+      ]
+    },
+    {
+      "k": "shape",
+      "geom": "roundRect",
+      "box": [
+        7.26,
+        3.88,
+        2.55,
+        0.62
+      ],
+      "fill": "FEF7E0",
+      "line": "8A4B00",
+      "lw": 1.4,
+      "dash": null,
+      "radius": 0.14
+    },
+    {
+      "k": "text",
+      "x": 8.200698958333334,
+      "y": 4.03506,
+      "w": 0.6686020833333334,
+      "h": 0.30988000000000004,
+      "lines": [
+        "VAPR"
+      ],
+      "pt": 7.2,
+      "color": "8A4B00",
+      "bold": true,
+      "align": "center",
+      "valign": "center",
+      "pad": 0.1,
+      "box": [
+        7.26,
+        3.88,
+        2.55,
+        0.62
+      ]
+    },
+    {
+      "k": "shape",
+      "geom": "roundRect",
+      "box": [
+        10.34,
+        2.15,
+        3.05,
+        3.35
+      ],
+      "fill": "FFFFFF",
+      "line": "0B6E33",
+      "lw": 1.8,
+      "dash": null,
+      "radius": 0.16
+    },
+    {
+      "k": "shape",
+      "geom": "roundRect",
+      "box": [
+        10.42,
+        2.23,
+        2.89,
+        0.66
+      ],
+      "fill": "0B6E33",
+      "line": null,
+      "lw": 1.2,
+      "dash": null,
+      "radius": 0.1
+    },
+    {
+      "k": "text",
+      "x": 10.6162328125,
+      "y": 2.4265794444444446,
+      "w": 2.497534375,
+      "h": 0.26684111111111114,
+      "lines": [
+        "HYBRID / CROSS-LAYER"
+      ],
+      "pt": 6.2,
+      "color": "FFFFFF",
+      "bold": true,
+      "align": "center",
+      "valign": "center",
+      "pad": 0.1,
+      "box": [
+        10.42,
+        2.23,
+        2.89,
+        0.66
+      ]
+    },
+    {
+      "k": "path",
+      "pts": [
+        [
+          7.0,
+          1.35
+        ],
+        [
+          11.865,
+          1.78
+        ],
+        [
+          11.865,
+          2.15
+        ]
+      ],
+      "color": "80868B",
+      "lw": 1.4,
+      "dash": null,
+      "arrow": null,
+      "arrow0": null
+    },
+    {
+      "k": "shape",
+      "geom": "roundRect",
+      "box": [
+        10.59,
+        3.1,
+        2.55,
+        0.62
+      ],
+      "fill": "E6F4EA",
+      "line": "0B6E33",
+      "lw": 1.4,
+      "dash": null,
+      "radius": 0.14
+    },
+    {
+      "k": "text",
+      "x": 11.441666666666666,
+      "y": 3.2550600000000003,
+      "w": 0.8466666666666667,
+      "h": 0.30988000000000004,
+      "lines": [
+        "GEDAR"
+      ],
+      "pt": 7.2,
+      "color": "0B6E33",
+      "bold": true,
+      "align": "center",
+      "valign": "center",
+      "pad": 0.1,
+      "box": [
+        10.59,
+        3.1,
+        2.55,
+        0.62
+      ]
+    },
+    {
+      "k": "shape",
+      "geom": "roundRect",
+      "box": [
+        10.59,
+        3.88,
+        2.55,
+        0.62
+      ],
+      "fill": "E6F4EA",
+      "line": "0B6E33",
+      "lw": 1.4,
+      "dash": null,
+      "radius": 0.14
+    },
+    {
+      "k": "text",
+      "x": 11.374197916666667,
+      "y": 4.03506,
+      "w": 0.9816041666666667,
+      "h": 0.30988000000000004,
+      "lines": [
+        "EAVARP"
+      ],
+      "pt": 7.2,
+      "color": "0B6E33",
+      "bold": true,
+      "align": "center",
+      "valign": "center",
+      "pad": 0.1,
+      "box": [
+        10.59,
+        3.88,
+        2.55,
+        0.62
+      ]
+    },
+    {
+      "k": "shape",
+      "geom": "roundRect",
+      "box": [
+        1.6,
+        6.55,
+        10.8,
+        0.85
+      ],
+      "fill": "FEF9E7",
+      "line": "D4AC0D",
+      "lw": 1.6,
+      "dash": null,
+      "radius": 0.14
+    },
+    {
+      "k": "text",
+      "x": 2.9233000000000007,
+      "y": 6.815756111111111,
+      "w": 8.1534,
+      "h": 0.31848777777777776,
+      "lines": [
+        "★ DASF = kontribusi penelitian (depth-based + penanganan void)"
+      ],
+      "pt": 7.4,
+      "color": "7D6608",
+      "bold": true,
+      "align": "center",
+      "valign": "center",
+      "pad": 0.1,
+      "box": [
+        1.6,
+        6.55,
+        10.8,
+        0.85
+      ]
+    },
+    {
+      "k": "shape",
+      "geom": "roundRect",
+      "box": [
+        5.0077,
+        5.862275555555556,
+        3.9846000000000004,
+        0.37544888888888894
+      ],
+      "fill": "FFFFFF",
+      "line": null,
+      "lw": 0,
+      "dash": null,
+      "radius": 0.05
+    },
+    {
+      "k": "text",
+      "x": 5.1076999999999995,
+      "y": 5.9122755555555555,
+      "w": 3.7846,
+      "h": 0.2754488888888889,
+      "lines": [
+        "4 kategori taksonomi — Bab 2 §2.1"
+      ],
+      "pt": 6.4,
+      "color": "5F6368",
+      "bold": true,
+      "align": "center",
+      "valign": "center",
+      "pad": 0.02,
+      "box": [
+        5.0077,
+        5.862275555555556,
+        3.9846000000000004,
+        0.37544888888888894
+      ]
+    }
+  ]
+}

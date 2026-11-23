@@ -1,0 +1,93 @@
+﻿###### VBVA: komentar desain di kepala file ######
+ * Author: Robert Martin <robert.martin@engr.uconn.edu>
+ */
+
+#include "aqua-sim-routing-vbva.h"
+#include "aqua-sim-header-routing.h"
+#include "aqua-sim-header.h"
+#include "aqua-sim-pt-tag.h"
+#include "aqua-sim-propagation.h"
+
+#include "ns3/log.h"
+#include "ns3/integer.h"
+#include "ns3/double.h"
+#include "ns3/mobility-model.h"
+#include "ns3/simulator.h"
+
+using namespace ns3;
+
+NS_LOG_COMPONENT_DEFINE("AquaSimVBVA");
+
+AquaSimVBVAPktHashTable::~AquaSimVBVAPktHashTable()
+{
+  for (std::map<hash_entry,neighborhood*>::iterator it=m_htable.begin(); it!=m_htable.end(); ++it)
+    delete it->second;
+  m_htable.clear();
+}
+
+void AquaSimVBVAPktHashTable::Reset()
+{
+  m_htable.clear();
+  /*
+  neighborhood *hashPtr;
+  Tcl_HashEntry *entryPtr;
+  Tcl_HashSearch searchPtr;
+
+  entryPtr = Tcl_FirstHashEntry(&htable, &searchPtr);
+  while (entryPtr != NULL) {
+    hashPtr = (neighborhood *)Tcl_GetHashValue(entryPtr);
+     delete hashPtr;
+    Tcl_DeleteHashEntry(entryPtr);
+    entryPtr = Tcl_NextHashEntry(&searchPtr);
+  }
+  */
+}
+
+###### VBVA: atribut & mode ######
+469:    .AddAttribute ("ControlPacketSize", "Size of control packet.",
+473:    .AddAttribute ("Width", "Width of VBF. Default is 100.",
+
+###### VBVA: include (butuh buffer?) ######
+24:#include "aqua-sim-routing.h"
+25:#include "aqua-sim-address.h"
+26:#include "aqua-sim-datastructure.h"
+27:#include "aqua-sim-routing-buffer.h"
+28:#include "ns3/vector.h"
+29:#include "ns3/random-variable-stream.h"
+30:#include "ns3/packet.h"
+32:#include <math.h>
+33:#include <map>
+
+###### VBVA: paper rujukan (cari di header/komentar) ######
+21:#ifndef AQUA_SIM_ROUTING_VBVA_H
+22:#define AQUA_SIM_ROUTING_VBVA_H
+58: * \brief Packet Hash table for VBVA to assist in specialized tables.
+60:class AquaSimVBVAPktHashTable {
+64:  AquaSimVBVAPktHashTable() {
+68:  ~AquaSimVBVAPktHashTable();
+71:  void Reset();
+72:  void DeleteHash(VBHeader*); //delete the enrty that has the same key as the new packet
+73:  void DeleteHash(AquaSimAddress, unsigned);
+75:  void MarkNextHopStatus(AquaSimAddress, unsigned int,unsigned int, unsigned int);
+77:  void PutInHash(VBHeader *);
+78:  void PutInHash(VBHeader *, Vector3D *, Vector3D*, Vector3D*, unsigned int=FRESHED);
+
+###### VBF: atribut wajib ######
+
+###### VBF: apakah butuh PT_UWVB / MAC khusus? ######
+335:  if (ash.GetNumForwards() <= 0) {  //no headers //TODO create specalized Application instead of using this hack.
+337:    ash.SetNumForwards(1);
+378:              << " ; Forwards: " << ash.GetNumForwards()
+385:            << " forwards=" << ash.GetNumForwards()
+403:      ptag.SetPacketType(AquaSimPtTag::PT_UWVB);
+831:	//ptag.SetPacketType(PT_UWVB);
+
+###### VBVA: butuh MAC khusus? ######
+505:  if (ash.GetNumForwards()==0)  //new packet
+509:    ash.SetNumForwards(1);
+526:    ash.SetNumForwards(ash.GetNumForwards() + 1);
+1153:  // ash->ptype_==PT_UWVB;
+1730:      ptag.SetPacketType(AquaSimPtTag::PT_UWVB);
+1789:    ptag.SetPacketType(AquaSimPtTag::PT_UWVB);
+1850:  ptag.SetPacketType(AquaSimPtTag::PT_UWVB);
+1895:  ptag.SetPacketType(AquaSimPtTag::PT_UWVBVA);

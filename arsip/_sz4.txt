@@ -1,0 +1,71 @@
+﻿===== DBR: konteks SetSize (baris 1255-1275) =====
+
+#if 0
+	// search sending queue for p
+	if (m_pq.purge(p))
+	{
+		drop(p, DROP_RTR_TTL);
+		return;
+	}
+#endif
+
+	// common settings for forwarding
+  ash.SetNumForwards((ash.GetNumForwards()+1));
+  ash.SetDirection(AquaSimHeader::DOWN);
+	//ash->addr_type_ = AF_INET;
+	ptag.SetPacketType(AquaSimPtTag::PT_DBR);
+	// Accurate size: p currently holds the payload only (ash + dbrh stripped).
+	ash.SetSize(p->GetSize() + dbrh.GetSerializedSize());
+	ash.SetNextHop(AquaSimAddress::GetBroadcast());
+
+	switch (dbrh.GetMode())
+	{
+	case DBRH_DATA_GREEDY:
+		//mn_->getLoc(&x, &y, &z);
+
+		// compare the depth
+		delta = model->GetPosition().z - dbrh.GetDepth();
+
+===== DBR: RemHeader/AddHeader di jalur yang sama =====
+    }
+
+	/*if ((iph.GetTtl()-1) == 0)
+	{
+    p=0;
+		//drop(p, DROP_RTR_TTL);
+		return;
+	}*/
+
+	/*
+	// dump the queue
+	fprintf(stderr, "-------- Node id: %d --------\n", mn_->address());
+	fprintf(stderr, " curID: %d\n", dbrh->packetID());
+	m_pq.dump();
+	*/
+
+#if 0
+	// search sending queue for p
+
+===== DASFHeader::GetSerializedSize LENGKAP =====
+uint32_t DASFHeader::GetSerializedSize() const {
+  return 9 * sizeof(uint32_t)
+       + 2 * sizeof(uint32_t)
+       + 2 * sizeof(uint8_t)
+       + 2 * sizeof(uint32_t)
+       + sizeof(uint8_t)
+       + sizeof(uint8_t)
+       + sizeof(uint8_t)
+       + sizeof(uint8_t)
+       + sizeof(uint16_t);
+}
+
+===== AquaSimHeader::GetSize =====
+}
+
+uint32_t
+AquaSimHeader::GetSize(void)
+{
+  return m_size;
+  //return GetSerializedSize();
+}
+

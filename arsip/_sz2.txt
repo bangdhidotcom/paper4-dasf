@@ -1,0 +1,60 @@
+﻿===== DASF: source packet size (HandleSourcePacket) =====
+      pkt->AddPacketTag(tag);
+    }
+  }
+
+  // Build AquaSimHeader
+  AquaSimHeader ash;
+  ash.SetDirection(AquaSimHeader::DOWN);
+  ash.SetNumForwards(1);
+  ash.SetSAddr(myAddr);
+  ash.SetDAddr(AquaSimAddress::GetBroadcast());
+  ash.SetTimeStamp(Simulator::Now());
+  ash.SetUId(pkt->GetUid());
+
+  // Source sends the first hop as a broadcast, exactly as DBR does. In normal mode
+  // the hop is not designated to one node; the sector/draw ordering happens at each
+  // relay (ProcessDataPacket). Recovery (FALLBACK) is a broadcast too, so the source
+  // never needs a unicast path.
+  AquaSimAddress firstHop = AquaSimAddress::GetBroadcast();
+  dbrDafHeader.SetNextHop(0);
+  ash.SetNextHop(firstHop);
+
+  uint32_t pktSize = pkt->GetSize() + dbrDafHeader.GetSerializedSize() + ash.GetSize();
+  ash.SetSize(pktSize);
+  if (m_device && m_device->GetPhy()) {
+    ash.SetTxTime(m_device->GetPhy()->CalcTxTime(pktSize));
+  }
+
+  // Add PT_DBR tag
+  AquaSimPtTag ptagOut;
+  ptagOut.SetPacketType(AquaSimPtTag::PT_DBR);
+  pkt->AddPacketTag(ptagOut);
+
+  pkt->AddHeader(dbrDafHeader);
+  pkt->AddHeader(ash);
+
+  // Source forwards immediately (delay=0), identical to DBR
+  Simulator::Schedule(Seconds(0), &AquaSimRouting::SendDown, this,
+                      pkt, firstHop, Seconds(0));
+}
+
+// ============================================================================
+
+===== AquaSimNetDevice::SendDown: apa yang dilakukan ke ash size =====
+707:         m_mac->SendDown(sendPacket.first,sendPacket.second);
+708-     }
+709- }
+710-}
+711-
+712-TransStatus
+713-AquaSimNetDevice::GetTransmissionStatus(void)
+714-{
+715-  return m_transStatus;
+716-}
+717-
+718-double
+719-AquaSimNetDevice::GetPropSpeed()
+720-{
+721-    return 1500;
+722-}

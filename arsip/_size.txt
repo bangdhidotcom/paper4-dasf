@@ -1,0 +1,42 @@
+﻿===== DASFHeader::GetSerializedSize =====
+uint32_t DASFHeader::GetSerializedSize() const {
+  // 9 * u32 (3 positions ├ù 3 coords) + 2 * u32 (senderDepth, deltaDepth)
+  // + 2 * u8 (fallbackMode, voidDetected) + 2 * u32 (seqNum, pktId)
+  // + u8 (hopCount) + u8 (pktType) + u8 (voidClass) + u8 (recoveryHops)
+  // + u16 (nextHop)
+  return 9 * sizeof(uint32_t)
+       + 2 * sizeof(uint32_t)
+       + 2 * sizeof(uint8_t)
+       + 2 * sizeof(uint32_t)
+       + sizeof(uint8_t)
+       + sizeof(uint8_t)
+       + sizeof(uint8_t)
+       + sizeof(uint8_t)
+       + sizeof(uint16_t);
+}
+
+===== DBRHeader::GetSerializedSize =====
+
+===== AquaSimHeader::GetSerializedSize =====
+
+===== DBR: bagaimana ukuran paket di-set saat forward =====
+719:	ash.SetSize(dbrh.Size() + IP_HDR_LEN);
+866:	ash.SetSize(dbrh.Size() + IP_HDR_LEN);
+1116:	ash.SetSize(p->GetSize() + dbrh.GetSerializedSize());
+1198:	ash.SetSize(dbrh.Size() + IP_HDR_LEN);
+1266:	ash.SetSize(p->GetSize() + dbrh.GetSerializedSize());
+1395:	if (p->GetSize() <= 32)
+1438:    ash.SetSize(ash.GetSize() + IP_HDR_LEN + 8);
+1519:	if (p->GetSize() <= 32)
+1563:		ash.SetSize(ash.GetSize() + IP_HDR_LEN + 8);
+
+===== DASF: bagaimana ukuran paket di-set saat forward =====
+582:  ash.SetSize(pktSize);
+584:    ash.SetTxTime(m_device->GetPhy()->CalcTxTime(pktSize));
+745:    ash.SetSize(recSize);
+747:      ash.SetTxTime(m_device->GetPhy()->CalcTxTime(recSize));
+853:  ash.SetSize(newPktSize);
+855:    ash.SetTxTime(m_device->GetPhy()->CalcTxTime(newPktSize));
+1046:  ash.SetSize(newPktSize);
+1048:    ash.SetTxTime(m_device->GetPhy()->CalcTxTime(newPktSize));
+1458:  ash.SetSize(dbrDafHeader.GetSerializedSize());
