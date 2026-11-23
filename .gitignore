@@ -10,4 +10,10 @@ __pycache__/
 reference/papers/*.pdf
 reference/papers/
 draft/tools/_work/*.pdf
+# code/ = dokumentasi lihat-saja: commit hanya README + skrip sync.
+# Isi berat (ns-3.42 copy 154 MB, mirror aqua-sim-ng, bundle) tersedia
+# dari sumbernya (GitLab ns-3-dev / GitHub bangdhidotcom/aqua-sim-ng).
+code/ns-3.42/
+code/aqua-sim-ng/
+code/*.bundle
 .DS_Store

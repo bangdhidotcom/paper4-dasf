@@ -143,7 +143,13 @@ paper4-dasf/
 ├── draft/                                                # naskah per bab (.docx/.md) + gambar
 ├── reference/                                            # metadata sitasi (PDF dikecualikan)
 ├── experiment/                                           # dokumen protokol (rencana Phase 7)
+├── code/                                                 # dokumentasi kode simulator (lihat-saja)
+│   ├── README.md, sync.ps1, push-wsl.sh, copy_ns3.sh     # mekanisme sync (di-commit)
+│   ├── ns-3.42/                                           # COPY source ns-3.42 (154 MB, di-gitignore)
+│   └── aqua-sim-ng/                                       # mirror git kode (di-gitignore)
 └── arsip/                                                # jejak kerja lama
 ```
 
-Kode simulator ada di repo terpisah: `bangdhidotcom/aqua-sim-ng`.
+Kode simulator yang **hidup** (untuk build) ada di dua tempat: WSL
+`/home/xsar/ns-3.42` dan fork GitHub `bangdhidotcom/aqua-sim-ng`; folder `code/`
+di atas hanyalah salinan dokumentasi untuk ditunjukkan dari Windows.
