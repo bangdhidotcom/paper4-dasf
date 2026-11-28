@@ -1,0 +1,9 @@
+bab3 anchor Lingkungan simulasi dikonfigurasi: 1
+rebuild_all_per_bab.py: fig3_2 didaftarkan
+build_combined.py: caption fig3_2 didaftarkan
+fig1_1_arsitektur_uwsn.xml: 24 w:t, bad={}
+fig1_2_masalah_void.xml: 15 w:t, bad={}
+fig2_1_taksonomi_routing.xml: 9 w:t, bad={}
+fig3_1_alur_penelitian.xml: 17 w:t, bad={}
+fig3_2_topologi_void.xml: 16 w:t, bad={}
+fig4_1_pdr_skenario.xml: 33 w:t, bad={}

@@ -1,0 +1,13 @@
+STYLE id=TOC1 name=toc 1 font=None sz=None ind={'{http://schemas.openxmlformats.org/wordprocessingml/2006/main}firstLine': '0'}
+STYLE id=TOC2 name=toc 2 font=None sz=None ind={'{http://schemas.openxmlformats.org/wordprocessingml/2006/main}firstLine': '0'}
+STYLE id=TOC3 name=toc 3 font=None sz=None ind={'{http://schemas.openxmlformats.org/wordprocessingml/2006/main}firstLine': '0'}
+STYLE id=TOC4 name=toc 4 font=None sz=None ind={'{http://schemas.openxmlformats.org/wordprocessingml/2006/main}left': '720'}
+STYLE id=TOC5 name=toc 5 font=None sz=None ind={'{http://schemas.openxmlformats.org/wordprocessingml/2006/main}left': '960'}
+STYLE id=TOC6 name=toc 6 font=None sz=None ind={'{http://schemas.openxmlformats.org/wordprocessingml/2006/main}left': '1200'}
+STYLE id=TOC7 name=toc 7 font=None sz=None ind={'{http://schemas.openxmlformats.org/wordprocessingml/2006/main}left': '1440'}
+STYLE id=TOC8 name=toc 8 font=None sz=None ind={'{http://schemas.openxmlformats.org/wordprocessingml/2006/main}left': '1680'}
+STYLE id=TOC9 name=toc 9 font=None sz=None ind={'{http://schemas.openxmlformats.org/wordprocessingml/2006/main}left': '1920'}
+DAFTAR XML rFonts=None sz=None
+PDF page 1: len=388 :: 'i \nDASF, Depth-Aware Sector-based Forwarding dengan Deteksi \nVoid Dual-Level untuk UWSN \nLaporan Tugas Akhir \nDiajukan untuk Memenuhi Persyaratan \nGuna Meraih Gelar Sarjana \nInform'
+PDF page 2: len=8 :: 'ii \n2026'
+PDF page 3: len=533 :: '1 \nLEMBAR PERSETUJUAN \nDASF, Depth-Aware Sector-based Forwarding dengan Deteksi Void Dual-\nLevel untuk UWSN \nTUGAS AKHIR \nSebagai Persyaratan Guna Meraih Gelar Sarjana Strata 1 \nPr'

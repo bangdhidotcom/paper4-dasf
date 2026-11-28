@@ -102,7 +102,7 @@ if k5:
 else:
   L.append('Tidak ada kombinasi yang memenuhi syarat p<0,01 dengan Delta PDR positif. Klaim keunggulan tidak dinyatakan.')
 L.append('')
-L.append('Syarat K5 terpenuhi hanya dalam desain terkunci: margin progress 3D δ=20 m, gate dan trigger memakai tes progress yang sama secara bersamaan, 30 seed, dan biaya delay dilaporkan pada Tabel 4.3. Generalisasi ke seluruh densitas tidak dilakukan.')
+L.append('Syarat K5 terpenuhi hanya dalam desain terkunci: margin progress 3D δ=20 m, gate dan trigger memakai tes progress yang sama secara bersamaan, 30 seed, dan biaya delay dilaporkan pada Tabel 4.10. Klaim signifikansi tidak diperluas ke luar desain terkunci; uji generalisasi topologi pada Bab 4.5 bersifat deskriptif dan tidak dipakai untuk memperkuat klaim K5+.')
 L.append('')
 L.append('Di luar kombinasi tersebut, VBF tetap lebih tinggi pada SPARSE/NO_VOID (52,0% melawan 48,9%) dan EEDBR lebih tinggi pada DENSE/NO_VOID (51,5% melawan 44,0%) serta DENSE/SMALL_VOID (50,2% melawan 45,3%). DASF juga kalah secara signifikan dari EEDBR pada DENSE/NO_VOID (Δ=-7,4 pp, p<0,0001) dan DENSE/SMALL_VOID (Δ=-4,8 pp, p=0,0009). Temuan ini menegaskan bahwa mekanisme progress menguntungkan terutama pada skenario void, bukan pada semua kondisi.')
 L.append('')

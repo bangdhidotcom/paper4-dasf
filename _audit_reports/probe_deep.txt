@@ -1,0 +1,18 @@
+STYLE Normal name=Normal font=None sz=None
+STYLE Title name=Title font=None sz=32
+DAFTAR FULL XML: <w:p w:rsidR="00D357BE" w:rsidRDefault="00704E6B"><w:pPr><w:tabs><w:tab w:val="right" w:leader="dot" w:pos="7937"/></w:tabs><w:spacing w:line="240" w:lineRule="auto"/><w:ind w:firstLine="0"/><w:jc w:val="left"/></w:pPr><w:r><w:rPr><w:b/></w:rPr><w:t xml:space="preserve">Gambar 1.1 </w:t></w:r><w:r><w:t xml:space="preserve">Arsitektur UWSN </w:t></w:r><w:r><w:tab/></w:r><w:r><w:fldChar w:fldCharType="begin"/></w:r><w:r><w:instrText xml:space="preserve"> PAGEREF DASFRef1000 \h </w:instrText></w:r><w:r><w:fldChar w:fldCharType="separate"/></w:r><w:r><w:rPr><w:noProof/></w:rPr><w:t>13</w:t></w:r><w:r><w:fldChar w:fldCharType="end"/></w:r></w:p>
+NEIGH 13: 'PROGRAM STUDI INFORMATIKA' br=0 pgbr=False sect=False
+NEIGH 14: 'FAKULTAS TEKNIK' br=0 pgbr=False sect=False
+NEIGH 15: 'UNIVERSITAS MUHAMMADIYAH MALANG' br=0 pgbr=False sect=False
+NEIGH 16: '2026' br=0 pgbr=False sect=False
+NEIGH 17: '' br=0 pgbr=False sect=True
+NEIGH 18: 'LEMBAR PERSETUJUAN' br=0 pgbr=True sect=False
+NEIGH 19: 'DASF, Depth-Aware Sector-based Forwarding dengan Deteksi Void Dual-Lev' br=0 pgbr=False sect=False
+PDF page 2 fonts={'TimesNewRomanPSMT': 2, 'TimesNewRomanPS-BoldMT': 4}
+PDF page 3 fonts={'TimesNewRomanPSMT': 352, 'TimesNewRomanPS-BoldMT': 134}
+PDF page 4 fonts={'TimesNewRomanPSMT': 1208, 'TimesNewRomanPS-BoldMT': 7}
+PDF page 5 fonts={'TimesNewRomanPSMT': 1097, 'TimesNewRomanPS-BoldMT': 8}
+PDF page 6 fonts={'TimesNewRomanPSMT': 1626, 'TimesNewRomanPS-BoldMT': 14, 'ArialMT': 0}
+PDF page 7 fonts={'TimesNewRomanPSMT': 1, 'TimesNewRomanPS-BoldMT': 10, 'Calibri-Bold': 1092, 'Calibri': 994, 'Calibri-Italic': 552}
+PDF page 8 fonts={'TimesNewRomanPSMT': 1, 'Calibri': 1380, 'Calibri-Italic': 1553, 'Calibri-Bold': 99}
+PDF page 9 fonts={'TimesNewRomanPSMT': 1, 'Calibri-Italic': 1562, 'Calibri': 1018, 'Calibri-Bold': 397}

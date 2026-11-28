@@ -1,0 +1,22 @@
+KEYWORD 41: 'Kata Kunci'
+KEYWORD 44: 'Keywords'
+DAFTAR 142: align=LEFT (0) indent=None font=None size=None :: 'Gambar 1.1 Arsitektur UWSN \t12'
+DAFTAR 149: align=LEFT (0) indent=None font=None size=None :: 'Tabel 1.1. Tahapan pengerjaan penelitian. \t20'
+DAFTAR 165: align=LEFT (0) indent=None font=None size=None :: 'Rumus 3.1. Holding time DBR. \t33'
+DAFTAR 177: align=None indent=None font=None size=None :: 'Gambar 1.1 mengilustrasikan arsitektur UWSN yang menjad'
+DAFTAR 179: align=None indent=None font=None size=None :: 'Gambar 1.1 Arsitektur UWSN'
+DAFTAR 218: align=None indent=None font=None size=None :: 'Tabel 1.1. Tahapan pengerjaan penelitian.'
+DAFTAR 340: align=None indent=None font=None size=None :: 'Rumus 3.1. Holding time DBR.'
+SISTEM 211: align=None :: 'BAB I PENDAHULUAN berisi latar belakang, rumusan masalah, tujuan, bata'
+SISTEM 212: align=None :: 'BAB II TINJAUAN PUSTAKA memaparkan tinjauan umum UWSN, klasifikasi pro'
+CAPTION 146: align=LEFT (0) numPr=False :: 'Gambar 3.2 Topologi Simulasi dan Skenario Void \t29'
+CAPTION 154: align=LEFT (0) numPr=False :: 'Tabel 4.1. Ringkasan metrik DASF dan pembanding pada sk'
+CAPTION 165: align=LEFT (0) numPr=False :: 'Rumus 3.1. Holding time DBR. \t33'
+CAPTION 301: align=None numPr=False :: 'Gambar 3.2 Topologi Simulasi dan Skenario Void'
+CAPTION 340: align=None numPr=False :: 'Rumus 3.1. Holding time DBR.'
+CAPTION 416: align=None numPr=False :: 'Tabel 4.1. Ringkasan metrik DASF dan pembanding pada sk'
+STYLE Normal: font=None size=None align=None
+STYLE TOC 1: MISSING
+STYLE TOC 2: MISSING
+STYLE Caption: font=None size=None align=CENTER (1)
+STYLE List Paragraph: font=None size=None align=None

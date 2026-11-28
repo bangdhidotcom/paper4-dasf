@@ -1,0 +1,2 @@
+FRAGMENTS {'Densit': 46, 'MEDI': 400, 'LARG': 401, 'E_VO': 397, 'LARGE_VOID': 388, 'SPARSE': 416, 'SPARS': 416, 'NO_VO': 393, 'SMALL_V': 393, 'DENSE': 409, 'EEDB': 313, 'EEDBR': 313, 'Baseli': 4, 'K5+': 5}
+PAGES=92

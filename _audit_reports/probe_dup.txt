@@ -1,0 +1,8 @@
+1: # BAB I PENDAHULUAN
+80: # BAB II TINJAUAN PUSTAKA
+109: Literatur juga melaporkan varian lain seperti HH-VBF [@Xie2010HHVBF], VAPR [@Noh2013VAPR], GEDAR [@Coutinho2016GEDAR], dan EAVARP [@Wang2018EAVARP]. Pembahasan kuantitatif dalam penelitian ini difokuskan pada empat protokol yang telah disebutkan sebelumnya. Pembatasan ini menjaga keselarasan antara tinjauan pustaka dan eksperimen yang dijalankan.
+184: **Tabel 2.1.** Parameter sudut sektor per kelas void.
+207: **Tabel 2.2.** Set pembanding kuantitatif final.
+239: Literatur juga melaporkan varian lain seperti HH-VBF [@Xie2010HHVBF], VAPR [@Noh2013VAPR], GEDAR [@Coutinho2016GEDAR], dan EAVARP [@Wang2018EAVARP]. Pembahasan kuantitatif dalam penelitian ini difokuskan pada empat protokol yang telah disebutkan sebelumnya. Pembatasan ini menjaga keselarasan antara tinjauan pustaka dan eksperimen yang dijalankan.
+314: **Tabel 2.1.** Parameter sudut sektor per kelas void.
+337: **Tabel 2.2.** Set pembanding kuantitatif final.

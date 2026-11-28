@@ -1,0 +1,9 @@
+mtime docx=23:24:22 pdf=23:24:53
+XMLSTYLE TOC1 font=None sz=None
+XMLSTYLE TOC2 font=None sz=None
+XMLSTYLE TOC3 font=None sz=None
+XMLENTRY font=None sz=None
+XMLENTRY font=None sz=None
+PDFPAGE 7 fonts={'TimesNewRomanPSMT': 1142, 'TimesNewRomanPS-BoldMT': 1112, 'TimesNewRomanPS-ItalicMT': 547}
+PDFPAGE 8 fonts={'TimesNewRomanPSMT': 1164, 'TimesNewRomanPS-ItalicMT': 1646, 'TimesNewRomanPS-BoldMT': 181}
+PDFPAGE 9 fonts={'TimesNewRomanPSMT': 845, 'TimesNewRomanPS-ItalicMT': 1406, 'TimesNewRomanPS-BoldMT': 348}

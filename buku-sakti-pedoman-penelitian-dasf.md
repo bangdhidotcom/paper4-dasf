@@ -35,9 +35,11 @@ Dokumen ini punya **tiga fungsi** dan **satu batasan**:
 - Oracle dihapus: `InVoidCondition` tidak lagi menjadi masukan routing (hanya metadata skenario).
 - `AquaSimHelper` tidak lagi memasang `AquaSimStaticRouting` diam-diam (akar masalah pembanding yang mengirim 0 paket).
 
-### 1.2 Masalah utama yang BELUM selesai
+### 1.2 Catatan historis (seed 1, pra-bugfix) — BUKAN hasil final
 
-**DASF kalah dari DBR di ketiga skenario.** Ini fakta terukur, bukan opini:
+> **Banner catatan historis:** tabel di §1.2 adalah **data historis seed-1 pra-bugfix** (DASF kalah 30,6% vs DBR 46,1%), sudah **di-replace** oleh hasil final 1080 run. Sumber kebenaran = `matrix4_summary.csv` / `matrix4_stats.txt` / Bab IV. Jangan mengutip angka di sini sebagai hasil akhir.
+
+**Data historis (seed 1, pra-bugfix): DASF kalah dari DBR di ketiga skenario.** Ini fakta terukur pada saat itu, **bukan hasil akhir** — lihat banner di atas dan `matrix4_summary.csv`:
 
 | Protokol | Void | PDR | Delay (ms) | Energi total (J) | Energi/paket (J) | `dataTx`/terkirim | Fallback |
 |---|---|---|---|---|---|---|---|
@@ -275,12 +277,12 @@ Dua level:
 | # | Klaim | Status bukti |
 |---|---|---|
 | K1 | Deteksi void dua tingkat: penentu di penerima (dead-end), klasifikasi di pengirim | ✅ terimplementasi, terukur (`fallbackSharePct`) |
-| K2 | Parameter pemulihan adaptif per kelas void | ⚠️ **sebagian**: hanya `halfSectorDeg` yang berpengaruh; `pForward` & `depthMargin` belum dipakai keputusan (§3.6) |
+| K2 | Adaptasi sudut sektor per kelas void | ⚠️ **sebagian**: hanya `halfSectorDeg` yang berpengaruh; `pForward` & `depthMargin` **tidak diadaptasi secara adaptif di kode final** — masih di-set untuk kompatibilitas struct, tetapi tidak dibaca oleh logika forwarding (§3.6) |
 | K3 | Pemfilteran sektor penerima = keluar dari void | ✅ terukur: filter menaikkan SMALL_VOID 21.6 % → 40.0 % |
 | K4 | Pemilihan penerus sadar-energi | ⚠️ parsial: veto `MinResidualEnergy` + suku energi di `T_hold` fallback |
-| K5 | DASF lebih unggul dari DBR/VBF/VBVA/EEDBR | ❌ **belum**. Ini pekerjaan yang tersisa |
+| K5 | DASF lebih unggul dari baseline tertentu | ✅ **bersyarat (Bab IV)**: p<0,01 dan ΔPDR>0 pada 11 dari 27 uji berpasangan; klaim spesifik skenario (terutama SPARSE/MEDIUM), tidak digeneralisasi. VBVA tidak masuk matriks final. |
 
-**Jangan** mengklaim K5 sebelum angkanya ada. Naskah boleh menulis desain (Bab 2–3) tanpa K5; Bab 4 yang menentukan.
+Klaim K5 **hanya** boleh dipakai dengan batas di atas (δ=20 m, gate+trigger bersamaan, 30 seed, p<0,01, ΔPDR positif, dan trade-off delay dilaporkan). Lihat `matrix4_stats.txt` dan Bab IV.
 
 ---
 
@@ -395,10 +397,7 @@ Ada *bootstrap guard*: tanpa entri cache yang fresh (< `NeighborTimeout` = 30 s)
 
 Konstanta mati di `.cc` (dideklarasikan, 0 pemakaian): `DASF_SECTOR_PENALTY`, `DASF_BACKUP_OFFSET`, `DASF_DETECT_HALFANGLE`, `DASF_PROGRESS_EPS`.
 
-> **Ini utang teknis nomor satu.** Naskah §2.6 menjanjikan "parameter adaptif per kelas void". Kenyataannya hanya sudut sektor yang berperan. Dua pilihan, keduanya sah, tapi harus dipilih sadar:
-> **(a)** pakai `pForward`/`depthMargin` sebagai bobot nyata di `T_hold` fallback, lalu buktikan ia menambah PDR/energi; atau
-> **(b)** turunkan klaim di naskah menjadi "sudut sektor adaptif per kelas void" saja.
-> Jangan biarkan naskah menjanjikan yang tidak dijalankan kode.
+> **Ini utang teknis nomor satu.** Naskah §2.6 menjanjikan "parameter adaptif per kelas void". Kenyataannya hanya **adaptasi sudut sektor per kelas void** yang berperan. `pForward` dan `depthMargin` **tidak diadaptasi secara adaptif di kode final** — masih di-set untuk kompatibilitas struct, tetapi tidak dibaca oleh logika forwarding. Pilihan yang diambil: **(b)** turunkan klaim di naskah menjadi "sudut sektor adaptif per kelas void" saja. Jangan biarkan naskah menjanjikan yang tidak dijalankan kode.
 
 ---
 

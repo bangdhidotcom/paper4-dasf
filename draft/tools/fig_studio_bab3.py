@@ -34,7 +34,7 @@ PDF = PER / "Bab 3.pdf"
 # FIG 3.1: ALUR PENELITIAN â€” Flowchart
 # =====================================================================
 def fig3_1_alur_penelitian():
-    """Flowchart alur penelitian Bab 3 Â§3.1 + Â§3.2.3/Â§3.4."""
+    """Flowchart alur penelitian Bab 3 Subbab 3.1 + Subbab 3.2.3/Subbab 3.4."""
     d = Diagram("Gambar 3.1 Alur Penelitian", 14.0, 7.5)
 
     # Warna tahap berbeda-beda
@@ -54,42 +54,42 @@ def fig3_1_alur_penelitian():
             text="Instrumen pengukuran\nharness simulasi", tsize=6.2, tcolor=BLUE_A, bold=True, pad=0.12)
 
     # Decision diamond (oranye)
-    d.diamond("dec_filtrasi", 8.7, 0.3, 2.2, 1.8,
+    d.diamond("dec_filtrasi", 8.7, 0.3, 2.8, 1.8,
               fill="FFF3E0", line=ORN_A, lw=1.8,
-              text="Fase filtrasi ide\n10 seed berpasangan\nsignifikan?", tsize=5.5, tcolor=ORN_A, bold=True, pad=0.08)
+              text="Fase filtrasi ide\n10 seed berpasangan\nsignifikan?", tsize=5.8, tcolor=ORN_A, bold=True, pad=0.08)
 
     # Cabang Ya -> Design Lock (hijau)
-    d.rrect("t3", 11.2, 0.3, 2.5, 1.0, radius=0.16,
+    d.rrect("t3", 11.8, 0.3, 1.9, 1.0, radius=0.16,
             fill="FFFFFF", line=GRN_A, lw=1.6,
-            text="Design Lock\n(Î´=20 m, gate+trigger)", tsize=5.8, tcolor=GRN_A, bold=True, pad=0.08)
+            text="Design Lock\n(Î´=20 m)", tsize=5.8, tcolor=GRN_A, bold=True, pad=0.08)
     
     # Cabang Tidak -> Tolak Ide (merah muda)
-    d.rrect("t3b", 8.7, 2.5, 2.2, 0.9, radius=0.16,
+    d.rrect("t3b", 8.7, 2.5, 2.8, 0.9, radius=0.16,
             fill="FFFFFF", line=RED_B, lw=1.6,
             text="Tolak ide", tsize=6.2, tcolor=RED_B, bold=True, pad=0.08)
 
     # Tahap eksperimen (hijau)
-    d.rrect("t4", 11.2, 1.6, 2.5, 1.0, radius=0.16,
+    d.rrect("t4", 11.8, 1.6, 1.9, 1.0, radius=0.16,
             fill="FFFFFF", line=GRN_A, lw=1.6,
             text="Matriks eksperimen\n1080 run", tsize=6.2, tcolor=GRN_A, bold=True, pad=0.10)
-    d.rrect("t5", 11.2, 2.9, 2.5, 1.0, radius=0.16,
+    d.rrect("t5", 11.8, 2.9, 1.9, 1.0, radius=0.16,
             fill="FFFFFF", line=GRN_A, lw=1.6,
-            text="Analisis statistik\nWilcoxon, 30 seed", tsize=6.0, tcolor=GRN_A, bold=True, pad=0.10)
+            text="Analisis statistik\nWilcoxon", tsize=6.0, tcolor=GRN_A, bold=True, pad=0.10)
 
     # Edges
     d.edge([(4.1, 0.8), (4.5, 0.8)], color=BLUE_A, lw=1.4, arrow="triangle", src="t1", dst="t2")
     d.edge([(8.3, 0.8), (8.7, 0.8)], color=BLUE_A, lw=1.4, arrow="triangle", src="t2", dst="dec_filtrasi")
     
     # Ya (kanan) -> Design Lock
-    d.edge([(10.9, 0.8), (11.2, 0.8)], color=GRN_A, lw=1.4, arrow="triangle", src="dec_filtrasi", dst="t3")
+    d.edge([(11.5, 0.8), (11.8, 0.8)], color=GRN_A, lw=1.4, arrow="triangle", src="dec_filtrasi", dst="t3")
     # Tidak (bawah) -> Tolak Ide
-    d.edge([(9.8, 2.1), (9.8, 2.5)], color=RED_B, lw=1.4, arrow="triangle", src="dec_filtrasi", dst="t3b")
+    d.edge([(10.1, 2.1), (10.1, 2.5)], color=RED_B, lw=1.4, arrow="triangle", src="dec_filtrasi", dst="t3b")
     
-    d.edge([(12.45, 1.3), (12.45, 1.6)], color=GRN_A, lw=1.4, arrow="triangle", src="t3", dst="t4")
-    d.edge([(12.45, 2.6), (12.45, 2.9)], color=GRN_A, lw=1.4, arrow="triangle", src="t4", dst="t5")
+    d.edge([(12.75, 1.3), (12.75, 1.6)], color=GRN_A, lw=1.4, arrow="triangle", src="t3", dst="t4")
+    d.edge([(12.75, 2.6), (12.75, 2.9)], color=GRN_A, lw=1.4, arrow="triangle", src="t4", dst="t5")
 
     # Label akar
-    d.label_at(2.2, 6.8, "Â§3.1 Alur Penelitian", pt=6.0, bold=True, color=INK)
+    d.label_at(2.2, 6.8, "Subbab 3.1 Alur Penelitian", pt=6.0, bold=True, color=INK)
     return d
 
 
@@ -197,14 +197,14 @@ def fig3_2_topologi_void():
         ("LARGE", "r=150", "Large", RED_A, RED_L),
     ]
     for i, (name, radius, desc, accent, tint) in enumerate(void_cards):
-        y = 1.2 + i * 1.6
-        d.rrect(f"v_{name}", 8.0, y, 5.5, 1.4, radius=0.14,
+        y = 1.2 + i * 1.5
+        d.rrect(f"v_{name}", 8.0, y, 5.5, 1.35, radius=0.14,
                 fill="FFFFFF", line=accent, lw=1.6)
-        d.rrect(None, 8.08, y + 0.08, 5.34, 0.48, radius=0.10,
+        d.rrect(None, 8.08, y + 0.08, 5.34, 0.42, radius=0.10,
                 fill=accent, line=None,
                 text=name, tsize=6.0, tcolor="FFFFFF", bold=True)
-        d.label_at(9.5, y + 1.05, radius, pt=7.0, bold=True, color=accent) # increased y to avoid fit issues
-        d.label_at(12.0, y + 1.05, desc, pt=6.0, color=INK)
+        d.label_at(9.5, y + 0.95, radius, pt=6.5, bold=True, color=accent)
+        d.label_at(12.0, y + 0.95, desc, pt=5.5, color=INK)
 
     # 3 kartu densitas
     dens_cards = [
@@ -213,12 +213,12 @@ def fig3_2_topologi_void():
         ("DENSE", "136 node", "15 sumber + 120 relay", ORN_A, ORN_L),
     ]
     for i, (name, nodes, desc, accent, tint) in enumerate(dens_cards):
-        y = 6.0 + i * 0.7  # Moved up
-        d.rrect(f"d_{name}", 8.0, y, 5.5, 0.65, radius=0.12, # Shrunk height
+        y = 5.8 + i * 0.65
+        d.rrect(f"d_{name}", 8.0, y, 5.5, 0.58, radius=0.12,
                 fill=tint, line=accent, lw=1.4)
-        d.label_at(8.35, y + 0.32, name, pt=5.5, bold=True, color=accent)
-        d.label_at(10.75, y + 0.32, nodes, pt=5.5, bold=True, color=accent)
-        d.label_at(12.5, y + 0.32, desc, pt=4.5, color=MUTED)
+        d.label_at(8.35, y + 0.29, name, pt=5.5, bold=True, color=accent)
+        d.label_at(10.75, y + 0.29, nodes, pt=5.5, bold=True, color=accent)
+        d.label_at(12.5, y + 0.29, desc, pt=4.5, color=MUTED)
 
     return d
 
@@ -297,7 +297,7 @@ def fig3_3_matriks_eksperimen():
 # FIG 3.4: DUA LEVEL DASF â€” Diagram keputusan
 # =====================================================================
 def fig3_4_dua_level_dasf():
-    """Diagram alur keputusan dua level DASF dari Â§3.3."""
+    """Diagram alur keputusan dua level DASF dari Subbab 3.3."""
     d = Diagram("Gambar 3.4 Alur Keputusan Dua Level DASF", 14.0, 8.5)
 
     BLUE_A = "174EA6"

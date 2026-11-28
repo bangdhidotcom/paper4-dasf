@@ -1,0 +1,224 @@
+=== 1.2 Rumusan Masalah
+  1.2 Rumusan Masalah 
+  Berdasarkan latar belakang di atas, rumusan masalah dalam penelitian ini 
+  adalah sebagai berikut. 
+  1. Bagaimana merancang protokol routing UWSN yang mempertahankan 
+  efisiensi energi DBR pada kondisi normal namun mampu menangani void 
+  secara efektif tanpa broadcast flooding berlebih? 
+  2. Bagaimana mendeteksi void secara akurat pada dua level (relay dan 
+  source) menggunakan informasi lokal berupa kedalaman dan cache 
+  tetangga tanpa hardware tambahan? 
+  3. Bagaimana merancang mekanisme fallback sector-based forwarding 
+  dengan sudut sektor yang disesuaikan per kelas void tanpa menambah 
+  parameter keputusan yang tidak dibaca oleh implementasi? 
+  1.3 Tujuan Penelitian 
+  Tujuan penelitian ini meliputi poin-poin sebagai berikut. 
+  1. Merancang arsitektur DASF dengan dual-mode forwarding berupa normal 
+  mode (DBR-like) dan fallback mode (sector-based) yang diaktifkan secara 
+  kondisional. 
+  2. Mengimplementasikan deteksi void dual-level melalui void edge detection 
+  di relay menggunakan neighbor cache dengan dynamic threshold, serta 
+  void estimation di source menggunakan forwarder cache emptiness. 
+  3. Mengimplementasikan 
+  fallback 
+  forwarding 
+  dengan 
+  sudut 
+  sektor 
+  (halfSectorAngle) yang disesuaikan per kelas void tanpa menjadikan 
+  ForwardProbability dan DepthMargin sebagai parameter keputusan. 
+  4. Mengevaluasi performa DASF dibandingkan DBR, EEDBR, dan VBF 
+  pada metrik PDR, energi per paket, end-to-end delay, dan overhead 
+  kontrol dengan validasi statistik rigor menggunakan 30 seed, 95% CI, dan 
+  uji Wilcoxon berpasangan. 
+  15 
+  1.4 Batasan Penelitian 
+  Batasan penelitian ini adalah sebagai berikut. 
+  1. Simulasi dilakukan pada ns-3,42 dengan modul Aqua-Sim-NG [7] untuk 
+  model kanal akustik bawah air yang realistis. 
+  2. Topologi jaringan mencakup area 1000 m × 500 m × 100 m (kedalaman) 
+  dengan tiga level densitas. 
+  1. SPARSE terdiri atas 5 source dan 40 relay sehingga total 46 node. 
+  2. MEDIUM terdiri atas 10 source dan 80 relay sehingga total 91 node. 
+  3. DENSE terdiri atas 15 source dan 120 relay sehingga total 136 node. 
+  1. Model 
+  mobilitas 
+  menggunakan 
+  node 
+  static 
+  (ConstantPositionMobilityModel) untuk mengisolasi efek routing dari 
+  mobilitas. 
+  2. Tiga skenario void meliputi NO_VOID (baseline), SMALL_VOID (radius 
+  80 m), dan LARGE_VOID (radius 150 m). Void berbentuk silinder 
+  vertikal penuh di antara source dan sink. 
+  3. Protokol pembanding kuantitatif final adalah DBR (depth-only baseline), 
+  EEDBR (energy-aware depth-based), VBF (vector-based pipe), dan DASF 
+  (kontribusi). Keempat protokol ini dipilih berdasarkan sumbu teknis yang 
+  diuji dalam
+
+=== 1.3 Tujuan Penelitian
+  1.3 Tujuan Penelitian 
+  Tujuan penelitian ini meliputi poin-poin sebagai berikut. 
+  1. Merancang arsitektur DASF dengan dual-mode forwarding berupa normal 
+  mode (DBR-like) dan fallback mode (sector-based) yang diaktifkan secara 
+  kondisional. 
+  2. Mengimplementasikan deteksi void dual-level melalui void edge detection 
+  di relay menggunakan neighbor cache dengan dynamic threshold, serta 
+  void estimation di source menggunakan forwarder cache emptiness. 
+  3. Mengimplementasikan 
+  fallback 
+  forwarding 
+  dengan 
+  sudut 
+  sektor 
+  (halfSectorAngle) yang disesuaikan per kelas void tanpa menjadikan 
+  ForwardProbability dan DepthMargin sebagai parameter keputusan. 
+  4. Mengevaluasi performa DASF dibandingkan DBR, EEDBR, dan VBF 
+  pada metrik PDR, energi per paket, end-to-end delay, dan overhead 
+  kontrol dengan validasi statistik rigor menggunakan 30 seed, 95% CI, dan 
+  uji Wilcoxon berpasangan. 
+  15 
+  1.4 Batasan Penelitian 
+  Batasan penelitian ini adalah sebagai berikut. 
+  1. Simulasi dilakukan pada ns-3,42 dengan modul Aqua-Sim-NG [7] untuk 
+  model kanal akustik bawah air yang realistis. 
+  2. Topologi jaringan mencakup area 1000 m × 500 m × 100 m (kedalaman) 
+  dengan tiga level densitas. 
+  1. SPARSE terdiri atas 5 source dan 40 relay sehingga total 46 node. 
+  2. MEDIUM terdiri atas 10 source dan 80 relay sehingga total 91 node. 
+  3. DENSE terdiri atas 15 source dan 120 relay sehingga total 136 node. 
+  1. Model 
+  mobilitas 
+  menggunakan 
+  node 
+  static 
+  (ConstantPositionMobilityModel) untuk mengisolasi efek routing dari 
+  mobilitas. 
+  2. Tiga skenario void meliputi NO_VOID (baseline), SMALL_VOID (radius 
+  80 m), dan LARGE_VOID (radius 150 m). Void berbentuk silinder 
+  vertikal penuh di antara source dan sink. 
+  3. Protokol pembanding kuantitatif final adalah DBR (depth-only baseline), 
+  EEDBR (energy-aware depth-based), VBF (vector-based pipe), dan DASF 
+  (kontribusi). Keempat protokol ini dipilih berdasarkan sumbu teknis yang 
+  diuji dalam penelitian. 
+  4. Evaluasi menggunakan 30 seed acak per kombinasi skenario, confidence 
+  interval 95% berbasis t-distribusi df=29, dan uji Wilcoxon signed-rank 
+  berpasangan dua arah. Seed 1 tidak dipakai untuk klaim karena bersifat 
+  outlier pada LARGE_VOID. 
+  5. Fokus pada lapisan routing dengan lapisan MAC dan fisik menggunakan 
+  default 
+  Aqua-Sim-NG 
+  berupa 
+  AquaSimBroadcastMac 
+  dan 
+  AquaSimRangePropagation deterministik. 
+  6. Tidak mencakup implementasi hardware atau real-testbed. 
+  7. Seluruh transmisi menggunakan broadcast MAC tanpa klaim unicast 
+  MAC. 
+  16 
+  1.5 Sistematika Penulisan 
+  Sistematika penulisan laporan tugas akhir ini disusun sebagai berikut. 
+  1. 
+
+=== 1.4 Batasan Penelitian
+  1.4 Batasan Penelitian 
+  Batasan penelitian ini adalah sebagai berikut. 
+  1. Simulasi dilakukan pada ns-3,42 dengan modul Aqua-Sim-NG [7] untuk 
+  model kanal akustik bawah air yang realistis. 
+  2. Topologi jaringan mencakup area 1000 m × 500 m × 100 m (kedalaman) 
+  dengan tiga level densitas. 
+  1. SPARSE terdiri atas 5 source dan 40 relay sehingga total 46 node. 
+  2. MEDIUM terdiri atas 10 source dan 80 relay sehingga total 91 node. 
+  3. DENSE terdiri atas 15 source dan 120 relay sehingga total 136 node. 
+  1. Model 
+  mobilitas 
+  menggunakan 
+  node 
+  static 
+  (ConstantPositionMobilityModel) untuk mengisolasi efek routing dari 
+  mobilitas. 
+  2. Tiga skenario void meliputi NO_VOID (baseline), SMALL_VOID (radius 
+  80 m), dan LARGE_VOID (radius 150 m). Void berbentuk silinder 
+  vertikal penuh di antara source dan sink. 
+  3. Protokol pembanding kuantitatif final adalah DBR (depth-only baseline), 
+  EEDBR (energy-aware depth-based), VBF (vector-based pipe), dan DASF 
+  (kontribusi). Keempat protokol ini dipilih berdasarkan sumbu teknis yang 
+  diuji dalam penelitian. 
+  4. Evaluasi menggunakan 30 seed acak per kombinasi skenario, confidence 
+  interval 95% berbasis t-distribusi df=29, dan uji Wilcoxon signed-rank 
+  berpasangan dua arah. Seed 1 tidak dipakai untuk klaim karena bersifat 
+  outlier pada LARGE_VOID. 
+  5. Fokus pada lapisan routing dengan lapisan MAC dan fisik menggunakan 
+  default 
+  Aqua-Sim-NG 
+  berupa 
+  AquaSimBroadcastMac 
+  dan 
+  AquaSimRangePropagation deterministik. 
+  6. Tidak mencakup implementasi hardware atau real-testbed. 
+  7. Seluruh transmisi menggunakan broadcast MAC tanpa klaim unicast 
+  MAC. 
+  16 
+  1.5 Sistematika Penulisan 
+  Sistematika penulisan laporan tugas akhir ini disusun sebagai berikut. 
+  1. BAB I PENDAHULUAN 
+  Bab ini berisi latar belakang, rumusan masalah, tujuan, batasan, 
+  dan sistematika penulisan. 
+  2. BAB II TINJAUAN PUSTAKA 
+  Bab ini memaparkan tinjauan umum UWSN, klasifikasi protokol 
+  routing, analisis mendalam protokol berbasis kedalaman (DBR family), 
+  penanganan void, analisis gap, dan positioning DASF. 
+  3. BAB III METODOLOGI PENELITIAN 
+  Bab ini menjelaskan perancangan protokol DASF, implementasi 
+  rumus ke kode, lingkungan pengujian, topologi, metrik, dan analisis 
+  statistik. Bagian ini juga merinci tahapan kanonisasi instrumen dan 
+  kalibrasi lingkungan simulasi. 
+  4. BAB IV HASIL DAN PEMBAHASAN 
+  Bab ini mempresentasikan hasil eksperimen 1080 run, analisis 
+  statistik, perbandingan protokol, dan diskusi temuan dengan kedisiplinan 
+  klaim K5. 
+  5. BAB V KESIMPULAN DAN SARAN 
+  Bab ini berisi kesimpulan pencapaian tujuan, kontribusi, 
+  keterbatasan, dan saran penelitian
+
+=== 1.1 Latar Belakang
+  1.1 Latar Belakang 
+  Perkembangan teknologi komunikasi nirkabel telah membuka peluang 
+  luas untuk penerapan Jaringan Sensor Nirkabel (Wireless Sensor Networks - 
+  WSN) di berbagai bidang. Namun, penerapan WSN di lingkungan bawah air 
+  menghadapi tantangan yang fundamental berbeda dengan lingkungan darat. 
+  Komunikasi bawah air menggunakan gelombang akustik sebagai medium 
+  propagasi yang memiliki karakteristik unik. Kecepatan propagasi rendah sekitar 
+  1500 m/s [5], bandwidth sangat terbatas, attenuasi sinyal tinggi yang bergantung 
+  pada frekuensi dan jarak, serta noise lingkungan yang kompleks [2]. Karakteristik 
+  ini membuat protokol routing konvensional yang dirancang untuk WSN darat 
+  tidak dapat diterapkan secara langsung. 
+  Jaringan Sensor Bawah Air (Underwater Wireless Sensor Networks - 
+  UWSN) terdiri dari sejumlah node sensor yang tersebar di kolom air, terhubung 
+  ke satu atau lebih sink (biasanya berbentuk buoy atau gateway di permukaan) 
+  yang meneruskan data ke jaringan darat [1]. Node sensor UWSN biasanya 
+  dilengkapi sensor tekanan (depth sensor) yang memungkinkan pengukuran 
+  kedalaman secara real-time tanpa perlu sistem positioning tambahan seperti GPS 
+  yang tidak berfungsi di bawah air [14]. Informasi kedalaman inilah yang menjadi 
+  basis utama untuk protokol berbasis kedalaman (depth-based routing). 
+  Protokol DBR (Depth-Based Routing) menjadi protokol klasik dan paling 
+  banyak dirujuk dalam keluarga depth-based routing [14]. DBR meneruskan paket 
+  ke node tetangga yang memiliki kedalaman lebih dangkal menuju permukaan 
+  dengan mekanisme holding time berdasarkan perbedaan kedalaman. Meskipun 
+  sederhana dan efisien energi, DBR memiliki kelemahan fundamental berupa tidak 
+  adanya mekanisme penanganan void (area tanpa node penerus). Ketika paket 
+  mencapai node yang tidak memiliki tetangga lebih dangkal dalam jangkauan 
+  transmisi, paket tersebut di-drop atau dikenal sebagai void hole problem [8]. 
+  Keparahan kelemahan ini sangat bergantung pada densitas dan topologi. Pada 
+  12 
+  skenario void dengan tetangga jarang (SPARSE) mekanisme ini merugikan, 
+  sedangkan pada kondisi padat (DENSE) tetangga alternatif sering tersedia 
+  sehingga DBR tetap kompetitif (lihat Bab IV). 
+  Gambar 1.1 mengilustrasikan arsitektur UWSN yang menjadi dasar 
+  rumusan masalah pertama mengenai efisiensi energi dengan void handling 
+  bersyarat. Gambar 1.2 menunjukkan kondisi void pada DBR yang melandasi 
+  rumusan masalah kedua dan ketiga mengenai deteksi dua level dan fallback 
+  sektor. Kedua gambar dengan demikian tidak bersifat dekoratif, melainkan 
+  ringkasan visual dari masalah yang diukur
+
+BATASAN PAGE 17

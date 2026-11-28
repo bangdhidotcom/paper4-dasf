@@ -1,0 +1,410 @@
+=== PDFPAGE 8 len=3102
+  6 
+  2.6 KERANGKA PEMIKIRAN DAN DESAIN TERKUNCI DASF ................................... 21 
+  2.6.1 Dual-Mode Forwarding dengan Transisi Kondisional ............................... 22 
+  2.6.2 Dual-Level Void Detection ........................................................................... 22 
+  2.6.3 Margin Progress 3D Tunggal (δ = 20 m) sebagai Desain Terkunci ........... 22 
+  2.6.4 Parameter Fallback dan Peran Aktif Sudut Sektor ...................................... 23 
+  2.6.5 Integrasi Energy-Aware pada Holding Time Fallback ................................ 23 
+  2.6.6 Spesifikasi Header dan Mekanisme Anti-Loop ............................................ 23 
+  2.6.7 Set Pembanding Kuantitatif Final ................................................................ 24 
+  2.6.8 Kedisiplinan Klaim Keunggulan (K5) .......................................................... 24 
+  BAB III METODOLOGI PENELITIAN ......................................................... 25 
+  3.1 ALUR PENELITIAN ............................................................................................ 25 
+  3.2 DESAIN EKSPERIMEN DAN TOPOLOGI JARINGAN .............................................. 25 
+  3.2.1 Konfigurasi Topologi dan Densitas ............................................................. 26 
+  3.2.2 Skenario Void ............................................................................................... 27 
+  3.2.3 Matriks Eksperimen Akhir............................................................................ 27 
+  3.3 SPESIFIKASI PROTOKOL DASF ......................................................................... 27 
+  3.3.1 Mekanisme Dua Level .................................................................................. 27 
+  3.3.2 Parameter Kunci dan Aturan Forwarding ................................................... 27 
+  3.4 KANONISASI INSTRUMEN PENGUKURAN .......................................................... 28 
+  3.5 KONTROL ABLASI INSTRUMENTASI .................................................................. 28 
+  3.6 IMPLEMENTASI RUMUS PADA KODE ................................................................. 29 
+  3.7 LINGKUNGAN PENGUJIAN DAN BUILD .............................................................. 30 
+  3.8 KUMPULAN RUMUS TAMPILAN ........................................................................ 31 
+  3.9 PEMILIHAN KOMPARATOR DAN INSTRUMEN .................................................... 33 
+  3.10 METRIK DAN ANCAMAN VALIDITAS .............................................................. 33 
+  3.10.1 Metrik Pengukuran..................................................................................... 33 
+  3.10.2 Kedisiplinan Klaim (K5) ............................................................................ 33 
+  3.10.3 Ancaman Validitas ..................................................................................... 34 
+  BAB IV HASIL DAN PEMBAHASAN ............................................................ 35 
+  4.1 LINGKUP EKSEKUSI .......................................................................................... 35 
+=== PDFPAGE 9 len=2681
+  7 
+  4.2 RINGKASAN METRIK PER SKENARIO ................................................................ 35 
+  SPARSE - NO_VOID............................................................................................. 36 
+  SPARSE - SMALL_VOID ...................................................................................... 37 
+  SPARSE - LARGE_VOID ...................................................................................... 37 
+  MEDIUM - NO_VOID .......................................................................................... 37 
+  MEDIUM - SMALL_VOID ................................................................................... 38 
+  MEDIUM - LARGE_VOID ................................................................................... 38 
+  DENSE - NO_VOID .............................................................................................. 39 
+  DENSE - SMALL_VOID ....................................................................................... 39 
+  DENSE - LARGE_VOID ....................................................................................... 40 
+  4.3 PERBANDINGAN BERPASANGAN ....................................................................... 40 
+  4.4 TRADE-OFF DAN KEDISIPLINAN KLAIM ............................................................ 42 
+  4.5 UJI GENERALISASI TOPOLOGI ........................................................................... 43 
+  4.5.1 Latar Belakang dan Desain ......................................................................... 43 
+  4.5.2 Hasil Agregat ............................................................................................... 44 
+  4.5.3 Dua Kondisi dengan Indikasi Penurunan .................................................... 45 
+  4.5.4 Catatan Deskriptif dan Penambahan Seed .................................................. 45 
+  BAB V KESIMPULAN DAN SARAN .............................................................. 47 
+  5.1 KESIMPULAN .................................................................................................... 47 
+  5.2 KONTRIBUSI ..................................................................................................... 48 
+  5.3 KETERBATASAN ............................................................................................... 48 
+  5.4 SARAN PENELITIAN LANJUTAN ........................................................................ 49 
+  DAFTAR PUSTAKA .......................................................................................... 51 
+  LAMPIRAN A TABEL PER-SEED (30 SEED) .............................................. 52 
+  LAMPIRAN B RINGKASAN UJI GENERALISASI TOPOLOGI .............. 89 
+=== PDFPAGE 24 len=1618
+  22 
+  2.6.1 Dual-Mode Forwarding dengan Transisi Kondisional 
+  DASF mengadopsi dua mode forwarding yang saling eksklusif sebagai 
+  berikut. 
+  1. Normal Mode (Level 1) Perilaku identik dengan DBR murni. Seleksi 
+  kandidat berbasis kedalaman dengan holding time gradien kedalaman yang 
+  diatur sesuai Rumus 3.2 pada Bab III. Semua hop menggunakan broadcast 
+  fisik dan cancellation aktif penuh. 
+  2. Fallback Mode (Level 2) Aktif hanya saat dead-end terdeteksi di 
+  penerima. Menggunakan filter sektor 3D untuk membatasi forwarding 
+  pada node yang arahnya keluar dari void menuju sink. Holding time pada 
+  mode ini tetap berbasis bentuk kedalaman namun ditambahkan suku 
+  energi sisa sesuai Rumus 3.4 pada Bab III. 
+  Transisi otomatis berbasis tiga kondisi bersamaan di penerima sebagai 
+  berikut. 
+  1. Tidak ada kandidat lebih dangkal dalam jangkauan. 
+  2. Belum bisa mencapai sink secara langsung. 
+  3. Memiliki cukup tetangga dalam jangkauan setidaknya tiga node. 
+  2.6.2 Dual-Level Void Detection 
+  1. Relay-Level (Void Edge Detection) Node relay memonitor cache 
+  tetangga. Jika tidak ada tetangga lebih dangkal dalam jangkauan dan cache 
+  tetangga stabil, node menandai deteksi void dan memicu fallback. 
+  Klasifikasi kelas void di level ini menggunakan jumlah tetangga dalam 
+  jangkauan. 
+  2. Source-Level (Void Estimation) Node source memeriksa forwarder 
+  cache sebelum mengirim paket. Jika cache kosong setelah beberapa 
+  percobaan, source mengestimasi void di downstream dan memulai 
+  fallback lebih awal. 
+  2.6.3 Margin Progress 3D Tunggal (δ = 20 m) sebagai Desain Terkunci 
+  Desain final menggunakan satu margin progress 3D 𝛿= 20 m 
+=== PDFPAGE 47 len=1651
+  45 
+  SPARSE (𝛥 +21,70 pp). DASF juga lebih efisien energi secara agregat (rata-rata 
+  5,956 J vs 6,953 J) namun mengorbankan delay lebih tinggi (rata-rata +672 ms). 
+  4.5.3 Dua Kondisi dengan Indikasi Penurunan 
+  Dua kondisi di mana DASF menunjukkan indikasi penurunan terhadap 
+  DBR (hasil 10 seed setelah penambahan 7 seed per kondisi) 
+  1. C10 R250 m, void 200 m, DENSE 
+  PDR DASF 0,3180 berbanding DBR 0,3501, sehingga 𝛥 −3,21 pp. 
+  1. Median 𝛥 −3,06 pp dengan SD 7,62 pp. 
+  2. DASF lebih tinggi pada 3/10 seed dan sign-test dua arah eksak 
+  menghasilkan 𝑝= 0,3438. 
+  3. Energi DASF 8,721 J berbanding DBR 8,265 J. 
+  2. C13 R350 m, NO_VOID, SPARSE 
+  PDR DASF 0,4233 berbanding DBR 0,4924, sehingga 𝛥 −6,92 pp. 
+  1. Median 𝛥 −4,39 pp dengan SD 10,51 pp. 
+  2. DASF lebih tinggi pada 3/10 seed dan sign-test dua arah eksak 
+  menghasilkan 𝑝= 0,3438. 
+  3. Energi DASF 5,658 J berbanding DBR 4,965 J. 
+  Kedua kondisi ini dipilih post-hoc dari screening 3 seed karena tampak 
+  terburuk. Penambahan seed menurunkan noise tetapi tidak menghilangkan bias 
+  seleksi. Hasil ini bersifat deskriptif, bukan uji konfirmatori independen, dan tidak 
+  boleh dipakai untuk klaim populasi. Karena 𝑝= 0,3438 > 0,01, tidak ada bukti 
+  signifikansi statistik. Frasa “batas kerapuhan” diganti dengan “indikasi 
+  penurunan” untuk mencerminkan ketidakpastian ini. 
+  4.5.4 Catatan Deskriptif dan Penambahan Seed 
+  Penting 
+  3 seed pada uji generalisasi bersifat DESKRIPTIF. Jangan menggunakan 
+  p-value atau klaim signifikansi statistik untuk uji ini. Data ini bertujuan 
+  mengidentifikasi tren dan indikasi penurunan untuk merancang eksperimen 
+  confirmatory di masa depan dengan seed lebih banyak. 
+=== PDFPAGE 51 len=1757
+  49 
+  2. Lapisan MAC Protokol tidak mengimplementasikan mekanisme unicast 
+  MAC dan sepenuhnya bergantung pada AquaSimBroadcastMac, sehingga 
+  klaim efisiensi terbatas pada lapisan routing. 
+  3. Beban Lalu Lintas Evaluasi terbatas pada payload 4 kbps dengan beban 
+  kanal efektif sekitar 75 kbps. Evaluasi dibatasi oleh karakteristik model 
+  PHY Aqua-Sim-NG yang tidak menjatuhkan paket tumpang tindih secara 
+  destruktif pada beban tinggi sehingga perbandingan difokuskan pada 
+  lapisan routing. 
+  4. Trade-off Delay Implementasi mekanisme progress 3D 𝛿= 20 m terbukti 
+  memberikan penalti delay yang cukup besar dalam proses fallback. 
+  5. Uji Generalisasi Deskriptif Skrining generalisasi topologi dilakukan 
+  dengan 3 seed pada 18 kondisi, lalu diperluas menjadi 10 seed hanya pada 
+  dua kondisi dengan indikasi penurunan. Keduanya tetap bersifat deskriptif 
+  untuk mengamati tren dan tidak dapat digunakan untuk penarikan 
+  kesimpulan statistik populasi. 
+  6. Indikasi Penurunan pada Kondisi Ekstrem Pada screening 3 seed, 
+  DASF kalah di C10 (R250 m, void 200 m, DENSE) dan C13 (R350 m, 
+  NO_VOID, SPARSE). Penambahan 7 seed per kondisi menghasilkan p = 
+  0,3438. Hasil bersifat deskriptif, tidak signifikan, dan tidak dijadikan 
+  klaim populasi. 
+  7. Variasi Link-Loss Model PHY harness tidak mensimulasikan link-loss 
+  yang bervariasi secara temporal, sehingga metrik reliabilitas tautan tidak 
+  terekam dalam evaluasi. 
+  5.4 Saran Penelitian Lanjutan 
+  Berdasarkan keterbatasan tersebut, saran untuk penelitian selanjutnya 
+  adalah sebagai berikut. 
+  1. Penambahan sumbu mobilitas dan model link-loss nyata untuk menguji 
+  ketahanan DASF terhadap topologi dinamis serta kualitas tautan yang 
+  bervariasi. 
+  2. Pengujian 
+  pada 
+  kondisi 
+  dengan 
+  indikasi 
+  penurunan 
+  disarankan 
+=== PDFPAGE 91 len=1037
+  89 
+  Densitas 
+  Void 
+  Seed Protokol PDR (%) 
+  DENSE 
+  LARGE_VOID 
+  15 
+  DASF 
+  55.99 
+  DENSE 
+  LARGE_VOID 
+  16 
+  DASF 
+  42.52 
+  DENSE 
+  LARGE_VOID 
+  17 
+  DASF 
+  40.07 
+  DENSE 
+  LARGE_VOID 
+  18 
+  DASF 
+  40.27 
+  DENSE 
+  LARGE_VOID 
+  19 
+  DASF 
+  32.38 
+  DENSE 
+  LARGE_VOID 
+  20 
+  DASF 
+  38.03 
+  DENSE 
+  LARGE_VOID 
+  21 
+  DASF 
+  50.95 
+  DENSE 
+  LARGE_VOID 
+  22 
+  DASF 
+  34.63 
+  DENSE 
+  LARGE_VOID 
+  23 
+  DASF 
+  31.43 
+  DENSE 
+  LARGE_VOID 
+  24 
+  DASF 
+  40.54 
+  DENSE 
+  LARGE_VOID 
+  25 
+  DASF 
+  34.90 
+  DENSE 
+  LARGE_VOID 
+  26 
+  DASF 
+  51.70 
+  DENSE 
+  LARGE_VOID 
+  27 
+  DASF 
+  56.12 
+  DENSE 
+  LARGE_VOID 
+  28 
+  DASF 
+  46.60 
+  DENSE 
+  LARGE_VOID 
+  29 
+  DASF 
+  45.99 
+  DENSE 
+  LARGE_VOID 
+  30 
+  DASF 
+  38.23 
+  Total baris 
+  LAMPIRAN B RINGKASAN UJI GENERALISASI 
+  TOPOLOGI 
+  Lampiran ini merangkum 108 run inti dari 18 kondisi topologi, dua 
+  protokol, dan tiga seed. Data diambil dari berkas JSON hasil simulasi yang sudah 
+  ada. 
+  Tabel B.1. Ringkasan PDR DASF dan DBR per kondisi generalisasi. 
+  Kondisi 
+  Transmis
+  i (m) 
+  Void (m) 
+  Densitas 
+  PDR 
+  DASF 
+  PDR 
+  DBR 
+  Selisih 
+  (pp) 
+  C01 
+  150 
+  0 
+  SPARSE 
+  0,142177 
+  0,000000 
+  +14,22 
+=== PDFPAGE 92 len=1083
+  90 
+  Kondisi 
+  Transmis
+  i (m) 
+  Void (m) 
+  Densitas 
+  PDR 
+  DASF 
+  PDR 
+  DBR 
+  Selisih 
+  (pp) 
+  C02 
+  150 
+  80 
+  MEDIU
+  M 
+  0,282313 
+  0,127211 
+  +15,51 
+  C03 
+  150 
+  200 
+  DENSE 
+  0,053515 
+  0,037868 
+  +1,56 
+  C04 
+  150 
+  0 
+  DENSE 
+  0,330386 
+  0,184353 
+  +14,60 
+  C05 
+  150 
+  150 
+  SPARSE 
+  0,149660 
+  0,059864 
+  +8,98 
+  C06 
+  250 
+  0 
+  SPARSE 
+  0,447619 
+  0,446939 
+  +0,07 
+  C07 
+  250 
+  60 
+  SPARSE 
+  0,461905 
+  0,423809 
+  +3,81 
+  C08 
+  250 
+  80 
+  MEDIU
+  M 
+  0,469048 
+  0,390816 
+  +7,82 
+  C09 
+  250 
+  150 
+  MEDIU
+  M 
+  0,425851 
+  0,403061 
+  +2,28 
+  C10 
+  250 
+  200 
+  DENSE 
+  0,317460 
+  0,416100 
+  -9,86 
+  C11 
+  250 
+  0 
+  DENSE 
+  0,422903 
+  0,419728 
+  +0,32 
+  C12 
+  250 
+  200 
+  SPARSE 
+  0,227891 
+  0,150340 
+  +7,76 
+  C13 
+  350 
+  0 
+  SPARSE 
+  0,378231 
+  0,512245 
+  -13,40 
+  C14 
+  350 
+  80 
+  MEDIU
+  M 
+  0,424490 
+  0,344898 
+  +7,96 
+  C15 
+  350 
+  150 
+  DENSE 
+  0,455555 
+  0,431973 
+  +2,36 
+  C16 
+  350 
+  0 
+  DENSE 
+  0,422903 
+  0,394558 
+  +2,83 
+  C17 
+  350 
+  200 
+  SPARSE 
+  0,605442 
+  0,388435 
+  +21,70 
+  C18 
+  350 
+  60 
+  MEDIU
+  M 
+  0,443877 
+  0,439116 
+  +0,48 
+  DASF unggul pada 16 dari 18 kondisi. Seluruh angka bersifat deskriptif 
+  dan tidak dipakai untuk mengganti klaim signifikansi pada matriks utama 1080 
+  run. 
+TOTALPAGES=92

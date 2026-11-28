@@ -2,7 +2,7 @@
   "name": "Gambar 3.1 Alur Penelitian",
   "canvas_cm": [
     14.0,
-    7.5
+    7.2
   ],
   "emitter": "DrawingML wps:wsp",
   "renderer": "PIL 200 dpi (same display list)",
@@ -14,7 +14,7 @@
         0,
         0,
         14,
-        7.5
+        7.2
       ],
       "fill": "FAFCFE",
       "line": null,
@@ -26,284 +26,320 @@
       "k": "shape",
       "geom": "roundRect",
       "box": [
-        0.3,
-        0.3,
-        3.8,
-        1.0
+        0.35,
+        1.1,
+        2.9,
+        1.15
       ],
-      "fill": "FFFFFF",
-      "line": "1A73E8",
-      "lw": 1.6,
+      "fill": "E8F0FE",
+      "line": "174EA6",
+      "lw": 1.5,
       "dash": null,
       "radius": 0.16
     },
     {
       "k": "text",
-      "x": 1.0951661458333333,
-      "y": 0.5331588888888888,
-      "w": 2.2096677083333334,
-      "h": 0.5336822222222223,
+      "x": 0.7755333333333333,
+      "y": 1.3995511111111112,
+      "w": 2.0489333333333333,
+      "h": 0.5508977777777778,
       "lines": [
-        "Pemodelan arsitektur",
+        "Rancang arsitektur",
         "DASF dua level"
       ],
-      "pt": 6.2,
-      "color": "1A73E8",
+      "pt": 6.4,
+      "color": "174EA6",
       "bold": true,
       "align": "center",
       "valign": "center",
       "pad": 0.12,
       "box": [
-        0.3,
-        0.3,
-        3.8,
-        1.0
+        0.35,
+        1.1,
+        2.9,
+        1.15
       ]
     },
     {
       "k": "shape",
       "geom": "roundRect",
       "box": [
-        4.5,
-        0.3,
-        3.8,
-        1.0
+        3.7,
+        1.1,
+        2.9,
+        1.15
       ],
-      "fill": "FFFFFF",
-      "line": "1A73E8",
-      "lw": 1.6,
+      "fill": "E8F0FE",
+      "line": "174EA6",
+      "lw": 1.5,
       "dash": null,
       "radius": 0.16
     },
     {
       "k": "text",
-      "x": 5.2104333333333335,
-      "y": 0.5331588888888888,
-      "w": 2.3791333333333333,
-      "h": 0.5336822222222223,
+      "x": 4.1594,
+      "y": 1.3995511111111112,
+      "w": 1.9812,
+      "h": 0.5508977777777778,
       "lines": [
-        "Instrumen pengukuran",
-        "harness simulasi"
+        "Bangun instrumen",
+        "pengukuran"
       ],
-      "pt": 6.2,
-      "color": "1A73E8",
+      "pt": 6.4,
+      "color": "174EA6",
       "bold": true,
       "align": "center",
       "valign": "center",
       "pad": 0.12,
       "box": [
-        4.5,
-        0.3,
-        3.8,
-        1.0
-      ]
-    },
-    {
-      "k": "shape",
-      "geom": "diamond",
-      "box": [
-        8.7,
-        0.3,
-        2.2,
-        1.8
-      ],
-      "fill": "FFF3E0",
-      "line": "8A4B00",
-      "lw": 1.8,
-      "dash": null,
-      "radius": null
-    },
-    {
-      "k": "text",
-      "x": 9.220033333333333,
-      "y": 0.6082152777777778,
-      "w": 1.1599333333333333,
-      "h": 1.1835694444444445,
-      "lines": [
-        "Fase filtrasi",
-        "ide",
-        "10 seed",
-        "berpasangan",
-        "signifikan?"
-      ],
-      "pt": 5.5,
-      "color": "8A4B00",
-      "bold": true,
-      "align": "center",
-      "valign": "center",
-      "pad": 0.08,
-      "box": [
-        8.7,
-        0.3,
-        2.2,
-        1.8
-      ]
-    },
-    {
-      "k": "shape",
-      "geom": "roundRect",
-      "box": [
-        11.2,
-        0.3,
-        2.5,
-        1.0
-      ],
-      "fill": "FFFFFF",
-      "line": "0B6E33",
-      "lw": 1.6,
-      "dash": null,
-      "radius": 0.16
-    },
-    {
-      "k": "text",
-      "x": 11.3197,
-      "y": 0.5503744444444445,
-      "w": 2.2606,
-      "h": 0.4992511111111111,
-      "lines": [
-        "Design Lock",
-        "(Î´=20 m, gate+trigger)"
-      ],
-      "pt": 5.8,
-      "color": "0B6E33",
-      "bold": true,
-      "align": "center",
-      "valign": "center",
-      "pad": 0.08,
-      "box": [
-        11.2,
-        0.3,
-        2.5,
-        1.0
-      ]
-    },
-    {
-      "k": "shape",
-      "geom": "roundRect",
-      "box": [
-        8.7,
-        2.5,
-        2.2,
-        0.9
-      ],
-      "fill": "FFFFFF",
-      "line": "D93025",
-      "lw": 1.6,
-      "dash": null,
-      "radius": 0.16
-    },
-    {
-      "k": "text",
-      "x": 9.330232291666666,
-      "y": 2.8165794444444443,
-      "w": 0.9395354166666666,
-      "h": 0.26684111111111114,
-      "lines": [
-        "Tolak ide"
-      ],
-      "pt": 6.2,
-      "color": "D93025",
-      "bold": true,
-      "align": "center",
-      "valign": "center",
-      "pad": 0.08,
-      "box": [
-        8.7,
-        2.5,
-        2.2,
-        0.9
-      ]
-    },
-    {
-      "k": "shape",
-      "geom": "roundRect",
-      "box": [
-        11.2,
-        1.6,
-        2.5,
-        1.0
-      ],
-      "fill": "FFFFFF",
-      "line": "0B6E33",
-      "lw": 1.6,
-      "dash": null,
-      "radius": 0.16
-    },
-    {
-      "k": "text",
-      "x": 11.434,
-      "y": 1.833158888888889,
-      "w": 2.032,
-      "h": 0.5336822222222223,
-      "lines": [
-        "Matriks eksperimen",
-        "1080 run"
-      ],
-      "pt": 6.2,
-      "color": "0B6E33",
-      "bold": true,
-      "align": "center",
-      "valign": "center",
-      "pad": 0.1,
-      "box": [
-        11.2,
-        1.6,
-        2.5,
-        1.0
-      ]
-    },
-    {
-      "k": "shape",
-      "geom": "roundRect",
-      "box": [
-        11.2,
+        3.7,
+        1.1,
         2.9,
-        2.5,
-        1.0
+        1.15
+      ]
+    },
+    {
+      "k": "shape",
+      "geom": "roundRect",
+      "box": [
+        7.05,
+        1.1,
+        2.9,
+        1.15
       ],
-      "fill": "FFFFFF",
+      "fill": "E6F4EA",
       "line": "0B6E33",
-      "lw": 1.6,
+      "lw": 1.5,
       "dash": null,
       "radius": 0.16
     },
     {
       "k": "text",
-      "x": 11.5483,
-      "y": 3.1417666666666664,
-      "w": 1.8034,
-      "h": 0.5164666666666667,
+      "x": 7.818433333333333,
+      "y": 1.3995511111111112,
+      "w": 1.3631333333333333,
+      "h": 0.5508977777777778,
       "lines": [
-        "Analisis statistik",
-        "Wilcoxon, 30 seed"
+        "Kunci desain",
+        "δ = 20 m"
       ],
-      "pt": 6.0,
+      "pt": 6.4,
       "color": "0B6E33",
       "bold": true,
       "align": "center",
       "valign": "center",
-      "pad": 0.1,
+      "pad": 0.12,
       "box": [
-        11.2,
+        7.05,
+        1.1,
         2.9,
-        2.5,
-        1.0
+        1.15
+      ]
+    },
+    {
+      "k": "shape",
+      "geom": "roundRect",
+      "box": [
+        10.4,
+        1.1,
+        3.2,
+        1.15
+      ],
+      "fill": "E8F0FE",
+      "line": "174EA6",
+      "lw": 1.5,
+      "dash": null,
+      "radius": 0.16
+    },
+    {
+      "k": "text",
+      "x": 10.950133333333333,
+      "y": 1.3995511111111112,
+      "w": 2.0997333333333335,
+      "h": 0.5508977777777778,
+      "lines": [
+        "Bangun lingkungan",
+        "pengujian"
+      ],
+      "pt": 6.4,
+      "color": "174EA6",
+      "bold": true,
+      "align": "center",
+      "valign": "center",
+      "pad": 0.12,
+      "box": [
+        10.4,
+        1.1,
+        3.2,
+        1.15
+      ]
+    },
+    {
+      "k": "shape",
+      "geom": "roundRect",
+      "box": [
+        0.35,
+        4.05,
+        2.9,
+        1.15
+      ],
+      "fill": "E8F0FE",
+      "line": "174EA6",
+      "lw": 1.5,
+      "dash": null,
+      "radius": 0.16
+    },
+    {
+      "k": "text",
+      "x": 0.5809322916666667,
+      "y": 4.3495511111111105,
+      "w": 2.4381354166666664,
+      "h": 0.5508977777777778,
+      "lines": [
+        "Topologi tiga densitas",
+        "dan tiga void"
+      ],
+      "pt": 6.4,
+      "color": "174EA6",
+      "bold": true,
+      "align": "center",
+      "valign": "center",
+      "pad": 0.12,
+      "box": [
+        0.35,
+        4.05,
+        2.9,
+        1.15
+      ]
+    },
+    {
+      "k": "shape",
+      "geom": "roundRect",
+      "box": [
+        3.7,
+        4.05,
+        2.9,
+        1.15
+      ],
+      "fill": "E6F4EA",
+      "line": "0B6E33",
+      "lw": 1.5,
+      "dash": null,
+      "radius": 0.16
+    },
+    {
+      "k": "text",
+      "x": 4.2229,
+      "y": 4.3495511111111105,
+      "w": 1.8542,
+      "h": 0.5508977777777778,
+      "lines": [
+        "Matriks 1080 run",
+        "dengan 30 seed"
+      ],
+      "pt": 6.4,
+      "color": "0B6E33",
+      "bold": true,
+      "align": "center",
+      "valign": "center",
+      "pad": 0.12,
+      "box": [
+        3.7,
+        4.05,
+        2.9,
+        1.15
+      ]
+    },
+    {
+      "k": "shape",
+      "geom": "roundRect",
+      "box": [
+        7.05,
+        4.05,
+        2.9,
+        1.15
+      ],
+      "fill": "E6F4EA",
+      "line": "0B6E33",
+      "lw": 1.5,
+      "dash": null,
+      "radius": 0.16
+    },
+    {
+      "k": "text",
+      "x": 7.797266666666666,
+      "y": 4.3495511111111105,
+      "w": 1.4054666666666666,
+      "h": 0.5508977777777778,
+      "lines": [
+        "Uji Wilcoxon",
+        "berpasangan"
+      ],
+      "pt": 6.4,
+      "color": "0B6E33",
+      "bold": true,
+      "align": "center",
+      "valign": "center",
+      "pad": 0.12,
+      "box": [
+        7.05,
+        4.05,
+        2.9,
+        1.15
+      ]
+    },
+    {
+      "k": "shape",
+      "geom": "roundRect",
+      "box": [
+        10.4,
+        4.05,
+        3.2,
+        1.15
+      ],
+      "fill": "E8F0FE",
+      "line": "174EA6",
+      "lw": 1.5,
+      "dash": null,
+      "radius": 0.16
+    },
+    {
+      "k": "text",
+      "x": 11.436966666666667,
+      "y": 4.3495511111111105,
+      "w": 1.1260666666666668,
+      "h": 0.5508977777777778,
+      "lines": [
+        "Rumuskan",
+        "simpulan"
+      ],
+      "pt": 6.4,
+      "color": "174EA6",
+      "bold": true,
+      "align": "center",
+      "valign": "center",
+      "pad": 0.12,
+      "box": [
+        10.4,
+        4.05,
+        3.2,
+        1.15
       ]
     },
     {
       "k": "path",
       "pts": [
         [
-          4.1,
-          0.8
+          3.3,
+          1.675
         ],
         [
-          4.5,
-          0.8
+          3.6500000000000004,
+          1.675
         ]
       ],
-      "color": "1A73E8",
-      "lw": 1.4,
+      "color": "202124",
+      "lw": 1.3,
       "dash": null,
       "arrow": "triangle",
       "arrow0": null
@@ -312,16 +348,16 @@
       "k": "path",
       "pts": [
         [
-          8.3,
-          0.8
+          6.6499999999999995,
+          1.675
         ],
         [
-          8.7,
-          0.8
+          7.0,
+          1.675
         ]
       ],
-      "color": "1A73E8",
-      "lw": 1.4,
+      "color": "202124",
+      "lw": 1.3,
       "dash": null,
       "arrow": "triangle",
       "arrow0": null
@@ -330,16 +366,16 @@
       "k": "path",
       "pts": [
         [
-          10.9,
-          0.8
+          10.0,
+          1.675
         ],
         [
-          11.2,
-          0.8
+          10.35,
+          1.675
         ]
       ],
-      "color": "0B6E33",
-      "lw": 1.4,
+      "color": "202124",
+      "lw": 1.3,
       "dash": null,
       "arrow": "triangle",
       "arrow0": null
@@ -348,16 +384,16 @@
       "k": "path",
       "pts": [
         [
-          9.8,
-          2.1
+          3.3,
+          4.625
         ],
         [
-          9.8,
-          2.5
+          3.6500000000000004,
+          4.625
         ]
       ],
-      "color": "D93025",
-      "lw": 1.4,
+      "color": "202124",
+      "lw": 1.3,
       "dash": null,
       "arrow": "triangle",
       "arrow0": null
@@ -366,16 +402,16 @@
       "k": "path",
       "pts": [
         [
-          12.45,
-          1.3
+          6.6499999999999995,
+          4.625
         ],
         [
-          12.45,
-          1.6
+          7.0,
+          4.625
         ]
       ],
-      "color": "0B6E33",
-      "lw": 1.4,
+      "color": "202124",
+      "lw": 1.3,
       "dash": null,
       "arrow": "triangle",
       "arrow0": null
@@ -384,16 +420,34 @@
       "k": "path",
       "pts": [
         [
-          12.45,
-          2.6
+          10.0,
+          4.625
         ],
         [
-          12.45,
-          2.9
+          10.35,
+          4.625
         ]
       ],
-      "color": "0B6E33",
-      "lw": 1.4,
+      "color": "202124",
+      "lw": 1.3,
+      "dash": null,
+      "arrow": "triangle",
+      "arrow0": null
+    },
+    {
+      "k": "path",
+      "pts": [
+        [
+          12.0,
+          2.3
+        ],
+        [
+          1.8,
+          3.95
+        ]
+      ],
+      "color": "5F6368",
+      "lw": 1.2,
       "dash": null,
       "arrow": "triangle",
       "arrow0": null
@@ -402,10 +456,10 @@
       "k": "shape",
       "geom": "roundRect",
       "box": [
-        1.0586661458333335,
-        6.6208833333333335,
-        2.2826677083333333,
-        0.3582333333333334
+        4.132699479166666,
+        5.966579444444445,
+        2.934601041666667,
+        0.3668411111111112
       ],
       "fill": "FFFFFF",
       "line": null,
@@ -415,24 +469,24 @@
     },
     {
       "k": "text",
-      "x": 1.1586661458333336,
-      "y": 6.670883333333333,
-      "w": 2.082667708333333,
-      "h": 0.25823333333333337,
+      "x": 4.232699479166666,
+      "y": 6.016579444444445,
+      "w": 2.7346010416666666,
+      "h": 0.26684111111111114,
       "lines": [
-        "Â§3.1 Alur Penelitian"
+        "Subbab 3.1 Alur Penelitian"
       ],
-      "pt": 6.0,
+      "pt": 6.2,
       "color": "202124",
       "bold": true,
       "align": "center",
       "valign": "center",
       "pad": 0.02,
       "box": [
-        1.0586661458333335,
-        6.6208833333333335,
-        2.2826677083333333,
-        0.3582333333333334
+        4.132699479166666,
+        5.966579444444445,
+        2.934601041666667,
+        0.3668411111111112
       ]
     }
   ]

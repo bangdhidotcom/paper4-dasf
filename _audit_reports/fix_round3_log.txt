@@ -1,0 +1,30 @@
+content_bab1_bab2_fixed.md: truncated duplicate at 19536
+content_bab1_bab2_fixed.md: SKIP already applied - SPARSE: 5 source + 40 relay = 46 node.
+content_bab1_bab2_fixed.md: SKIP already applied - MEDIUM: 10 source + 80 relay = 91 node.
+content_bab1_bab2_fixed.md: SKIP already applied - DENSE: 15 source + 120 relay = 136 node.
+content_bab1_bab2_fixed.md: SKIP already applied ### 2.6.4 Parameter Fallback: Hanya Sudut Sektor yang B
+bab3_draft.md: replaced 1x # BAB III: METODOLOGI PENELITIAN
+bab3_draft.md: replaced 1x Tahapan kritis dalam metodologi ini adalah fase filtras
+bab4_results.md: replaced 1x # BAB IV: HASIL DAN PEMBAHASAN
+bab4_results.md: replaced 1x $\Delta$PDR positif pada kombinasi: SPARSE/NO_VOID
+bab4_results.md: replaced 1x berarti mengikuti tipe *void*: 0/80/150 m
+bab4_results.md: replaced 1x Desain eksperimen: 18 kondisi × 2 protokol (DASF vs DBR
+bab4_results.md: replaced 1x - Jangkauan transmisi: 150 m, 250 m (baseline), 350 m (
+bab4_results.md: replaced 1x - Radius *void*: 0 m (NO_VOID), 60 m, 80 m (baseline), 
+bab4_results.md: replaced 1x - Densitas: SPARSE, MEDIUM, DENSE
+bab4_results.md: replaced 1x Rata-rata dari 18 rata-rata kondisi (masing-masing rata
+bab4_results.md: replaced 1x - **PDR**: DASF 0,3590
+bab4_results.md: replaced 1x - **Energi per paket terkirim**: DASF 5,956 J
+bab4_results.md: replaced 1x - **Delay rata-rata**: DASF 2356 ms
+bab4_results.md: replaced 1x (hasil 10 *seed* setelah penambahan 7 *seed* per kondis
+bab4_results.md: replaced 1x 1. **C10: R250 m, *void* 200 m, DENSE**
+bab4_results.md: replaced 1x 2. **C13: R350 m, NO_VOID, SPARSE**
+bab4_results.md: replaced 1x    - PDR: DASF 0,3180
+bab4_results.md: replaced 1x    - Energi: DASF 8,721 J
+bab4_results.md: replaced 1x    - PDR: DASF 0,4233
+bab4_results.md: replaced 1x    - Energi: DASF 5,658 J
+bab4_results.md: replaced 1x Catatan metodologis tetap berlaku: pemilihan *post-hoc*
+bab5_draft.md: replaced 1x berikut adalah kesimpulan dari penelitian protokol DASF
+bab5_draft.md: replaced 1x memenuhi syarat lengkap K5+: margin progress 3D
+bab5_draft.md: replaced 1x - **Runtime VBVA**
+  Protokol VBVA tidak disertakan dal

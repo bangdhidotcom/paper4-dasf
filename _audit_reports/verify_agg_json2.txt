@@ -1,0 +1,7 @@
+files=136
+metric keys=['generated', 'delivered', 'pdr', 'avgDelayMs', 'p50DelayMs', 'maxDelayMs', 'avgHops', 'hopsHistogram', 'routerTx', 'dataTx', 'ctrlTx', 'txPerDelivered', 'ctrlPerDelivered', 'txPerGenerated', 'totalEnergyJ', 'energyPerDeliveredJ', 'fallbackSharePct', 'throughputKbps', 'nodesWithEnergyModel']
+pairs=36
+DASF: ncond=18 PDR=0.361487 D=2365.4 E=5.932
+DBR: ncond=18 PDR=0.304749 D=1682.9 E=7.031
+deltaPDR=5.674 pp
+deltaDelay=682.5 ms

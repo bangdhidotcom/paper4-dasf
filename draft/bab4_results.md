@@ -1,14 +1,18 @@
-# BAB IV: HASIL DAN PEMBAHASAN
+# BAB IV HASIL DAN PEMBAHASAN
 
 ## 4.1 Lingkup Eksekusi
 
-Matriks final mengeksekusi empat protokol (DBR, EEDBR, VBF, DASF) pada tiga densitas (SPARSE, MEDIUM, DENSE), tiga tipe void (NO_VOID, SMALL_VOID, LARGE_VOID), dan 30 seed, sehingga total 1080 run. Seluruh 1080 file JSON tervalidasi; tidak ada seed hilang.
-DBR dan VBF adalah implementasi upstream UConn yang dipulihkan; EEDBR adalah implementasi kami dengan koreksi tanda depthDiff. VBVA tidak dimasukkan karena gate runtime gagal sebagaimana dicatat pada Bab III. Seed 1 tidak dipakai untuk klaim karena bersifat trap pada LARGE_VOID.
-Setiap nilai PDR disertai interval kepercayaan 95% berbasis t pada df=29. Uji pasangan memakai Wilcoxon signed-rank dua arah dengan koreksi ikatan dan pendekatan normal z=(W-mu)/sqrt(var), tanpa koreksi kontinuitas.
+Matriks final mengeksekusi empat protokol (DBR, EEDBR, VBF, DASF) pada tiga densitas (SPARSE, MEDIUM, DENSE), tiga tipe void (NO_VOID, SMALL_VOID, LARGE_VOID), dan 30 seed sehingga total 1080 run. Seluruh 1080 file JSON tervalidasi. Tidak ada seed hilang. DBR dan VBF adalah implementasi kode sumber asli (upstream) UConn yang dipulihkan. EEDBR adalah implementasi kami dengan koreksi tanda selisih kedalaman (depthDiff). Seed 1 tidak dipakai untuk dasar klaim karena bersifat jebakan (trap, hasil yang menyesatkan) pada LARGE_VOID. Setiap nilai PDR (rasio paket berhasil diterima) disertai interval kepercayaan 95% (rentang estimasi statistik) berbasis distribusi t dengan df=29 (derajat kebebasan 29). Uji pasangan memakai Wilcoxon signed-rank (uji peringkat bertanda berpasangan) dua arah dengan koreksi ikatan (penyesuaian untuk nilai sama) dan hampiran distribusi normal $z=(W-\mu)/\sqrt{var}$ tanpa penyesuaian diskrit ke kontinu.
+
+**Catatan batas statistik**
+
+27 uji Wilcoxon berpasangan belum dikoreksi untuk perbandingan ganda (multiple comparisons). Ambang $p<0,01$ dipakai sebagai ambang pembuka (gate) yang konservatif. Besar efek (magnitude perubahan) dilaporkan sebagai selisih PDR absolut ($\Delta$PDR) pada Tabel 4.10. Tabel per seed (per nomor acak) tersedia pada Lampiran A.
 
 ## 4.2 Ringkasan Metrik per Skenario
 
 ### SPARSE - NO_VOID
+
+**Tabel 4.1.** Ringkasan metrik DASF dan pembanding pada skenario SPARSE - NO_VOID (30 *seed*, mean ± 95% CI).
 
 | Protokol | PDR (%) | 95% CI | Delay (ms) | Hops | tx/delivered | E/delivered (J) |
 |---|---:|---:|---:|---:|---:|---:|
@@ -19,6 +23,8 @@ Setiap nilai PDR disertai interval kepercayaan 95% berbasis t pada df=29. Uji pa
 
 ### SPARSE - SMALL_VOID
 
+**Tabel 4.2.** Ringkasan metrik DASF dan pembanding pada skenario SPARSE - SMALL_VOID (30 *seed*, mean ± 95% CI).
+
 | Protokol | PDR (%) | 95% CI | Delay (ms) | Hops | tx/delivered | E/delivered (J) |
 |---|---:|---:|---:|---:|---:|---:|
 | DBR | 38,1 | 34,44 - 41,75 | 1910 | 2,74 | 39,2 | 4,41 |
@@ -27,6 +33,8 @@ Setiap nilai PDR disertai interval kepercayaan 95% berbasis t pada df=29. Uji pa
 | DASF | 47,3 | 42,86 - 51,81 | 2371 | 2,86 | 21,7 | 3,54 |
 
 ### SPARSE - LARGE_VOID
+
+**Tabel 4.3.** Ringkasan metrik DASF dan pembanding pada skenario SPARSE - LARGE_VOID (30 *seed*, mean ± 95% CI).
 
 | Protokol | PDR (%) | 95% CI | Delay (ms) | Hops | tx/delivered | E/delivered (J) |
 |---|---:|---:|---:|---:|---:|---:|
@@ -37,6 +45,8 @@ Setiap nilai PDR disertai interval kepercayaan 95% berbasis t pada df=29. Uji pa
 
 ### MEDIUM - NO_VOID
 
+**Tabel 4.4.** Ringkasan metrik DASF dan pembanding pada skenario MEDIUM - NO_VOID (30 *seed*, mean ± 95% CI).
+
 | Protokol | PDR (%) | 95% CI | Delay (ms) | Hops | tx/delivered | E/delivered (J) |
 |---|---:|---:|---:|---:|---:|---:|
 | DBR | 45,5 | 43,66 - 47,30 | 1619 | 2,50 | 70,3 | 5,73 |
@@ -45,6 +55,8 @@ Setiap nilai PDR disertai interval kepercayaan 95% berbasis t pada df=29. Uji pa
 | DASF | 46,6 | 44,43 - 48,83 | 1878 | 2,51 | 44,7 | 5,74 |
 
 ### MEDIUM - SMALL_VOID
+
+**Tabel 4.5.** Ringkasan metrik DASF dan pembanding pada skenario MEDIUM - SMALL_VOID (30 *seed*, mean ± 95% CI).
 
 | Protokol | PDR (%) | 95% CI | Delay (ms) | Hops | tx/delivered | E/delivered (J) |
 |---|---:|---:|---:|---:|---:|---:|
@@ -55,6 +67,8 @@ Setiap nilai PDR disertai interval kepercayaan 95% berbasis t pada df=29. Uji pa
 
 ### MEDIUM - LARGE_VOID
 
+**Tabel 4.6.** Ringkasan metrik DASF dan pembanding pada skenario MEDIUM - LARGE_VOID (30 *seed*, mean ± 95% CI).
+
 | Protokol | PDR (%) | 95% CI | Delay (ms) | Hops | tx/delivered | E/delivered (J) |
 |---|---:|---:|---:|---:|---:|---:|
 | DBR | 38,0 | 36,32 - 39,74 | 2136 | 2,94 | 70,7 | 6,38 |
@@ -63,6 +77,8 @@ Setiap nilai PDR disertai interval kepercayaan 95% berbasis t pada df=29. Uji pa
 | DASF | 43,7 | 40,51 - 46,97 | 2423 | 2,91 | 40,7 | 5,63 |
 
 ### DENSE - NO_VOID
+
+**Tabel 4.7.** Ringkasan metrik DASF dan pembanding pada skenario DENSE - NO_VOID (30 *seed*, mean ± 95% CI).
 
 | Protokol | PDR (%) | 95% CI | Delay (ms) | Hops | tx/delivered | E/delivered (J) |
 |---|---:|---:|---:|---:|---:|---:|
@@ -73,6 +89,8 @@ Setiap nilai PDR disertai interval kepercayaan 95% berbasis t pada df=29. Uji pa
 
 ### DENSE - SMALL_VOID
 
+**Tabel 4.8.** Ringkasan metrik DASF dan pembanding pada skenario DENSE - SMALL_VOID (30 *seed*, mean ± 95% CI).
+
 | Protokol | PDR (%) | 95% CI | Delay (ms) | Hops | tx/delivered | E/delivered (J) |
 |---|---:|---:|---:|---:|---:|---:|
 | DBR | 44,4 | 42,53 - 46,20 | 1686 | 2,55 | 110,5 | 7,07 |
@@ -81,6 +99,8 @@ Setiap nilai PDR disertai interval kepercayaan 95% berbasis t pada df=29. Uji pa
 | DASF | 45,3 | 43,36 - 47,32 | 1860 | 2,50 | 67,0 | 6,98 |
 
 ### DENSE - LARGE_VOID
+
+**Tabel 4.9.** Ringkasan metrik DASF dan pembanding pada skenario DENSE - LARGE_VOID (30 *seed*, mean ± 95% CI).
 
 | Protokol | PDR (%) | 95% CI | Delay (ms) | Hops | tx/delivered | E/delivered (J) |
 |---|---:|---:|---:|---:|---:|---:|
@@ -91,47 +111,104 @@ Setiap nilai PDR disertai interval kepercayaan 95% berbasis t pada df=29. Uji pa
 
 ## 4.3 Perbandingan Berpasangan
 
-Nilai positif pada ΔPDR berarti DASF lebih tinggi dibanding baseline. Kolom p adalah p-value Wilcoxon dua arah.
+Nilai positif pada $\Delta$PDR berarti DASF lebih tinggi dibanding baseline (protokol pembanding). Kolom p adalah p-value (probabilitas hasil kebetulan) Wilcoxon dua arah.
 
-Tabel 4.3. Perbandingan berpasangan DASF terhadap baseline (30 seed).
+**Tabel 4.10.** Perbandingan berpasangan DASF terhadap baseline (30 seed).
 
-| Densitas | Void | Baseline | ΔPDR (pp) | Menang | p | ΔDelay (ms) | K5+ (p<0,01 & Δ>0) |
+| Densitas | Void | Baseline | $\Delta$PDR (pp) | Menang | p | $\Delta$Delay (ms) | K5+ ($p<0,01$ & $\Delta>0$) |
 |---|---|---|---:|---:|---:|---:|---|
-| SPARSE | NO_VOID | DBR | +8,1 | 21/30 |   0,0044 | +463 | YA |
-| SPARSE | NO_VOID | EEDBR | +6,1 | 17/30 |   0,0410 | +422 | tidak |
-| SPARSE | NO_VOID | VBF | -3,1 | 11/30 |   0,2059 | +409 | tidak |
-| SPARSE | SMALL_VOID | DBR | +9,2 | 23/30 |   0,0015 | +462 | YA |
-| SPARSE | SMALL_VOID | EEDBR | +8,8 | 20/30 |   0,0028 | +414 | YA |
-| SPARSE | SMALL_VOID | VBF | +5,3 | 19/30 |   0,1950 | +462 | tidak |
-| SPARSE | LARGE_VOID | DBR | +10,6 | 20/30 |   0,0023 | +523 | YA |
-| SPARSE | LARGE_VOID | EEDBR | +11,2 | 25/30 |  <0,0001 | +329 | YA |
-| SPARSE | LARGE_VOID | VBF | +14,0 | 21/30 |   0,0058 | +716 | YA |
-| MEDIUM | NO_VOID | DBR | +1,2 | 16/30 |   0,3990 | +258 | tidak |
-| MEDIUM | NO_VOID | EEDBR | -0,2 | 13/30 |   0,4908 | +263 | tidak |
-| MEDIUM | NO_VOID | VBF | +1,2 | 16/30 |   0,5577 | +197 | tidak |
-| MEDIUM | SMALL_VOID | DBR | +4,6 | 20/30 |   0,0044 | +265 | YA |
-| MEDIUM | SMALL_VOID | EEDBR | -0,3 | 15/30 |   0,9099 | +299 | tidak |
-| MEDIUM | SMALL_VOID | VBF | +3,3 | 19/30 |   0,1470 | +254 | tidak |
-| MEDIUM | LARGE_VOID | DBR | +5,7 | 19/30 |   0,0033 | +287 | YA |
-| MEDIUM | LARGE_VOID | EEDBR | +2,4 | 17/30 |   0,2563 | +386 | tidak |
-| MEDIUM | LARGE_VOID | VBF | +17,8 | 29/30 |  <0,0001 | +510 | YA |
-| DENSE | NO_VOID | DBR | -1,1 | 10/30 |   0,1986 | +202 | tidak |
-| DENSE | NO_VOID | EEDBR | -7,4 | 3/30 |  <0,0001 | +211 | tidak |
-| DENSE | NO_VOID | VBF | +3,0 | 15/30 |   0,2429 | +144 | tidak |
-| DENSE | SMALL_VOID | DBR | +1,0 | 17/30 |   0,2748 | +174 | tidak |
-| DENSE | SMALL_VOID | EEDBR | -4,8 | 6/30 |   0,0009 | +222 | tidak |
-| DENSE | SMALL_VOID | VBF | +6,0 | 22/30 |   0,0021 | +164 | YA |
-| DENSE | LARGE_VOID | DBR | -0,5 | 13/30 |   0,8936 | +111 | tidak |
-| DENSE | LARGE_VOID | EEDBR | -2,9 | 9/30 |   0,0350 | +206 | tidak |
-| DENSE | LARGE_VOID | VBF | +18,2 | 26/30 |  <0,0001 | +317 | YA |
+| SPARSE | NO_VOID | DBR | +8,1 | 21/30 | 0,0044 | +463 | YA |
+| SPARSE | NO_VOID | EEDBR | +6,1 | 17/30 | 0,0410 | +422 | tidak |
+| SPARSE | NO_VOID | VBF | -3,1 | 11/30 | 0,2059 | +409 | tidak |
+| SPARSE | SMALL_VOID | DBR | +9,2 | 23/30 | 0,0015 | +462 | YA |
+| SPARSE | SMALL_VOID | EEDBR | +8,8 | 20/30 | 0,0028 | +414 | YA |
+| SPARSE | SMALL_VOID | VBF | +5,3 | 19/30 | 0,1950 | +462 | tidak |
+| SPARSE | LARGE_VOID | DBR | +10,6 | 20/30 | 0,0023 | +523 | YA |
+| SPARSE | LARGE_VOID | EEDBR | +11,2 | 25/30 | <0,0001 | +329 | YA |
+| SPARSE | LARGE_VOID | VBF | +14,0 | 21/30 | 0,0058 | +716 | YA |
+| MEDIUM | NO_VOID | DBR | +1,2 | 16/30 | 0,3990 | +258 | tidak |
+| MEDIUM | NO_VOID | EEDBR | -0,2 | 13/30 | 0,4908 | +263 | tidak |
+| MEDIUM | NO_VOID | VBF | +1,2 | 16/30 | 0,5577 | +197 | tidak |
+| MEDIUM | SMALL_VOID | DBR | +4,6 | 20/30 | 0,0044 | +265 | YA |
+| MEDIUM | SMALL_VOID | EEDBR | -0,3 | 15/30 | 0,9099 | +299 | tidak |
+| MEDIUM | SMALL_VOID | VBF | +3,3 | 19/30 | 0,1470 | +254 | tidak |
+| MEDIUM | LARGE_VOID | DBR | +5,7 | 19/30 | 0,0033 | +287 | YA |
+| MEDIUM | LARGE_VOID | EEDBR | +2,4 | 17/30 | 0,2563 | +386 | tidak |
+| MEDIUM | LARGE_VOID | VBF | +17,8 | 29/30 | <0,0001 | +510 | YA |
+| DENSE | NO_VOID | DBR | -1,1 | 10/30 | 0,1986 | +202 | tidak |
+| DENSE | NO_VOID | EEDBR | -7,4 | 3/30 | <0,0001 | +211 | tidak |
+| DENSE | NO_VOID | VBF | +3,0 | 15/30 | 0,2429 | +144 | tidak |
+| DENSE | SMALL_VOID | DBR | +1,0 | 17/30 | 0,2748 | +174 | tidak |
+| DENSE | SMALL_VOID | EEDBR | -4,8 | 6/30 | 0,0009 | +222 | tidak |
+| DENSE | SMALL_VOID | VBF | +6,0 | 22/30 | 0,0021 | +164 | YA |
+| DENSE | LARGE_VOID | DBR | -0,5 | 13/30 | 0,8936 | +111 | tidak |
+| DENSE | LARGE_VOID | EEDBR | -2,9 | 9/30 | 0,0350 | +206 | tidak |
+| DENSE | LARGE_VOID | VBF | +18,2 | 26/30 | <0,0001 | +317 | YA |
 
-## 4.4 Trade-off dan Kedisiplinan Klaim
+## 4.4 Pertukaran Manfaat dan Kedisiplinan Klaim
 
-DASF memenuhi syarat signifikansi p<0,01 dengan ΔPDR positif pada kombinasi: SPARSE/NO_VOID vs DBR, SPARSE/SMALL_VOID vs DBR, SPARSE/SMALL_VOID vs EEDBR, SPARSE/LARGE_VOID vs DBR, SPARSE/LARGE_VOID vs EEDBR, SPARSE/LARGE_VOID vs VBF, MEDIUM/SMALL_VOID vs DBR, MEDIUM/LARGE_VOID vs DBR, MEDIUM/LARGE_VOID vs VBF, DENSE/SMALL_VOID vs VBF, DENSE/LARGE_VOID vs VBF. Klaim keunggulan hanya dapat dinyatakan untuk kombinasi tersebut. Klaim ini bersifat spesifik skenario, terutama void dan SPARSE; pada DENSE tanpa void EEDBR tetap lebih unggul secara signifikan.
+DASF memenuhi syarat signifikansi $p<0,01$ dengan $\Delta$PDR positif pada kombinasi SPARSE/NO_VOID vs DBR, SPARSE/SMALL_VOID vs DBR, SPARSE/SMALL_VOID vs EEDBR, SPARSE/LARGE_VOID vs DBR, SPARSE/LARGE_VOID vs EEDBR, SPARSE/LARGE_VOID vs VBF, MEDIUM/SMALL_VOID vs DBR, MEDIUM/LARGE_VOID vs DBR, MEDIUM/LARGE_VOID vs VBF, DENSE/SMALL_VOID vs VBF, DENSE/LARGE_VOID vs VBF. Klaim keunggulan hanya dapat dinyatakan untuk kombinasi tersebut. Klaim ini bersifat spesifik skenario terutama void dan SPARSE. Pada DENSE tanpa void EEDBR tetap lebih unggul secara signifikan.
 
-Syarat K5 terpenuhi hanya dalam desain terkunci: margin progress 3D δ=20 m, gate dan trigger memakai tes progress yang sama secara bersamaan, 30 seed, dan biaya delay dilaporkan pada Tabel 4.3. Generalisasi ke seluruh densitas tidak dilakukan.
+Syarat K5 (lima kriteria klaim) terpenuhi hanya dalam desain terkunci dengan margin kemajuan tiga dimensi (3D) $\delta=20$ m, gate (penentu status void) dan trigger (pemicu pemulihan) memakai tes kemajuan yang sama secara bersamaan, 30 seed, dan biaya delay dilaporkan pada Tabel 4.10. Klaim signifikansi tidak diperluas ke luar desain terkunci. Uji generalisasi topologi pada Bab IV Subbab 4.5 bersifat deskriptif dan tidak dipakai untuk memperkuat klaim K5+.
 
-Di luar kombinasi tersebut, VBF tetap lebih tinggi pada SPARSE/NO_VOID (52,0% melawan 48,9%) dan EEDBR lebih tinggi pada DENSE/NO_VOID (51,5% melawan 44,0%) serta DENSE/SMALL_VOID (50,2% melawan 45,3%). DASF juga kalah secara signifikan dari EEDBR pada DENSE/NO_VOID (Δ=-7,4 pp, p<0,0001) dan DENSE/SMALL_VOID (Δ=-4,8 pp, p=0,0009). Temuan ini menegaskan bahwa mekanisme progress menguntungkan terutama pada skenario void, bukan pada semua kondisi.
+Di luar kombinasi tersebut, VBF tetap lebih tinggi pada SPARSE/NO_VOID (52,0% vs 48,9%) dan EEDBR lebih tinggi pada DENSE/NO_VOID (51,5% vs 44,0%) serta DENSE/SMALL_VOID (50,2% vs 45,3%). DASF juga kalah secara signifikan dari EEDBR pada DENSE/NO_VOID ($\Delta=-7,4$ pp, $p<0,0001$) dan DENSE/SMALL_VOID ($\Delta=-4,8$ pp, $p=0,0009$). Temuan ini menegaskan bahwa mekanisme progress menguntungkan terutama pada skenario void, bukan pada semua kondisi.
 
-Secara konsisten, mekanisme progress 3D δ=20 m mengganti sebagian transmisi greedy yang gagal dengan fallback yang lebih mahal secara delay. Penurunan tx/delivered dan energi/delivered kuat pada SPARSE, tetapi pada MEDIUM/DENSE keunggulan efisiensi tidak konsisten dan harus dibaca bersama biaya delay; kenaikan delay mencapai +716 ms pada SPARSE/LARGE_VOID melawan VBF. Tidak ada klaim unicast MAC; seluruh transmisi memakai AquaSimBroadcastMac.
+Secara konsisten, mekanisme kemajuan tiga dimensi (3D) $\delta=20$ m mengganti sebagian transmisi serakah (greedy, memilih penerus terdekat ke sink) yang gagal dengan mode cadangan (fallback) yang lebih mahal secara delay. Penurunan tx/delivered dan energi/delivered kuat pada SPARSE, tetapi pada MEDIUM/DENSE keunggulan efisiensi tidak konsisten dan harus dibaca bersama biaya delay. Kenaikan delay mencapai +716 ms pada SPARSE/LARGE_VOID melawan VBF. Tidak ada klaim unicast MAC. Seluruh transmisi memakai `AquaSimBroadcastMac`.
 
+## 4.5 Uji Generalisasi Topologi
+
+### 4.5.1 Latar Belakang dan Desain
+
+Uji generalisasi ini dilakukan sebagai respons atas kekhawatiran *external validity* dari matriks utama (1080 run) yang hanya mencakup satu titik jangkauan transmisi (transRange = 250 m) pada matriks utama, tiga ukuran void, dan tiga densitas. Untuk memvalidasi apakah keunggulan DASF pada skenario void dan SPARSE serta keterbatasannya pada DENSE bersifat robust di luar *design space* terkunci tersebut, kami melakukan *full rollback* ke kode *baseline* terverifikasi (hash `dasf.cc` 299e8b05..., diverifikasi 12/12 metrik bit-identik dengan matriks4 pada 3 run uji) dan menjalankan eksperimen generalisasi pada *harness* yang sama.
+
+*Harness* hanya menerima dua parameter CLI baru (`--transRange` dan `--voidRadius`) dengan nilai default identik dengan *baseline* (250 m, sedangkan `--voidRadius = 0` berarti mengikuti tipe *void* 0/80/150 m untuk NO_VOID/SMALL_VOID/LARGE_VOID). Logika routing DASF dan DBR **tidak diubah**. Kode yang diuji adalah *baseline* yang persis sama dengan matriks utama (rollback terverifikasi bit-exact).
+
+Desain eksperimen terdiri atas 18 kondisi × 2 protokol (DASF vs DBR) × 3 *seed* = 108 run. Variasi yang diuji adalah sebagai berikut.
+- Jangkauan transmisi diuji pada 150 m, 250 m sebagai baseline, dan 350 m melalui `--transRange`.
+- Radius *void* diuji pada 0 m untuk NO_VOID, 60 m, 80 m sebagai baseline, 150 m, dan 200 m melalui `--voidRadius`.
+- Densitas yang diuji adalah SPARSE, MEDIUM, dan DENSE.
+
+Semua 108 file JSON valid. 0 *failure*. Model PHY *harness* tidak menjatuhkan paket tabrakan (*collision_flag* ≈ 0), sehingga metrik variasi *link-loss* / reliabilitas tautan berbasis PHY seperti ETX/PRR tidak memiliki variasi informasi. Kualitas tautan tidak dievaluasi dalam uji ini.
+
+### 4.5.2 Hasil Agregat
+
+Rata-rata dihitung dari 18 kondisi dengan masing-masing kondisi dirata-ratakan dari 3 *seed*.
+- **PDR**
+
+  DASF 0,3590 vs DBR 0,3095 ($\Delta$ +4,94 pp)
+- **Energi per paket terkirim**
+
+  DASF 5,956 J vs DBR 6,953 J
+- **Delay rata-rata**
+
+  DASF 2356 ms vs DBR 1684 ms
+
+DASF menang pada **16 dari 18 kondisi**. Kemenangan terbesar terjadi pada jangkauan 150 m ($\Delta$ +14,22 hingga +15,51 pp, DBR turun tajam hingga PDR 0,0000–0,1844 tergantung densitas) dan pada kondisi R350 m / *void* 200 m / SPARSE ($\Delta$ +21,70 pp). DASF juga lebih efisien energi secara agregat (rata-rata 5,956 J vs 6,953 J) namun mengorbankan delay lebih tinggi (rata-rata +672 ms).
+
+### 4.5.3 Dua Kondisi dengan Indikasi Penurunan
+
+Dua kondisi di mana DASF menunjukkan indikasi penurunan terhadap DBR (hasil 10 *seed* setelah penambahan 7 *seed* per kondisi)
+
+1. **C10 R250 m, *void* 200 m, DENSE**
+
+   - PDR DASF 0,3180 berbanding DBR 0,3501, sehingga $\Delta$ −3,21 pp.
+   - Median $\Delta$ −3,06 pp dengan SD 7,62 pp.
+   - DASF lebih tinggi pada 3/10 *seed* dan sign-test dua arah eksak menghasilkan $p = 0,3438$.
+   - Energi DASF 8,721 J berbanding DBR 8,265 J.
+
+2. **C13 R350 m, NO_VOID, SPARSE**
+
+   - PDR DASF 0,4233 berbanding DBR 0,4924, sehingga $\Delta$ −6,92 pp.
+   - Median $\Delta$ −4,39 pp dengan SD 10,51 pp.
+   - DASF lebih tinggi pada 3/10 *seed* dan sign-test dua arah eksak menghasilkan $p = 0,3438$.
+   - Energi DASF 5,658 J berbanding DBR 4,965 J.
+
+Kedua kondisi ini dipilih *post-hoc* dari screening 3 *seed* karena tampak terburuk. Penambahan *seed* menurunkan *noise* tetapi **tidak menghilangkan bias seleksi**. Hasil ini bersifat **deskriptif**, bukan uji konfirmatori independen, dan tidak boleh dipakai untuk klaim populasi. Karena $p = 0,3438 > 0,01$, tidak ada bukti signifikansi statistik. Keduanya dilaporkan sebagai indikasi penurunan untuk mencerminkan ketidakpastian ini.
+
+### 4.5.4 Catatan Deskriptif dan Penambahan Seed
+
+**Penting**
+
+3 *seed* pada uji generalisasi bersifat **DESKRIPTIF**. Jangan menggunakan *p-value* atau klaim signifikansi statistik untuk uji ini. Data ini bertujuan mengidentifikasi tren dan indikasi penurunan untuk merancang eksperimen confirmatory di masa depan dengan *seed* lebih banyak.
+
+Setelah screening 3 *seed*, kami menambahkan 7 *seed* per kondisi (2 kondisi × 2 protokol × 7 *seed* tambahan = 28 run) pada C10 dan C13 untuk mengurangi *noise* estimasi. Masing-masing kondisi kini memiliki 10 *seed*. Catatan metodologis tetap berlaku bahwa pemilihan *post-hoc* berarti hasil ini tetap deskriptif dan tidak menghilangkan bias seleksi.

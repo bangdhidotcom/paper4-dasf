@@ -1,0 +1,10 @@
+=== MATH at 596
+  596 num=False text=
+  597 num=False text=
+  598 num=True text=adalah waktu tunggu sebelum transmisi paket.
+  599 num=True text=adalah faktor skala acak atau konstanta prioritas.
+  600 num=True text=adalah kedalaman node pengirim.
+  601 num=True text=adalah kedalaman node penerima.
+  602 num=True text=adalah jangkauan transmisi maksimum.
+  603 num=False text=Rumus 3.2. Holding time normal DASF.
+  604 num=False text=

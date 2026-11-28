@@ -1,0 +1,45 @@
+DOCX bytes=539291 mtime=1795615516
+PDF  bytes=1674738 mtime=1795615544
+OMML oMathPara=14
+drawing=7
+tables=16
+tblBorders=16
+pageBreakBefore=19
+sectPr=2
+abstractNum=18
+num=34
+bullet lvlText=23
+decimal lvlText=%1. 0
+heading DAFTAR GAMBAR: 1
+heading DAFTAR TABEL: 1
+heading DAFTAR RUMUS: 1
+heading DAFTAR PUSTAKA: 1
+bab headings: ['BAB I PENDAHULUAN\t11', 'BAB II TINJAUAN PUST', 'BAB III METODOLOGI P', 'BAB IV HASIL DAN PEM', 'BAB V KESIMPULAN DAN', 'BAB I PENDAHULUAN', 'BAB I PENDAHULUAN be', 'BAB II TINJAUAN PUST', 'BAB III METODOLOGI P', 'BAB IV HASIL DAN PEM', 'BAB V KESIMPULAN DAN', 'BAB II TINJAUAN PUST', 'BAB III METODOLOGI P', 'BAB IV HASIL DAN PEM', 'BAB V KESIMPULAN DAN']
+caption Gambar=12
+caption Tabel=30
+caption Rumus=14
+DOCX bad 'Kruskal-Wallis': 0
+DOCX bad 'Dunn': 0
+DOCX bad 'radius 50 m': 0
+DOCX bad 'di atas 90%': 0
+DOCX bad 'Fase filtrasi ide': 0
+DOCX bad 'Tolak ide': 0
+DOCX bad 'VBVA': 0
+DOCX bad '—': 0
+DOCX bad '§': 0
+DOCX bad '**': 0
+PDF pages=131
+PDF bad '§': 0
+PDF bad '—': 0
+PDF bad '**': 0
+PDF bad 'Kruskal-Wallis': 0
+PDF bad 'Dunn post-hoc': 0
+PDF bad 'radius 50 m': 0
+PDF bad 'di atas 90%': 0
+PDF bad 'Fase filtrasi ide': 0
+PDF bad 'Tolak ide': 0
+PDF bad 'VBVA': 0
+PDF "PDR di atas"=0
+PDF "Wilcoxon"=18
+PDF "Gambar 3.2"=2
+large tables rows=[1081]

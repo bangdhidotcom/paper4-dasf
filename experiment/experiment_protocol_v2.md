@@ -1,5 +1,7 @@
 # Experiment Protocol v2 (Gate 7 Compliant)
 
+**Banner status:** dokumen ini adalah **rencana lama (2026-10-28)** untuk desain 5–11 protokol / 7.500–14.400 run; **bukan protokol final**. Protokol final = 4 protokol × 3 densitas × 3 void × 30 seed = 1080 run, lihat Bab III dan `REPRODUCE.md`. Angka contoh di dalam dokumen (mis. PDR 62,3%, 14.400 run) ilustratif/usang.
+
 ## 1. Design Overview
 - **Paired design rationale:** To account for high variance inherent in underwater network topologies, we employ a paired design where each protocol (DBR, DBR-DAF, VBF, HH-VBF, VAPR) is evaluated using the exact same set of node positions (topology) and random seed for each replicate. This isolates the protocol performance from topological variations.
 - **Mixed-effects model justification:** A mixed-effects model is used to account for fixed effects of experimental factors (Protocol, Density, VoidSize) while treating Topology and Seed as random effects, thus providing robust statistical power for comparing protocols.

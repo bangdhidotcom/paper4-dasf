@@ -1,0 +1,8 @@
+Perbandingan rata-rata 3 seed (debug vs baseline matrix4 subset)
+Jumlah baris ringkasan: 108
+
+PROTO      PDR_new   PDR_old   dPDR_pp  Delay_new  Delay_old    E_new    E_old  Ctrl_new  Ctrl_old
+DBR         0.4043    0.4043      0.00     1886.4     1886.4    6.024    6.024         0         0
+EEDBR       0.4770    0.4770      0.00     1898.3     1898.3    5.432    5.432       910       910
+VBF         0.3502    0.3502      0.00     1765.8     1765.8   14.013   14.013         0         0
+DASF        0.3463    0.4538    -10.76     2154.3     2179.5    7.014    5.474      1092      1092

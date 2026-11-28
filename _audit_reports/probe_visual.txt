@@ -1,0 +1,48 @@
+P4 x0=308.8 sz=12.0 font=TimesNewRomanPSMT :: '2'
+P4 x0=278.0 sz=14.0 font=TimesNewRomanPS-Bo :: 'ABSTRAK'
+P4 x0=150.3 sz=12.0 font=TimesNewRomanPSMT :: 'Perkembangan Jaringan Sensor Nirkabel (WSN) ke lingkungan ba'
+P4 x0=113.4 sz=12.0 font=TimesNewRomanPSMT :: 'menghasilkan Jaringan Sensor Bawah Air (Underwater Wireless '
+P4 x0=113.4 sz=12.0 font=TimesNewRomanPSMT :: 'Networks, UWSN). Jaringan ini menghadapi tantangan berupa ra'
+P4 x0=113.4 sz=12.0 font=TimesNewRomanPSMT :: 'yang lambat, kapasitas kirim data yang terbatas, atenuasi si'
+P4 x0=113.4 sz=12.0 font=TimesNewRomanPSMT :: 'void yaitu area kosong tanpa node penerus. Penelitian ini me'
+P4 x0=113.4 sz=12.0 font=TimesNewRomanPSMT :: '(Depth-Aware Sector-based Forwarding), protokol routing gabu'
+P4 x0=113.4 sz=12.0 font=TimesNewRomanPSMT :: 'mode kerja. Mode normal meniru DBR melalui holding time berb'
+P4 x0=113.4 sz=12.0 font=TimesNewRomanPSMT :: 'dan pembatalan kiriman ganda. Mode cadangan berbasis sektor '
+P4 x0=113.4 sz=12.0 font=TimesNewRomanPSMT :: 'void terdeteksi. Pengujian dilakukan dengan ns-3.42 dan Aqua'
+P4 x0=113.4 sz=12.0 font=TimesNewRomanPSMT :: 'volume 1000 × 500 × 100 m dengan tiga densitas dan tiga sken'
+---
+P5 x0=308.8 sz=12.0 font=TimesNewRomanPSMT :: '3'
+P5 x0=273.8 sz=14.0 font=TimesNewRomanPS-Bo :: 'ABSTRACT'
+P5 x0=150.3 sz=12.0 font=TimesNewRomanPSMT :: 'Extending Wireless Sensor Networks (WSN) to underwater envir'
+P5 x0=113.4 sz=12.0 font=TimesNewRomanPSMT :: 'produces Underwater Wireless Sensor Networks (UWSN). This ne'
+P5 x0=113.4 sz=12.0 font=TimesNewRomanPSMT :: 'slow sound propagation, limited data bandwidth, signal atten'
+P5 x0=113.4 sz=12.0 font=TimesNewRomanPSMT :: 'regions without a forwarding node. This research proposes DA'
+P5 x0=113.4 sz=12.0 font=TimesNewRomanPSMT :: 'Sector-based Forwarding), a hybrid routing protocol with two'
+P5 x0=113.4 sz=12.0 font=TimesNewRomanPSMT :: 'The normal mode imitates DBR through depth-based holding tim'
+P5 x0=113.4 sz=12.0 font=TimesNewRomanPSMT :: 'cancellation. The sector-based fallback mode is activated on'
+P5 x0=113.4 sz=12.0 font=TimesNewRomanPSMT :: 'detected. Evaluation uses ns-3.42 with Aqua-Sim-NG on a 1000'
+P5 x0=113.4 sz=12.0 font=TimesNewRomanPSMT :: 'volume with three densities and three void scenarios. The ma'
+P5 x0=113.4 sz=12.0 font=TimesNewRomanPSMT :: '1080 runs of four protocols with 30 seeds. Analysis uses 95%'
+---
+P6 x0=308.8 sz=12.0 font=TimesNewRomanPSMT :: '4'
+P6 x0=245.6 sz=14.0 font=TimesNewRomanPS-Bo :: 'KATA PENGANTAR'
+P6 x0=150.3 sz=12.0 font=TimesNewRomanPSMT :: 'Puji syukur kami panjatkan ke hadirat Allah SWT atas segala '
+P6 x0=113.4 sz=12.0 font=TimesNewRomanPSMT :: 'karunia dan hidayah-Nya, sehingga saya dapat menyelesaikan l'
+P6 x0=113.4 sz=12.0 font=TimesNewRomanPSMT :: 'berjudul "DASF, Depth-Aware Sector-based Forwarding dengan D'
+P6 x0=113.4 sz=12.0 font=TimesNewRomanPSMT :: 'Dual-Level untuk UWSN" ini dengan baik.'
+P6 x0=150.3 sz=12.0 font=TimesNewRomanPSMT :: 'Tugas akhir ini disusun untuk memenuhi salah satu persyarata'
+P6 x0=113.4 sz=12.0 font=TimesNewRomanPSMT :: 'meraih gelar Sarjana pada Program Studi Informatika, Fakulta'
+P6 x0=113.4 sz=12.0 font=TimesNewRomanPSMT :: 'Universitas Muhammadiyah Malang. Saya menyadari bahwa penyel'
+P6 x0=113.4 sz=12.0 font=TimesNewRomanPSMT :: 'akhir ini tidak terlepas dari bantuan, dukungan, dan doronga'
+P6 x0=113.4 sz=12.0 font=TimesNewRomanPSMT :: 'Oleh karena itu, saya ingin mengucapkan terima kasih yang se'
+P6 x0=113.4 sz=12.0 font=TimesNewRomanPSMT :: 'kepada pihak berikut.'
+---
+PDF SISTEMATIKA page 19
+  1. BAB I PENDAHULUAN 
+  Bab ini berisi latar belakang, rumusan masalah, tujuan, batasan, 
+  2. BAB II TINJAUAN PUSTAKA 
+  Bab ini memaparkan tinjauan umum UWSN, klasifikasi protokol 
+  Bab ini menjelaskan perancangan protokol DASF, implementasi 
+  Bab ini mempresentasikan hasil eksperimen 1080 run, analisis 
+  Bab ini berisi kesimpulan pencapaian tujuan, kontribusi, 
+PDF LAMPIRAN B page 10:   | 8  | LAMPIRAN B RINGKASAN UJI GENERALISASI TOPOLOGI ............................... 130  |   | 

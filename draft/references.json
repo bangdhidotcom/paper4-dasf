@@ -81,14 +81,14 @@
   },
   "Haque2020": {
     "authors": "Haque, K.F., Kabir, K.H., Abdelgawad, A.",
-    "title": "Advancement of Routing Protocols and Applications of Underwater Wireless Sensor Network — A Survey",
+    "title": "Advancement of Routing Protocols and Applications of Underwater Wireless Sensor Network (UWSN): A Survey",
     "venue": "Journal of Sensor and Actuator Networks",
     "volume": "9",
     "number": "2",
-    "pages": "13",
+    "pages": "19",
     "year": 2020,
-    "doi": "10.3390/jsan9020013",
-    "evidence_url": "https://www.mdpi.com/2229-5518/9/2/13",
+    "doi": "10.3390/jsan9020019",
+    "evidence_url": "https://www.mdpi.com/2224-2708/9/2/19",
     "access": "Open Access",
     "status": "VERIFIED"
   },

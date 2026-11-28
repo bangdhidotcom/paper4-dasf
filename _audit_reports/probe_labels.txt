@@ -1,0 +1,25 @@
+content_bab1_bab2_fixed.md:79: **Tabel 1.1.** Tahapan pengerjaan penelitian.
+content_bab1_bab2_fixed.md:152: **Gap 1. Dual-Mode Switching Tidak Tereksplorasi.** Semua protokol DBR family bekerja dalam satu mode tetap. Belum terdapat protok
+content_bab1_bab2_fixed.md:154: **Gap 2. Deteksi Void Hanya Single-Level.** Deteksi void yang ada umumnya dilakukan di level relay saja. Tidak ada mekanisme detek
+content_bab1_bab2_fixed.md:156: **Gap 3. Parameter Fallback Statis.** Pendekatan sektor statis menggunakan sudut tetap yang tidak adaptif terhadap ukuran void. Pa
+content_bab1_bab2_fixed.md:194: **Tabel 2.1.** Parameter sudut sektor per kelas void.
+content_bab1_bab2_fixed.md:217: **Tabel 2.2.** Set pembanding kuantitatif final.
+bab3_draft.md:78: **Tabel 3.1.** Tiga kontrol ablasi wajib dan buktinya.
+bab3_draft.md:92: **Tabel 3.2.** Parameter implementasi dan lokasi kode.
+bab3_draft.md:110: **Rumus 3.1.** Holding time DBR.
+bab3_draft.md:122: **Rumus 3.2.** Holding time normal DASF.
+bab3_draft.md:132: **Rumus 3.3.** Seleksi pipa VBF.
+bab3_draft.md:143: **Rumus 3.4.** Holding time mode pemulihan.
+bab3_draft.md:154: **Rumus 3.5.** Definisi progress 3D.
+bab3_draft.md:164: **Rumus 3.6.** Statistik Wilcoxon.
+bab3_draft.md:175: **Rumus 3.7.** Besar efek perubahan PDR.
+bab4_results.md:15: **Tabel 4.1.** Ringkasan metrik DASF dan pembanding pada skenario SPARSE - NO_VOID (30 *seed*, mean ± 95% CI).
+bab4_results.md:26: **Tabel 4.2.** Ringkasan metrik DASF dan pembanding pada skenario SPARSE - SMALL_VOID (30 *seed*, mean ± 95% CI).
+bab4_results.md:37: **Tabel 4.3.** Ringkasan metrik DASF dan pembanding pada skenario SPARSE - LARGE_VOID (30 *seed*, mean ± 95% CI).
+bab4_results.md:48: **Tabel 4.4.** Ringkasan metrik DASF dan pembanding pada skenario MEDIUM - NO_VOID (30 *seed*, mean ± 95% CI).
+bab4_results.md:59: **Tabel 4.5.** Ringkasan metrik DASF dan pembanding pada skenario MEDIUM - SMALL_VOID (30 *seed*, mean ± 95% CI).
+bab4_results.md:70: **Tabel 4.6.** Ringkasan metrik DASF dan pembanding pada skenario MEDIUM - LARGE_VOID (30 *seed*, mean ± 95% CI).
+bab4_results.md:81: **Tabel 4.7.** Ringkasan metrik DASF dan pembanding pada skenario DENSE - NO_VOID (30 *seed*, mean ± 95% CI).
+bab4_results.md:92: **Tabel 4.8.** Ringkasan metrik DASF dan pembanding pada skenario DENSE - SMALL_VOID (30 *seed*, mean ± 95% CI).
+bab4_results.md:103: **Tabel 4.9.** Ringkasan metrik DASF dan pembanding pada skenario DENSE - LARGE_VOID (30 *seed*, mean ± 95% CI).
+bab4_results.md:116: **Tabel 4.10.** Perbandingan berpasangan DASF terhadap baseline (30 seed).

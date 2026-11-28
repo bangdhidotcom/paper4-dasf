@@ -1,0 +1,5 @@
+old_combined cell='Kondisi' style=None ind=None
+old_combined cell='Transmisi (m)' style=None ind=None
+old_combined cell='C01' style=None ind=None
+old_combined cell='150' style=None ind=None
+old_combined STYLE Normal ind=None

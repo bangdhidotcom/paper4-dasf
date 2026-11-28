@@ -1,0 +1,126 @@
+﻿| Rumus 3.2 | `double th = 4.0 * (1.0 - std::min(1.0, delta/100.0)) * 0.2 + Uniform(0, 0.005);` | `aqua-sim-routing-dasf.cc` | Holding time normal DASF |
+| Rumus 3.3 | `double d_perp = CalculatePerpendicularDistance(p, sk); if (d_perp <= W/2)` | `aqua-sim-routing-vbf.cc` | Seleksi pipa VBF |
+| Rumus 3.4 | `double th = 0.2 * (0.5 * (1 - progress) + 0.5 * (1 - eRatio)) + Uniform(0, 0.005);` | `aqua-sim-routing-dasf.cc` | Holding time mode pemulihan |
+| Rumus 3.5 | `double progress = Clamp((senderSinkDist - selfSinkDist) / 100.0, 0.0, 1.0);` | `aqua-sim-routing-dasf.cc` | Definisi progress 3D |
+| Rumus 3.6 | `double z = (W - mu) / std::sqrt(var);` | Skrip analisis statistik | Statistik Wilcoxon berpasangan |
+| Rumus 3.7 | `double deltaPdr = pdrDasf - pdrBaseline;` | Skrip analisis perbandingan | Besar efek perubahan PDR |
+
+## 3.7 Lingkungan Pengujian dan Build
+---
+| Rumus 3.3 | `double d_perp = CalculatePerpendicularDistance(p, sk); if (d_perp <= W/2)` | `aqua-sim-routing-vbf.cc` | Seleksi pipa VBF |
+| Rumus 3.4 | `double th = 0.2 * (0.5 * (1 - progress) + 0.5 * (1 - eRatio)) + Uniform(0, 0.005);` | `aqua-sim-routing-dasf.cc` | Holding time mode pemulihan |
+| Rumus 3.5 | `double progress = Clamp((senderSinkDist - selfSinkDist) / 100.0, 0.0, 1.0);` | `aqua-sim-routing-dasf.cc` | Definisi progress 3D |
+| Rumus 3.6 | `double z = (W - mu) / std::sqrt(var);` | Skrip analisis statistik | Statistik Wilcoxon berpasangan |
+| Rumus 3.7 | `double deltaPdr = pdrDasf - pdrBaseline;` | Skrip analisis perbandingan | Besar efek perubahan PDR |
+
+## 3.7 Lingkungan Pengujian dan Build
+
+---
+| Rumus 3.4 | `double th = 0.2 * (0.5 * (1 - progress) + 0.5 * (1 - eRatio)) + Uniform(0, 0.005);` | `aqua-sim-routing-dasf.cc` | Holding time mode pemulihan |
+| Rumus 3.5 | `double progress = Clamp((senderSinkDist - selfSinkDist) / 100.0, 0.0, 1.0);` | `aqua-sim-routing-dasf.cc` | Definisi progress 3D |
+| Rumus 3.6 | `double z = (W - mu) / std::sqrt(var);` | Skrip analisis statistik | Statistik Wilcoxon berpasangan |
+| Rumus 3.7 | `double deltaPdr = pdrDasf - pdrBaseline;` | Skrip analisis perbandingan | Besar efek perubahan PDR |
+
+## 3.7 Lingkungan Pengujian dan Build
+
+Simulasi dijalankan menggunakan ns-3,42 dan modul Aqua-Sim-NG. Target build dikompilasi menggunakan CMake dengan target `uwsn-microbench`. Pengujian dijalankan melalui *harness* otomatis yang menerima parameter CLI seperti `--transRange` dan `--voidRadius` dengan nilai default identik dengan baseline (250 m). Durasi per run adalah 100 detik dengan laju trafik 1 paket per detik per sumber, payload 4 kbps, beban kanal efektif sekitar 75 kbps, dan variasi 30 seed acak.
+---
+| Rumus 3.5 | `double progress = Clamp((senderSinkDist - selfSinkDist) / 100.0, 0.0, 1.0);` | `aqua-sim-routing-dasf.cc` | Definisi progress 3D |
+| Rumus 3.6 | `double z = (W - mu) / std::sqrt(var);` | Skrip analisis statistik | Statistik Wilcoxon berpasangan |
+| Rumus 3.7 | `double deltaPdr = pdrDasf - pdrBaseline;` | Skrip analisis perbandingan | Besar efek perubahan PDR |
+
+## 3.7 Lingkungan Pengujian dan Build
+
+Simulasi dijalankan menggunakan ns-3,42 dan modul Aqua-Sim-NG. Target build dikompilasi menggunakan CMake dengan target `uwsn-microbench`. Pengujian dijalankan melalui *harness* otomatis yang menerima parameter CLI seperti `--transRange` dan `--voidRadius` dengan nilai default identik dengan baseline (250 m). Durasi per run adalah 100 detik dengan laju trafik 1 paket per detik per sumber, payload 4 kbps, beban kanal efektif sekitar 75 kbps, dan variasi 30 seed acak.
+
+---
+| Rumus 3.6 | `double z = (W - mu) / std::sqrt(var);` | Skrip analisis statistik | Statistik Wilcoxon berpasangan |
+| Rumus 3.7 | `double deltaPdr = pdrDasf - pdrBaseline;` | Skrip analisis perbandingan | Besar efek perubahan PDR |
+
+## 3.7 Lingkungan Pengujian dan Build
+
+Simulasi dijalankan menggunakan ns-3,42 dan modul Aqua-Sim-NG. Target build dikompilasi menggunakan CMake dengan target `uwsn-microbench`. Pengujian dijalankan melalui *harness* otomatis yang menerima parameter CLI seperti `--transRange` dan `--voidRadius` dengan nilai default identik dengan baseline (250 m). Durasi per run adalah 100 detik dengan laju trafik 1 paket per detik per sumber, payload 4 kbps, beban kanal efektif sekitar 75 kbps, dan variasi 30 seed acak.
+
+## 3.8 Kumpulan Rumus Tampilan
+---
+| Rumus 3.7 | `double deltaPdr = pdrDasf - pdrBaseline;` | Skrip analisis perbandingan | Besar efek perubahan PDR |
+
+## 3.7 Lingkungan Pengujian dan Build
+
+Simulasi dijalankan menggunakan ns-3,42 dan modul Aqua-Sim-NG. Target build dikompilasi menggunakan CMake dengan target `uwsn-microbench`. Pengujian dijalankan melalui *harness* otomatis yang menerima parameter CLI seperti `--transRange` dan `--voidRadius` dengan nilai default identik dengan baseline (250 m). Durasi per run adalah 100 detik dengan laju trafik 1 paket per detik per sumber, payload 4 kbps, beban kanal efektif sekitar 75 kbps, dan variasi 30 seed acak.
+
+## 3.8 Kumpulan Rumus Tampilan
+
+---
+
+## 3.7 Lingkungan Pengujian dan Build
+
+Simulasi dijalankan menggunakan ns-3,42 dan modul Aqua-Sim-NG. Target build dikompilasi menggunakan CMake dengan target `uwsn-microbench`. Pengujian dijalankan melalui *harness* otomatis yang menerima parameter CLI seperti `--transRange` dan `--voidRadius` dengan nilai default identik dengan baseline (250 m). Durasi per run adalah 100 detik dengan laju trafik 1 paket per detik per sumber, payload 4 kbps, beban kanal efektif sekitar 75 kbps, dan variasi 30 seed acak.
+
+## 3.8 Kumpulan Rumus Tampilan
+
+**Rumus 3.1.** Holding time DBR.
+---
+$$
+T_h = k \cdot \frac{d_{sender} - d_{receiver}}{R}
+$$
+- $T_h$ adalah waktu tunggu sebelum transmisi paket.
+- $k$ adalah faktor skala acak atau konstanta prioritas.
+- $d_{sender}$ adalah kedalaman node pengirim.
+- $d_{receiver}$ adalah kedalaman node penerima.
+- $R$ adalah jangkauan transmisi maksimum.
+---
+$$
+T_h = 4 \cdot \left(1 - \min\left(1, \frac{\Delta d}{100}\right)\right) \cdot 0{,}2 + U(0, 0{,}005)
+$$
+- $T_h$ adalah waktu tunggu pada mode normal DASF.
+- $\Delta d$ adalah selisih kedalaman antara pengirim dan penerima.
+- $U(0, 0{,}005)$ adalah komponen *jitter* acak uniform untuk mencegah kolisi.
+
+**Rumus 3.3.** Seleksi pipa VBF.
+---
+$$
+d_\perp(\mathbf{p}, \overline{SK}) \le \frac{W}{2}
+$$
+- $\mathbf{p}$ adalah posisi node yang diuji.
+- $\overline{SK}$ adalah garis vektor dari sumber $S$ ke sink $K$.
+- $d_\perp(\mathbf{p}, \overline{SK})$ adalah jarak tegak lurus node terhadap garis vektor.
+- $W$ adalah lebar pipa virtual VBF.
+
+---
+$$
+T_{hold} = 0{,}2 \cdot \left[ 0{,}5(1 - \mathrm{progress}) + 0{,}5(1 - \mathrm{eRatio}) \right] + U(0, 0{,}005)
+$$
+- $T_{hold}$ adalah waktu tunggu pada mode pemulihan.
+- $\mathrm{progress}$ adalah kemajuan tiga dimensi relatif terhadap sink.
+- $\mathrm{eRatio}$ adalah rasio energi sisa terhadap energi awal.
+- $U(0, 0{,}005)$ adalah komponen *jitter* acak uniform.
+
+---
+$$
+\mathrm{progress} = \operatorname{clamp}\left(\frac{d_{sender \to sink} - d_{self \to sink}}{100}, 0, 1\right)
+$$
+- $\mathrm{progress}$ adalah nilai kemajuan ternormalisasi antara 0 dan 1.
+- $d_{sender \to sink}$ adalah jarak Euclidean pengirim ke sink.
+- $d_{self \to sink}$ adalah jarak Euclidean node saat ini ke sink.
+
+**Rumus 3.6.** Statistik Wilcoxon.
+---
+$$
+z = \frac{W - \mu}{\sqrt{\mathrm{var}}}
+$$
+- $z$ adalah nilai uji normal standar.
+- $W$ adalah statistik jumlah peringkat Wilcoxon.
+- $\mu$ adalah nilai ekspektasi dari distribusi peringkat.
+- $\mathrm{var}$ adalah varians dari statistik peringkat.
+
+---
+$$
+\Delta\mathrm{PDR} = \mathrm{PDR}_{DASF} - \mathrm{PDR}_{baseline}
+$$
+- $\Delta\mathrm{PDR}$ adalah selisih persentase PDR absolut.
+- $\mathrm{PDR}_{DASF}$ adalah nilai PDR protokol DASF.
+- $\mathrm{PDR}_{baseline}$ adalah nilai PDR protokol pembanding.
+
+## 3.9 Pemilihan Komparator dan Instrumen
+---

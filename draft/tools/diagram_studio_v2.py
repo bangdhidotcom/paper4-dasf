@@ -322,14 +322,10 @@ def fig21():
             text="ROUTING UWSN", tsize=9.5, tcolor="FFFFFF", bold=True)
 
     cats = [
-        ("LOCATION", "LOCATION-BASED", 0.35, PUR_D, PUR_L,
-         ["VBF", "HH-VBF", "VBVA"]),
-        ("DEPTH", "DEPTH-BASED", 3.68, BLUE_D, BLU_L,
+        ("DEPTH", "DEPTH-BASED", 2.85, BLUE_D, BLU_L,
          ["DBR", "EEDBR", "DASF"]),
-        ("VECTOR", "VECTOR-BASED", 7.01, ORN_D, ORN_L,
-         ["Hydrocast", "VAPR"]),
-        ("HYBRID", "HYBRID / CROSS-LAYER", 10.34, GRN_D, GRN_L,
-         ["GEDAR", "EAVARP"]),
+        ("VECTOR", "VECTOR-BASED", 8.10, ORN_D, ORN_L,
+         ["VBF"]),
     ]
     for key, title, x, accent, tint, chips in cats:
         cx = x + 1.525
@@ -359,7 +355,7 @@ def fig21():
             fill=GOLD_BG, line="D4AC0D", lw=1.6,
             text="\u2605 DASF = kontribusi penelitian (depth-based + penanganan void)",
             tsize=7.4, tcolor=GOLD_TX, bold=True)
-    d.label_at(7.00, 6.05, "4 kategori taksonomi \u2014 Bab 2 \u00a72.1",
+    d.label_at(7.00, 6.05, "2 kategori yang diuji. Bab 2 Subbab 2.2",
                pt=6.4, bold=True, color="5F6368", fill="FFFFFF")
     return d
 

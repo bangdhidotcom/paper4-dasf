@@ -1,0 +1,30 @@
+json count=136
+sample=['ws_results\\generalization\\C01_R150_V0_SPARSE\\DASF_1.json', 'ws_results\\generalization\\C01_R150_V0_SPARSE\\DASF_2.json', 'ws_results\\generalization\\C01_R150_V0_SPARSE\\DASF_3.json', 'ws_results\\generalization\\C01_R150_V0_SPARSE\\DBR_1.json', 'ws_results\\generalization\\C01_R150_V0_SPARSE\\DBR_2.json', 'ws_results\\generalization\\C01_R150_V0_SPARSE\\DBR_3.json']
+=== BAB4 4.5 ===
+## 4.5 Uji Generalisasi Topologi
+
+### 4.5.1 Latar Belakang dan Desain
+
+Uji generalisasi ini dilakukan sebagai respons atas kekhawatiran *external validity* dari matriks utama (1080 run) yang hanya mencakup satu titik jangkauan transmisi (transRange = 250 m) pada matriks utama, tiga ukuran void, dan tiga densitas. Untuk memvalidasi apakah keunggulan DASF pada skenario void dan SPARSE serta keterbatasannya pada DENSE bersifat robust di luar *design space* terkunci tersebut, kami melakukan *full rollback* ke kode *baseline* terverifikasi (hash `dasf.cc` 299e8b05..., diverifikasi 12/12 metrik bit-identik dengan matriks4 pada 3 run uji) dan menjalankan eksperimen generalisasi pada *harness* yang sama.
+
+*Harness* hanya menerima dua parameter CLI baru (`--transRange` dan `--voidRadius`) dengan nilai default identik dengan *baseline* (250 m, sedangkan `--voidRadius = 0` berarti mengikuti tipe *void* 0/80/150 m untuk NO_VOID/SMALL_VOID/LARGE_VOID). Logika routing DASF dan DBR **tidak diubah**. Kode yang diuji adalah *baseline* yang persis sama dengan matriks utama (rollback terverifikasi bit-exact).
+
+Desain eksperimen terdiri atas 18 kondisi × 2 protokol (DASF vs DBR) × 3 *seed* = 108 run. Variasi yang diuji adalah sebagai berikut.
+- Jangkauan transmisi diuji pada 150 m, 250 m sebagai baseline, dan 350 m melalui `--transRange`.
+- Radius *void* diuji pada 0 m untuk NO_VOID, 60 m, 80 m sebagai baseline, 150 m, dan 200 m melalui `--voidRadius`.
+- Densitas yang diuji adalah SPARSE, MEDIUM, dan DENSE.
+
+Semua 108 file JSON valid. 0 *failure*. Model PHY *harness* tidak menjatuhkan paket tabrakan (*collision_flag* ≈ 0), sehingga metrik variasi *link-loss* / reliabilitas tautan berbasis PHY seperti ETX/PRR tidak memiliki variasi informasi. Kualitas tautan tidak dievaluasi dalam uji ini.
+
+### 4.5.2 Hasil Agregat
+
+Rata-rata dihitung dari 18 kondisi dengan masing-masing kondisi dirata-ratakan dari 3 *seed*.
+- **PDR** DASF 0,3590 vs DBR 0,3095 ($\Delta$ +4,94 pp)
+- **Energi per paket terkirim** DASF 5,956 J vs DBR 6,953 J
+- **Delay rata-rata** DASF 2356 ms vs DBR 1684 ms
+
+DASF menang pada **16 dari 18 kondisi**. Kemenangan terbesar terjadi pada jangkauan 150 m ($\Delta$ +14,22 hingga +15,51 pp, DBR turun tajam hingga PDR 0,0000–0,1844 tergantung densitas) dan pada kondisi R350 m / *void* 200 m / SPARSE ($\Delta$ +21,70 pp). DASF juga lebih efisien energi secara agregat (rata-rata 5,956 J vs 6,953 J) namun mengorbankan delay lebih tinggi (rata-rata +672 ms).
+
+### 4.5.3 Dua Kondisi dengan Indikasi Penurunan
+
+Dua kondisi di mana DASF menunjukkan indikasi penurunan terhadap DBR (

@@ -1,0 +1,17 @@
+01 w=5000/pct layout=fixed cols=[2673, 2672, 2672] sum=8017 :: Tahap Kegiatan utama Luaran 1 Studi literatur UWSN, DBR  fam
+02 w=5000/pct layout=- cols=[3318, 4699] sum=8017 :: Kelas Void halfSectorAngle SMALL 22,5° MEDIUM 22,5° LARGE 30
+03 w=5000/pct layout=- cols=[1266, 3277, 3474] sum=8017 :: Protokol Peran Sumber DBR Baseline depth-only Upstream Aqua-
+04 w=5000/pct layout=fixed cols=[2005, 2004, 2004, 2004] sum=8017 :: Ablasi Cara Pertanyaan Bukti yang tercatat Pemulihan ON/OFF 
+05 w=5000/pct layout=fixed cols=[2005, 2004, 2004, 2004] sum=8017 :: Rumus Ekspresi Kode Lokasi File dan Baris Fungsi Utama Rumus
+06 w=5000/pct layout=fixed cols=[890, 1187, 1188, 1188, 1188, 1188, 1188] sum=8017 :: Protokol PDR (%) 95% CI Delay (ms) Hops tx/delivered E/deliv
+07 w=5000/pct layout=fixed cols=[890, 1187, 1188, 1188, 1188, 1188, 1188] sum=8017 :: Protokol PDR (%) 95% CI Delay (ms) Hops tx/delivered E/deliv
+08 w=5000/pct layout=fixed cols=[890, 1187, 1188, 1188, 1188, 1188, 1188] sum=8017 :: Protokol PDR (%) 95% CI Delay (ms) Hops tx/delivered E/deliv
+09 w=5000/pct layout=fixed cols=[890, 1187, 1188, 1188, 1188, 1188, 1188] sum=8017 :: Protokol PDR (%) 95% CI Delay (ms) Hops tx/delivered E/deliv
+10 w=5000/pct layout=fixed cols=[890, 1187, 1188, 1188, 1188, 1188, 1188] sum=8017 :: Protokol PDR (%) 95% CI Delay (ms) Hops tx/delivered E/deliv
+11 w=5000/pct layout=fixed cols=[890, 1187, 1188, 1188, 1188, 1188, 1188] sum=8017 :: Protokol PDR (%) 95% CI Delay (ms) Hops tx/delivered E/deliv
+12 w=5000/pct layout=fixed cols=[890, 1187, 1188, 1188, 1188, 1188, 1188] sum=8017 :: Protokol PDR (%) 95% CI Delay (ms) Hops tx/delivered E/deliv
+13 w=5000/pct layout=fixed cols=[890, 1187, 1188, 1188, 1188, 1188, 1188] sum=8017 :: Protokol PDR (%) 95% CI Delay (ms) Hops tx/delivered E/deliv
+14 w=5000/pct layout=fixed cols=[890, 1187, 1188, 1188, 1188, 1188, 1188] sum=8017 :: Protokol PDR (%) 95% CI Delay (ms) Hops tx/delivered E/deliv
+15 w=5000/pct layout=fixed cols=[860, 859, 859, 1145, 1145, 1145, 1145, 859] sum=8017 :: Densitas Void Baseline PDR (pp) Menang p Delay (ms) K5+ (  &
+16 w=5000/pct layout=- cols=[1692, 2530, 857, 1422, 1516] sum=8017 :: Densitas Void Seed Protokol PDR (%) SPARSE NO_VOID 1 DBR 46.
+17 w=5000/pct layout=fixed cols=[1146, 1146, 1145, 1145, 1145, 1145, 1145] sum=8017 :: Kondisi Transmisi (m) Void (m) Densitas PDR DASF PDR DBR Sel

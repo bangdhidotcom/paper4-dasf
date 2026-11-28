@@ -9,7 +9,9 @@ __pycache__/
 .~lock*
 reference/papers/*.pdf
 reference/papers/
-draft/tools/_work/*.pdf
+# Backup/scratch hasil rebuild dan eksperimen matematika; bukan sumber final.
+draft/tools/_work/
+draft/tools/_work_math/
 # code/ = dokumentasi lihat-saja: commit hanya README + skrip sync.
 # Isi berat (ns-3.42 copy 154 MB, mirror aqua-sim-ng, bundle) tersedia
 # dari sumbernya (GitLab ns-3-dev / GitHub bangdhidotcom/aqua-sim-ng).

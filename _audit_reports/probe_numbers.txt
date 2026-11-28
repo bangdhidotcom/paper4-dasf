@@ -1,0 +1,32 @@
+0,35: 2
+   ...tung dari 18 kondisi dengan masing-masing kondisi dirata- | ratakan dari 3 seed. - PDR DASF 0,3590 vs DBR 0,3095 (𝛥 +4,94 pp) - Energi  | per paket terkirim DASF 5,956 J vs DBR 6,953 J
+   ...han 7 seed per kondisi)  | 1. C10 R250 m, void 200 m, DENSE  | PDR DASF 0,3180 berbanding DBR 0,3501, sehingga 𝛥 −3,21 pp.  | 1. Median 𝛥 −3,06 pp dengan SD 7,62 pp.  | 2. DASF lebih tingg
+0,30: 1
+   ...ondisi dengan masing-masing kondisi dirata- | ratakan dari 3 seed. - PDR DASF 0,3590 vs DBR 0,3095 (𝛥 +4,94 pp) - Energi  | per paket terkirim DASF 5,956 J vs DBR 6,953 J - Delay rata-
+4,9: 4
+   ...42,7  | 40,96 -  | 44,46  | 2087  | 2,90  | 104,2  | 7,15  | EEDB | R  | 45,1  | 43,14 -  | 46,98  | 1991  | 3,08  | 64,9  | 6,99  | VBF  | 24,0  | 21,16 -  | 26,87  | 1880  | 2,64  | 23,7  | 6,22  | DASF  | 42,2  | 39,77 -  | 44,64  | 
+   ...an masing-masing kondisi dirata- | ratakan dari 3 seed. - PDR DASF 0,3590 vs DBR 0,3095 (𝛥 +4,94 pp) - Energi  | per paket terkirim DASF 5,956 J vs DBR 6,953 J - Delay rata-rata DASF 2
+   ... sign-test dua arah eksak  | menghasilkan 𝑝= 0,3438.  | 3. Energi DASF 5,658 J berbanding DBR 4,965 J.  | Kedua kondisi ini dipilih post-hoc dari screening 3 seed karena tampak  | terburuk
+4,94: 2
+   ...an masing-masing kondisi dirata- | ratakan dari 3 seed. - PDR DASF 0,3590 vs DBR 0,3095 (𝛥 +4,94 pp) - Energi  | per paket terkirim DASF 5,956 J vs DBR 6,953 J - Delay rata-rata DASF 2
+   ... secara agregat  | dengan kemenangan pada 16 dari 18 kondisi terhadap DBR (𝛥PDR rata- | rata +4,94 pp). Setelah penambahan 7 seed per kondisi pada dua kondisi  | dengan indikasi penuruna
+5,9: 5
+   ...  | 39,34 -  | 43,27  | 1767  | 2,62  | 69,5  | 6,07  | EEDB | R  | 46,2  | 44,04 -  | 48,28  | 1732  | 2,74  | 47,0  | 5,90  | VBF  | 42,5  | 37,84 -  | 47,26  | 1777  | 2,58  | 13,3  | 3,49  | DASF  | 45,9  | 43,84 -  | 47,91  | 2032 
+   ... | 48,28  | 1732  | 2,74  | 47,0  | 5,90  | VBF  | 42,5  | 37,84 -  | 47,26  | 1777  | 2,58  | 13,3  | 3,49  | DASF  | 45,9  | 43,84 -  | 47,91  | 2032  | 2,62  | 42,9  | 5,64  |   | MEDIUM - LARGE_VOID  |   | Tabel 4.6. Ringkasan
+   ...9,74  | 2136  | 2,94  | 70,7  | 6,38  | EEDB | R  | 41,3  | 39,25 -  | 43,39  | 2037  | 3,12  | 52,8  | 6,48  | VBF  | 25,9  | 22,68 -  | 29,16  | 1912  | 2,65  | 20,0  | 5,27  | DASF  | 43,7  | 40,51 -  | 46,97  | 2423  | 2,91  | 40,7 
+5,95: 2
+   ...ri 3 seed. - PDR DASF 0,3590 vs DBR 0,3095 (𝛥 +4,94 pp) - Energi  | per paket terkirim DASF 5,956 J vs DBR 6,953 J - Delay rata-rata DASF 2356  | ms vs DBR 1684 ms  | DASF menang pada 16
+   .../  |  |   | 45  | SPARSE (𝛥 +21,70 pp). DASF juga lebih efisien energi secara agregat (rata-rata  | 5,956 J vs 6,953 J) namun mengorbankan delay lebih tinggi (rata-rata +672 ms).  | 4.5.3 Dua 
+6,95: 2
+   ...R DASF 0,3590 vs DBR 0,3095 (𝛥 +4,94 pp) - Energi  | per paket terkirim DASF 5,956 J vs DBR 6,953 J - Delay rata-rata DASF 2356  | ms vs DBR 1684 ms  | DASF menang pada 16 dari 18 kondis
+   ...PARSE (𝛥 +21,70 pp). DASF juga lebih efisien energi secara agregat (rata-rata  | 5,956 J vs 6,953 J) namun mengorbankan delay lebih tinggi (rata-rata +672 ms).  | 4.5.3 Dua Kondisi den
+2,35: 0
+1,68: 0
+2356: 1
+   ...+4,94 pp) - Energi  | per paket terkirim DASF 5,956 J vs DBR 6,953 J - Delay rata-rata DASF 2356  | ms vs DBR 1684 ms  | DASF menang pada 16 dari 18 kondisi. Kemenangan terbesar terjadi 
+1684: 1
+   ...gi  | per paket terkirim DASF 5,956 J vs DBR 6,953 J - Delay rata-rata DASF 2356  | ms vs DBR 1684 ms  | DASF menang pada 16 dari 18 kondisi. Kemenangan terbesar terjadi  | pada jangkauan 
+358957: 0
+309517: 0
+4944: 0
+5955: 0

@@ -1,5 +1,7 @@
 # Metrics & Statistical Protocol — Phase 7
 
+**Banner status:** dokumen ini adalah **rencana lama (2026-10-28)** untuk desain 5–11 protokol / 7.500–14.400 run; **bukan protokol final**. Protokol final = 4 protokol × 3 densitas × 3 void × 30 seed = 1080 run, lihat Bab III dan `REPRODUCE.md`. Angka contoh di dalam dokumen (mis. PDR 62,3%, 14.400 run) ilustratif/usang.
+
 **Topik:** UWSN-B-01: Depth-Adjustment Fallback Rule untuk Void Recovery UWSN 3D
 **Tanggal:** 2026-10-28
 

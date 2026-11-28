@@ -1,0 +1,24 @@
+BAB pagebreak=False :: BAB I PENDAHULUAN11
+BAB pagebreak=False :: BAB II TINJAUAN PUSTAKA21
+BAB pagebreak=False :: BAB III METODOLOGI PENELITIAN28
+BAB pagebreak=False :: BAB IV HASIL DAN PEMBAHASAN37
+BAB pagebreak=False :: BAB V KESIMPULAN DAN SARAN48
+BAB pagebreak=True :: BAB I PENDAHULUAN
+BAB pagebreak=True :: BAB I PENDAHULUAN berisi latar belakang, rumu
+BAB pagebreak=True :: BAB II TINJAUAN PUSTAKA memaparkan tinjauan u
+BAB pagebreak=True :: BAB III METODOLOGI PENELITIAN menjelaskan per
+BAB pagebreak=True :: BAB IV HASIL DAN PEMBAHASAN mempresentasikan 
+BAB pagebreak=True :: BAB V KESIMPULAN DAN SARAN berisi kesimpulan 
+BAB pagebreak=True :: BAB II TINJAUAN PUSTAKA
+BAB pagebreak=True :: BAB III METODOLOGI PENELITIAN
+BAB pagebreak=True :: BAB IV HASIL DAN PEMBAHASAN
+BAB pagebreak=True :: BAB V KESIMPULAN DAN SARAN
+MATH next bullet=False :: 
+MATH next bullet=False :: 
+MATH next bullet=False :: 
+MATH next bullet=False :: 
+MATH next bullet=False :: 
+MATH next bullet=False :: 
+MATH next bullet=False :: 
+LIST paragraphs=126 with firstLine=0
+MD formulas followed by bullet=14/7

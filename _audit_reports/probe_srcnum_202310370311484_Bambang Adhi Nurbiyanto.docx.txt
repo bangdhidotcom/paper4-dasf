@@ -1,0 +1,19 @@
+=== final/202310370311484_Bambang Adhi Nurbiyanto.docx
+nid=- abs=-/- ilvl=- :: 1.4 Batasan Penelitian
+nid=- abs=-/- ilvl=- :: Batasan penelitian ini adalah sebagai berikut.
+nid=4 abs=6/decimal ilvl=0 :: Simulasi dilakukan pada ns-3,42 dengan modul Aqua-Sim-NG [7]
+nid=4 abs=6/decimal ilvl=0 :: Topologi jaringan mencakup area 1000 m × 500 m × 100 m (keda
+nid=5 abs=6/decimal ilvl=0 :: SPARSE terdiri atas 5 source dan 40 relay sehingga total 46 
+nid=5 abs=6/decimal ilvl=0 :: MEDIUM terdiri atas 10 source dan 80 relay sehingga total 91
+nid=5 abs=6/decimal ilvl=0 :: DENSE terdiri atas 15 source dan 120 relay sehingga total 13
+nid=6 abs=6/decimal ilvl=0 :: Model mobilitas menggunakan node static (ConstantPositionMob
+nid=6 abs=6/decimal ilvl=0 :: Tiga skenario void meliputi NO_VOID (baseline), SMALL_VOID (
+nid=6 abs=6/decimal ilvl=0 :: Protokol pembanding kuantitatif final adalah DBR (depth-only
+nid=6 abs=6/decimal ilvl=0 :: Evaluasi menggunakan 30 seed acak per kombinasi skenario, co
+nid=6 abs=6/decimal ilvl=0 :: Fokus pada lapisan routing dengan lapisan MAC dan fisik meng
+nid=6 abs=6/decimal ilvl=0 :: Tidak mencakup implementasi hardware atau real-testbed.
+nid=6 abs=6/decimal ilvl=0 :: Seluruh transmisi menggunakan broadcast MAC tanpa klaim unic
+nid=- abs=-/- ilvl=- :: 1.5 Sistematika Penulisan
+nid=- abs=-/- ilvl=- :: Sistematika penulisan laporan tugas akhir ini disusun sebaga
+nid=7 abs=6/decimal ilvl=0 :: BAB I PENDAHULUAN
+nid=- abs=-/- ilvl=- :: Bab ini berisi latar belakang, rumusan masalah, tujuan, bata

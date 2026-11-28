@@ -1,0 +1,7 @@
+BULLET abs=2 text=•
+BULLET abs=3 text=•
+BULLET abs=6 text=•
+BULLET abs=10 text=•
+BULLET abs=12 text=•
+BULLET abs=13 text=•
+BULLET abs=17 text=•

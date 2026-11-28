@@ -1,5 +1,7 @@
 # Laporan Analisis & Kandidat Pembersihan — `E:\paper-4\research`
 
+**Banner status:** laporan cleanup historis 16 Nov 2026; angka "2.970 JSON / 11 protokol" sudah usang; status final = 1.080 JSON / 4 protokol.
+
 Tanggal audit: 16 Nov 2026 · Total ukuran direktori: **740 MB** (Windows) + **~1,15 GB** (`~/` di WSL Ubuntu)
 
 > **STATUS: CLEANUP SUDAH DIEKSEKUSI (16 Nov 2026, 18:4x).**

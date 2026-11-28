@@ -1,0 +1,11 @@
+U+00D7 '×' count=2
+U+2013 '–' count=1
+U+2248 '≈' count=1
+=== PDF ===
+U+FFFD count=0
+U+00D7 count=20
+U+2248 count=1
+U+2013 count=4
+U+2014 count=0
+U+00A7 count=0
+U+2026 count=1

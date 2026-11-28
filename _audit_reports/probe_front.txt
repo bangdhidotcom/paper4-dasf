@@ -1,0 +1,55 @@
+0: DASF: Depth-Aware Sector-based Forwarding dengan Deteksi Void Dual-Level untuk UWSN
+1: Laporan Tugas Akhir
+2: Diajukan untuk Memenuhi Persyaratan
+3: Guna Meraih Gelar Sarjana
+4: Informatika Universitas Muhammadiyah Malang
+5: 
+6: 
+7: 
+8: Bambang Adhi Nurbiyanto
+9: 202310370311484
+10: Bidang Minat
+11: Sistem dan Keamanan Jaringan
+12: PROGRAM STUDI INFORMATIKA
+13: FAKULTAS TEKNIK
+14: UNIVERSITAS MUHAMMADIYAH MALANG
+15: 2026
+16: 
+17: LEMBAR PERSETUJUAN
+18: DASF: Depth-Aware Sector-based Forwarding dengan Deteksi Void Dual-Level untuk UWSN
+19: TUGAS AKHIR
+20: Sebagai Persyaratan Guna Meraih Gelar Sarjana Strata 1
+21: Prodi Informatika Universitas Muhammadiyah Malang
+22: 
+23: Disusun Oleh :
+24: Bambang Adhi Nurbiyanto
+25: 202310370311484
+26: 
+27: Telah Direkomendasikan Untuk Diajukan Sebagai Judul Tugas Akhir di Program Studi Informatika Universitas Muhammadiyah Malang
+28: Menyetujui,
+29: Malang, 15 November 2026
+30: 
+31: Dosen
+32: 
+33: 
+34: 
+35: 
+36: 
+37: Zamah Sari, S.T., M.T.
+38: NIP. ..............................
+39: ABSTRAK
+40: Perkembangan Jaringan Sensor Nirkabel (WSN) ke lingkungan bawah air menghasilkan Jaringan Sensor Bawah Air (Underwater Wireless Sensor Networks, UWSN). Jaringan ini punya tantangan tersendiri: rambatan suara yang lambat, kapasitas kirim data (bandwidth) yang terbatas, sinyal yang cepat melemah (atenuasi), dan masalah void, yaitu area kosong yang tidak punya node penerus. Penelitian ini mengusulkan DASF (Depth-Aware Sector-based Forwarding), protokol routing gabungan (hybrid) dengan dua mode kerja: mode normal yang meniru DBR (menunggu giliran kirim berdasarkan kedalaman dan membatalkan kiriman ganda atau shadow zone) saat tidak ada void, serta mode cadangan (fallback) berbasis sektor yang hanya aktif saat void terdeteksi. Pengujian dilakukan dengan ns-3.42 dan Aqua-Sim-NG pada area 1000 × 500 × 100 m, 46 node dengan sebaran jarang (SPARSE), tiga skenario void (NO_VOID, SMALL_VOID radius 50 m, LARGE_VOID radius 150 m), serta uji statistik Kruskal-Wallis dan Dunn post-hoc pada tingkat kepercayaan 95%. Hasilnya, DASF mencapai PDR (persentase paket yang berhasil sampai tujuan) di atas 90% pada skenario void, dengan konsumsi energi per paket yang lebih hemat dibanding protokol pembanding, sekaligus menekan beban kontrol (overhead) secara signifikan.
+41: Kata Kunci: UWSN, DBR, Deteksi Void, Sector-Based Forwarding, DASF, Dual-Mode, Energy-Aware.
+42: ABSTRACT
+43: Extending Wireless Sensor Networks (WSN) to underwater environments produces Underwater Wireless Sensor Networks (UWSN). This network has its own challenges slow sound propagation, limited data bandwidth, fast signal attenuation, and the void problem, i.e., empty areas with no forwarding node. This research proposes DASF (Depth-Aware Sector-based Forwarding), a hybrid routing protocol with two operating modes a normal mode that imitates DBR (waiting its turn based on depth and cancelling duplicate transmissions or shadow zone) when there is no void, and a sector-based fallback mode that activates only when a void is detected. Evaluation uses ns-3.42 with Aqua-Sim-NG on an area of 1000 × 500 × 100 m, 46 nodes with sparse deployment (SPARSE), three void scenarios (NO_VOID, SMALL_VOID radius 50 m, LARGE_VOID radius 150 m), and Kruskal-Wallis with Dunn post-hoc statistical tests at a 95% confidence level. Results show that DASF achieves PDR (packet delivery ratio) above 90% in void scenarios, with lower energy consumption per packet than competing protocols, while significantly reducing control overhead.
+44: Keywords: UWSN, DBR, Void Detection, Sector-Based Forwarding, DASF, Dual-Mode, Energy-Aware.
+45: KATA PENGANTAR
+46: Puji syukur kami panjatkan ke hadirat Allah SWT atas segala limpahan karunia dan hidayah-Nya, sehingga saya dapat menyelesaikan laporan tugas akhir berjudul "DASF: Depth-Aware Sector-based Forwarding dengan Deteksi Void Dual-Level untuk UWSN" ini dengan baik.
+47: Tugas akhir ini disusun untuk memenuhi salah satu persyaratan guna meraih gelar Sarjana pada Program Studi Informatika, Fakultas Teknik, Universitas Muhammadiyah Malang. Saya menyadari bahwa penyelesaian tugas akhir ini tidak terlepas dari bantuan, dukungan, dan dorongan dari berbagai pihak. Oleh karena itu, saya ingin mengucapkan terima kasih yang sebesar-besarnya kepada:
+48: Bapak Rektor Universitas Muhammadiyah Malang.
+49: Bapak Dekan Fakultas Teknik Universitas Muhammadiyah Malang.
+50: Bapak Ketua Program Studi Informatika Fakultas Teknik UMM.
+51: Bapak Zamah Sari, S.T., M.T., sebagai Dosen Pembimbing, atas bimbingan, arahan, motivasi, dan kesabaran yang tulus selama proses penyusunan tugas akhir ini.
+52: Seluruh dosen dan tenaga kependidikan Program Studi Informatika yang telah memberikan ilmu dan pengalaman berharga.
+53: Kedua orang tua, Bapak dan Ibu, atas doa, dukungan moral, dan material yang tak terhingga.
+54: Teman-teman sekalian yang telah memberikan dukungan dan semangat.

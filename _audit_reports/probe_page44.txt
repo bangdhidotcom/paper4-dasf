@@ -1,0 +1,41 @@
+--- all text ---
+ 
+42 
+Bab IV Subbab 4.5 bersifat deskriptif dan tidak dipakai untuk memperkuat klaim 
+K5+. 
+Di 
+luar 
+kombinasi 
+tersebut, 
+VBF 
+tetap 
+lebih 
+tinggi 
+pada 
+SPARSE/NO_VOID (52,0% vs 48,9%) dan EEDBR lebih tinggi pada 
+DENSE/NO_VOID (51,5% vs 44,0%) serta DENSE/SMALL_VOID (50,2% vs 
+45,3%). DASF juga kalah secara signifikan dari EEDBR pada DENSE/NO_VOID 
+(𝛥= −7,4 pp, 𝑝< 0,0001) dan DENSE/SMALL_VOID (𝛥= −4,8 pp, 𝑝=
+0,0009). Temuan ini menegaskan bahwa mekanisme progress menguntungkan 
+terutama pada skenario void, bukan pada semua kondisi. 
+Secara konsisten, mekanisme progress 3D 𝛿= 20 m mengganti sebagian 
+transmisi greedy yang gagal dengan fallback yang lebih mahal secara delay. 
+Penurunan tx/delivered dan energi/delivered kuat pada SPARSE, tetapi pada 
+MEDIUM/DENSE keunggulan efisiensi tidak konsisten dan harus dibaca bersama 
+biaya delay. Kenaikan delay mencapai +716 ms pada SPARSE/LARGE_VOID 
+melawan VBF. Tidak ada klaim unicast MAC. Seluruh transmisi memakai 
+AquaSimBroadcastMac. 
+4.5 Uji Generalisasi Topologi 
+4.5.1 Latar Belakang dan Desain 
+Uji generalisasi ini dilakukan sebagai respons atas kekhawatiran external 
+validity dari matriks utama (1080 run) yang hanya mencakup satu titik jangkauan 
+transmisi (transRange = 250 m) pada matriks utama, tiga ukuran void, dan tiga 
+densitas. Untuk memvalidasi apakah keunggulan DASF pada skenario void dan 
+SPARSE serta keterbatasannya pada DENSE bersifat robust di luar design space 
+terkunci tersebut, kami melakukan full rollback ke kode baseline terverifikasi 
+(hash dasf.cc 299e8b05…, diverifikasi 12/12 metrik bit-identik dengan matriks4 
+pada 3 run uji) dan menjalankan eksperimen generalisasi pada harness yang sama. 
+Harness hanya menerima dua parameter CLI baru (--transRange dan --
+voidRadius) dengan nilai default identik dengan baseline (250 m, sedangkan --
+voidRadius 
+= 

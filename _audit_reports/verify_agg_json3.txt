@@ -1,0 +1,7 @@
+core files used=108
+pairs=36
+DASF: n=18 PDR=0.358957 D=2356.0 E=5.955
+DBR: n=18 PDR=0.309517 D=1684.2 E=6.953
+deltaPDR=4.944 pp
+deltaDelay=671.8 ms
+wins=16/18 losses=[('C10_R250_V200_DENSE', -9.86), ('C13_R350_V0_SPARSE', -13.4)]

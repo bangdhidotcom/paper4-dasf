@@ -1,0 +1,39 @@
+=== FOKUS NASKAH ===
+'VBVA': 0 []
+'Fase filtrasi': 0 []
+'Tolak ide': 0 []
+'dikeluarkan': 0 []
+'ditolak': 0 []
+'kegagalan': 2 ['bab12:97', 'bab3:70']
+'gagal ': 2 ['bab12:228', 'bab4:156']
+'gate runtime': 0 []
+'ide gagal': 0 []
+'draft sebelumnya': 0 []
+'buku sakti': 0 []
+'Kruskal': 0 []
+'Dunn': 0 []
+'90%': 0 []
+=== TABEL/RUMUS/GAMBAR ===
+bab12 tabel=3 rumus=0 display=0 gambar_ref=2
+bab3 tabel=2 rumus=7 display=7 gambar_ref=0
+bab4 tabel=10 rumus=0 display=0 gambar_ref=0
+bab5 tabel=0 rumus=0 display=0 gambar_ref=0
+=== ANGKA DARI CSV ===
+csv rows=36 cols=['density', 'void', 'protocol', 'n', 'pdr_mean', 'pdr_ci_lo', 'pdr_ci_hi', 'pdr_sd', 'delay_mean', 'delay_ci_lo', 'delay_ci_hi', 'hops_mean', 'tx_per_delivered', 'energy_per_delivered_j', 'ctrl_tx_mean', 'delivered_mean']
+protocols=['DASF', 'DBR', 'EEDBR', 'VBF']
+=== PDF HALAMAN ===
+pdf pages=131 near-empty=[]
+PDF '0,358957'=0
+PDF '0,309517'=0
+PDF '4,94'=2
+PDF '16/18'=0
+PDF '0,3438'=5
+PDF '11 kombinasi'=1
+PDF '+716'=5
+PDF '+672'=1
+PDF 'Tabel 4.10'=4
+PDF 'Lampiran A'=1
+=== DAFTAR DI DOCX ===
+DAFTAR GAMBAR -> ['Gambar 1.1 Arsitektur UWSN \t12', 'Gambar 1.2 Masalah Void pada DBR \t13', 'Gambar 2.1 Taksonomi Protokol Routing UWSN \t22', 'Gambar 3.1 Alur Penelitian \t28', 'Gambar 3.2 Topologi Simulasi dan Skenario Void \t29', 'Gambar 4.1 Ringkasan PDR per Skenario \t38', 'DAFTAR TABEL', 'Tabel 1.1. Tahapan pengerjaan penelitian. \t20']
+DAFTAR TABEL -> ['Tabel 1.1. Tahapan pengerjaan penelitian. \t20', 'Tabel 2.1. Parameter sudut sektor per kelas void. \t26', 'Tabel 2.2. Set pembanding kuantitatif final. \t26', 'Tabel 3.1. Tiga kontrol ablasi wajib dan buktinya. \t31', 'Tabel 3.2. Parameter implementasi dan lokasi kode. \t32', 'Tabel 4.1. Ringkasan metrik DASF dan pembanding pada skenari', 'Tabel 4.2. Ringkasan metrik DASF dan pembanding pada skenari', 'Tabel 4.3. Ringkasan metrik DASF dan pembanding pada skenari']
+DAFTAR RUMUS -> ['Rumus 3.1. Holding time DBR. \t33', 'Rumus 3.2. Holding time normal DASF. \t34', 'Rumus 3.3. Seleksi pipa VBF. \t34', 'Rumus 3.4. Holding time mode pemulihan. \t34', 'Rumus 3.5. Definisi progress 3D. \t34', 'Rumus 3.6. Statistik Wilcoxon. \t35', 'Rumus 3.7. Besar efek perubahan PDR. \t35', 'BAB I PENDAHULUAN']

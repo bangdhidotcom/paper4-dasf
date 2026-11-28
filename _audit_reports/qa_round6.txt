@@ -1,0 +1,32 @@
+DOCX 542903 B; PDF 1473605 B
+tables=17
+tblBorders=17
+tbl center jc=17
+oMathPara=7
+drawing=7
+pageBreakBefore=16
+notasi=26 bullet=26 decimal=0
+KEYWORDS OK Kata Kunci UWSN, DBR, Deteksi Void, Sect
+KEYWORDS OK Keywords UWSN, DBR, Void Detection, Sect
+STYLE TOC 1 MISSING
+STYLE TOC1 font=None size=None indent=None
+STYLE TOC 2 MISSING
+STYLE TOC 3 MISSING
+DAFTAR entry align=LEFT (0) indent=None runfont=None
+Tabel B.1=1
+LAMPIRAN B=2
+PDF pages=92
+bad '§'=0
+bad '—'=0
+bad '**'=0
+bad 'Kruskal-Wallis'=0
+bad 'Dunn post-hoc'=0
+bad 'radius 50 m'=0
+bad 'di atas 90%'=0
+bad 'VBVA'=0
+bad 'Fase filtrasi ide'=0
+bad 'Tolak ide'=0
+PDF keyword ID=1
+PDF keyword EN=1
+PDF Lampiran B=2
+near-empty pages=[2]

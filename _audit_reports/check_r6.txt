@@ -1,0 +1,29 @@
+polish_docx.py bytes=24812 mtime=1795621855 sha=1bd91edc6b
+  Kata Kunci UWSN: 1
+  Keywords UWSN: 1
+  TOC 1: 0
+  m:jc: 0
+  oMathPara: 1
+  bullet: 15
+  lampiran_generalisasi: 0
+  pageBreakBefore: 3
+build_combined.py bytes=7357 mtime=1795614471 sha=8c385b1e54
+  Kata Kunci UWSN: 0
+  Keywords UWSN: 0
+  TOC 1: 0
+  m:jc: 0
+  oMathPara: 0
+  bullet: 0
+  lampiran_generalisasi: 0
+  pageBreakBefore: 0
+rebuild_all_per_bab.py bytes=8271 mtime=1795614535 sha=3b34587afc
+  Kata Kunci UWSN: 0
+  Keywords UWSN: 0
+  TOC 1: 0
+  m:jc: 0
+  oMathPara: 0
+  bullet: 0
+  lampiran_generalisasi: 0
+  pageBreakBefore: 0
+lampiran_b_exists=False
+coder_report_exists=False

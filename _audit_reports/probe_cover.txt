@@ -1,0 +1,18 @@
+=== PAGE 1 size=595.3200073242188x841.9199829101562
+y= 786.2 x= 310.1 :: 'i'
+y= 126.0 x= 124.5 :: 'DASF, Depth-Aware Sector-based Forwarding dengan Deteksi'
+y= 150.1 x= 220.2 :: 'Void Dual-Level untuk UWSN'
+y= 180.3 x= 236.7 :: 'Laporan Tugas Akhir'
+y= 219.7 x= 217.7 :: 'Diajukan untuk Memenuhi Persyaratan'
+y= 240.5 x= 245.7 :: 'Guna Meraih Gelar Sarjana'
+y= 261.2 x= 194.0 :: 'Informatika Universitas Muhammadiyah Malang'
+y= 548.1 x= 246.5 :: 'Bambang Adhi Nurbiyanto'
+y= 568.7 x= 266.8 :: '202310370311484'
+y= 601.5 x= 278.7 :: 'Bidang Minat'
+y= 622.2 x= 236.3 :: 'Sistem dan Keamanan Jaringan'
+y= 673.0 x= 197.9 :: 'PROGRAM STUDI INFORMATIKA'
+y= 697.2 x= 244.0 :: 'FAKULTAS TEKNIK'
+y= 721.3 x= 164.8 :: 'UNIVERSITAS MUHAMMADIYAH MALANG'
+=== PAGE 2 size=595.3200073242188x841.9199829101562
+y= 786.2 x= 308.5 :: 'ii'
+y= 114.0 x= 297.9 :: '2026'

@@ -1,0 +1,5 @@
+C01_R150_V0_SPARSE\DASF_1.json
+
+experiment: dict = {'protocol': 'DASF', 'density': 'SPARSE', 'voidType': 'NO_VOID', 'voidRadiusM': 0.0, 'seed': 1, 'simTime': 100.0, 'dataRateBps': 10000.0, 'packetSizeBytes': 100
+topology: dict = {'totalNodes': 46, 'numSources': 5, 'numRelays': 40, 'numSinks': 1, 'transmissionRangeM': 150.0}
+metrics: dict = {'generated': 490, 'delivered': 37, 'pdr': 0.07551, 'avgDelayMs': 3669.222067, 'p50DelayMs': 3668.892125, 'maxDelayMs': 3679.738995, 'avgHops': 4.0, 'hopsHistog

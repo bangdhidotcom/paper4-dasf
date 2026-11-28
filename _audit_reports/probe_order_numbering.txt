@@ -1,0 +1,50 @@
+'Gambar 1.1 Arsitektur ' +0 p empty=False :: Gambar 1.1 Arsitektur UWSN 12
+'Gambar 1.1 Arsitektur ' +1 p empty=False :: Gambar 1.2 Masalah Void pada DBR 13
+'Gambar 1.1 Arsitektur ' +2 p empty=False :: Gambar 2.1 Taksonomi Protokol Routing UWSN 19
+'Gambar 1.1 Arsitektur ' +3 p empty=False :: Gambar 3.1 Alur Penelitian 25
+
+'Gambar 3.1 Alur Peneli' +0 p empty=False :: Gambar 3.1 Alur Penelitian 25
+'Gambar 3.1 Alur Peneli' +1 p empty=False :: Gambar 3.2 Topologi Simulasi dan Skenario Void 26
+'Gambar 3.1 Alur Peneli' +2 p empty=False :: Gambar 4.1 Ringkasan PDR per Skenario 35
+'Gambar 3.1 Alur Peneli' +3 p empty=False :: DAFTAR TABEL
+
+'Tabel 1.1. Tahapan pen' +0 p empty=False :: Tabel 1.1. Tahapan pengerjaan penelitian. 16
+'Tabel 1.1. Tahapan pen' +1 p empty=False :: Tabel 2.1. Parameter sudut sektor per kelas void. 23
+'Tabel 1.1. Tahapan pen' +2 p empty=False :: Tabel 2.2. Set pembanding kuantitatif final. 24
+'Tabel 1.1. Tahapan pen' +3 p empty=False :: Tabel 3.1. Tiga kontrol ablasi wajib dan buktinya. 29
+
+'Gambar 1.1 mengilustra' +0 p empty=False :: Gambar 1.1 mengilustrasikan arsitektur UWSN yang menjadi das
+'Gambar 1.1 mengilustra' +1 p empty=True :: 
+'Gambar 1.1 mengilustra' +2 p empty=False :: PERMUKAAN / UDARASatelitOnshore StationSink / BuoyN5600 mN27
+'Gambar 1.1 mengilustra' +3 p empty=True :: 
+
+'Gambar 1.1 Arsitektur ' +0 p empty=False :: Gambar 1.1 Arsitektur UWSN
+'Gambar 1.1 Arsitektur ' +1 p empty=True :: 
+'Gambar 1.1 Arsitektur ' +2 p empty=False :: PERMUKAANSOURCEd = 900 mRELAYd = 700 mgreedy → lebih dangkal
+'Gambar 1.1 Arsitektur ' +3 p empty=True :: 
+
+'Tabel 1.1. Tahapan pen' +0 p empty=False :: Tabel 1.1. Tahapan pengerjaan penelitian.
+'Tabel 1.1. Tahapan pen' +1 p empty=True :: 
+'Tabel 1.1. Tahapan pen' +2 tbl empty=False :: <tbl>
+'Tabel 1.1. Tahapan pen' +3 p empty=True :: 
+
+'Gambar 3.1 Alur Peneli' +0 p empty=False :: Gambar 3.1 Alur Penelitian
+'Gambar 3.1 Alur Peneli' +1 p empty=False :: 3.2 Desain Eksperimen dan Topologi Jaringan
+'Gambar 3.1 Alur Peneli' +2 p empty=False :: Simulasi dijalankan pada platform ns-3,42 dengan upstream Aq
+'Gambar 3.1 Alur Peneli' +3 p empty=True :: 
+
+NUM nid=- abs=- ilvl=- :: 1.4 Batasan Penelitian
+NUM nid=- abs=- ilvl=- :: Batasan penelitian ini adalah sebagai berikut.
+NUM nid=4 abs=6 ilvl=0 :: Simulasi dilakukan pada ns-3,42 dengan modul Aqua-Sim-NG [7] untuk model ka
+NUM nid=4 abs=6 ilvl=0 :: Topologi jaringan mencakup area 1000 m × 500 m × 100 m (kedalaman) dengan t
+NUM nid=5 abs=6 ilvl=0 :: SPARSE terdiri atas 5 source dan 40 relay sehingga total 46 node.
+NUM nid=5 abs=6 ilvl=0 :: MEDIUM terdiri atas 10 source dan 80 relay sehingga total 91 node.
+NUM nid=5 abs=6 ilvl=0 :: DENSE terdiri atas 15 source dan 120 relay sehingga total 136 node.
+NUM nid=6 abs=6 ilvl=0 :: Model mobilitas menggunakan node static (ConstantPositionMobilityModel) unt
+NUM nid=6 abs=6 ilvl=0 :: Tiga skenario void meliputi NO_VOID (baseline), SMALL_VOID (radius 80 m), d
+NUM nid=6 abs=6 ilvl=0 :: Protokol pembanding kuantitatif final adalah DBR (depth-only baseline), EED
+NUM nid=6 abs=6 ilvl=0 :: Evaluasi menggunakan 30 seed acak per kombinasi skenario, confidence interv
+NUM nid=6 abs=6 ilvl=0 :: Fokus pada lapisan routing dengan lapisan MAC dan fisik menggunakan default
+NUM nid=6 abs=6 ilvl=0 :: Tidak mencakup implementasi hardware atau real-testbed.
+NUM nid=6 abs=6 ilvl=0 :: Seluruh transmisi menggunakan broadcast MAC tanpa klaim unicast MAC.
+NUM nid=- abs=- ilvl=- :: 1.5 Sistematika Penulisan

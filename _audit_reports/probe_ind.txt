@@ -1,0 +1,30 @@
+=== per_bab/Bab 1.docx
+nid=- ilvl=- indL=None indH=None :: 1.4 Batasan Penelitian
+nid=- ilvl=- indL=- indH=- :: Batasan penelitian ini adalah sebagai berikut.
+nid=1003 ilvl=0 indL=- indH=- :: Simulasi dilakukan pada ns-3,42 dengan modul Aqua-Sim-N
+nid=1003 ilvl=0 indL=- indH=- :: Topologi jaringan mencakup area 1000 m × 500 m × 100 m 
+nid=1004 ilvl=0 indL=- indH=- :: SPARSE terdiri atas 5 source dan 40 relay sehingga tota
+nid=1004 ilvl=0 indL=- indH=- :: MEDIUM terdiri atas 10 source dan 80 relay sehingga tot
+nid=1004 ilvl=0 indL=- indH=- :: DENSE terdiri atas 15 source dan 120 relay sehingga tot
+nid=1005 ilvl=0 indL=- indH=- :: Model mobilitas menggunakan node static (ConstantPositi
+nid=1005 ilvl=0 indL=- indH=- :: Tiga skenario void meliputi NO_VOID (baseline), SMALL_V
+nid=1005 ilvl=0 indL=- indH=- :: Protokol pembanding kuantitatif final adalah DBR (depth
+nid=1005 ilvl=0 indL=- indH=- :: Evaluasi menggunakan 30 seed acak per kombinasi skenari
+nid=1005 ilvl=0 indL=- indH=- :: Fokus pada lapisan routing dengan lapisan MAC dan fisik
+nid=1005 ilvl=0 indL=- indH=- :: Tidak mencakup implementasi hardware atau real-testbed.
+nid=1005 ilvl=0 indL=- indH=- :: Seluruh transmisi menggunakan broadcast MAC tanpa klaim
+=== final/202310370311484_Bambang Adhi Nurbiyanto.docx
+nid=- ilvl=- indL=None indH=None :: 1.4 Batasan Penelitian
+nid=- ilvl=- indL=- indH=- :: Batasan penelitian ini adalah sebagai berikut.
+nid=4 ilvl=0 indL=- indH=- :: Simulasi dilakukan pada ns-3,42 dengan modul Aqua-Sim-N
+nid=4 ilvl=0 indL=- indH=- :: Topologi jaringan mencakup area 1000 m × 500 m × 100 m 
+nid=5 ilvl=0 indL=- indH=- :: SPARSE terdiri atas 5 source dan 40 relay sehingga tota
+nid=5 ilvl=0 indL=- indH=- :: MEDIUM terdiri atas 10 source dan 80 relay sehingga tot
+nid=5 ilvl=0 indL=- indH=- :: DENSE terdiri atas 15 source dan 120 relay sehingga tot
+nid=6 ilvl=0 indL=- indH=- :: Model mobilitas menggunakan node static (ConstantPositi
+nid=6 ilvl=0 indL=- indH=- :: Tiga skenario void meliputi NO_VOID (baseline), SMALL_V
+nid=6 ilvl=0 indL=- indH=- :: Protokol pembanding kuantitatif final adalah DBR (depth
+nid=6 ilvl=0 indL=- indH=- :: Evaluasi menggunakan 30 seed acak per kombinasi skenari
+nid=6 ilvl=0 indL=- indH=- :: Fokus pada lapisan routing dengan lapisan MAC dan fisik
+nid=6 ilvl=0 indL=- indH=- :: Tidak mencakup implementasi hardware atau real-testbed.
+nid=6 ilvl=0 indL=- indH=- :: Seluruh transmisi menggunakan broadcast MAC tanpa klaim

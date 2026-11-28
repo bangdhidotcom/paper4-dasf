@@ -1,0 +1,5 @@
+PAGE 9: ['7 ', '4.2 RINGKASAN METRIK PER SKENARIO ................................................................ 34 ', 'SPARSE - NO_VOID............................................................................................. 35 ', 'SPARSE - SMALL_VOID ...................................................................................... 36 ', 'SPARSE - LARGE_VOID ...................................................................................... 36 ', 'MEDIUM - NO_VOID .......................................................................................... 36 ']
+PAGE 53: ['51 ', 'LAMPIRAN A TABEL PER-SEED (30 SEED) ', 'Sumber ', ' ', 'Densitas ', 'Void ']
+PAGE 91: ['89 ', 'LAMPIRAN B RINGKASAN UJI GENERALISASI ', 'TOPOLOGI ', 'Lampiran ini merangkum 108 run inti dari 18 kondisi topologi, dua ', 'protokol, dan tiga seed. Data diambil dari berkas JSON hasil simulasi yang sudah ', 'ada. ']
+SINGLE_LETTER_SPANS=96
+TOTALPAGES=92
