@@ -2,17 +2,17 @@
 
 ## 1.1 Latar Belakang
 
-Perkembangan teknologi komunikasi nirkabel telah membuka peluang luas untuk penerapan Jaringan Sensor Nirkabel (Wireless Sensor Networks - WSN) di berbagai bidang. Namun, penerapan WSN di lingkungan bawah air menghadapi tantangan yang fundamental berbeda dengan lingkungan darat. Komunikasi bawah air menggunakan gelombang akustik sebagai medium propagasi yang memiliki karakteristik unik. Kecepatan propagasi rendah sekitar 1500 m/s [@Heidemann2011], bandwidth (lebar pita data) sangat terbatas, attenuasi sinyal (pelemahan daya sinyal) tinggi yang bergantung pada frekuensi dan jarak, serta noise lingkungan (gangguan suara latar) yang kompleks [@Akyildiz2005]. Karakteristik ini membuat protokol routing konvensional yang dirancang untuk WSN darat tidak dapat diterapkan secara langsung.
+Perkembangan teknologi komunikasi nirkabel telah membuka peluang luas untuk penerapan Jaringan Sensor Nirkabel (Wireless Sensor Networks - WSN) di berbagai bidang. Namun, penerapan WSN di lingkungan bawah air menghadapi tantangan yang fundamental berbeda dengan lingkungan darat. Komunikasi bawah air menggunakan gelombang akustik sebagai medium propagasi yang memiliki karakteristik unik. Kecepatan propagasi rendah sekitar 1500 m/s [@Heidemann2011], bandwidth (lebar pita data) sangat terbatas, attenuasi sinyal (pelemahan daya sinyal) tinggi yang bergantung pada frekuensi dan jarak, serta noise lingkungan (gangguan suara latar) yang kompleks [@Akyildiz2005]. Karakteristik ini membuat protokol routing (penerusan jalur paket) konvensional yang dirancang untuk WSN darat tidak dapat diterapkan secara langsung.
 
 Jaringan Sensor Bawah Air (Underwater Wireless Sensor Networks - UWSN) terdiri dari sejumlah node sensor yang tersebar di kolom air, terhubung ke satu atau lebih sink (biasanya berbentuk buoy atau gateway di permukaan) yang meneruskan data ke jaringan darat [@Akyildiz2002]. Node sensor UWSN biasanya dilengkapi sensor tekanan (depth sensor) yang memungkinkan pengukuran kedalaman secara real-time tanpa perlu sistem positioning tambahan seperti GPS (sistem penentuan posisi satelit) yang tidak berfungsi di bawah air [@Yan2008DBR]. Informasi kedalaman inilah yang menjadi basis utama untuk protokol berbasis kedalaman (depth-based routing).
 
 Protokol DBR (Depth-Based Routing) menjadi protokol klasik dan paling banyak dirujuk dalam keluarga depth-based routing [@Yan2008DBR]. DBR meneruskan paket ke node tetangga yang memiliki kedalaman lebih dangkal menuju permukaan dengan mekanisme holding time (waktu tunggu sebelum transmisi) berdasarkan perbedaan kedalaman. Meskipun sederhana dan efisien energi, DBR memiliki kelemahan fundamental berupa tidak adanya mekanisme penanganan void (area tanpa node penerus). Ketika paket mencapai node yang tidak memiliki tetangga lebih dangkal dalam jangkauan transmisi, paket tersebut di-drop atau dikenal sebagai void hole problem [@Mhemed2022]. Keparahan kelemahan ini sangat bergantung pada densitas (kepadatan node) dan topologi (tata letak jaringan). Pada skenario void dengan tetangga jarang (SPARSE) mekanisme ini merugikan, sedangkan pada kondisi padat (DENSE) tetangga alternatif sering tersedia sehingga DBR tetap kompetitif (lihat Bab IV).
 
-Gambar 1.1 mengilustrasikan arsitektur UWSN yang menjadi dasar rumusan masalah pertama mengenai efisiensi energi dengan void handling bersyarat. Gambar 1.2 menunjukkan kondisi void pada DBR yang melandasi rumusan masalah kedua dan ketiga mengenai deteksi dua level dan fallback sektor. Kedua gambar dengan demikian tidak bersifat dekoratif, melainkan ringkasan visual dari masalah yang diukur dalam Bab IV.
+Gambar 1.1 mengilustrasikan arsitektur UWSN yang menjadi dasar rumusan masalah pertama mengenai efisiensi energi dengan void handling bersyarat. Gambar 1.2 menunjukkan kondisi void pada DBR yang melandasi rumusan masalah kedua dan ketiga mengenai deteksi dua level dan fallback sektor (pemulihan lokal berbasis sektor). Kedua gambar dengan demikian tidak bersifat dekoratif, melainkan ringkasan visual dari masalah yang diukur dalam Bab IV.
 
-Masalah void pada UWSN terjadi karena penyebaran node yang tidak merata, kebocoran energi node, atau kondisi lingkungan dinamis seperti arus laut. Penelitian menunjukkan bahwa void merupakan penyebab utama degradasi Packet Delivery Ratio (PDR) pada protokol depth-based [@Mhemed2022]. Pembanding kuantitatif dalam penelitian ini dibatasi pada protokol DBR, EEDBR, VBF, dan DASF. Varian lain dalam literatur tidak diimplementasikan karena fokus penelitian pada mekanisme hibrid (lihat Bab II Subbab 2.2). Sebagian besar solusi yang ada mengadopsi pendekatan broadcast luas atau flooding (penerusan paket ke semua tetangga) saat void terdeteksi, yang menyebabkan konsumsi energi berlebih dan kolisi paket.
+Masalah void pada UWSN terjadi karena penyebaran node yang tidak merata, kebocoran energi node, atau kondisi lingkungan dinamis seperti arus laut. Penelitian menunjukkan bahwa void merupakan penyebab utama degradasi Packet Delivery Ratio (PDR) pada protokol depth-based [@Mhemed2022]. Pembanding kuantitatif dalam penelitian ini dibatasi pada protokol DBR, EEDBR, VBF, dan DASF. Varian lain dalam literatur tidak diimplementasikan karena fokus penelitian pada mekanisme hibrid (lihat Bab II Subbab 2.2). Sebagian besar solusi yang ada mengadopsi pendekatan broadcast luas atau flooding (penerusan paket ke semua tetangga) saat void terdeteksi, yang menyebabkan konsumsi energi berlebih dan kolisi paket (tabrakan antarpaket).
 
-Penelitian ini mengusulkan DASF (Depth-Aware Sector-based Forwarding), protokol routing hybrid yang mengadopsi paradigma DBR murni pada kondisi normal dan mengaktifkan mode cadangan (fallback) berbasis sektor hanya ketika void terdeteksi. DASF memperkenalkan deteksi void dua level. Pertama, deteksi tepi void (void edge detection) di level relay (node penerus) berbasis cache tetangga (daftar tetangga tersimpan) dengan ambang batas dinamis (threshold yang menyesuaikan kondisi). Kedua, estimasi void di level source (node pengirim) berbasis kekosongan cache penerus (daftar penerus tersimpan). Pendekatan ini meminimalkan overhead energi (biaya energi tambahan) karena mode cadangan hanya aktif saat benar-benar diperlukan, berbeda dengan protokol sebelumnya yang selalu mempertahankan penanganan void secara aktif.
+Penelitian ini mengusulkan DASF (Depth-Aware Sector-based Forwarding), protokol routing hybrid yang mengadopsi paradigma DBR murni pada kondisi normal dan mengaktifkan mode cadangan (fallback) berbasis sektor hanya ketika void terdeteksi. DASF memperkenalkan deteksi void dua level. Pertama, deteksi tepi void (void edge detection) di level relay (node penerus) berbasis cache tetangga (daftar tetangga tersimpan) dengan ambang batas dinamis (threshold yang menyesuaikan kondisi). Kedua, estimasi void di level source (node pengirim) berbasis evaluasi status void sekali sebelum transmisi dari cache tetangga yang masih segar. Pendekatan ini meminimalkan overhead energi (biaya energi tambahan) karena mode cadangan hanya aktif saat benar-benar diperlukan, berbeda dengan protokol sebelumnya yang selalu mempertahankan penanganan void secara aktif.
 
 ## 1.2 Rumusan Masalah
 
@@ -27,24 +27,24 @@ Berdasarkan latar belakang di atas, rumusan masalah dalam penelitian ini adalah 
 Tujuan penelitian ini meliputi poin-poin sebagai berikut.
 
 1. Merancang arsitektur DASF dengan penerusan dua mode (dual-mode forwarding), yaitu mode normal yang meniru DBR dan mode cadangan berbasis sektor yang diaktifkan secara kondisional.
-2. Mengimplementasikan deteksi void dua level melalui deteksi tepi void di relay (node penerus) menggunakan cache tetangga (daftar tetangga tersimpan) dengan ambang batas dinamis (threshold yang menyesuaikan kondisi), serta estimasi void di source (node pengirim) berdasarkan kekosongan cache penerus.
+2. Mengimplementasikan deteksi void dua level melalui deteksi tepi void di relay (node penerus) menggunakan cache tetangga (daftar tetangga tersimpan) dengan ambang batas dinamis (threshold yang menyesuaikan kondisi), serta estimasi void di source (node pengirim) berdasarkan evaluasi status void sekali sebelum transmisi dari cache tetangga yang masih segar.
 3. Mengimplementasikan mode cadangan berbasis sektor dengan sudut sektor (`halfSectorAngle`) yang mengikuti tingkat void tanpa menjadikan `ForwardProbability` dan `DepthMargin` sebagai parameter keputusan.
-4. Mengevaluasi performa DASF dibandingkan DBR, EEDBR, dan VBF pada metrik PDR (rasio paket berhasil diterima), energi per paket, delay ujung ke ujung (waktu tempuh paket), dan overhead kontrol (biaya paket kendali) dengan validasi statistik yang ketat menggunakan 30 seed, interval kepercayaan 95%, dan uji Wilcoxon berpasangan.
+4. Mengevaluasi performa DASF dibandingkan DBR, EEDBR, dan VBF pada metrik PDR (rasio paket berhasil diterima), energi per paket, delay ujung ke ujung (waktu tempuh paket), dan overhead transmisi (jumlah transmisi data per paket diterima) dengan validasi statistik yang ketat menggunakan 30 seed, interval kepercayaan 95%, dan uji Wilcoxon berpasangan (uji statistik non-parametrik untuk membandingkan dua data berpasangan).
 
 ## 1.4 Batasan Penelitian
 
 Batasan penelitian ini adalah sebagai berikut.
 
-1. Simulasi dilakukan pada ns-3,42 dengan modul Aqua-Sim-NG [@Martin2015AquaSimNG] untuk model kanal akustik bawah air yang realistis.
+1. Simulasi dilakukan pada ns-3,42 (simulator jaringan) dengan modul Aqua-Sim-NG (kit simulasi jaringan bawah air) [@Martin2015AquaSimNG] untuk model kanal akustik bawah air yang realistis.
 2. Topologi jaringan mencakup area 1000 m × 500 m × 100 m (kedalaman) dengan tiga level densitas.
   - SPARSE terdiri atas 5 source dan 40 relay sehingga total 46 node.
   - MEDIUM terdiri atas 10 source dan 80 relay sehingga total 91 node.
   - DENSE terdiri atas 15 source dan 120 relay sehingga total 136 node.
-3. Model mobilitas menggunakan node static (ConstantPositionMobilityModel) untuk mengisolasi efek routing dari mobilitas.
+3. Model mobilitas menggunakan node statis (posisi tetap, ConstantPositionMobilityModel) untuk mengisolasi efek routing dari mobilitas.
 4. Tiga skenario void meliputi NO_VOID (baseline), SMALL_VOID (radius 80 m), dan LARGE_VOID (radius 150 m). Void berbentuk silinder vertikal penuh di antara source dan sink.
 5. Protokol pembanding kuantitatif final adalah DBR (depth-only baseline), EEDBR (energy-aware depth-based), VBF (vector-based pipe), dan DASF (kontribusi). Keempat protokol ini dipilih berdasarkan sumbu teknis yang diuji dalam penelitian.
-6. Evaluasi menggunakan 30 seed (nomor acak simulasi) per kombinasi skenario, interval kepercayaan 95% (rentang estimasi statistik) berbasis distribusi t dengan df=29 (derajat kebebasan 29), dan uji Wilcoxon signed-rank (uji peringkat bertanda berpasangan) dua arah. Seed 1 tidak dipakai untuk klaim karena bersifat outlier (data yang menyimpang jauh) pada LARGE_VOID.
-7. Fokus pada lapisan routing dengan lapisan MAC (Media Access Control, aturan akses kanal) dan fisik menggunakan default Aqua-Sim-NG berupa AquaSimBroadcastMac dan AquaSimRangePropagation deterministik.
+6. Evaluasi menggunakan 30 seed (nomor acak simulasi) per kombinasi skenario, interval kepercayaan 95% (rentang estimasi statistik) berbasis distribusi t dengan df=29 (derajat kebebasan 29), dan uji Wilcoxon signed-rank (uji peringkat bertanda berpasangan) dua arah. Hasil tunggal seed 1 pada LARGE_VOID tidak dijadikan dasar klaim tersendiri. Seed tersebut tetap tercakup dalam ringkasan dan pengujian 30 seed.
+7. Fokus pada lapisan routing dengan lapisan MAC (Media Access Control, aturan akses kanal) dan fisik menggunakan default Aqua-Sim-NG berupa AquaSimBroadcastMac (MAC broadcast bawaan) dan AquaSimRangePropagation deterministik (hasil simulasi selalu sama).
 8. Tidak mencakup implementasi hardware atau real-testbed (pengujian pada perangkat fisik).
 9. Seluruh transmisi menggunakan broadcast MAC (aturan kirim ke semua tetangga) tanpa klaim unicast MAC (aturan kirim ke satu penerima).
 
@@ -62,7 +62,7 @@ Sistematika penulisan laporan tugas akhir ini disusun sebagai berikut.
 
 3. **BAB III METODOLOGI PENELITIAN**
 
-   Bab ini menjelaskan perancangan protokol DASF, implementasi rumus ke kode, lingkungan pengujian, topologi, metrik, dan analisis statistik. Bagian ini juga merinci tahapan kanonisasi instrumen dan kalibrasi lingkungan simulasi.
+   Bab ini menjelaskan perancangan protokol DASF, implementasi rumus ke kode, lingkungan pengujian, topologi, metrik, dan analisis statistik. Bagian ini juga merinci tahapan kanonisasi instrumen (penyeragaman cara pengukuran) dan kalibrasi lingkungan simulasi.
 
 4. **BAB IV HASIL DAN PEMBAHASAN**
 
@@ -81,9 +81,9 @@ Kegiatan dijalankan dalam enam tahap berurutan sebagai berikut.
 | Tahap | Kegiatan utama | Luaran |
 |---|---|---|
 | 1 | Studi literatur UWSN, DBR *family*, dan penanganan *void* | Bab II dan daftar pustaka terverifikasi |
-| 2 | Audit instrumen dan kanonisasi bug (ukuran paket, tanda `depthDiff` EEDBR, *oracle*, statistik $z$) | Bab III Subbab 3.4 |
+| 2 | Audit instrumen dan kanonisasi bug (ukuran paket, tanda `depthDiff` EEDBR, *oracle* (informasi tambahan di luar data lokal), statistik $z$) | Bab III Subbab 3.4 |
 | 3 | Perancangan dan implementasi DASF (*design lock* $\delta=20$ m, dua level, header 60 B) | Bab III Subbab 3.3 |
-| 4 | Filtrasi ide dan ablasi berpasangan 10 *seed* | Bab III Subbab 3.5 |
+| 4 | Filtrasi ide dan ablasi awal (pra-eksperimen) | Bab III Subbab 3.5 |
 | 5 | Eksekusi matriks 1080 *run* dan analisis statistik 30 *seed* | Bab IV Subbab 4.1–4.4 |
 | 6 | Uji generalisasi topologi dan finalisasi naskah | Bab IV Subbab 4.5 dan Bab V |
 
@@ -93,7 +93,7 @@ Kegiatan dijalankan dalam enam tahap berurutan sebagai berikut.
 
 ### 2.1.1 Arsitektur dan Karakteristik UWSN
 
-UWSN terdiri dari node sensor bawah air, sink atau buoy di permukaan, onshore station, dan link komunikasi akustik [@Heidemann2011]. Berbeda dengan WSN darat yang menggunakan gelombang radio, UWSN bergantung pada gelombang akustik dengan karakteristik tertentu. Kecepatan propagasi sekitar 1500 m/s yang berarti lima ratus ribu kali lebih lambat dari cahaya. Bandwidth (lebar pita data) terbatas antara unit kbps hingga Mbps tergantung jarak. Attenuasi tinggi proporsional dengan frekuensi kuadrat, pemudaran multi-jalur (multi-path fading), serta noise ambien (gangguan suara latar) dari aktivitas kapal, biologis, dan turbulensi [@Akyildiz2005].
+UWSN terdiri dari node sensor bawah air, sink atau buoy di permukaan, onshore station (stasiun di darat), dan link komunikasi akustik [@Heidemann2011]. Berbeda dengan WSN darat yang menggunakan gelombang radio, UWSN bergantung pada gelombang akustik dengan karakteristik tertentu. Kecepatan propagasi sekitar 1500 m/s yang berarti lima ratus ribu kali lebih lambat dari cahaya. Bandwidth (lebar pita data) terbatas antara unit kbps hingga Mbps tergantung jarak. Attenuasi tinggi proporsional dengan frekuensi kuadrat, pemudaran multi-jalur (multi-path fading), serta noise ambien (gangguan suara latar) dari aktivitas kapal, biologis, dan turbulensi [@Akyildiz2005].
 
 Kolom air UWSN umumnya digambarkan dalam tiga region kedalaman yaitu dangkal (shallow), menengah (mid), dan dalam (deep). Region-region tersebut memiliki karakteristik kanal yang berbeda. Pembagian ini bersifat deskriptif untuk konteks propagasi, bukan hasil klasifikasi protokol dalam penelitian ini. Node umumnya dilengkapi sensor tekanan untuk pengukuran kedalaman, modem akustik, baterai terbatas, dan unit pemrosesan.
 
@@ -138,13 +138,13 @@ VBF [@Xie2006VBF] memakai pipa virtual (koridor maya antara sumber dan sink). Se
 
 Void atau lubang rute (routing hole) terjadi ketika node tidak memiliki tetangga penerus yang valid. Penanganan void diklasifikasikan menjadi poin-poin berikut [@Mhemed2022].
 
-1. **Void Ignorance**
+1. **Void Ignorance (Pengabaian Void)**
 
    Paket di-drop saat menemui void sebagaimana pada DBR klasik dan EEDBR. Hal ini menyebabkan PDR rendah.
-2. **Local Recovery**
+2. **Local Recovery (Pemulihan Lokal)**
 
    Penerus alternatif dicari secara lokal melalui mode cadangan (fallback) sektor bersyarat seperti pada DASF. Mekanisme ini memiliki biaya tambahan (overhead) sedang.
-3. **Global atau Predictive Recovery**
+3. **Global atau Predictive Recovery (Pemulihan Global atau Prediktif)**
 
    Informasi void disebarkan atau diprediksi [@Haque2020]. Mekanisme ini memiliki biaya tambahan (overhead) tinggi dan tidak diimplementasikan pada penelitian ini.
 
@@ -164,9 +164,9 @@ Berdasarkan tinjauan pustaka, diidentifikasi beberapa gap penelitian sebagai ber
 
 3. **Gap 3. Parameter Fallback Statis**
 
-   Pendekatan sektor statis menggunakan sudut tetap yang tidak adaptif terhadap ukuran void. Parameter statis dapat menyebabkan under-coverage atau over-coverage energi.
+   Pendekatan sektor statis menggunakan sudut tetap yang tidak adaptif terhadap ukuran void. Parameter statis dapat menyebabkan under-coverage (cakupan kurang) atau over-coverage (cakupan berlebih) energi.
 
-Dua sumbu lanjutan berupa supresi forwarding berbobot energi dan luasnya evaluasi statistik tidak diajukan sebagai gap terpisah. Kebutuhan evaluasi statistik yang komprehensif dipenuhi dalam penelitian ini melalui matriks 1080 run, 30 seed, interval kepercayaan 95%, dan uji Wilcoxon berpasangan (Bab IV).
+Dua sumbu lanjutan berupa supresi forwarding berbobot energi dan luasnya evaluasi statistik tidak diajukan sebagai gap terpisah. Kebutuhan evaluasi statistik yang komprehensif dipenuhi dalam penelitian ini melalui matriks 1080 run, 30 seed, interval kepercayaan 95%, dan uji Wilcoxon berpasangan (uji statistik non-parametrik untuk membandingkan dua data berpasangan) pada Bab IV.
 
 ## 2.6 Kerangka Pemikiran dan Desain Terkunci DASF
 
@@ -178,14 +178,14 @@ DASF mengadopsi dua mode forwarding yang saling eksklusif sebagai berikut.
 
 1. **Normal Mode (Level 1)**
 
-   Perilaku identik dengan DBR murni. Seleksi kandidat berbasis kedalaman dengan holding time gradien kedalaman yang diatur sesuai Rumus 3.2 pada Bab III. Semua hop menggunakan broadcast fisik dan cancellation aktif penuh.
+   Seleksi kandidat berbasis kemajuan jarak tiga dimensi terhadap *sink* dengan margin 20 m, dilengkapi *holding time* gradien kedalaman sesuai Rumus 3.2 pada Bab III. Semua hop menggunakan broadcast fisik dan *cancellation* (pembatalan siaran) aktif penuh.
 2. **Fallback Mode (Level 2)**
 
-   Aktif hanya saat dead-end terdeteksi di penerima. Menggunakan filter sektor 3D untuk membatasi forwarding pada node yang arahnya keluar dari void menuju sink. Holding time pada mode ini tetap berbasis bentuk kedalaman namun ditambahkan suku energi sisa sesuai Rumus 3.4 pada Bab III.
+   Aktif hanya saat dead-end (jalan buntu tanpa penerus) terdeteksi di penerima. Menggunakan filter sektor 3D untuk membatasi forwarding pada node yang arahnya keluar dari void menuju sink. Holding time pada mode ini berbasis progress tiga dimensi dan rasio energi sisa sesuai Rumus 3.4 pada Bab III.
 
 Transisi otomatis berbasis tiga kondisi bersamaan di penerima sebagai berikut.
 
-1. Tidak ada kandidat lebih dangkal dalam jangkauan.
+1. Tidak ada kandidat kemajuan tiga dimensi dalam jangkauan.
 2. Belum bisa mencapai sink secara langsung.
 3. Memiliki cukup tetangga dalam jangkauan setidaknya tiga node.
 
@@ -196,7 +196,7 @@ Transisi otomatis berbasis tiga kondisi bersamaan di penerima sebagai berikut.
    Node relay memonitor cache tetangga. Jika tidak ada tetangga lebih dangkal dalam jangkauan dan cache tetangga stabil, node menandai deteksi void dan memicu fallback. Klasifikasi kelas void di level ini menggunakan jumlah tetangga dalam jangkauan.
 2. **Source-Level (Void Estimation)**
 
-   Node source memeriksa forwarder cache sebelum mengirim paket. Jika cache kosong setelah beberapa percobaan, source mengestimasi void di downstream dan memulai fallback lebih awal.
+   Node source mengevaluasi status void sekali sebelum transmisi dari cache tetangga yang masih segar. Jika terklasifikasi non-VOID_NONE (bukan void), paket ditandai FALLBACK sejak awal.
 
 ### 2.6.3 Margin Progress 3D Tunggal (δ = 20 m) sebagai Desain Terkunci
 
@@ -225,7 +225,7 @@ Pada mode pemulihan, holding time dihitung menggunakan variabel kemajuan tiga di
 1. **Header**
 
    `DASFHeader` memiliki ukuran tetap 60 Byte. Hal ini mencakup informasi posisi sumber, posisi target, posisi pengirim, kedalaman, dan status mode fallback.
-2. **Dead-loop detection**
+2. **Dead-loop detection (Deteksi Perulangan Paket)**
 
    Pemeriksaan dilakukan untuk memastikan pengirim berikutnya tidak sama dengan node saat ini. Pemeriksaan ini cukup untuk menangani kasus pada topologi statis.
 
@@ -248,8 +248,8 @@ Klaim keunggulan DASF dinyatakan sah jika memenuhi syarat-syarat sebagai berikut
 
 1. Parameter $\delta = 20$ m digunakan sebagai desain terkunci.
 2. Mekanisme gate dan trigger memakai tes progress 3D yang sama secara bersamaan.
-3. Minimal 30 seed dengan signifikansi statistik $p < 0,01$ menggunakan uji Wilcoxon.
+3. Minimal 30 seed dengan signifikansi statistik (kebermaknaan hasil) $p < 0,01$ menggunakan uji Wilcoxon.
 4. Trade-off peningkatan delay diungkapkan secara transparan.
 5. Hasil dari seed tunggal tidak digunakan sebagai basis kesimpulan umum.
 
-Berdasarkan hasil pengujian, DASF memenuhi syarat signifikansi pada 11 kombinasi skenario terutama pada kondisi void dan SPARSE. Mekanisme progress 3D mengganti sebagian transmisi greedy yang gagal dengan fallback yang lebih mahal secara delay. Penurunan energi per paket terkirim kuat pada SPARSE, namun pada densitas yang lebih tinggi keunggulan efisiensi tidak selalu konsisten. Seluruh transmisi memakai `AquaSimBroadcastMac`.
+Berdasarkan hasil pengujian pada Bab IV Subbab 4.4, DASF memenuhi syarat signifikansi pada 11 kombinasi skenario terutama pada kondisi void dan SPARSE. Mekanisme progress 3D mengganti sebagian transmisi greedy (serakah, memilih penerus terdekat) yang gagal dengan fallback yang lebih mahal secara delay. Penurunan energi per paket terkirim kuat pada SPARSE, namun pada densitas yang lebih tinggi keunggulan efisiensi tidak selalu konsisten. Seluruh transmisi memakai `AquaSimBroadcastMac`.

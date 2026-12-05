@@ -4,9 +4,9 @@
 
 Berdasarkan hasil eksperimen terhadap 1080 eksekusi (run) simulasi yang mencakup variasi densitas (kepadatan node) jaringan dan kondisi *void* (area tanpa penerus), berikut adalah kesimpulan dari penelitian protokol DASF.
 
-1. DASF berhasil mengintegrasikan penerusan dua mode (*dual-mode forwarding*) di mana transisi terjadi hanya ketika gate (klasifikasi void di source, node pengirim) dan trigger (bujur mati, dead-end, di relay, node penerus) aktif bersamaan dengan tes kemajuan tiga dimensi (3D) yang sama.
-2. Deteksi *void* dua tingkat yang diterapkan secara efektif menekan aktivasi mode pemulihan pada area tanpa *void*, sehingga mempertahankan karakteristik efisiensi DBR pada kondisi normal.
-3. Berdasarkan analisis statistik menggunakan uji Wilcoxon signed-rank (uji peringkat bertanda berpasangan) dua arah dengan 30 *seed* (nomor acak simulasi) dan tingkat signifikansi $p < 0,01$, keunggulan DASF terhadap *baseline* (pembanding, DBR, EEDBR, VBF) terbukti secara signifikan pada 11 kombinasi skenario spesifik, terutama pada kondisi *SPARSE* dengan *SMALL_VOID* dan *LARGE_VOID*. Pernyataan ini memenuhi syarat lengkap K5+ (kriteria klaim lengkap) dengan margin kemajuan tiga dimensi (3D) $\delta = 20$ m, gate dan trigger aktif bersamaan, 30 *seed*, $p < 0,01$, dan $\Delta\text{PDR}$ positif.
+1. DASF berhasil mengintegrasikan penerusan dua mode (*dual-mode forwarding*) di mana gate source-level menandai paket lebih awal, sedangkan trigger relay-level baru mengaktifkan recovery (pemulihan) setelah uji dead-end tiga kondisi terpenuhi.
+2. Pada skenario NO_VOID, rata-rata proporsi paket unik yang berhasil diterima *sink* dengan salinan pertama berpenanda *fallback* adalah 0,09% untuk SPARSE dan 0,00% untuk MEDIUM serta DENSE (Gambar 4.2). Temuan diagnostik ini tidak mengukur frekuensi aktivasi dan tidak membuktikan efektivitas penekanan *fallback* atau kesetaraan efisiensi dengan DBR.
+3. Berdasarkan analisis statistik menggunakan uji Wilcoxon signed-rank (uji statistik non-parametrik untuk membandingkan dua data berpasangan) dua arah dengan 30 *seed* (nomor acak simulasi) dan tingkat signifikansi $p < 0,01$, keunggulan DASF terhadap *baseline* (pembanding, DBR, EEDBR, VBF) terbukti secara signifikan pada 11 kombinasi skenario spesifik, terutama pada kondisi *SPARSE* dengan *SMALL_VOID* dan *LARGE_VOID*. Pernyataan ini memenuhi syarat lengkap K5+ (kriteria klaim lengkap) dengan margin kemajuan tiga dimensi (3D) $\delta = 20$ m, gate dan trigger aktif bersamaan, 30 *seed*, $p < 0,01$, dan $\Delta\text{PDR}$ positif.
 4. Pada skenario dengan kepadatan tinggi (*DENSE*), protokol *baseline* seperti EEDBR tetap menunjukkan performa PDR yang lebih unggul dibandingkan DASF, yang mengindikasikan bahwa mekanisme progress 3D $\delta = 20$ m dan *fallback* sektor kurang kompetitif pada densitas tinggi tanpa *void* atau dengan *void* kecil. Namun, uji generalisasi topologi (pengujian pada kondisi di luar matriks utama, 108 eksekusi, 3 *seed*) menunjukkan bahwa DASF tetap robust secara agregat dengan kemenangan pada 16 dari 18 kondisi terhadap DBR ($\Delta$PDR rata-rata +4,94 pp). Setelah penambahan 7 *seed* per kondisi pada dua kondisi dengan indikasi penurunan terkuat, masing-masing kini 10 *seed*, uji tanda (sign-test) dua arah eksak $p = 0,3438 > 0,01$, sehingga tidak ada bukti signifikansi. Ini merupakan **indikasi penurunan**, bukan kesimpulan statistik, dan pemilihan kondisi bersifat *post-hoc* (dipilih setelah melihat data).
 5. Peningkatan PDR pada skenario *void* memiliki pertukaran manfaat (*trade-off*) yang terukur berupa kenaikan delay ujung ke ujung (waktu tempuh paket) yang signifikan, dengan nilai tertinggi mencapai +716 ms pada skenario *SPARSE/LARGE_VOID* dibandingkan dengan VBF.
 6. Seluruh transmisi protokol menggunakan *AquaSimBroadcastMac*. Evaluasi tidak mencakup unicast MAC (aturan kirim ke satu penerima) sehingga klaim dibatasi pada performa lapisan routing.
@@ -23,7 +23,7 @@ Kontribusi utama penelitian ini meliputi poin-poin berikut.
   Implementasi mekanisme deteksi *void edge* di level relay dan estimasi *void* di level *source* tanpa memerlukan *hardware* tambahan.
 - **Algoritma Fallback Adaptif**
 
-  Pengembangan mekanisme penerusan berbasis sektor tiga dimensi (3D) dengan parameter aktif tunggal `halfSectorAngle`. Integrasi *holding time* (waktu tunggu) berbentuk kedalaman untuk memprioritaskan penerus yang paling efisien.
+  Pengembangan mekanisme penerusan berbasis sektor tiga dimensi (3D) dengan parameter aktif tunggal `halfSectorAngle`. Integrasi *holding time* (waktu tunggu) berbasis progress tiga dimensi dan rasio energi sisa sesuai Rumus 3.4 untuk memprioritaskan penerus yang paling efisien.
 - **Metodologi Evaluasi Rigor**
 
   Penggunaan matriks eksperimen besar (1080 eksekusi) dengan validasi statistik 30 *seed*, interval kepercayaan 95% (rentang estimasi statistik), dan uji Wilcoxon berpasangan untuk memastikan kedisiplinan klaim K5+.
@@ -53,13 +53,19 @@ Penelitian ini memiliki beberapa keterbatasan sebagai berikut.
 - **Variasi Link-Loss**
 
   Model PHY pada kerangka pengujian (*harness*) tidak mensimulasikan kehilangan tautan (*link-loss*) yang bervariasi secara temporal, sehingga metrik reliabilitas tautan tidak terekam dalam evaluasi.
+- **Koreksi Perbandingan Ganda**
+
+  Sebanyak 27 uji Wilcoxon berpasangan pada Bab IV belum dikoreksi untuk perbandingan ganda (*multiple comparisons*), ambang $p<0,01$ dipakai sebagai ambang pembuka (gate) yang konservatif, bukan pengendalian tingkat kesalahan untuk seluruh keluarga pengujian.
+- **Topologi Statis dan Seleksi *Seed***
+
+  Seluruh skenario memakai topologi statis tanpa mobilitas. Hasil tunggal *seed* 1 yang bersifat jebakan (*trap*) pada LARGE_VOID tidak dijadikan dasar klaim tersendiri. *Seed* tersebut tetap tercakup dalam ringkasan dan pengujian 30 *seed*. Pemilihan kondisi tindak lanjut secara *post-hoc* (pemilihan setelah melihat data) membatasi generalisasi.
 
 ## 5.4 Saran Penelitian Lanjutan
 
 Berdasarkan keterbatasan tersebut, saran untuk penelitian selanjutnya adalah sebagai berikut.
 
 1. Penambahan sumbu mobilitas dan model *link-loss* nyata untuk menguji ketahanan DASF terhadap topologi dinamis serta kualitas tautan yang bervariasi.
-2. Pengujian pada kondisi dengan indikasi penurunan disarankan menggunakan pemilihan kondisi secara prespesifikasi bukan *post-hoc*, dan atau penambahan *seed* pada desain baru yang tidak dipilih *post-hoc*.
-3. Eksplorasi mekanisme penanganan *void* yang tidak hanya bergantung pada 1-hop *dead-end detection*, melainkan melibatkan informasi tetangga 2-hop.
-4. Implementasi mekanisme *retraksi* paket atau *blacklist* node secara dinamis untuk menghindari *ping-pong* pada jalur pemulihan yang sangat sempit.
+2. Pengujian pada kondisi dengan indikasi penurunan disarankan menggunakan pemilihan kondisi yang ditetapkan sejak awal (prespesifikasi), bukan *post-hoc*, atau penambahan *seed* pada desain baru yang tidak dipilih *post-hoc*.
+3. Eksplorasi mekanisme penanganan *void* yang tidak hanya bergantung pada 1-hop (satu lompatan) *dead-end detection*, melainkan melibatkan informasi tetangga 2-hop (dua lompatan).
+4. Implementasi mekanisme *retraksi* paket atau *blacklist* node (daftar node yang diblokir) secara dinamis untuk menghindari *ping-pong* (perpindahan bolak-balik) pada jalur pemulihan yang sangat sempit.
 5. Optimasi pertukaran manfaat (*trade-off*) antara PDR dan waktu tempuh (*delay*) dapat dilakukan dengan penyesuaian pada margin kemajuan tiga dimensi (3D) atau implementasi lintas lapisan (*cross-layer*) dengan lapisan MAC.

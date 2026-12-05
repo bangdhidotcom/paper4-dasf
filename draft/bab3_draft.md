@@ -40,20 +40,26 @@ Simulasi menggunakan model mobilitas statis (*ConstantPositionMobilityModel*) un
 
 ### 3.2.3 Matriks Eksperimen Akhir
 
-Matriks eksperimen final terdiri dari **4 protokol** (DBR, VBF, EEDBR, DASF) $\times$ **3 densitas** $\times$ **3 tipe void** $\times$ **30 seed** dengan total **1080 *run***. Setiap *run* mensimulasikan durasi 100 detik dengan laju trafik 1 paket per detik per sumber dengan muatan data (payload) aplikasi 4 kbps untuk 5 sumber. Beban kanal efektif termasuk retransmisi router dan header (informasi tambahan paket) bernilai sekitar 75 kbps.
+Matriks eksperimen final terdiri dari **4 protokol** (DBR, VBF, EEDBR, DASF) $\times$ **3 densitas** $\times$ **3 tipe void** $\times$ **30 seed** dengan total **1080 *run***. Setiap *run* mensimulasikan durasi 100 detik dengan laju trafik 1 paket per detik per sumber dengan muatan data (payload) aplikasi 4 kbps per sumber, di mana jumlah sumber mengikuti densitas yaitu 5, 10, atau 15 sumber. Beban kanal efektif termasuk retransmisi router dan header (informasi tambahan paket) bernilai sekitar 75 kbps.
+
+### 3.2.4 Topologi Generalisasi
+
+Selain matriks utama pada Subbab 3.2.3, penelitian ini menyiapkan satu topologi generalisasi pada *harness* yang sama untuk menguji keberluasaan hasil di luar kombinasi jangkauan transmisi dan radius *void* yang dipakai pada matriks utama. Variasi yang diuji meliputi jangkauan transmisi pada 150 m, 250 m, dan 350 m serta radius *void* pada 0 m, 60 m, 80 m, 150 m, dan 200 m, dijalankan pada ketiga tingkat densitas pada Subbab 3.2.1. Uji generalisasi terdiri atas 18 kondisi dengan 2 protokol (DASF dan DBR) serta 3 *seed* per kondisi sehingga total 108 *run*. Logika routing DASF dan DBR serta model lapisan fisik (*PHY*) tidak diubah, hanya dua parameter pada *harness* yang disesuaikan. Rancangan, hasil, dan batas klaim uji ini diuraikan pada Subbab 4.5.1.
 
 ## 3.3 Spesifikasi Protokol DASF
 
-Desain DASF telah dikunci pada parameter operasional tertentu untuk menghindari bias akibat penyesuaian parameter (*tuning*) berlebihan pada satu skenario.
+Desain DASF telah dikunci pada parameter operasional tertentu untuk menghindari bias (penyimpangan sistematis) akibat penyesuaian parameter (*tuning*) berlebihan pada satu skenario.
 
 ### 3.3.1 Mekanisme Dua Level
 
 1. **Level 1 (Normal Mode)**
 
-   Mengadopsi perilaku DBR murni untuk efisiensi. Seleksi kandidat hanya berbasis kedalaman dengan *holding time* (waktu tunggu) gradien kedalaman yang identik dengan DBR.
+   Mengadopsi penerusan siaran dengan *holding time* (waktu tunggu) gradien kedalaman seperti DBR. Kelayakan kandidat memakai kemajuan jarak tiga dimensi terhadap *sink* dengan margin 20 m, bukan kedalaman saja.
 2. **Level 2 (Recovery Mode)**
 
    Aktif secara kondisional ketika terdeteksi bujur mati (*dead-end*, kondisi tanpa penerus lanjutan). Menggunakan filter sektor tiga dimensi (3D) untuk membatasi penerusan (*forwarding*) hanya pada node yang berada dalam arah keluar dari *void* menuju *sink*.
+
+Gambar 3.3 membedakan evaluasi satu kali *ClassifyVoid* (fungsi klasifikasi void) pada sumber dari *trigger* tiga kondisi di relay, yaitu tidak adanya kandidat kemajuan tiga dimensi, jarak ke *sink* yang melebihi jangkauan transmisi, serta jumlah tetangga dalam jangkauan yang memenuhi ambang. Kembali ke mode normal (*return-to-greedy*) mensyaratkan kandidat kemajuan dan penerus yang tersedia, bukan perpindahan otomatis setelah paket lolos. Pada gambar, C adalah jumlah kandidat kemajuan, d_sink jarak ke *sink*, R jangkauan transmisi, N jumlah tetangga dalam jangkauan, dan N_min ambang tetangga.
 
 ### 3.3.2 Parameter Kunci dan Aturan Forwarding
 
@@ -119,7 +125,7 @@ Bab ini merinci bagaimana ekspresi matematika diterjemahkan secara konkret ke da
 
 ## 3.7 Lingkungan Pengujian dan Build
 
-Simulasi dijalankan menggunakan ns-3,42 dan modul Aqua-Sim-NG. Target kompilasi (*build*) dibangun menggunakan CMake (sistem pembangun otomatis) dengan target `uwsn-microbench`. Pengujian dijalankan melalui kerangka pengujian (*harness*) otomatis yang menerima parameter antarmuka baris perintah (CLI) seperti `--transRange` dan `--voidRadius` dengan nilai default identik dengan baseline (250 m). Durasi per run adalah 100 detik dengan laju trafik 1 paket per detik per sumber, muatan data (payload) 4 kbps, beban kanal efektif sekitar 75 kbps, dan variasi 30 seed acak.
+Simulasi dijalankan menggunakan ns-3,42 dan modul Aqua-Sim-NG. Target kompilasi (*build*) dibangun menggunakan CMake (sistem pembangun otomatis) dengan target `uwsn-microbench`. Pengujian dijalankan melalui kerangka pengujian (*harness*) otomatis yang menerima parameter antarmuka baris perintah (CLI) seperti `--transRange` dan `--voidRadius` dengan nilai default identik dengan baseline (250 m). Durasi per run adalah 100 detik dengan laju trafik 1 paket per detik per sumber, muatan data (payload) 4 kbps per sumber, beban kanal efektif sekitar 75 kbps, dan variasi 30 seed acak.
 
 ## 3.8 Kumpulan Rumus Tampilan
 
@@ -143,7 +149,7 @@ $$
 
 - $T_h$ adalah waktu tunggu pada mode normal DASF.
 - $\Delta d$ adalah selisih kedalaman antara pengirim dan penerima.
-- $U(0, 0{,}005)$ adalah komponen *jitter* acak uniform untuk mencegah kolisi.
+- $U(0, 0{,}005)$ adalah komponen *jitter* (variasi waktu acak) uniform untuk mencegah kolisi.
 
 **Rumus 3.3.** Seleksi pipa VBF.
 
@@ -152,7 +158,7 @@ d_\perp(\mathbf{p}, \overline{SK}) \le \frac{W}{2}
 $$
 
 - $\mathbf{p}$ adalah posisi node yang diuji.
-- $\overline{SK}$ adalah garis vektor dari sumber $S$ ke sink $K$.
+- $\overline{SK}$ adalah garis vektor (garis lurus berarah) dari sumber $S$ ke sink $K$.
 - $d_\perp(\mathbf{p}, \overline{SK})$ adalah jarak tegak lurus node terhadap garis vektor.
 - $W$ adalah lebar pipa virtual VBF.
 
@@ -173,8 +179,8 @@ $$
 \mathrm{progress} = \operatorname{clamp}\left(\frac{d_{sender \to sink} - d_{self \to sink}}{100}, 0, 1\right)
 $$
 
-- $\mathrm{progress}$ adalah nilai kemajuan ternormalisasi antara 0 dan 1.
-- $d_{sender \to sink}$ adalah jarak Euclidean pengirim ke sink.
+- $\mathrm{progress}$ adalah nilai kemajuan ternormalisasi yang dijepit fungsi clamp (penjepit nilai) agar berada antara 0 dan 1.
+- $d_{sender \to sink}$ adalah jarak Euclidean (jarak lurus antara dua titik) pengirim ke sink.
 - $d_{self \to sink}$ adalah jarak Euclidean node saat ini ke sink.
 
 **Rumus 3.6.** Statistik Wilcoxon.
@@ -184,9 +190,9 @@ z = \frac{W - \mu}{\sqrt{\mathrm{var}}}
 $$
 
 - $z$ adalah nilai uji normal standar.
-- $W$ adalah statistik jumlah peringkat Wilcoxon.
-- $\mu$ adalah nilai ekspektasi dari distribusi peringkat.
-- $\mathrm{var}$ adalah varians dari statistik peringkat.
+- $W$ adalah statistik jumlah peringkat Wilcoxon (uji non-parametrik untuk membandingkan dua data berpasangan).
+- $\mu$ adalah ekspektasi (nilai rata-rata yang diharapkan) dari distribusi peringkat.
+- $\mathrm{var}$ adalah varians (sebaran nilai sekitar rata-rata) dari statistik peringkat.
 
 **Rumus 3.7.** Besar efek perubahan PDR.
 
@@ -218,11 +224,11 @@ Instrumen pengukuran tambahan berupa `UwsnAppTag` dan `dataGenerated++` ditambah
 
 ### 3.10.1 Metrik Pengukuran
 
-Evaluasi dilakukan menggunakan metrik Packet Delivery Ratio (PDR), End-to-End Delay, Average Hops, Transmission per Delivered, serta Energy Consumption dan energi per paket terkirim.
+Evaluasi dilakukan menggunakan metrik Packet Delivery Ratio (PDR), End-to-End Delay (waktu tempuh ujung ke ujung), Average Hops (rata-rata jumlah lompatan), Transmission per Delivered (jumlah transmisi per paket diterima), serta Energy Consumption (konsumsi energi) dan energi per paket terkirim.
 
 ### 3.10.2 Kedisiplinan Klaim (K5)
 
-Klaim keunggulan DASF hanya dinyatakan sah jika memenuhi syarat penggunaan parameter $\delta = 20$ m, pengaktifan gate dan trigger secara bersamaan, minimal 30 seed dengan signifikansi $p < 0,01$ (Wilcoxon), serta pengungkapan trade-off delay secara transparan.
+Klaim keunggulan DASF hanya dinyatakan sah jika memenuhi syarat penggunaan parameter $\delta = 20$ m, pengaktifan gate dan trigger secara bersamaan, minimal 30 seed dengan signifikansi $p < 0,01$ (Wilcoxon), serta pengungkapan trade-off delay (pertukaran manfaat dengan kenaikan delay) secara transparan.
 
 ### 3.10.3 Ancaman Validitas
 
