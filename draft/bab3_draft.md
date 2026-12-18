@@ -40,7 +40,7 @@ Simulasi menggunakan model mobilitas statis (*ConstantPositionMobilityModel*) un
 
 ### 3.2.3 Matriks Eksperimen Akhir
 
-Matriks eksperimen final terdiri dari **4 protokol** (DBR, VBF, EEDBR, DASF) $\times$ **3 densitas** $\times$ **3 tipe void** $\times$ **30 seed** dengan total **1080 *run***. Setiap *run* mensimulasikan durasi 100 detik dengan laju trafik 1 paket per detik per sumber dengan muatan data (payload) aplikasi 4 kbps per sumber, di mana jumlah sumber mengikuti densitas yaitu 5, 10, atau 15 sumber. Beban kanal efektif termasuk retransmisi router dan header (informasi tambahan paket) bernilai sekitar 75 kbps.
+Matriks eksperimen final terdiri dari **4 protokol** (DBR, VBF, EEDBR, DASF) $\times$ **3 densitas** $\times$ **3 tipe void** $\times$ **30 seed** dengan total **1080 *run***. Setiap *run* mensimulasikan durasi 100 detik dengan laju trafik 1 paket per detik per sumber dan muatan data (payload) aplikasi 100 B per paket, sehingga laju muatan 0,8 kbps per sumber (total 4 kbps pada SPARSE, 8 kbps pada MEDIUM, dan 12 kbps pada DENSE untuk 5, 10, atau 15 sumber sesuai densitas). Beban kanal efektif termasuk retransmisi router dan header (informasi tambahan paket) bernilai sekitar 75 kbps. Perbandingan antarprotokol bersifat **berpasangan (*paired*)**: untuk setiap nomor *seed*, generator topologi dan urutan bilangan acak (RNG) dihasilkan identik untuk keempat protokol (topologi hanya fungsi *seed*, densitas, dan tipe void), sehingga selisih antarprotokol pada *seed* yang sama bebas dari variasi topologi.
 
 ### 3.2.4 Topologi Generalisasi
 
@@ -68,7 +68,7 @@ Gambar 3.3 membedakan evaluasi satu kali *ClassifyVoid* (fungsi klasifikasi void
    Ditetapkan secara kaku sebesar 20 m (`DASF_PROGRESS_MARGIN`, dipakai di baris 635, 1189, dan 1295 pada `aqua-sim-routing-dasf.cc`). Uji kemajuan tiga dimensi (3D) terhadap *sink* digunakan secara konsisten oleh *gate* (penentu status void), *trigger* (pemicu pemulihan), `ClassifyVoid`, `return-to-greedy`, dan `SelectForwarder`.
 2. **Pembatalan Pengiriman**
 
-   Fitur pembatalan jadwal pengiriman (*suppression*) diaktifkan secara penuh untuk menekan tabrakan saat mode cadangan (*fallback*) terjadi.
+   Fitur pembatalan jadwal pengiriman (*suppression*) diaktifkan secara penuh pada **kedua mode** (normal dan cadangan/fallback) untuk menekan tabrakan pada setiap hop broadcast, bukan hanya saat mode cadangan terjadi.
 3. **Header**
 
    Menggunakan `DASFHeader` dengan ukuran tetap 60 Byte. Tidak dilakukan ekspansi header (informasi tambahan paket) untuk daftar node yang dikunjungi.
@@ -105,7 +105,7 @@ Tiga kontrol ablasi (pengujian dengan mengubah satu komponen) disiapkan untuk me
 | Filter sektor ON/OFF | varian sektor sebagai prioritas, bukan filter | apakah sektor menambah PDR | Varian prioritas menurunkan PDR sehingga dibatalkan dan filter sektor dipertahankan. |
 | Ambang tetangga *void* | `DASF_VOID_MIN_NEIGHBOURS` 3 versus 0/12 | apakah gate bekerja | Mengubah ambang 3 ke 12 mengubah pemicu fallback secara drastis, membuktikan gate aktif. |
 
-Ketiga ablasi di atas berasal dari fase pra-eksperimen dan tidak dipakai untuk klaim signifikansi. Klaim final tetap mengikuti kedisiplinan K5 pada Bab IV.
+Ketiga ablasi di atas berasal dari fase pra-eksperimen dan tidak dipakai untuk klaim signifikansi. Klaim final tetap mengikuti kedisiplinan K5 pada Bab IV. Selama fase itu, penyetelan parameter sektor sempat menghasilkan PDR NO_VOID 51,4% pada *seed* 1 tetapi tidak bertahan pada validasi lintas *seed*, sehingga parameter dikunci pada desain akhir tanpa penyetelan lanjutan (transparansi desain).
 
 ## 3.6 Implementasi Rumus pada Kode
 
@@ -125,7 +125,7 @@ Bab ini merinci bagaimana ekspresi matematika diterjemahkan secara konkret ke da
 
 ## 3.7 Lingkungan Pengujian dan Build
 
-Simulasi dijalankan menggunakan ns-3,42 dan modul Aqua-Sim-NG. Target kompilasi (*build*) dibangun menggunakan CMake (sistem pembangun otomatis) dengan target `uwsn-microbench`. Pengujian dijalankan melalui kerangka pengujian (*harness*) otomatis yang menerima parameter antarmuka baris perintah (CLI) seperti `--transRange` dan `--voidRadius` dengan nilai default identik dengan baseline (250 m). Durasi per run adalah 100 detik dengan laju trafik 1 paket per detik per sumber, muatan data (payload) 4 kbps per sumber, beban kanal efektif sekitar 75 kbps, dan variasi 30 seed acak.
+Simulasi dijalankan menggunakan ns-3,42 dan modul Aqua-Sim-NG. Target kompilasi (*build*) dibangun menggunakan CMake (sistem pembangun otomatis) dengan target `uwsn-microbench`. Pengujian dijalankan melalui kerangka pengujian (*harness*) otomatis yang menerima parameter antarmuka baris perintah (CLI) seperti `--transRange` dan `--voidRadius` dengan nilai default identik dengan baseline (250 m). Durasi per run adalah 100 detik dengan laju trafik 1 paket per detik per sumber, muatan data (payload) 100 B per paket (0,8 kbps per sumber), beban kanal efektif sekitar 75 kbps, dan variasi 30 seed acak.
 
 ## 3.8 Kumpulan Rumus Tampilan
 

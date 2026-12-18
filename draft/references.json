@@ -50,14 +50,14 @@
     "authors": "Xie, P., Cui, J.H., Lao, L.",
     "title": "VBF: Vector-Based Forwarding Protocol for Underwater Sensor Networks",
     "venue": "Networking 2006, LNCS 3976",
-    "pages": "1216-1229",
+    "pages": "1216-1221",
     "year": 2006,
     "doi": "10.1007/11753810_111",
     "evidence_url": "https://link.springer.com/chapter/10.1007/11753810_111",
     "status": "VERIFIED"
   },
   "Xie2010HHVBF": {
-    "authors": "Xie, P., Zhou, Z., Peng, Z., Cui, J.H.",
+    "authors": "Xie, P., Zhou, Z., Nicolaou, N., See, A., Cui, J.H., Shi, Z.",
     "title": "Efficient Vector-Based Forwarding for Underwater Sensor Networks",
     "venue": "EURASIP Journal on Wireless Communications and Networking",
     "pages": "Article ID 195910",

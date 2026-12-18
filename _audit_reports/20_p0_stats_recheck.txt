@@ -1,0 +1,75 @@
+RECHECK STATISTIK P0 (2026-12-17) — Holm, sensitivitas seed 1, effect size, MDES
+Sumber data: ws_results/experiment/matrix4 (1080 JSON, read-only).
+Implementasi Wilcoxon identik matrix4_stats.py (tie-corrected, normal approx, 2-tailed).
+====================================================================================================
+
+A. RINGKASAN 27 UJI (p30 = 30 seed; p29 = tanpa seed 1)
+DENSITY  VOID        BASE    diff30       p30  K5+      holm  H.05  H.01  diff29       p29 K5+29
+SPARSE   NO_VOID     DBR       +8.1    0.0044  YES    0.0746     .     .    +8.4    0.0042   YES
+SPARSE   NO_VOID     VBF       -3.1    0.2059   no    1.0000     .     .    -3.1    0.2386    no
+SPARSE   NO_VOID     EEDBR     +6.1    0.0410   no    0.5331     .     .    +6.3    0.0362    no
+SPARSE   SMALL_VOID  DBR       +9.2    0.0015  YES    0.0338     R     .    +9.3    0.0021   YES
+SPARSE   SMALL_VOID  VBF       +5.3    0.1950   no    1.0000     .     .    +5.3    0.2259    no
+SPARSE   SMALL_VOID  EEDBR     +8.8    0.0028  YES    0.0525     .     .    +8.5    0.0045   YES
+SPARSE   LARGE_VOID  DBR      +10.6    0.0023  YES    0.0467     R     .   +11.3    0.0014   YES
+SPARSE   LARGE_VOID  VBF      +14.0    0.0058  YES    0.0877     .     .   +15.5    0.0023   YES
+SPARSE   LARGE_VOID  EEDBR    +11.2    0.0000  YES    0.0009     R     R   +11.8    0.0000   YES
+MEDIUM   NO_VOID     DBR       +1.2    0.3990   no    1.0000     .     .    +1.5    0.2701    no
+MEDIUM   NO_VOID     VBF       +1.2    0.5577   no    1.0000     .     .    +1.7    0.4174    no
+MEDIUM   NO_VOID     EEDBR     -0.2    0.4908   no    1.0000     .     .    +0.2    0.6733    no
+MEDIUM   SMALL_VOID  DBR       +4.6    0.0044  YES    0.0746     .     .    +4.8    0.0039   YES
+MEDIUM   SMALL_VOID  VBF       +3.3    0.1470   no    1.0000     .     .    +3.3    0.1766    no
+MEDIUM   SMALL_VOID  EEDBR     -0.3    0.9099   no    1.0000     .     .    +0.1    0.8882    no
+MEDIUM   LARGE_VOID  DBR       +5.7    0.0033  YES    0.0588     .     .    +6.0    0.0025   YES
+MEDIUM   LARGE_VOID  VBF      +17.8    0.0000  YES    0.0001     R     R   +18.1    0.0000   YES
+MEDIUM   LARGE_VOID  EEDBR     +2.4    0.2563   no    1.0000     .     .    +2.6    0.2022    no
+DENSE    NO_VOID     DBR       -1.1    0.1986   no    1.0000     .     .    -1.1    0.2137    no
+DENSE    NO_VOID     VBF       +3.0    0.2429   no    1.0000     .     .    +3.2    0.1828    no
+DENSE    NO_VOID     EEDBR     -7.4    0.0001   no    0.0014     .     .    -7.4    0.0001    no
+DENSE    SMALL_VOID  DBR       +1.0    0.2748   no    1.0000     .     .    +1.2    0.1866    no
+DENSE    SMALL_VOID  VBF       +6.0    0.0021  YES    0.0442     R     .    +6.1    0.0029   YES
+DENSE    SMALL_VOID  EEDBR     -4.8    0.0009   no    0.0206     .     .    -4.4    0.0015    no
+DENSE    LARGE_VOID  DBR       -0.5    0.8936   no    1.0000     .     .    -0.4    0.9397    no
+DENSE    LARGE_VOID  VBF      +18.2    0.0000  YES    0.0001     R     R   +17.8    0.0000   YES
+DENSE    LARGE_VOID  EEDBR     -2.9    0.0350   no    0.4901     .     .    -2.9    0.0455    no
+
+K5+ (gate nominal p<0.01, delta>0): 11 kombinasi
+Holm-Bonferroni family alpha=0.05 (ditolak, delta>0): 6 kombinasi
+   - MEDIUM/LARGE_VOID vs VBF: p=0.0000 holm=0.0001 diff=+17.8 pp
+   - DENSE/LARGE_VOID vs VBF: p=0.0000 holm=0.0001 diff=+18.2 pp
+   - SPARSE/LARGE_VOID vs EEDBR: p=0.0000 holm=0.0009 diff=+11.2 pp
+   - SPARSE/SMALL_VOID vs DBR: p=0.0015 holm=0.0338 diff=+9.2 pp
+   - DENSE/SMALL_VOID vs VBF: p=0.0021 holm=0.0442 diff=+6.0 pp
+   - SPARSE/LARGE_VOID vs DBR: p=0.0023 holm=0.0467 diff=+10.6 pp
+Holm-Bonferroni family alpha=0.01 (ditolak, delta>0): 3 kombinasi
+   - MEDIUM/LARGE_VOID vs VBF: p=0.0000 holm=0.0001 diff=+17.8 pp
+   - DENSE/LARGE_VOID vs VBF: p=0.0000 holm=0.0001 diff=+18.2 pp
+   - SPARSE/LARGE_VOID vs EEDBR: p=0.0000 holm=0.0009 diff=+11.2 pp
+
+SENSITIVITAS tanpa seed 1 (n=29): K5+ = 11 kombinasi
+Kombinasi K5+ 30-seed yang TIDAK bertahan di n=29: 0
+
+B. RANK-BISERIAL (effect size) untuk kombinasi K5+ 30-seed
+DENSITY  VOID        BASE         r  interpretasi
+DENSE    LARGE_VOID  VBF     +0.953  besar
+DENSE    SMALL_VOID  VBF     +0.643  besar
+MEDIUM   LARGE_VOID  DBR     +0.615  besar
+MEDIUM   LARGE_VOID  VBF     +0.987  besar
+MEDIUM   SMALL_VOID  DBR     +0.596  besar
+SPARSE   LARGE_VOID  DBR     +0.637  besar
+SPARSE   LARGE_VOID  EEDBR   +0.867  besar
+SPARSE   LARGE_VOID  VBF     +0.576  besar
+SPARSE   NO_VOID     DBR     +0.596  besar
+SPARSE   SMALL_VOID  DBR     +0.674  besar
+SPARSE   SMALL_VOID  EEDBR   +0.626  besar
+Rentang |r|: 0.576 - 0.987; median 0.637
+
+C. MDES (minimum detectable effect, paired t-approx 95%, per kombinasi, pp)
+Rentang MDES 27 kombinasi: 2.7 - 9.0 pp; median 3.6 pp
+Interpretasi: selisih rata-rata di bawah MDES kombinasi terkait tidak dapat dibedakan dari nol pada n=30.
+
+D. KESIMPULAN UNTUK NASKAH
+1. Gate nominal menghasilkan 11 K5+; setelah Holm family-wise: 6 (alpha 0,05) / 3 (alpha 0,01).
+2. Sensitivitas tanpa seed 1: 11 tetap K5+; 0 gugur, 0 masuk.
+3. Rekomendasi frasa naskah: "gate nominal p<0,01 belum dikoreksi untuk27 perbandingan (Holm-Bonferroni menyisakan N pada family-wise0,05)".
+4. Rekomendasi frasa seed: "sensitivity analysis tanpa seed 1 mempertahankan M dari 11 kombinasi K5+".

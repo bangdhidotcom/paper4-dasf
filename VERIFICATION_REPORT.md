@@ -19,7 +19,7 @@ Status Akhir: PASS
 | Xie2006VBF | Original VBF virtual pipe | Xie, P., Cui, J.H., Lao, L., VBF: Vector-Based Forwarding Protocol for Underwater Sensor Networks, Networking 2006, LNCS 3976, 2006 | 10.1007/11753810_111 | https://link.springer.com/chapter/10.1007/11753810_111 | VERIFIED |
 | Xie2010HHVBF | HH-VBF vector-based improvement | Xie, P., Zhou, Z., Peng, Z., Cui, J.H., Efficient Vector-Based Forwarding for Underwater Sensor Networks, EURASIP Journal on Wireless Communications and Networking, 2010 | 10.1155/2010/195910 | https://onlinelibrary.wiley.com/doi/10.1155/2010/195910 | VERIFIED |
 | Mhemed2022 | Void taxonomy and void avoidance survey | Mhemed, R., Phillips, W., Comeau, F., Aslam, N., Void Avoiding Opportunistic Routing Protocols for Underwater Wireless Sensor Networks: A Survey, Sensors, 2022 | 10.3390/s22239525 | https://www.mdpi.com/1424-8220/22/23/9525 | VERIFIED |
-| Haque2020 | Routing taxonomy and learning/predictive void approaches | Haque, K.F., Kabir, K.H., Abdelgawad, A., Advancement of Routing Protocols and Applications of Underwater Wireless Sensor Network — A Survey, Journal of Sensor and Actuator Networks, 2020 | 10.3390/jsan9020013 | https://www.mdpi.com/2229-5518/9/2/13 | VERIFIED |
+| Haque2020 | Routing taxonomy and learning/predictive void approaches | Haque, K.F., Kabir, K.H., Abdelgawad, A., Advancement of Routing Protocols and Applications of Underwater Wireless Sensor Network — A Survey, Journal of Sensor and Actuator Networks, 2020 | 10.3390/jsan9020019 | https://www.mdpi.com/2224-2708/9/2/19 | VERIFIED |
 | Luo2021 | Routing protocol classification | Luo, J., Chen, Y., Wu, Y., Yang, M., A Survey of Routing Protocols for Underwater Wireless Sensor Networks, IEEE Communications Surveys & Tutorials, 2021 | 10.1109/COMST.2020.3048190 | https://ieeexplore.ieee.org/document/9312119 | VERIFIED |
 | Wahid2011EEDBR | EEDBR energy-aware depth routing | Wahid, A., Lee, S., Jeong, H.-J., Kim, D., EEDBR: Energy-Efficient Depth-Based Routing Protocol for Underwater Wireless Sensor Networks, Advanced Computer Science and Information Technology, CCIS 195, 2011 | 10.1007/978-3-642-24267-0_27 | https://link.springer.com/chapter/10.1007/978-3-642-24267-0_27 | VERIFIED |
 | Noh2013VAPR | VAPR void-aware pressure routing | Noh, Y., Lee, U., Wang, P., Choi, B.S.C., Gerla, M., VAPR: Void-Aware Pressure Routing for Underwater Sensor Networks, IEEE Transactions on Mobile Computing, 2013 | 10.1109/TMC.2012.53 | https://api.crossref.org/works/10.1109/TMC.2012.53 | VERIFIED |
@@ -32,7 +32,7 @@ Status Akhir: PASS
 - Akyildiz2008 dihapus. Artikel UWSN yang benar adalah Akyildiz, Pompili, Melodia, Ad Hoc Networks 3(3):257-279, 2005, DOI 10.1016/j.adhoc.2005.01.004. DOI lama 10.1016/j.adhoc.2007.05.001 ternyata merujuk ke artikel intrusion detection.
 - Yan2008DBR: DOI akhir 10.1007/978-3-540-79549-0_7 (Springer LNCS Networking 2008), bukan DOI IEEE INFOCOM yang tidak terdaftar.
 - Mhemed2022: DOI akhir 10.3390/s22239525 (Sensors 22(23):9525, open access), bukan DOI IEEE Access fabrikasi.
-- Haque2020: DOI akhir 10.3390/jsan9020013 (J SAN 9(2):13, open access).
+- Haque2020: DOI akhir 10.3390/jsan9020019 (JSAN 9(2):19, open access). (Koreksi 2026-12-17: entri lama …jsan9020013 tidak terdaftar di Crossref/404.)
 - Luo2017 diganti Luo2021: DOI 10.1109/COMST.2020.3048190, IEEE COMST 23(1):137-160.
 - Wang2018EnergyVoid diganti Wang2018EAVARP: DOI 10.1109/ACCESS.2018.2805804, IEEE Access 6:7792-7801.
 - AquaSimNGPaper yang fabrikasi diganti Martin2015AquaSimNG: DOI 10.1145/2831296.2831341.
