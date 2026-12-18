@@ -87,7 +87,7 @@ networks, whereas storage and processing capabilities will Figure1:ProposedIDBR:
 betheresponsibilityofthecloud.Theproposedmechanism
 improvesthenetwork’slifetimeandincreasestheaccessibil-
 ity and security of thesensed data. poned access to hold the channel again. So, for detecting
-Therestofthepaperisorganizedasfollow:InSection2, whether the channel is ready for the optical transmission,
+Therestofthepaperisorganizedgsfollow:InSection2, whether the channel is ready for the optical transmission,
 we discussed the literature review. Sections 3 and 4 discuss an optical handshake is used, and at the same time, beam
 our proposed IDBR routing method and the methodology arrangementisperformed.Intheend,byusingopticalcom-
 to conduct experiments, respectively. The results and con- munication, the sensor nodes finally transmit data in the

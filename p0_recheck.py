@@ -13,7 +13,7 @@ ROOT = os.environ.get('MATRIX_DIR', '/home/xsar/matrix4')
 if not os.path.exists(ROOT):
     ROOT = os.path.join(RESEARCH_DIR, 'ws_results', 'experiment', 'matrix4')
 
-PROTOS = ['DBR', 'EEDBR', 'VBF', 'DASF']
+PROTOS = ['DBR', 'EEDBR', 'VBF', 'GDSF']
 DENS = ['SPARSE', 'MEDIUM', 'DENSE']
 VOIDS = ['NO_VOID', 'SMALL_VOID', 'LARGE_VOID']
 BASES = ['DBR', 'VBF', 'EEDBR']
@@ -81,14 +81,14 @@ for d in DENS:
 tests = []  # (d, v, base, dp30, p30, dp29, p29)
 for d in DENS:
     for v in VOIDS:
-        dasf = allp[(d, v, 'DASF')]
+        dgsf = allp[(d, v, 'GDSF')]
         for base in BASES:
             b = allp[(d, v, base)]
-            keys = sorted(set(dasf) & set(b))
-            dp30 = [dasf[s]['pdr'] * 100 - b[s]['pdr'] * 100 for s in keys]
+            keys = sorted(set(dgsf) & set(b))
+            dp30 = [dgsf[s]['pdr'] * 100 - b[s]['pdr'] * 100 for s in keys]
             p30 = wilcoxon(dp30)
             keys29 = [s for s in keys if s != 1]
-            dp29 = [dasf[s]['pdr'] * 100 - b[s]['pdr'] * 100 for s in keys29]
+            dp29 = [dgsf[s]['pdr'] * 100 - b[s]['pdr'] * 100 for s in keys29]
             p29 = wilcoxon(dp29)
             tests.append(dict(d=d, v=v, base=base, dp30=dp30, p30=p30,
                               dp29=dp29, p29=p29))

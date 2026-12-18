@@ -106,7 +106,7 @@ FIG21 = '''def fig21():
     """Gambar 2.1 — Taksonomi routing UWSN sesuai Bab 2 §2.1.
 
     Kartu kategori putih berpalang judul berwarna (putih di atas aksen gelap),
-    chip protocol sebagai pill bertint di dalam kartu, footer emas DASF.
+    chip protocol sebagai pill bertint di dalam kartu, footer emas GDSF.
     """
     d = Diagram("Gambar 2.1 Taksonomi Routing", CANVAS_W, CANVAS_H)
 
@@ -132,7 +132,7 @@ FIG21 = '''def fig21():
         ("LOCATION", "LOCATION-BASED", 0.35, PUR_D, PUR_L,
          ["VBF", "HH-VBF", "VBVA"]),
         ("DEPTH", "DEPTH-BASED", 3.68, BLUE_D, BLU_L,
-         ["DBR", "EEDBR", "DASF"]),
+         ["DBR", "EEDBR", "GDSF"]),
         ("VECTOR", "VECTOR-BASED", 7.01, ORN_D, ORN_L,
          ["Hydrocast", "VAPR"]),
         ("HYBRID", "HYBRID / CROSS-LAYER", 10.34, GRN_D, GRN_L,
@@ -152,7 +152,7 @@ FIG21 = '''def fig21():
 
         for j, chip in enumerate(chips):
             y = 3.10 + j * 0.78
-            gold = chip == "DASF"
+            gold = chip == "GDSF"
             d.rrect(None, x + 0.25, y, 2.55, 0.62, radius=0.14,
                     fill=GOLD_BG if gold else tint,
                     line=GOLD_BG if gold else accent,
@@ -164,7 +164,7 @@ FIG21 = '''def fig21():
     # footer emas: kontribusi penelitian
     d.rrect(None, 1.60, 6.55, 10.80, 0.85, radius=0.14,
             fill=GOLD_BG, line="D4AC0D", lw=1.6,
-            text="\\u2605 DASF = kontribusi penelitian (depth-based + penanganan void)",
+            text="\\u2605 GDSF = kontribusi penelitian (depth-based + penanganan void)",
             tsize=7.4, tcolor=GOLD_TX, bold=True)
     d.label_at(7.00, 6.05, "4 kategori taksonomi \\u2014 Bab 2 \\u00a72.1",
                pt=6.4, bold=True, color="5F6368", fill="FFFFFF")

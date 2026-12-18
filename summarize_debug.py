@@ -23,7 +23,7 @@ def load(d, p, v, s, root):
 rows = []
 for d in ['SPARSE','MEDIUM','DENSE']:
     for v in ['NO_VOID','SMALL_VOID','LARGE_VOID']:
-        for p in ['DBR','EEDBR','VBF','DASF']:
+        for p in ['DBR','EEDBR','VBF','GDSF']:
             for s in range(1, SEEDS + 1):
                 j = load(d, p, v, s, MATRIX_DIR)
                 if not j:
@@ -41,7 +41,7 @@ def avg(root, key):
     vals = defaultdict(list)
     for d in ['SPARSE','MEDIUM','DENSE']:
         for v in ['NO_VOID','SMALL_VOID','LARGE_VOID']:
-            for p in ['DBR','EEDBR','VBF','DASF']:
+            for p in ['DBR','EEDBR','VBF','GDSF']:
                 for s in range(1, SEEDS + 1):
                     j = load(d, p, v, s, root)
                     if j:
@@ -62,7 +62,7 @@ with open(out_txt, 'w', encoding='utf-8') as f:
     f.write(f'Jumlah baris ringkasan: {len(rows)}\n\n')
     f.write(f'{"PROTO":8} {"PDR_new":>9} {"PDR_old":>9} {"dPDR_pp":>9} '
             f'{"Delay_new":>10} {"Delay_old":>10} {"E_new":>8} {"E_old":>8} {"Ctrl_new":>9} {"Ctrl_old":>9}\n')
-    for p in ['DBR','EEDBR','VBF','DASF']:
+    for p in ['DBR','EEDBR','VBF','GDSF']:
         dp = (new.get(p, 0) - old.get(p, 0)) * 100
         f.write(f'{p:8} {new.get(p,0):9.4f} {old.get(p,0):9.4f} {dp:9.2f} '
                 f'{newd.get(p,0):10.1f} {oldd.get(p,0):10.1f} '

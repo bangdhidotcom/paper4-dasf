@@ -19,12 +19,12 @@ Protokol verifikasi BERKALI-KALI per file:
 | 23 | Lu2020EDORQ | Energy-Efficient Depth-Based Opportunistic Routing with Q-Le… | 10.3390/s20041025 | https://www.mdpi.com/1424-8220/20/4/1025/pdf | **TERVERIFIKASI** | 29bde8a13c7985ab |
 | 24 | Sun2025FLRAF | A Three-Dimensional Routing Protocol for Underwater Acoustic… | 10.3390/jmse13040692 | https://www.mdpi.com/2077-1312/13/4/692/pdf | **TERVERIFIKASI** | 1a4f7b13d172d1c9 |
 | 25 | Wadud2019 | An Energy Balanced Efficient and Reliable Routing Protocol f… | 10.1109/ACCESS.2019.2955208 | https://ieeexplore.ieee.org/ielx7/6287639/860070 | **TERVERIFIKASI** | caf89077deee76c2 |
-| 26 | Dao2016DASF | A Deadline-Aware Scheduling and Forwarding Scheme in Wireles… | 10.3390/s16010059 | https://www.mdpi.com/1424-8220/16/1/59/pdf | **TERVERIFIKASI** | fef349dcf2a3efe5 |
+| 26 | Dao2016GDSF | A Deadline-Aware Scheduling and Forwarding Scheme in Wireles… | 10.3390/s16010059 | https://www.mdpi.com/1424-8220/16/1/59/pdf | **TERVERIFIKASI** | fef349dcf2a3efe5 |
 
 ## Status: SEMUA file (12/12) sudah terverifikasi dan tercatat di MANIFEST (26 entri).
 
 ## Jumlah akhir
 - Tesis (kanonik): **14** — nomor [1]–[14].
 - Paper (baru): **12 terverifikasi + 1 menunggu manual** — nomor 15–26 (nomor 22 = EESR pending).
-- Nomor 26 = Dao et al. 2016 (akronim DASF lain) — dipakai sebagai disclaimer pemilihan nama di paper.
+- Nomor 26 = Dao et al. 2016 (akronim GDSF lain) — dipakai sebagai disclaimer pemilihan nama di paper.
 - Total: **27 referensi** (target user: 20+ / 25+).

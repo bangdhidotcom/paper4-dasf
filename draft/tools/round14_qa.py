@@ -24,7 +24,7 @@ CASES = [
     (FIN, FINPDF,
      ["3.2.4 Topologi Generalisasi", "4.6 Pertukaran PDR dan Energi",
       "Tabel 4.11.", "Gambar 4.5 Pertukaran PDR dan Energi per Skenario",
-      "DASFRef1028", "DASFRef1029"]),
+      "GDSFRef1028", "GDSFRef1029"]),
 ]
 PRON = re.compile(r"\b(aku|saya|kami|kita)\b", re.I)
 LEADIN = {"catatan batas statistik", "penting", "catatan", "perhatian", "note"}
@@ -68,7 +68,7 @@ for dx, pdf, needles in CASES:
     low = [t.lower() for t in texts]
     # kehadiran
     for nd in needles:
-        if nd.startswith("DASFRef"):
+        if nd.startswith("GDSFRef"):
             continue
         pages = [i + 1 for i, t in enumerate(low) if nd.lower() in t]
         if not pages:

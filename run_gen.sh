@@ -7,7 +7,7 @@ MAN=$RESEARCH_DIR/gen_manifest.txt
 : > "$MAN"
 while read -r CID RANGE RADIUS DENSITY; do
   [ -z "$CID" ] && continue
-  for P in DASF DBR; do
+  for P in GDSF DBR; do
     for S in 1 2 3; do
       echo "$CID $RANGE $RADIUS $DENSITY $P $S" >> "$MAN"
     done

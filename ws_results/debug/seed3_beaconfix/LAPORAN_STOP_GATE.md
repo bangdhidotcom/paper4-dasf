@@ -11,7 +11,7 @@ Validasi: **108/108 JSON valid**, corrupt 0, PDR>1 0, storm>100 17.
 | DBR | 0.4043 | 1886.4 | 73.0 | 6.024 | 0 | 0.0 |
 | EEDBR | 0.4770 | 1898.3 | 48.3 | 5.432 | 910 | 0.0 |
 | VBF | 0.3502 | 1765.8 | 60.9 | 14.013 | 0 | 0.0 |
-| DASF | 0.3463 | 2154.3 | 68.7 | 7.014 | 1092 | 0.2 |
+| GDSF | 0.3463 | 2154.3 | 68.7 | 7.014 | 1092 | 0.2 |
 
 ## 2. Δ vs baseline matrix4 (subset seed 1–3)
 
@@ -20,9 +20,9 @@ Validasi: **108/108 JSON valid**, corrupt 0, PDR>1 0, storm>100 17.
 | DBR | +0.00 | +0.0 | +0.0 | +0.000 | +0 |
 | EEDBR | +0.00 | +0.0 | +0.0 | +0.000 | +0 |
 | VBF | +0.00 | +0.0 | +0.0 | +0.000 | +0 |
-| DASF | -10.76 | -25.3 | +24.9 | +1.540 | +0 |
+| GDSF | -10.76 | -25.3 | +24.9 | +1.540 | +0 |
 
-## 3. DASF per skenario: ΔPDR vs baseline & vs regresi (beacon-off)
+## 3. GDSF per skenario: ΔPDR vs baseline & vs regresi (beacon-off)
 
 | Skenario | PDR baru | Δvs baseline | Δvs beacon-off | E/del baru | ΔE vs baseline |
 |---|---|---|---|---|---|
@@ -38,18 +38,18 @@ Validasi: **108/108 JSON valid**, corrupt 0, PDR>1 0, storm>100 17.
 
 ## 4. Fokus DENSE — P1 vs DBR
 
-- DENSE/NO_VOID: DASF 0.3596 vs DBR 0.4197 (Δ -6.01 pp); baseline DASF 0.4229 → Δ -6.33 pp; delay 1730 vs baseline 1744 ms; E/del 9.003 vs 7.412 J
-- DENSE/SMALL_VOID: DASF 0.3522 vs DBR 0.4512 (Δ -9.91 pp); baseline DASF 0.4302 → Δ -7.80 pp; delay 1949 vs baseline 1899 ms; E/del 9.201 vs 7.209 J
-- DENSE/LARGE_VOID: DASF 0.3376 vs DBR 0.4247 (Δ -8.71 pp); baseline DASF 0.4644 → Δ -12.68 pp; delay 2244 vs baseline 2069 ms; E/del 9.218 vs 6.451 J
+- DENSE/NO_VOID: GDSF 0.3596 vs DBR 0.4197 (Δ -6.01 pp); baseline GDSF 0.4229 → Δ -6.33 pp; delay 1730 vs baseline 1744 ms; E/del 9.003 vs 7.412 J
+- DENSE/SMALL_VOID: GDSF 0.3522 vs DBR 0.4512 (Δ -9.91 pp); baseline GDSF 0.4302 → Δ -7.80 pp; delay 1949 vs baseline 1899 ms; E/del 9.201 vs 7.209 J
+- DENSE/LARGE_VOID: GDSF 0.3376 vs DBR 0.4247 (Δ -8.71 pp); baseline GDSF 0.4644 → Δ -12.68 pp; delay 2244 vs baseline 2069 ms; E/del 9.218 vs 6.451 J
 
 ## 5. Kesimpulan otomatis
-- ΔPDR DASF rentang: -16.39 … -6.33 pp.
+- ΔPDR GDSF rentang: -16.39 … -6.33 pp.
 - Kriteria §6.3 (SPARSE Δ ≥ +6 pp vs DBR): NO_VOID -6.26pp, SMALL_VOID -5.58pp, LARGE_VOID +7.69pp
 - Kriteria §6.4 (delay DENSE/LARGE turun ≥50 ms): +175.1 ms
 
-## 6. Diagnosis lanjutan: threshold `DASF_DENSE_MIN_NEIGHBOURS=5` salah kalibrasi
+## 6. Diagnosis lanjutan: threshold `GDSF_DENSE_MIN_NEIGHBOURS=5` salah kalibrasi
 
-Log `NS_LOG="AquaSimDASF=info|debug"` (simTime=8 s, seed 1) mengukur `all=` = `CountInRangeNeighbours()`:
+Log `NS_LOG="AquaSimGDSF=info|debug"` (simTime=8 s, seed 1) mengukur `all=` = `CountInRangeNeighbours()`:
 
 | Density | min–max | rata-rata | % ≥5 | % ≥20 |
 |---|---|---|---|---|
@@ -59,6 +59,6 @@ Log `NS_LOG="AquaSimDASF=info|debug"` (simTime=8 s, seed 1) mengukur `all=` = `C
 
 Dengan threshold 5, **100 % node SPARSE terklasifikasi "dense"** → `m_depthOnlyGate=true` → gate kedalaman DBR dipakai di semua skenario, sehingga keunggulan δ=20 m hilang. Ini menjelaskan regresi PDR −6…−16 pp walau beacon sudah dikembalikan (fallbackShare turun ke 0,2 %,ctrlTx kembali 1092 = baseline).
 
-**Rekomendasi baru:** naikkan `DASF_DENSE_MIN_NEIGHBOURS` dari **5 → 20**, lalu ulang 3 seed. Nilai 20 memisahkan SPARSE (0 % ≥20) dari MEDIUM/DENSE (80–87 % ≥20) secara empiris. Catatan: RENCANA_OPTIMASI_DASF.md baris 60 sudah mengantisipasi kalibrasi ini ("nilai awal untuk dikalibrasi"), tapi menyarankan 8 — ternyata masih terlalu rendah untuk topologi 250 m ini.
+**Rekomendasi baru:** naikkan `GDSF_DENSE_MIN_NEIGHBOURS` dari **5 → 20**, lalu ulang 3 seed. Nilai 20 memisahkan SPARSE (0 % ≥20) dari MEDIUM/DENSE (80–87 % ≥20) secara empiris. Catatan: RENCANA_OPTIMASI_GDSF.md baris 60 sudah mengantisipasi kalibrasi ini ("nilai awal untuk dikalibrasi"), tapi menyarankan 8 — ternyata masih terlalu rendah untuk topologi 250 m ini.
 
 Jika threshold 20 belum memulihkan PDR SPARSE, langkah berikutnya ialah rollback penuh P1 karena δ=20 m versi baseline sudah terverifikasi +8…+10 pp di 30 seed.

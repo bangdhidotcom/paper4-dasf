@@ -14,8 +14,8 @@ FIN = r'E:\paper-4\research\draft\final\202310370311484_Bambang Adhi Nurbiyanto.
 
 ITEMS = [
     # (caption, number, title, anchor_prefix, bookmark)
-    ("Gambar 1.3 Flooding Tanpa Batas dan Pemulihan Terbatas DASF", "1.3",
-     "Flooding Tanpa Batas dan Pemulihan Terbatas DASF", "Gambar 1.2 ", "FigR20_13"),
+    ("Gambar 1.3 Flooding Tanpa Batas dan Pemulihan Terbatas GDSF", "1.3",
+     "Flooding Tanpa Batas dan Pemulihan Terbatas GDSF", "Gambar 1.2 ", "FigR20_13"),
     ("Gambar 2.2 Beacon Mengisi Neighbor Cache untuk Deteksi Void", "2.2",
      "Beacon Mengisi Neighbor Cache untuk Deteksi Void", "Gambar 2.1 ", "FigR20_22"),
     ("Gambar 2.3 Pembentukan Kerucut Sektor dan Aturan Lolos-Tolak", "2.3",

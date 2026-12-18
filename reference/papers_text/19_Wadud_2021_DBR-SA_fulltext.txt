@@ -50,7 +50,7 @@ approvingitforpublicationwasThanhNgocDinh . WirelessSensorNetworks(TWSNs)arelist
 Z.Wadudetal.:EBER2ProtocolforUWSNs
 FIGURE1. Applicationsofunderwaterwirelesssensornetworks.
 Underwateracousticcommunicationsuffersfromnumer- otherhand,depth-basedroutingprotocolsdonotrequirefull
-ousproblems,whicharebrieflysummarizedasfollows: locationinformationbutconsideronlylocaldepthofsensor
+ousproblems,whicharebrieflysummarizedgsfollows: locationinformationbutconsideronlylocaldepthofsensor
 1) The acoustic signal propagates at a speed that is five nodeseachtimeapacketarrivesonasensornode,e.g.,Depth
 orderslessthantheradiosignal,resultinginlongerend- Based Routing DBR [4], Weighting Depth and Forwarding
 to-enddelay(E2ED). AreaDivisionDepthBasedRouting(WDFAD-DBR)[5],etc.
@@ -131,7 +131,7 @@ tiation (SPIN) [10], and Two-tier Data Dissemination [11], on expiry of the time
 etc.Duetowatercurrents,underwaternetworksaredynamic the depth of one hop. It does not check residual energy and
 in nature, so land-based routing protocols are not suitable PFNsoftheforwarder,resultinginimbalancednodeenergy
 for UWSNs. Some of the routing protocols for UWSNs are andvoidholerespectively.DBRisbetterfordensenetworks
-discussedasfollows: and does not work well for sparse networks because their
+discussedgsfollows: and does not work well for sparse networks because their
 RoutingprotocolsforUWSNsaredividedintogeographic- Packet Delivery Ratio (PDR) is low as compared to that of
 information based and geographic-information free routing. dense networks. The performance of DBR is enhanced in
 Wewillfocusonlyonthegeographic-informationbasedrout- RPR[15]byusingencryptionanddecryptionmethods.The
@@ -345,7 +345,7 @@ factor, as follows: 0◦C ≤ T ≤ 30◦C, 30 ≤ S ≤ 40 PPT,
 0≤D≤8000m.
 D. ENERGYPROPAGATIONMODEL
 AcousticchannelisattenuatedinUWSNsoverdistancedand
-isexpressedasfollows[35]:
+isexpressedgsfollows[35]:
 FIGURE2. Effectofpropagationdistancetravelledonacousticsignal.
 10logA(d,f)=k.10logd +d.10logα(f) (2)
 The above equation consists of two terms, the spreading
@@ -554,7 +554,7 @@ Simulations are carried out under different node densities theholdingtimeofapack
 (from100to500nodes),therefore,theaveragevolumecov- Generally,thevaluesofenergyandnumberofPFNsofa
 eredbyeachnodecanvaryfrom2km3 to10km3.Wealso
 sensor node are high, and if we feed these values into our
-deployedelevensinks,whicharedistributedasfollows:two fitness function, then the holding time difference between
+deployedelevensinks,whicharedistributedgsfollows:two fitness function, then the holding time difference between
 sinks are deployed underwater in the areas where network the nodes will decrease, hence causing duplicate packets.
 traffic is most likely to flow, and the rest of the nine sinks For this purpose, we normalize the energy and PFNs using
 aredeployedatthewatersurface.Ourproposedarchitecture equation(6)andequation(9)respectively,sothatthevalues
@@ -662,7 +662,7 @@ coveredbysuccessfulpacketsfromsourcetodestination.Due nodes.
 tomultiplesinksandmultiplepaths,morethanonecopyof Fig. 9 shows that PDR increases with the increase in the
 thesamepacketisreceived.So,theshortestpathisconsidered numberofnodesbecausethenumberofqualifiedforwarders
 inAPDcalculation. increases with the number of nodes. However, when the
-Mathematically,APDcanbecalculatedasfollows: node density is increased above a certain value, then PDR
+Mathematically,APDcanbecalculatedgsfollows: node density is increased above a certain value, then PDR
 gradually starts decreasing due to increase in packet col-
 p hops
 1(cid:88)(cid:88) lision at the receiver. Our proposed model provides better

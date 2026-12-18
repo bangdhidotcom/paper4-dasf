@@ -336,7 +336,7 @@ N =PowerSpectralDensitiesoftheNoisesduetothermalvariations,
 tv
 N =PowerSpectralDensitiesoftheNoisesduetoturbulence.
 tb
-Andtheseparametersaremodeledasfollows[46]:
+Andtheseparametersaremodeledgsfollows[46]:
 N =40+20(s−0.5)+26log(f)−60log(f +0.03). (2)
 v
 N =50+7.5s+20log(f)−40log(f +0.4). (3)

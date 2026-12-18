@@ -9,6 +9,6 @@ cmake --build cmake-cache -j 3 --target uwsn-microbench > /tmp/build.log 2>&1
 echo "cmake_exit=$?"
 echo "errors=$(grep -c 'error:' /tmp/build.log)"
 grep -E 'error:' /tmp/build.log | head -20
-echo "src   : $(date -r src/aqua-sim-ng/model/aqua-sim-routing-dasf.cc '+%F %T')"
+echo "src   : $(date -r src/aqua-sim-ng/model/aqua-sim-routing-dgsf.cc '+%F %T')"
 echo "so    : $(date -r $SO '+%F %T' 2>/dev/null || echo MISSING)"
 echo "exe   : $(date -r $B '+%F %T' 2>/dev/null || echo MISSING)"

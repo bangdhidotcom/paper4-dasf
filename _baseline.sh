@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
-# Baseline DBR vs DASF: PDR, delay, energi, dtx. 3 skenario void, seed 1.
+# Baseline DBR vs GDSF: PDR, delay, energi, dtx. 3 skenario void, seed 1.
 set -u
 RESEARCH_DIR=${RESEARCH_DIR:-$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)}
 NS3_DIR=${NS3_DIR:-$HOME/ns-3.42}
 BIN="$NS3_DIR/build/src/aqua-sim-ng/ns3.42-uwsn-microbench-debug"
 mkdir -p /tmp/base
 printf '%-6s %-12s %8s %8s %10s %10s %9s %7s\n' PROTO VOID PDR DELAY_MS E_J EpD_J DTX FB%
-for P in DBR DASF; do
+for P in DBR GDSF; do
   for V in NO_VOID SMALL_VOID LARGE_VOID; do
     F="/tmp/base/${P}_${V}.json"; rm -f "$F"
     "$BIN" --protocol=$P --density=SPARSE --voidType=$V --seed=1 \

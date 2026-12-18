@@ -78,9 +78,9 @@ Hasil akhir:
 | Gambar 2.1 | 15 | 4 | 47 | 0 | 0 | 0 | 0 | 0 |
 
 ## 5. Akurasi isi (tetap dipertahankan dari audit sebelumnya)
-- Taksonomi tepat 4 kategori sesuai Bab 2 §2.1: **Location-Based** (VBF, HH-VBF, VBVA), **Depth-Based** (DBR, EEDBR, DASF ★), **Vector-Based** (Hydrocast, VAPR), **Hybrid/Cross-Layer** (GEDAR, EAVARP).
-- DASF berada di Depth-Based dengan border emas `#D4AC0D` 2 pt + latar `#FEF9E7` + footer kontribusi.
-- Gambar 1.2 hanya menggambarkan kegagalan greedy DBR; tidak mengklaim DASF menyelesaikan masalah di Bab I.
+- Taksonomi tepat 4 kategori sesuai Bab 2 §2.1: **Location-Based** (VBF, HH-VBF, VBVA), **Depth-Based** (DBR, EEDBR, GDSF ★), **Vector-Based** (Hydrocast, VAPR), **Hybrid/Cross-Layer** (GEDAR, EAVARP).
+- GDSF berada di Depth-Based dengan border emas `#D4AC0D` 2 pt + latar `#FEF9E7` + footer kontribusi.
+- Gambar 1.2 hanya menggambarkan kegagalan greedy DBR; tidak mengklaim GDSF menyelesaikan masalah di Bab I.
 - Tidak ada token `oracle`, `InVoidCondition`, `pusat void`, `unicast`, `MAC`.
 
 ## 6. Integritas teknis akhir
@@ -103,7 +103,7 @@ Verifikasi memakai **Microsoft Word COM** (`C:\Program Files\Microsoft Office\Ro
 | Dokumen | Halaman | Bukti |
 |---|---|---|
 | `Bab 1.docx` | 5 | Dua diagram terekspor dengan crop **1103 × 630 px** (PNG: 1102 × 630 px). MAE terhadap PNG: **6,63** (Gambar 1.1) dan **7,74** (Gambar 1.2) — selisih hanya antialias/font. |
-| `Bab 2.docx` | 10 | Gambar 2.1 terekspor; peta warna Word identik dengan PNG (root biru, 4 kategori, chip emas DASF, footer). |
+| `Bab 2.docx` | 10 | Gambar 2.1 terekspor; peta warna Word identik dengan PNG (root biru, 4 kategori, chip emas GDSF, footer). |
 
 Di dalam DOCX juga terverifikasi: `noWrap` = 25 (Bab 1) / 16 (Bab 2), `snapToGrid` = 35 / 16.
 

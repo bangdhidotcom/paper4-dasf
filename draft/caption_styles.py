@@ -3,7 +3,7 @@
 import zipfile, shutil
 from lxml import etree
 
-DOCX = r'E:\paper-4\research\draft\TA_DASF_Bab1_Bab2.docx'
+DOCX = r'E:\paper-4\research\draft\TA_GDSF_Bab1_Bab2.docx'
 TMP = DOCX + '.tmp'
 W = 'http://schemas.openxmlformats.org/wordprocessingml/2006/main'
 ns = {'w': W}

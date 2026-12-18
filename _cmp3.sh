@@ -6,7 +6,7 @@ NS3_DIR=${NS3_DIR:-$HOME/ns-3.42}
 BIN="$NS3_DIR/build/src/aqua-sim-ng/ns3.42-uwsn-microbench-debug"
 mkdir -p /tmp/cmp
 printf '%-8s %-12s %7s %8s %9s %9s %9s\n' PROTO VOID PDR DELAY_MS DTX HOP E_J
-for P in DBR EEDBR IDBR SDBR DASF; do
+for P in DBR EEDBR IDBR SDBR GDSF; do
   for V in NO_VOID SMALL_VOID; do
     F="/tmp/cmp/${P}_${V}.json"; rm -f "$F"
     "$BIN" --protocol=$P --density=SPARSE --voidType=$V --seed=1 \

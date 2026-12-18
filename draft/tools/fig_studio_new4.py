@@ -23,13 +23,13 @@ def draw_grid_y(d, x, y, w, h, ymin, ymax, step, label_fmt="{:.0f}", title=""):
         d.label_at(x - 0.43, fy, label_fmt.format(val).replace(".", ","), pt=8, bold=False, color=MUTED)
     d.label_at(x + 0.85, y - 0.55, title, pt=8.5, bold=True, color=INK)
 
-def fig3_3_dasf_flow():
+def fig3_3_dgsf_flow():
     # Ringkasan source gate dan relay trigger adalah dua evaluasi berbeda.
     # Jangan menggambarkan cache nonkosong atau selesainya fallback sebagai
     # syarat yang otomatis cukup untuk pindah mode.
     # Kanvas 10,4 cm (dari 10,0) agar anotasi bawah tidak menutupi
     # garis bawah lane dan tetap berjarak dari tepi kanvas.
-    d = Diagram("Gambar 3.3 Alur Keputusan DASF", 14.0, 10.4)
+    d = Diagram("Gambar 3.3 Alur Keputusan GDSF", 14.0, 10.4)
     d.rect(None, 0, 0, 14.0, 10.4, fill=PAPER, line=None, lw=0)
 
     # Dua jalur berlatar warna: pemeriksaan/normal (kiri) dan pemulihan (kanan)
@@ -228,7 +228,7 @@ def fig4_4_generalisasi_delta():
             ly = by - 0.35 if val > 0 else by + bh + 0.27
             d.label_at(bx + bar_w/2, ly, "{:+.1f}".format(val).replace(".", ","), pt=8, bold=True)
 
-    d.label_at(9.5, 0.55, "DASF − DBR, 3 seed per kondisi", pt=8, color=MUTED)
+    d.label_at(9.5, 0.55, "GDSF − DBR, 3 seed per kondisi", pt=8, color=MUTED)
 
     return d
 
@@ -262,7 +262,7 @@ def fig4_5_pdr_energy():
     d.label_at(plot_x + plot_w / 2.0, plot_y + plot_h + 0.77, "ΔPDR (pp)",
                pt=8.5, bold=True, color=INK)
 
-    # Sembilan selisih DASF terhadap DBR (Tabel 4.10 dan Tabel 4.1-4.9)
+    # Sembilan selisih GDSF terhadap DBR (Tabel 4.10 dan Tabel 4.1-4.9)
     pts = [
         ("S/NO", 8.1, -0.76, BLUE_M, 0.0, -0.42),
         ("S/SM", 9.2, -0.87, BLUE_M, 0.30, 0.44),
@@ -303,7 +303,7 @@ def fig4_5_pdr_energy():
 
 def main():
     figs = [
-        (fig3_3_dasf_flow, "fig3_3_dasf_flow", 303, "DasfFlow", "Gambar 3.3 Alur Keputusan DASF"),
+        (fig3_3_dgsf_flow, "fig3_3_dgsf_flow", 303, "GdsfFlow", "Gambar 3.3 Alur Keputusan GDSF"),
         (fig4_2_fallback_share, "fig4_2_fallback_share", 402, "FallbackShare", "Gambar 4.2 Rata-rata Fallback Share per Skenario"),
         (fig4_3_tradeoff_scatter, "fig4_3_tradeoff_scatter", 403, "TradeoffScatter", "Gambar 4.3 Pertukaran Manfaat ΔPDR terhadap ΔDelay"),
         (fig4_4_generalisasi_delta, "fig4_4_generalisasi_delta", 404, "GeneralisasiDelta", "Gambar 4.4 Selisih PDR pada 18 Kondisi Generalisasi"),

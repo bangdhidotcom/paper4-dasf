@@ -21,7 +21,7 @@ for t in d.tables:
 text = '\n'.join(parts)
 must = ['contoh seperti probabilitas penerusan', 'dua mode, header',
         'Gambar 1.3 membedakan flooding', 'Gambar 2.2 mengilustrasikan',
-        'Gambar 2.3 mengilustrasikan', 'arsitektur dua mode DASF',
+        'Gambar 2.3 mengilustrasikan', 'arsitektur dua mode GDSF',
         'Dua Mode Forwarding', 'apakah mode cadangan layak biayanya',
         'Gambar 1.3 Flooding Tanpa Batas', 'Gambar 2.2 Beacon Mengisi',
         'Gambar 2.3 Pembentukan Kerucut']
@@ -58,7 +58,7 @@ errs = [e for e in ('Error!', 'Bookmark not defined', 'Reference source not foun
         if e in full]
 if errs:
     bad.append('PDF galat field: %s' % errs)
-for s in ['Gambar 1.3 Flooding Tanpa Batas dan Pemulihan Terbatas DASF',
+for s in ['Gambar 1.3 Flooding Tanpa Batas dan Pemulihan Terbatas GDSF',
           'Gambar 2.2 Beacon Mengisi Neighbor Cache untuk Deteksi Void',
           'Gambar 2.3 Pembentukan Kerucut Sektor dan Aturan Lolos-Tolak',
           'Gambar 1.3 membedakan flooding', 'contoh seperti probabilitas penerusan',
@@ -108,7 +108,7 @@ md3 = open(BASE + r'\bab3_draft.md', encoding='utf-8').read()
 for s in ('Normal Mode (Level 1)', 'Fallback Mode (Level 2)', 'dua level, header'):
     if s in md:
         bad.append('MD content masih: %r' % s)
-for s in ('Level 1 (Normal Mode)', 'Level 2 (Recovery Mode)', 'Mekanisme Dua Level', 'dua level DASF'):
+for s in ('Level 1 (Normal Mode)', 'Level 2 (Recovery Mode)', 'Mekanisme Dua Level', 'dua level GDSF'):
     if s in md3:
         bad.append('MD bab3 masih: %r' % s)
 for s in ('Gambar 1.3 membedakan', 'Gambar 2.2 mengilustrasikan', 'Gambar 2.3 mengilustrasikan'):

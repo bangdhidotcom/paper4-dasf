@@ -27,12 +27,12 @@ CAP_RUMUS = re.compile(r'^Rumus\s+\d+\.\d+\.')
 BAB_RE = re.compile(r'^BAB\s+[IVX]+\b')
 HEADING_1_RE = re.compile(r'^BAB\s+[IVX]+\s')
 
-TITLE = ('DASF: Depth-Aware Sector-based Forwarding dengan Deteksi Void '
+TITLE = ('GDSF: Depth-Aware Sector-based Forwarding dengan Deteksi Void '
          'Dual-Level untuk UWSN')
 # Bentuk koma dipakai untuk normalisasi dua arah dari naskah lama.
-TITLE_COMMA = TITLE.replace('DASF:', 'DASF,', 1)
-KW_ID = 'Kata Kunci: UWSN, DBR, Deteksi Void, Sector-Based Forwarding, DASF, Dual-Mode, Energy-Aware.'
-KW_EN = 'Keywords: UWSN, DBR, Void Detection, Sector-Based Forwarding, DASF, Dual-Mode, Energy-Aware.'
+TITLE_COMMA = TITLE.replace('GDSF:', 'GDSF,', 1)
+KW_ID = 'Kata Kunci: UWSN, DBR, Deteksi Void, Sector-Based Forwarding, GDSF, Dual-Mode, Energy-Aware.'
+KW_EN = 'Keywords: UWSN, DBR, Void Detection, Sector-Based Forwarding, GDSF, Dual-Mode, Energy-Aware.'
 
 
 def text_of(p):
@@ -68,11 +68,11 @@ def bookmark_paragraph(p, name, bid):
 def clear_old(paras):
     for p in paras:
         for el in list(p._p.iter()):
-            if el.tag == qn('w:bookmarkStart') and (el.get(qn('w:name')) or '').startswith('DASFRef'):
+            if el.tag == qn('w:bookmarkStart') and (el.get(qn('w:name')) or '').startswith('GDSFRef'):
                 el.getparent().remove(el)
             elif el.tag == qn('w:bookmarkEnd'):
                 el.getparent().remove(el)
-            elif el.tag == qn('w:instrText') and 'PAGEREF DASFRef' in (el.text or ''):
+            elif el.tag == qn('w:instrText') and 'PAGEREF GDSFRef' in (el.text or ''):
                 run = el.getparent()
                 for child in list(run):
                     if child.tag in (qn('w:fldChar'), qn('w:instrText'), qn('w:t')):
@@ -127,7 +127,7 @@ def build_daftar(doc):
     for kind in ('Gambar', 'Tabel', 'Rumus'):
         refs[kind] = []
         for p, title in caps[kind]:
-            name = f'DASFRef{bid}'
+            name = f'GDSFRef{bid}'
             bookmark_paragraph(p, name, bid)
             refs[kind].append((title, name))
             bid += 1
@@ -559,7 +559,7 @@ def fix_front_matter(doc):
         'Networks, UWSN). Jaringan ini menghadapi tantangan berupa rambatan '
         'suara yang lambat, kapasitas kirim data yang terbatas, atenuasi '
         'sinyal, dan kemunculan void yaitu area kosong tanpa node penerus. '
-        'Penelitian ini mengusulkan DASF (Depth-Aware Sector-based Forwarding), '
+        'Penelitian ini mengusulkan GDSF (Depth-Aware Sector-based Forwarding), '
         'protokol routing gabungan dengan dua mode kerja. Mode normal meniru '
         'DBR melalui holding time berbasis kedalaman dan pembatalan kiriman '
         'ganda. Mode cadangan berbasis sektor hanya aktif ketika void '
@@ -567,7 +567,7 @@ def fix_front_matter(doc):
         'volume 1000 × 500 × 100 m dengan tiga densitas dan tiga skenario '
         'void. Matriks utama terdiri atas 1080 run dari empat protokol dengan '
         '30 seed. Analisis memakai interval kepercayaan 95% dan uji Wilcoxon '
-        'signed-rank berpasangan. DASF mencapai keunggulan signifikan pada 11 '
+        'signed-rank berpasangan. GDSF mencapai keunggulan signifikan pada 11 '
         'kombinasi skenario terutama pada kondisi void dan densitas jarang, '
         'dengan penurunan energi per paket terkirim. Kenaikan delay hingga '
         '+716 ms menjadi trade-off yang dilaporkan secara transparan.'
@@ -577,7 +577,7 @@ def fix_front_matter(doc):
         'produces Underwater Wireless Sensor Networks (UWSN). This network '
         'faces slow sound propagation, limited data bandwidth, signal '
         'attenuation, and void regions without a forwarding node. This '
-        'research proposes DASF (Depth-Aware Sector-based Forwarding), a '
+        'research proposes GDSF (Depth-Aware Sector-based Forwarding), a '
         'hybrid routing protocol with two operating modes. The normal mode '
         'imitates DBR through depth-based holding time and duplicate '
         'cancellation. The sector-based fallback mode is activated only when '
@@ -585,7 +585,7 @@ def fix_front_matter(doc):
         '1000 × 500 × 100 m volume with three densities and three void '
         'scenarios. The main matrix contains 1080 runs of four protocols '
         'with 30 seeds. Analysis uses 95% confidence intervals and paired '
-        'Wilcoxon signed-rank tests. DASF achieves significant gains in 11 '
+        'Wilcoxon signed-rank tests. GDSF achieves significant gains in 11 '
         'scenario combinations, mainly under void and sparse conditions, '
         'with lower energy per delivered packet. A delay increase of up to '
         '+716 ms is reported transparently as the trade-off.'
@@ -593,8 +593,8 @@ def fix_front_matter(doc):
     kw_id = KW_ID
     kw_en = KW_EN
     subs = [
-        ('DASF: Depth-Aware Sector-based Forwarding', new_title),
-        ('DASF, Depth-Aware Sector-based Forwarding', new_title),
+        ('GDSF: Depth-Aware Sector-based Forwarding', new_title),
+        ('GDSF, Depth-Aware Sector-based Forwarding', new_title),
         ('Disusun Oleh :', 'Disusun Oleh'),
         ('Perkembangan Jaringan Sensor Nirkabel (WSN) ke lingkungan', abstract_id),
         ('Extending Wireless Sensor Networks (WSN) to underwater', abstract_en),
@@ -824,7 +824,7 @@ def center_and_space(xml_bytes, numbering_bytes):
     for p in list(root.iter(W + 'p')):
         t = text_of(p)
         is_caption = bool(CAP_GAMBAR.match(t) or CAP_TABEL.match(t) or CAP_RUMUS.match(t))
-        if is_caption and 'PAGEREF DASFRef' not in etree.tostring(p, encoding='unicode'):
+        if is_caption and 'PAGEREF GDSFRef' not in etree.tostring(p, encoding='unicode'):
             ppr = p.find(W + 'pPr')
             if ppr is None:
                 ppr = OxmlElement('w:pPr'); p.insert(0, ppr)
@@ -1060,7 +1060,7 @@ def normalize_daftar_font(document_bytes, styles_bytes):
     root = etree.fromstring(document_bytes)
     fixed_runs = 0
     for p in root.iter(W + 'p'):
-        if 'PAGEREF DASFRef' not in etree.tostring(p, encoding='unicode'):
+        if 'PAGEREF GDSFRef' not in etree.tostring(p, encoding='unicode'):
             continue
         for r in p.findall(W + 'r'):
             rpr = r.find(W + 'rPr')

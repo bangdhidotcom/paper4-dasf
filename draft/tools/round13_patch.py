@@ -180,7 +180,7 @@ DX_EDITS = [
 LEADIN = ['Catatan batas statistik', 'Penting']
 
 POINT_LABELS_5253 = [
- 'Arsitektur DASF', 'Deteksi Void Dual-Level', 'Algoritma Fallback Adaptif',
+ 'Arsitektur GDSF', 'Deteksi Void Dual-Level', 'Algoritma Fallback Adaptif',
  'Metodologi Evaluasi Rigor', 'Implementasi Komparator', 'Lapisan MAC',
  'Beban Lalu Lintas', 'Trade-off Delay', 'Uji Generalisasi Deskriptif',
  'Indikasi Penurunan pada Kondisi Ekstrem', 'Variasi Link-Loss',

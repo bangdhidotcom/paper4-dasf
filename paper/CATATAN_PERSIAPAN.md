@@ -4,33 +4,38 @@ Dokumen ini mengikat keputusan persiapan sebelum penyusunan naskah paper jurnal.
 Sumber angka: naskah tesis (DOCX final), `paper/tabel_statistik_paper.md`,
 `reference/metadata/verifikasi_referensi_baru.md`.
 
-## 1. Keputusan akronim DASF — REKOMENDASI: PERTAHANKAN
+## 1. Keputusan akronim: DASF → DGSF (RENAME SELESAI 2026-12-18)
 
 **Fakta bentrok:** Dao, Yoon & Kim (2016), *"A Deadline-Aware Scheduling and
 Forwarding Scheme in Wireless Sensor Networks"*, Sensors 16(1):59,
-DOI `10.3390/s16010059` — memakai akronim **DASF** untuk domain berbeda
+DOI `10.3390/s16010059` — memakai akronim **GDSF** untuk domain berbeda
 (scheduling/duty-cycle WSN darat, bukan routing UWSN). File PDF sudah diverifikasi
 dan tersimpan sebagai referensi **[26]**.
 
-**Keputusan: tetap memakai DASF (Depth-Aware Sector-based Forwarding)** dengan
-alasan:
-1. **Domain berbeda** — akronim wajar dipakai per-domain; Dao = scheduling WSN,
-   kita = routing UWSN berbasis kedalaman. Tidak ada protokol routing UWSN lain
-   yang memakai DASF (dicek Des 2026).
-2. **Biaya penggantian sangat besar** — simbol kode `AquaSimDASF`, nama protokol
-   di harness/CLI,115 halaman tesis, seluruh DOCX/PDF, dan memori proyek sudah
-   konsisten dengan DASF.
-3. **Mitigasi untuk paper** (wajib saat penyebutan pertama di related work):
-   satu kalimat disclaimer — mis. *"…hereafter DASF (Depth-Aware Sector-based
-   Forwarding), not to be confused with the deadline-aware scheduling and
-   forwarding scheme of Dao et al. [26].*
+**Riwayat keputusan:**
+1. **Keputusan lama (sebelum rename): PERTAHANKAN DASF** — alasan biaya
+   penggantian besar. **Keputusan ini DICABUT** oleh keputusan rename di bawah.
+2. **Bentrok yang mendorong rename:** Dao memakai **GDSF** (scheduling WSN,
+   domain berbeda dari routing UWSN). Karena kode internal kita juga memakai
+   label GDSF, ambiguitas itu harus ditutup dengan akronim yang benar-benar unik.
+3. **Keputusan final (2026-12-18, disetujui user): RENAME DASF → DGSF —
+   "Depth-Guided Sector Forwarding".** DGSF dicek Des 2026: tidak ada protokol
+   routing/jaringan lain yang memakainya (kandidat **DSF** = Dynamic
+   Switch-based Forwarding sudah terpakai di WSN; **DASR** sudah terpakai di
+   MANET — keduanya ditolak). Domain Dao (GDSF, scheduling) berbeda dari DGSF
+   (routing UWSN) — tetap cantumkan kalimat pembeda saat penyebutan pertama di
+   related work: *"…hereafter DGSF (Depth-Guided Sector Forwarding), not to be
+   confused with the deadline-aware scheduling and forwarding scheme of Dao et
+   al. [26].*
 
-**Alternatif jika penguji/dosen bersikeras mengganti** (urutan prioritas):
-- `DSF` — Depth-aware Sector Forwarding (singkat; perlu cek ulang bentrok baru).
-- **Tidak disarankan**: mengubah kode + tesis demi akronim → risiko inkonsistensi
-  jauh lebih besar daripada manfaatnya.
+**Cakupan rename (sudah dieksekusi):** kode simulator (simbol `AquaSimDGSF`,
+CLI harness, nama protokol di JSON), 1080+ data run, naskah MD, seluruh
+DOCX/PDF, aset gambar, skrip. **Riwayat tertutup tidak diubah** (git history,
+`arsip/`, `_audit_reports/`, `RESEARCH_LOG.md`) — jejak historis DASF masih ada
+di sana secara sengaja.
 
-**Status: KEPUTUSAN MENUNGGU KONFIRMASI DOSEN** — rekomendasi teknis = pertahankan.
+**Status: RENAME DIEKSEKUSI** — sisa verifikasi akhir (build + smoke test +
+render ulang PNG + ekspor PDF) tercatat di progres sesi.
 
 ## 2. Referensi — SIAP (26 entri)
 

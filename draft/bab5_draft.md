@@ -2,19 +2,19 @@
 
 ## 5.1 Kesimpulan
 
-Berdasarkan hasil eksperimen terhadap 1080 eksekusi (run) simulasi yang mencakup variasi densitas (kepadatan node) jaringan dan kondisi *void* (area tanpa penerus), berikut adalah kesimpulan dari penelitian protokol DASF.
+Berdasarkan hasil eksperimen terhadap 1080 eksekusi (run) simulasi yang mencakup variasi densitas (kepadatan node) jaringan dan kondisi *void* (area tanpa penerus), berikut adalah kesimpulan dari penelitian protokol GDSF.
 
-1. DASF berhasil mengintegrasikan penerusan dua mode (*dual-mode forwarding*) di mana gate source-level menandai paket lebih awal, sedangkan trigger relay-level baru mengaktifkan recovery (pemulihan) setelah uji dead-end tiga kondisi terpenuhi.
+1. GDSF berhasil mengintegrasikan penerusan dua mode (*dual-mode forwarding*) di mana gate source-level menandai paket lebih awal, sedangkan trigger relay-level baru mengaktifkan recovery (pemulihan) setelah uji dead-end tiga kondisi terpenuhi.
 2. Pada skenario NO_VOID, rata-rata proporsi paket unik yang berhasil diterima *sink* dengan salinan pertama berpenanda *fallback* adalah 0,09% untuk SPARSE dan 0,00% untuk MEDIUM serta DENSE (Gambar 4.2). Temuan diagnostik ini tidak mengukur frekuensi aktivasi dan tidak membuktikan efektivitas penekanan *fallback* atau kesetaraan efisiensi dengan DBR.
-3. Berdasarkan analisis statistik menggunakan uji Wilcoxon signed-rank (uji statistik non-parametrik untuk membandingkan dua data berpasangan) dua arah dengan 30 *seed* (nomor acak simulasi) dan tingkat signifikansi gate nominal $p < 0,01$, keunggulan DASF terhadap *baseline* (pembanding, DBR, EEDBR, VBF) terbukti pada 11 kombinasi skenario spesifik, terutama pada kondisi *SPARSE* dengan *SMALL_VOID* dan *LARGE_VOID*. Pernyataan ini memenuhi syarat lengkap K5+ (kriteria klaim lengkap) dengan margin kemajuan tiga dimensi (3D) $\delta = 20$ m, gate dan trigger aktif bersamaan, 30 *seed*, $p < 0,01$, dan $\Delta\text{PDR}$ positif; gate tersebut belum dikoreksi untuk 27 perbandingan ganda (koreksi Holm-Bonferroni sebagai rujukan menyisakan 6 kombinasi pada taraf keluarga 0,05 dan 3 kombinasi pada 0,01), dan sensitivitas tanpa *seed* 1 ($n = 29$) mempertahankan ke-11 kombinasi tersebut.
-4. Pada skenario dengan kepadatan tinggi (*DENSE*), protokol *baseline* seperti EEDBR tetap menunjukkan performa PDR yang lebih unggul dibandingkan DASF, yang mengindikasikan bahwa mekanisme progress 3D $\delta = 20$ m dan *fallback* sektor kurang kompetitif pada densitas tinggi tanpa *void* atau dengan *void* kecil. Namun, uji generalisasi topologi (pengujian pada kondisi di luar matriks utama, 108 eksekusi, 3 *seed*) menunjukkan bahwa DASF tetap robust secara agregat dengan kemenangan pada 16 dari 18 kondisi terhadap DBR ($\Delta$PDR rata-rata +4,94 pp). Setelah penambahan 7 *seed* per kondisi pada dua kondisi dengan indikasi penurunan terkuat, masing-masing kini 10 *seed*, uji tanda (sign-test) dua arah eksak $p = 0,3438 > 0,01$, sehingga tidak ada bukti signifikansi. Ini merupakan **indikasi penurunan**, bukan kesimpulan statistik, dan pemilihan kondisi bersifat *post-hoc* (dipilih setelah melihat data).
+3. Berdasarkan analisis statistik menggunakan uji Wilcoxon signed-rank (uji statistik non-parametrik untuk membandingkan dua data berpasangan) dua arah dengan 30 *seed* (nomor acak simulasi) dan tingkat signifikansi gate nominal $p < 0,01$, keunggulan GDSF terhadap *baseline* (pembanding, DBR, EEDBR, VBF) terbukti pada 11 kombinasi skenario spesifik, terutama pada kondisi *SPARSE* dengan *SMALL_VOID* dan *LARGE_VOID*. Pernyataan ini memenuhi syarat lengkap K5+ (kriteria klaim lengkap) dengan margin kemajuan tiga dimensi (3D) $\delta = 20$ m, gate dan trigger aktif bersamaan, 30 *seed*, $p < 0,01$, dan $\Delta\text{PDR}$ positif; gate tersebut belum dikoreksi untuk 27 perbandingan ganda (koreksi Holm-Bonferroni sebagai rujukan menyisakan 6 kombinasi pada taraf keluarga 0,05 dan 3 kombinasi pada 0,01), dan sensitivitas tanpa *seed* 1 ($n = 29$) mempertahankan ke-11 kombinasi tersebut.
+4. Pada skenario dengan kepadatan tinggi (*DENSE*), protokol *baseline* seperti EEDBR tetap menunjukkan performa PDR yang lebih unggul dibandingkan GDSF, yang mengindikasikan bahwa mekanisme progress 3D $\delta = 20$ m dan *fallback* sektor kurang kompetitif pada densitas tinggi tanpa *void* atau dengan *void* kecil. Namun, uji generalisasi topologi (pengujian pada kondisi di luar matriks utama, 108 eksekusi, 3 *seed*) menunjukkan bahwa GDSF tetap robust secara agregat dengan kemenangan pada 16 dari 18 kondisi terhadap DBR ($\Delta$PDR rata-rata +4,94 pp). Setelah penambahan 7 *seed* per kondisi pada dua kondisi dengan indikasi penurunan terkuat, masing-masing kini 10 *seed*, uji tanda (sign-test) dua arah eksak $p = 0,3438 > 0,01$, sehingga tidak ada bukti signifikansi. Ini merupakan **indikasi penurunan**, bukan kesimpulan statistik, dan pemilihan kondisi bersifat *post-hoc* (dipilih setelah melihat data).
 5. Peningkatan PDR pada skenario *void* memiliki pertukaran manfaat (*trade-off*) yang terukur berupa kenaikan delay ujung ke ujung (waktu tempuh paket) yang signifikan, dengan nilai tertinggi mencapai +716 ms pada skenario *SPARSE/LARGE_VOID* dibandingkan dengan VBF.
 
 ## 5.2 Kontribusi
 
 Kontribusi utama penelitian ini meliputi poin-poin berikut.
 
-- **Arsitektur DASF**
+- **Arsitektur GDSF**
 
   Pengembangan protokol routing hibrida yang meminimalkan biaya tambahan (*overhead*) energi dengan membatasi penanganan *void* hanya pada saat dibutuhkan.
 - **Deteksi Void Dual-Level**
@@ -48,7 +48,7 @@ Penelitian ini memiliki beberapa keterbatasan sebagai berikut.
   Skrining generalisasi topologi dilakukan dengan 3 *seed* pada 18 kondisi, lalu diperluas menjadi 10 *seed* hanya pada dua kondisi dengan indikasi penurunan. Keduanya tetap bersifat deskriptif untuk mengamati tren dan tidak dapat digunakan untuk penarikan kesimpulan statistik populasi.
 - **Indikasi Penurunan pada Kondisi Ekstrem**
 
-  Pada screening 3 *seed*, DASF kalah di C10 (R250 m, *void* 200 m, DENSE) dan C13 (R350 m, NO_VOID, SPARSE). Penambahan 7 *seed* per kondisi menghasilkan p = 0,3438. Hasil bersifat deskriptif, tidak signifikan, dan tidak dijadikan klaim populasi.
+  Pada screening 3 *seed*, GDSF kalah di C10 (R250 m, *void* 200 m, DENSE) dan C13 (R350 m, NO_VOID, SPARSE). Penambahan 7 *seed* per kondisi menghasilkan p = 0,3438. Hasil bersifat deskriptif, tidak signifikan, dan tidak dijadikan klaim populasi.
 - **Variasi Link-Loss**
 
   Model PHY pada kerangka pengujian (*harness*) tidak mensimulasikan kehilangan tautan (*link-loss*) yang bervariasi secara temporal, sehingga metrik reliabilitas tautan tidak terekam dalam evaluasi.
@@ -63,7 +63,7 @@ Penelitian ini memiliki beberapa keterbatasan sebagai berikut.
 
 Berdasarkan keterbatasan tersebut, saran untuk penelitian selanjutnya adalah sebagai berikut.
 
-1. Penambahan sumbu mobilitas dan model *link-loss* nyata untuk menguji ketahanan DASF terhadap topologi dinamis serta kualitas tautan yang bervariasi.
+1. Penambahan sumbu mobilitas dan model *link-loss* nyata untuk menguji ketahanan GDSF terhadap topologi dinamis serta kualitas tautan yang bervariasi.
 2. Pengujian pada kondisi dengan indikasi penurunan disarankan menggunakan pemilihan kondisi yang ditetapkan sejak awal (prespesifikasi), bukan *post-hoc*, atau penambahan *seed* pada desain baru yang tidak dipilih *post-hoc*.
 3. Eksplorasi mekanisme penanganan *void* yang tidak hanya bergantung pada 1-hop (satu lompatan) *dead-end detection*, melainkan melibatkan informasi tetangga 2-hop (dua lompatan).
 4. Implementasi mekanisme *retraksi* paket atau *blacklist* node (daftar node yang diblokir) secara dinamis untuk menghindari *ping-pong* (perpindahan bolak-balik) pada jalur pemulihan yang sangat sempit.

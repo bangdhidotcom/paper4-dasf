@@ -9,7 +9,7 @@ sys.path.insert(0, r"E:\paper-4\research\draft\tools\jump2")
 # Import required functions
 from fig_studio_bab3 import (
     fig3_1_alur_penelitian, fig3_2_topologi_void,
-    fig3_3_matriks_eksperimen, fig3_4_dua_level_dasf
+    fig3_3_matriks_eksperimen, fig3_4_dua_level_dgsf
 )
 from fig_lib import verify, emit
 from diagram_studio_v2 import fig11, fig12, fig21
@@ -25,7 +25,7 @@ print("Running generation & audit for Bab 3 figures...")
 figs = [
     (fig3_1_alur_penelitian, "fig3_1_alur_penelitian", 301, "AlurPenelitian"),
     (fig3_2_topologi_void, "fig3_2_topologi_void", 302, "TopologiVoid"),
-    (fig3_4_dua_level_dasf, "fig3_4_dua_level_dasf", 304, "DuaLevelDASF"),
+    (fig3_4_dua_level_dgsf, "fig3_4_dua_level_dgsf", 304, "DuaLevelGDSF"),
 ]
 
 for fn, base, doc_id, name in figs:
@@ -47,4 +47,4 @@ audit("fig1_2", fig12())
 audit("fig2_1", fig21())
 audit("fig3_1", fig3_1_alur_penelitian())
 audit("fig3_2", fig3_2_topologi_void())
-audit("fig3_4", fig3_4_dua_level_dasf())
+audit("fig3_4", fig3_4_dua_level_dgsf())

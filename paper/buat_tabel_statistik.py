@@ -85,12 +85,12 @@ def load(d, v, p):
 tests = []
 for d in DENS:
     for v in VOIDS:
-        dasf = load(d, v, 'DASF')
+        dgsf = load(d, v, 'GDSF')
         for b in BASES:
             bb = load(d, v, b)
-            keys = sorted(set(dasf) & set(bb))
-            dp = [dasf[s]['pdr'] * 100 - bb[s]['pdr'] * 100 for s in keys]
-            dp29 = [dasf[s]['pdr'] * 100 - bb[s]['pdr'] * 100 for s in keys if s != 1]
+            keys = sorted(set(dgsf) & set(bb))
+            dp = [dgsf[s]['pdr'] * 100 - bb[s]['pdr'] * 100 for s in keys]
+            dp29 = [dgsf[s]['pdr'] * 100 - bb[s]['pdr'] * 100 for s in keys if s != 1]
             sd = statistics.stdev(dp)
             tests.append(dict(d=d, v=v, b=b, dp=dp, p=wilcoxon(dp),
                               p29=wilcoxon(dp29),

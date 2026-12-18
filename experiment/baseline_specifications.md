@@ -24,7 +24,7 @@ FUNCTION RouteOutput(packet, interface):
     forward(packet, next_hop)
 ```
 
-### 2. DBR-DAF (Proposed) — Our Implementation
+### 2. GDSF (Proposed) — Our Implementation
 **Deskripsi:** DBR + Depth-Adjustment Fallback Rule
 **Parameter Tambahan:**
 - `DeltaDepth` = 15m (default, sweep: 5,10,15,20,30,50m)
@@ -94,7 +94,7 @@ FUNCTION RouteOutput(packet, interface):
 | Protokol | Recovery | Location Butuh | Control Overhead | State | Complexity |
 |---|---|---|---|---|---|
 | **DBR** | ❌ Tidak | Depth only | Hello only | Stateless | O(deg) |
-| **DBR-DAF** | ✅ Fallback Δ_depth | Depth only | Hello only | Stateless | O(deg) |
+| **GDSF** | ✅ Fallback Δ_depth | Depth only | Hello only | Stateless | O(deg) |
 | **VBF** | ✅ Multiple paths | (x,y,z) | Hello + vector | Stateless | O(deg) |
 | **HH-VBF** | ✅ Pipelined | (x,y,z) | Hello + vector | Stateless | O(deg) |
 | **GEDAR** | ✅ Vector escape | (x,y,z) | Hello + void info | Stateful | O(deg + state) |
@@ -152,8 +152,8 @@ def test_vbf_forwarding():
 - [ ] DBR reproduces known results (PDR ~60-70% in void scenarios)
 - [ ] VBF reproduces known results (PDR ~80-90%)
 - [ ] HH-VBF > VBF in sparse networks
-- [ ] DBR-DAF fallback triggers correctly at void boundary
-- [ ] No regression in non-void scenarios (DBR-DAF ≈ DBR when no void)
+- [ ] GDSF fallback triggers correctly at void boundary
+- [ ] No regression in non-void scenarios (GDSF ≈ DBR when no void)
 
 ---
 
@@ -172,7 +172,7 @@ def test_vbf_forwarding():
 ### `configs/baseline_dbr_daf.json`
 ```json
 {
-  "protocol": "DBR-DAF",
+  "protocol": "GDSF",
   "routing_params": {
     "HelloInterval": 10.0,
     "DeltaDepth": 15.0,
@@ -230,4 +230,4 @@ Jika waktu memungkinkan, implementasi minimal:
 //   }
 ```
 
-**Decision Rule:** Implement GEDAR/VAPR HANYA jika Phase 8 timeline memungkinkan (target: minggu 3-4). Jika tidak, 4 baseline (DBR, DBR-DAF, VBF, HH-VBF) sudah sufficient untuk kontribusi ilmiah.
+**Decision Rule:** Implement GEDAR/VAPR HANYA jika Phase 8 timeline memungkinkan (target: minggu 3-4). Jika tidak, 4 baseline (DBR, GDSF, VBF, HH-VBF) sudah sufficient untuk kontribusi ilmiah.

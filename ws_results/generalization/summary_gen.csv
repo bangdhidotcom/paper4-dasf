@@ -1,4 +1,4 @@
-cond,R,V,D,dasf,dbr,delta_pp,dasf_e,dbr_e,dasf_delay,dbr_delay,dasf_ctrl,dasf_hops,dasf_gen,dasf_deliv
+cond,R,V,D,dgsf,dbr,delta_pp,dgsf_e,dbr_e,dgsf_delay,dbr_delay,dgsf_ctrl,dgsf_hops,dgsf_gen,dgsf_deliv
 C01,150,0,SPARSE,0.1422,0.0,14.2177,5.5715,0.0,4017.1226,0.0,552,4.3773,490,69.6667
 C02,150,80,MEDIUM,0.2823,0.1272,15.5102,4.171,9.525,4477.5098,3398.4165,1092,4.7605,980,276.6667
 C03,150,200,DENSE,0.0535,0.0379,1.5646,11.9038,19.328,3703.7219,2879.0747,1632,3.8205,1470,78.6667

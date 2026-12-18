@@ -113,7 +113,7 @@ def fig4_3():
 
 FIGS = [
     ("fig4_1_pdr_skenario", fig4_1, 401, "PDRSkenario", "Gambar 4.1 Packet Delivery Ratio per Skenario", "tanpa koreksi kontinuitas"),
-    ("fig4_2_delta_pdr", fig4_2, 402, "DeltaPDR", "Gambar 4.2 Heatmap ΔPDR DASF terhadap Baseline", "Tabel 4.3. Perbandingan berpasangan"),
+    ("fig4_2_delta_pdr", fig4_2, 402, "DeltaPDR", "Gambar 4.2 Heatmap ΔPDR GDSF terhadap Baseline", "Tabel 4.3. Perbandingan berpasangan"),
 ]
 
 def main():

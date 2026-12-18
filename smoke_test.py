@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Smoke test untuk uwsn-microbench (DASF thesis, ns-3.42 + Aqua-Sim-NG).
+Smoke test untuk uwsn-microbench (GDSF thesis, ns-3.42 + Aqua-Sim-NG).
 
 Tujuan: mendeteksi BUG FATAL pada jalur paket sebelum menjalankan matriks
 1.620 run. Setiap protokol dijalankan singkat (simTime pendek) pada satu
@@ -20,7 +20,7 @@ sehingga ambang PDR hanya peringatan, bukan kegagalan.
 Pemakaian:
     python smoke_test.py                  # semua protokol, 30 s
     python smoke_test.py --sim-time 60
-    python smoke_test.py --protocols DBR,DASF
+    python smoke_test.py --protocols DBR,GDSF
 """
 
 from __future__ import annotations
@@ -34,7 +34,7 @@ import sys
 import tempfile
 import time
 
-PROTOCOLS = ["DBR", "EEDBR", "VBF", "DASF"]
+PROTOCOLS = ["DBR", "EEDBR", "VBF", "GDSF"]
 
 RESEARCH_DIR = os.environ.get('RESEARCH_DIR', os.path.dirname(os.path.abspath(__file__)))
 WSL_DISTRO = os.environ.get('WSL_DISTRO', "Ubuntu")

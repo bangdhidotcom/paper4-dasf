@@ -37,12 +37,12 @@
 ### 4. Void Encounter Rate
 - **Definisi:** `VoidRate = (Hops Where Greedy Failed) / (Total Forwarding Hops) × 100%`
 - **Unit:** %
-- **Collection:** Trace source `VoidEncountered` di DBR-DAF
+- **Collection:** Trace source `VoidEncountered` di GDSF
 
 ### 5. Fallback Usage Rate
 - **Definisi:** `FallbackRate = (Hops Using Fallback) / (Total Forwarding Hops) × 100%`
 - **Unit:** %
-- **Hanya untuk DBR-DAF**
+- **Hanya untuk GDSF**
 
 ### 6. Control Overhead
 - **Definisi:** `Overhead = (Routing Control Packets Transmitted) / (Simulation Time)`
@@ -72,7 +72,7 @@
 ## STATISTICAL ANALYSIS PLAN
 
 ### Desain Eksperimen
-- **Faktor Utama:** Protocol (5 levels: DBR, DBR-DAF, VBF, HH-VBF, GEDAR*)
+- **Faktor Utama:** Protocol (5 levels: DBR, GDSF, VBF, HH-VBF, GEDAR*)
 - **Faktor Covariate:** Δ_depth (6 levels), Density (4), Void Size (4), Traffic Load (4)
 - **Replikasi:** 30 seeds per konfigurasi
 - **Total Runs:** ~14,400 (main) + validation
@@ -182,7 +182,7 @@ Si = sobol.analyze(problem, pdr_results)
 | Protocol | PDR (%) | Energy (J/pkt) | Delay (s) | Overhead (pkt/s) | Loops |
 |---|---|---|---|---|---|
 | DBR | 62.3 ± 2.1 | 45.2 ± 3.4 | 12.4 ± 1.8 | 0.10 | 0 |
-| DBR-DAF | 84.7 ± 1.8 | 38.1 ± 2.9 | 14.2 ± 2.1 | 0.10 | 0 |
+| GDSF | 84.7 ± 1.8 | 38.1 ± 2.9 | 14.2 ± 2.1 | 0.10 | 0 |
 | VBF | 88.2 ± 1.5 | 52.3 ± 4.1 | 18.7 ± 3.2 | 0.15 | 0 |
 | HH-VBF | 89.5 ± 1.3 | 50.1 ± 3.8 | 16.5 ± 2.7 | 0.15 | 0 |
 | *GEDAR* | *90.1 ± 1.2* | *55.4 ± 4.5* | *19.2 ± 3.5* | *0.20* | *0* |
@@ -234,11 +234,11 @@ Si = sobol.analyze(problem, pdr_results)
 ```
 Scenario: S1_Dense_Void_R200_N200
 Seeds: 30
-Protocols: DBR, DBR-DAF, VBF, HH-VBF
+Protocols: DBR, GDSF, VBF, HH-VBF
 
 PDR (%):
   DBR:      62.3 [59.1, 65.4]  (a)
-  DBR-DAF:  84.7 [81.9, 87.3]  (b)
+  GDSF:  84.7 [81.9, 87.3]  (b)
   VBF:      88.2 [85.6, 90.5]  (b)
   HH-VBF:   89.5 [86.8, 91.8]  (b)
 
@@ -252,6 +252,6 @@ Energy (J/pkt):
 Delay (s):
   ...
 
-Conclusion: DBR-DAF significantly improves PDR over DBR (p<0.001, large effect),
+Conclusion: GDSF significantly improves PDR over DBR (p<0.001, large effect),
 achieves comparable PDR to VBF/HH-VBF (ns) with lower energy.
 ```

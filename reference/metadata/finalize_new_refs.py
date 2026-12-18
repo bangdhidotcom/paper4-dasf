@@ -41,7 +41,7 @@ NEW = [
     dict(key='Wadud2019', num=25, doi='10.1109/ACCESS.2019.2955208',
          title='An Energy Balanced Efficient and Reliable Routing Protocol for Underwater Wireless Sensor Networks',
          src='https://ieeexplore.ieee.org/ielx7/6287639/8600701/08910594.pdf (GOLD CC-BY)'),
-    dict(key='Dao2016DASF', num=26, doi='10.3390/s16010059',
+    dict(key='Dao2016GDSF', num=26, doi='10.3390/s16010059',
          title='A Deadline-Aware Scheduling and Forwarding Scheme in Wireless Sensor Networks',
          src='https://www.mdpi.com/1424-8220/16/1/59/pdf'),
 ]
@@ -118,7 +118,7 @@ L.append('## Jumlah akhir')
 n_ok = sum(1 for _, st, _, _ in rows if st == 'TERVERIFIKASI')
 L.append('- Tesis (kanonik): **14** — nomor [1]–[14].')
 L.append('- Paper (baru): **%d terverifikasi + 1 menunggu manual** — nomor 15–26 (nomor 22 = EESR pending).' % n_ok)
-L.append('- Nomor 26 = Dao et al. 2016 (akronim DASF lain) — dipakai sebagai disclaimer pemilihan nama di paper.')
+L.append('- Nomor 26 = Dao et al. 2016 (akronim GDSF lain) — dipakai sebagai disclaimer pemilihan nama di paper.')
 L.append('- Total: **%d referensi** (target user: 20+ / 25+).' % (14 + n_ok + 1))
 with open(os.path.join(ROOT, 'reference', 'metadata', 'verifikasi_referensi_baru.md'), 'w', encoding='utf-8') as f:
     f.write('\n'.join(L) + '\n')

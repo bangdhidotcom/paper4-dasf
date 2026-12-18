@@ -354,7 +354,7 @@ drawaverticallineonX-axis.Intersectsthesetwotrianglesinthemiddleandlowercenter.
 ThecuttingpointsaremappedonY-axis,andthevaluesofEE(low)andEE(medium)are0.4
 and0.6,respectively.
 Byapplyingthesameapproachtothevaluesofexpectedtransmissioncountandhop
-counts,theresultsafterdefuzzificationareobtainedasfollows:
+counts,theresultsafterdefuzzificationareobtainedgsfollows:
 EE=0.4,Low&Medium!L=0.4,M=0.6
 ETC=0.7,Medium&High!M=0.2,H=0.8
 HC=0.6Medium&High!M=0.7,H=0.3

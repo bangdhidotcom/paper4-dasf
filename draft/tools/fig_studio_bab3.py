@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Fig Studio Bab 3 â€” DrawingML shapes untuk 4 figur metodologi DASF.
+"""Fig Studio Bab 3 â€” DrawingML shapes untuk 4 figur metodologi GDSF.
 
 Alur kerja wajib per figur:
   verify() -> emit() -> inject_figure() -> to_pdf() -> find_page_with() -> check_strings() -> token_report()
@@ -64,7 +64,7 @@ def fig3_1_alur_penelitian():
 
     # Kolom kiri: rantai perancangan
     card("c1", 0.7, 1.5, 5.8, 1.45, 1,
-         "DASF dua level (mode normal dan mode pemulihan)", BLUE_D, BLUE_L)
+         "GDSF dua level (mode normal dan mode pemulihan)", BLUE_D, BLUE_L)
     card("c2", 0.7, 3.1, 5.8, 1.45, 2,
          "Kerangka pengujian (harness) simulasi ns-3,42", BLUE_D, BLUE_L)
     # Kotak membulat (seragam dengan kartu lain) agar teks muat lega;
@@ -251,7 +251,7 @@ def fig3_3_matriks_eksperimen():
 
     # 4 kartu faktor berjajar
     factors = [
-        ("4 Protokol", ["DBR", "VBF", "EEDBR", "DASF"], BLUE_D, BLUE_L),
+        ("4 Protokol", ["DBR", "VBF", "EEDBR", "GDSF"], BLUE_D, BLUE_L),
         ("3 Densitas", ["SPARSE (46)", "MEDIUM (91)", "DENSE (136)"], GRN_D, GRN_L),
         ("3 Tipe Void", ["NO_VOID (r=0)", "SMALL_VOID (r=80)", "LARGE_VOID (r=150)"], ORN_D, ORN_L),
         ("30 Seed", ["Seed 1â€“30 (berpasangan)"], PUR_D, PUR_L),
@@ -305,11 +305,11 @@ def fig3_3_matriks_eksperimen():
 
 
 # =====================================================================
-# FIG 3.4: DUA LEVEL DASF â€” Diagram keputusan
+# FIG 3.4: DUA LEVEL GDSF â€” Diagram keputusan
 # =====================================================================
-def fig3_4_dua_level_dasf():
-    """Diagram alur keputusan dua level DASF dari Subbab 3.3."""
-    d = Diagram("Gambar 3.4 Alur Keputusan Dua Level DASF", 14.0, 8.5)
+def fig3_4_dua_level_dgsf():
+    """Diagram alur keputusan dua level GDSF dari Subbab 3.3."""
+    d = Diagram("Gambar 3.4 Alur Keputusan Dua Level GDSF", 14.0, 8.5)
 
     BLUE_A = "174EA6"
     GRN_A = "0B6E33"
@@ -326,7 +326,7 @@ def fig3_4_dua_level_dasf():
     # Header
     d.rrect("header", 0.3, 0.2, 13.4, 0.7, radius=0.14,
             fill=BLUE_A, line=None,
-            text="Alur Keputusan Dua Level DASF  (Î´ = 20 m = DASF_PROGRESS_MARGIN)",
+            text="Alur Keputusan Dua Level GDSF  (Î´ = 20 m = GDSF_PROGRESS_MARGIN)",
             tsize=7.0, tcolor="FFFFFF", bold=True)
 
     # Start: Paket masuk
@@ -357,7 +357,7 @@ def fig3_4_dua_level_dasf():
     # Î´ box
     d.rrect("delta_box", 10.0, 4.1, 3.2, 0.55, radius=0.12,
             fill=GOLD_BG, line=GOLD, lw=1.8,
-            text="Î´ = 20 m  (DASF_PROGRESS_MARGIN)", tsize=5.8, tcolor=GOLD_TX, bold=True)
+            text="Î´ = 20 m  (GDSF_PROGRESS_MARGIN)", tsize=5.8, tcolor=GOLD_TX, bold=True)
 
     # Decision: Ada kandidat lebih dangkal?
     d.diamond("candidate", 10.0, 5.2, 2.2, 1.0,
@@ -373,7 +373,7 @@ def fig3_4_dua_level_dasf():
     d.label_at(3.75, 6.6, "ClassifyVoid â€¢ return-to-greedy", pt=5.0, bold=True, color=GRN_A)
     d.label_at(3.75, 7.0, "Seleksi berbasis kedalaman z", pt=5.2, color=INK)
     d.label_at(3.75, 7.3, "Holding time gradien kedalaman (sama DBR)", pt=5.2, color=INK)
-    d.label_at(3.75, 7.6, "DASFHeader 60 Byte â€¢ oracle-free", pt=5.0, bold=True, color=GRN_A)
+    d.label_at(3.75, 7.6, "GDSFHeader 60 Byte â€¢ oracle-free", pt=5.0, bold=True, color=GRN_A)
 
     # Level 2: Recovery Mode (kanan bawah)
     d.rrect("level2", 7.3, 5.8, 6.2, 2.2, radius=0.16,
@@ -473,7 +473,7 @@ def process_figure(fig_fn, base, doc_id, name, caption, anchor, min_h=6.5, max_h
 def get_key_strings(base):
     """Kunci string per figur untuk check_strings."""
     if base == "fig3_1_alur_penelitian":
-        return ["Pemodelan arsitektur DASF dua level", "Instrumen pengukuran harness simulasi",
+        return ["Pemodelan arsitektur GDSF dua level", "Instrumen pengukuran harness simulasi",
                 "Audit instrumen", "ablasi awal", "Tabel 3.1", "Design Lock",
                 "Î´=20 m", "gate+trigger", "Matriks eksperimen", "1080 run",
                 "Analisis statistik", "Wilcoxon", "30 seed", "CI 95%"]
@@ -485,18 +485,18 @@ def get_key_strings(base):
                 "DENSE", "136 node", "15 sumber + 120 relay"]
     elif base == "fig3_3_matriks_eksperimen":
         return ["Matriks Eksperimen Final", "4 Ã— 3 Ã— 3 Ã— 30 = 1080 run", "4 Protokol",
-                "DBR", "VBF", "EEDBR", "DASF", "3 Densitas", "SPARSE (46)", "MEDIUM (91)", "DENSE (136)",
+                "DBR", "VBF", "EEDBR", "GDSF", "3 Densitas", "SPARSE (46)", "MEDIUM (91)", "DENSE (136)",
                 "3 Tipe Void", "NO_VOID (r=0)", "SMALL_VOID (r=80)", "LARGE_VOID (r=150)",
                 "30 Seed", "1080 RUN", "100 s per run", "1 paket/detik/sumber",
                 "VBVA dieksklusi", "gate runtime superlinear", "900 s/run"]
-    elif base == "fig3_4_dua_level_dasf":
-        return ["Alur Keputusan Dua Level DASF", "Î´ = 20 m", "DASF_PROGRESS_MARGIN",
+    elif base == "fig3_4_dua_level_dgsf":
+        return ["Alur Keputusan Dua Level GDSF", "Î´ = 20 m", "GDSF_PROGRESS_MARGIN",
                 "Paket masuk", "Gate: klasifikasi void di source", "Trigger: dead-end di relay",
                 "Keduanya aktif bersamaan", "Tes progress 3D ke sink", "Ada kandidat lebih dangkal",
                 "Level 1 â€” Normal Mode", "Level 2 â€” Recovery Mode", "ClassifyVoid",
                 "return-to-greedy", "Seleksi berbasis kedalaman z", "Holding time gradien kedalaman",
                 "Filter sektor 3D arah keluar void", "Cancellation aktif", "Holding time + suku energi sisa",
-                "DASFHeader 60 Byte", "oracle-free", "beaconing 10 s", "piggybacking",
+                "GDSFHeader 60 Byte", "oracle-free", "beaconing 10 s", "piggybacking",
                 "Penerus dipilih", "SelectForwarder"]
     return []
 
@@ -517,8 +517,8 @@ def main():
          "Gambar 3.2 Topologi Simulasi dan Skenario Void", "Radius 150 m"),
         (fig3_3_matriks_eksperimen, "fig3_3_matriks_eksperimen", 303, "MatriksEksperimen",
          "Gambar 3.3 Matriks Eksperimen Final", "dengan total 1080"),
-        (fig3_4_dua_level_dasf, "fig3_4_dua_level_dasf", 304, "DuaLevelDASF",
-         "Gambar 3.4 Alur Keputusan Dua Level DASF", "beaconing (10 s) dan piggybacking"),
+        (fig3_4_dua_level_dgsf, "fig3_4_dua_level_dgsf", 304, "DuaLevelGDSF",
+         "Gambar 3.4 Alur Keputusan Dua Level GDSF", "beaconing (10 s) dan piggybacking"),
     ]
     
     results = []

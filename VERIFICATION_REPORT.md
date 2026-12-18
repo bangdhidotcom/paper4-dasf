@@ -1,4 +1,4 @@
-Laporan Verifikasi Referensi - Tesis DASF
+Laporan Verifikasi Referensi - Tesis GDSF
 Tanggal verifikasi: 2026-11-20
 Status Akhir: PASS
 

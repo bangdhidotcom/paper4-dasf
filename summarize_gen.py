@@ -10,7 +10,7 @@ rows = []
 for cid, meta in conds.items():
     folder = f"{cid}_R{meta['r']}_V{meta['v']}_{meta['d']}"
     per = {}
-    for proto in ('DASF', 'DBR'):
+    for proto in ('GDSF', 'DBR'):
         vals = []
         for s in (1, 2, 3):
             fp = os.path.join(ROOT, folder, f'{proto}_{s}.json')
@@ -32,13 +32,13 @@ for cid, meta in conds.items():
         continue
     def avg(proto, key):
         return statistics.mean(x[key] for x in per[proto])
-    dasf, dbr = avg('DASF', 'pdr'), avg('DBR', 'pdr')
+    dgsf, dbr = avg('GDSF', 'pdr'), avg('DBR', 'pdr')
     rows.append(dict(cond=cid, R=meta['r'], V=meta['v'], D=meta['d'],
-                     dasf=dasf, dbr=dbr, delta_pp=100*(dasf-dbr),
-                     dasf_e=avg('DASF', 'e'), dbr_e=avg('DBR', 'e'),
-                     dasf_delay=avg('DASF', 'delay'), dbr_delay=avg('DBR', 'delay'),
-                     dasf_ctrl=avg('DASF', 'ctrl'), dasf_hops=avg('DASF', 'hops'),
-                     dasf_gen=avg('DASF', 'gen'), dasf_deliv=avg('DASF', 'deliv')))
+                     dgsf=dgsf, dbr=dbr, delta_pp=100*(dgsf-dbr),
+                     dgsf_e=avg('GDSF', 'e'), dbr_e=avg('DBR', 'e'),
+                     dgsf_delay=avg('GDSF', 'delay'), dbr_delay=avg('DBR', 'delay'),
+                     dgsf_ctrl=avg('GDSF', 'ctrl'), dgsf_hops=avg('GDSF', 'hops'),
+                     dgsf_gen=avg('GDSF', 'gen'), dgsf_deliv=avg('GDSF', 'deliv')))
 
 with open(os.path.join(ROOT, 'summary_gen.csv'), 'w', newline='', encoding='utf-8') as f:
     w = csv.DictWriter(f, fieldnames=list(rows[0].keys()))
@@ -47,17 +47,17 @@ with open(os.path.join(ROOT, 'summary_gen.csv'), 'w', newline='', encoding='utf-
         w.writerow({k: (round(v, 4) if isinstance(v, float) else v) for k, v in r.items()})
 
 L = []
-L.append('# Generalisasi Topologi — Baseline DASF vs DBR\n')
+L.append('# Generalisasi Topologi — Baseline GDSF vs DBR\n')
 L.append('Kode = baseline 30 seed (rollback terverifikasi bit-exact). 18 kondisi × 2 protokol × 3 seed = 108 run.\n')
 L.append(f'Kondisi lengkap: {len(rows)}/18\n')
-L.append('| Kondisi | R (m) | Void (m) | Density | DASF PDR | DBR PDR | Δ pp | DASF E/del (J) | DBR E/del (J) | Δ delay (ms) |')
+L.append('| Kondisi | R (m) | Void (m) | Density | GDSF PDR | DBR PDR | Δ pp | GDSF E/del (J) | DBR E/del (J) | Δ delay (ms) |')
 L.append('|---|---|---|---|---|---|---|---|---|---|')
 for r in sorted(rows, key=lambda x: (x['R'], x['V'], x['D'])):
-    L.append(f"| {r['cond']} | {r['R']} | {r['V']} | {r['D']} | {r['dasf']:.4f} | {r['dbr']:.4f} | {r['delta_pp']:+.2f} | "
-             f"{r['dasf_e']:.3f} | {r['dbr_e']:.3f} | {r['dasf_delay']-r['dbr_delay']:+.0f} |")
+    L.append(f"| {r['cond']} | {r['R']} | {r['V']} | {r['D']} | {r['dgsf']:.4f} | {r['dbr']:.4f} | {r['delta_pp']:+.2f} | "
+             f"{r['dgsf_e']:.3f} | {r['dbr_e']:.3f} | {r['dgsf_delay']-r['dbr_delay']:+.0f} |")
 wins = sum(1 for r in rows if r['delta_pp'] > 0)
 if rows:
-    L.append(f"\n**Ringkasan:** DASF menang {wins}/{len(rows)} kondisi; Δ pp rata-rata "
+    L.append(f"\n**Ringkasan:** GDSF menang {wins}/{len(rows)} kondisi; Δ pp rata-rata "
              f"{statistics.mean(r['delta_pp'] for r in rows):+.2f}; kalah terbesar "
              f"{min(r['delta_pp'] for r in rows):+.2f} pp.\n")
 L.append('\nCatatan: R=250, V=0/80/150, density SPARSE/MEDIUM/DENSE adalah titik baseline; selain itu adalah ekstrapolasi.\n')

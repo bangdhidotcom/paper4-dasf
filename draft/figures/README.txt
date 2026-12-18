@@ -1,4 +1,4 @@
-Gambar yang dipakai di dokumen final (TA_DASF_Bab1_Bab2):
+Gambar yang dipakai di dokumen final (TA_GDSF_Bab1_Bab2):
 
 logo_umm.png                  Logo UMM untuk cover
 fig1_1_arsitektur_uwsn.png    Gambar 1.1 Arsitektur UWSN

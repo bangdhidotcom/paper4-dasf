@@ -88,7 +88,7 @@ layeringphase,concentricshellsarebuiltaroundsinknodes, InVAPR[16],whensensornode
 and sensor nodes are distributed on different shells. During alwaysselectingrelaynodewhichisclosertothesurfaceof
 data collection phase, data packets are forwarded based on water. So VAPR leads to excessive energy consumption of
 concentricshellsthroughODFS,eveniftherearevoids.Our somenodes,whichresultsinthenon-uniformenergydistri-
-maincontributionsarehighlightedasfollows: butionandshorteningnetworklifetime.In[15],whenanode
+maincontributionsarehighlightedgsfollows: butionandshorteningnetworklifetime.In[15],whenanode
 • Each sensor node’s identification takes into account failstosenddatapackets,onlythenodesonthesurfacenear
 transmission capacity of parent and brother nodes, voidperformthefallbackalgorithm,whichreducesthePDR.
 so that it provides the efficient routing information. OUSCRP[21]appliestoaspecificnetworkenvironment,but
@@ -170,7 +170,7 @@ N(f)=N (f)+N (f)+N (f)+N (f) (1)
 t s w th therestofthepaper.Thenwepresenttheproposednetwork
 Where,N (f)denotesturbulencenoise,N (f)denotesship- model.
 t s
-pingnoise,N (f)denoteswindnoise,N (f)denotesthermal Thetermsaredefinedasfollows:
+pingnoise,N (f)denoteswindnoise,N (f)denotesthermal Thetermsaredefinedgsfollows:
 w th
 noise.f denotesacousticsignalfrequency. • Sinknode–anodenodethathastheadditionalrespon-
 Energy attenuation model of underwater acoustic sibilitytocollectinformationfromallsensornodesand
@@ -390,7 +390,7 @@ inFigure6(f).
 transmission.IfparentnodesofAareidentifiedas‘‘11’’and
 brothernodesofAareidentifiedas‘‘00’’or‘‘01’’,theODFP
 willbeA-E-F-P,asshowninFigure6(e).Thereasonisthat VI. SIMULATIONRESULTSANDDISCUSSIONS
-thebrothernodeE(L)ofAisidentifiedas‘‘00’’or‘‘01’’to Thissectionisorganizedasfollows:simulation,performance
+thebrothernodeE(L)ofAisidentifiedas‘‘00’’or‘‘01’’to Thissectionisorganizedgsfollows:simulation,performance
 ensure reliable data transmission and the residual energy of metrics,resultsandanalysis.Wewillverifyandanalyzethe
 E is more than L. When the residual energy of L is greater performanceofEAVARPinthissectionunderNS–3.
 VOLUME6,2018 7797
@@ -453,7 +453,7 @@ B. PERFORMANCEMETRICS • Network lifetime: The ratio of the total number of
 The total energy consumption, average end-to-end delay, energy-exhaustedsensornodestothetotalnumberofall
 PDR,andnetworklifetimeareimportantindicatorstomea- sensornodes.
 suretheperformanceofroutinginUWSNs.Theperformance
-indicatorsaredefinedasfollows: C. RESULTSANDANALYSIS
+indicatorsaredefinedgsfollows: C. RESULTSANDANALYSIS
 • Thetotalenergyconsumption:Thesumoftheenergy Figure7illustratestherelationshipbetweenthetotalenergy
 isconsumedbyallpacketsintheentirenetwork.Main- consumption and the number of sensor nodes. The number
 taining the routing table in the layering phase also of sensor nodes increases and the total energy consump-

@@ -21,7 +21,7 @@ while true; do
   echo ""
   printf "%-8s %-6s %8s\n" DENS PROTO PROGRESS
   for d in SPARSE MEDIUM DENSE; do
-    for p in DBR EEDBR VBF DASF; do
+    for p in DBR EEDBR VBF GDSF; do
       n=$(find "$MATRIX_DIR/$d" -name "${p}_*.json" 2>/dev/null | wc -l)
       printf "%-8s %-6s %3d/90\n" "$d" "$p" "$n"
     done

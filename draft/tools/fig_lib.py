@@ -71,7 +71,7 @@ PROTO = [
     ("DBR", "1A73E8", "E8F0FE"),     # (nama, aksen, tint)
     ("EEDBR", "6A1B9A", "F3E8FD"),
     ("VBF", "8A4B00", "FEF7E0"),
-    ("DASF", "0B6E33", "E6F4EA"),
+    ("GDSF", "0B6E33", "E6F4EA"),
 ]
 
 
