@@ -24,16 +24,14 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 
 SKIP_DIRS = {'.git', '__pycache__', 'arsip', '_audit_reports', '_analysis',
              '_discard', '_quarantine', '_dl', '_work', '_work_math'}
-SKIP_FILES = {'RESEARCH_LOG.md', 'refactor_dgsf.py', 'count_dasd.py',
-              '_crossref_raw.txt', '_crossref_lookup.json',
+SKIP_FILES = {'RESEARCH_LOG.md', 'refactor_dgsf.py', 'koreksi_dgsf.py',
+              'count_dasd.py', '_crossref_raw.txt', '_crossref_lookup.json',
               # skrip detektor/refactor (memuat pola token secara sengaja)
               'verify_docx_dgsf.py', 'verify_pdf_dgsf.py',
               'render_stale_dgsf.py', 'list_docpr.py',
               'wsl_refactor_dgsf.sh', 'wsl_root_refactor.sh',
-              'wsl_post_refactor.sh', 'wsl_debug_smoke.sh',
-              'wsl_debug_ns3.sh', 'wsl_debug_ns3b.sh', 'wsl_debug_ns3c.sh',
-              'wsl_debug_ns3d.sh', 'wsl_debug_stdin.sh',
-              'wsl_smoke_direct.sh', 'wsl_patient_run.sh',
+              'wsl_smoke_direct.sh', 'wsl_proto_check.sh',
+              'wsl_koreksi_dgsf.sh', 'wsl_commit_push2.sh',
               # dokumen riwayat keputusan rename (menyebut nama lama dgn sengaja)
               'CATATAN_PERSIAPAN.md'}
 TEXT_EXT = {'.py', '.sh', '.md', '.txt', '.csv', '.json', '.xml', '.cc', '.h',

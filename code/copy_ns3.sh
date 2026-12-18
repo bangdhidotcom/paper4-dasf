@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # copy_ns3.sh — copy ns-3.42 (source saja) ke Windows untuk dokumentasi/lihat-saja.
 # Artefak build DIBUANG: build/, cmake-cache/, CMakeFiles/, results/, lock.
-# Isi src/aqua-sim-ng (kode GDSF) IKUT supaya struktur meniru WSL.
+# Isi src/aqua-sim-ng (kode DGSF) IKUT supaya struktur meniru WSL.
 set -u
 SRC=/home/xsar/ns-3.42
 DST=/mnt/e/paper-4/research/code/ns-3.42

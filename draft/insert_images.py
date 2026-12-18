@@ -2,7 +2,7 @@
 """Ganti media Gambar 1.1/1.2/2.1 di docx dengan gambar dari folder figures."""
 import zipfile, shutil, os, hashlib
 
-DOCX = r'E:\paper-4\research\draft\TA_GDSF_Bab1_Bab2.docx'
+DOCX = r'E:\paper-4\research\draft\TA_DGSF_Bab1_Bab2.docx'
 TMP = DOCX + '.tmp'
 NEW = r'E:\paper-4\research\draft\figures'
 

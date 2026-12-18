@@ -1,6 +1,6 @@
 {
   "experiment": {
-    "protocol": "GDSF",
+    "protocol": "DGSF",
     "density": "MEDIUM",
     "voidType": "SMALL_VOID",
     "voidRadiusM": 60.000000,

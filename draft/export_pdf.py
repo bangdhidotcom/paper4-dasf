@@ -6,8 +6,8 @@ import win32com.client
 def log(m):
     print(f'[{time.strftime("%H:%M:%S")}] {m}', flush=True)
 
-DOCX = r'E:\paper-4\research\draft\TA_GDSF_Bab1_Bab2.docx'
-PDF  = r'E:\paper-4\research\draft\TA_GDSF_Bab1_Bab2.pdf'
+DOCX = r'E:\paper-4\research\draft\TA_DGSF_Bab1_Bab2.docx'
+PDF  = r'E:\paper-4\research\draft\TA_DGSF_Bab1_Bab2.pdf'
 
 log('buka Word (instance baru)...')
 word = win32com.client.DispatchEx('Word.Application')

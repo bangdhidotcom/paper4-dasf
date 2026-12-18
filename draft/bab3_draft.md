@@ -1,10 +1,10 @@
 # BAB III METODOLOGI PENELITIAN
 
-Metodologi penelitian ini mencakup perancangan, implementasi, dan evaluasi protokol *Depth-Aware Sector-based Forwarding* (GDSF) menggunakan simulator ns-3,42 dengan modul Aqua-Sim-NG. Fokus utama metodologi ini adalah pada penguncian desain (desain yang tidak diubah lagi) setelah melalui serangkaian audit instrumen dan perbaikan kesalahan sistemik (bug kanonikal) untuk memastikan validitas perbandingan antarprotokol.
+Metodologi penelitian ini mencakup perancangan, implementasi, dan evaluasi protokol *Depth-Guided Sector Forwarding* (DGSF) menggunakan simulator ns-3,42 dengan modul Aqua-Sim-NG. Fokus utama metodologi ini adalah pada penguncian desain (desain yang tidak diubah lagi) setelah melalui serangkaian audit instrumen dan perbaikan kesalahan sistemik (bug kanonikal) untuk memastikan validitas perbandingan antarprotokol.
 
 ## 3.1 Alur Penelitian
 
-Penelitian dilakukan melalui tahapan sistematis yang dimulai dari pemodelan arsitektur dua mode GDSF, pengembangan instrumen pengukuran pada kerangka pengujian (*harness*) simulasi, hingga eksekusi matriks eksperimen penuh. Tahapan kritis dalam metodologi ini adalah penguncian desain setelah audit instrumen, sehingga seluruh parameter operasional digunakan secara konsisten dan tidak diubah untuk menyesuaikan satu skenario.
+Penelitian dilakukan melalui tahapan sistematis yang dimulai dari pemodelan arsitektur dua mode DGSF, pengembangan instrumen pengukuran pada kerangka pengujian (*harness*) simulasi, hingga eksekusi matriks eksperimen penuh. Tahapan kritis dalam metodologi ini adalah penguncian desain setelah audit instrumen, sehingga seluruh parameter operasional digunakan secara konsisten dan tidak diubah untuk menyesuaikan satu skenario.
 
 ## 3.2 Desain Eksperimen dan Topologi Jaringan
 
@@ -40,15 +40,15 @@ Simulasi menggunakan model mobilitas statis (*ConstantPositionMobilityModel*) un
 
 ### 3.2.3 Matriks Eksperimen Akhir
 
-Matriks eksperimen final terdiri dari **4 protokol** (DBR, VBF, EEDBR, GDSF) $\times$ **3 densitas** $\times$ **3 tipe void** $\times$ **30 seed** dengan total **1080 *run***. Setiap *run* mensimulasikan durasi 100 detik dengan laju trafik 1 paket per detik per sumber dan muatan data (payload) aplikasi 100 B per paket, sehingga laju muatan 0,8 kbps per sumber (total 4 kbps pada SPARSE, 8 kbps pada MEDIUM, dan 12 kbps pada DENSE untuk 5, 10, atau 15 sumber sesuai densitas). Beban kanal efektif termasuk retransmisi router dan header (informasi tambahan paket) bernilai sekitar 75 kbps. Perbandingan antarprotokol bersifat **berpasangan (*paired*)**: untuk setiap nomor *seed*, generator topologi dan urutan bilangan acak (RNG) dihasilkan identik untuk keempat protokol (topologi hanya fungsi *seed*, densitas, dan tipe void), sehingga selisih antarprotokol pada *seed* yang sama bebas dari variasi topologi.
+Matriks eksperimen final terdiri dari **4 protokol** (DBR, VBF, EEDBR, DGSF) $\times$ **3 densitas** $\times$ **3 tipe void** $\times$ **30 seed** dengan total **1080 *run***. Setiap *run* mensimulasikan durasi 100 detik dengan laju trafik 1 paket per detik per sumber dan muatan data (payload) aplikasi 100 B per paket, sehingga laju muatan 0,8 kbps per sumber (total 4 kbps pada SPARSE, 8 kbps pada MEDIUM, dan 12 kbps pada DENSE untuk 5, 10, atau 15 sumber sesuai densitas). Beban kanal efektif termasuk retransmisi router dan header (informasi tambahan paket) bernilai sekitar 75 kbps. Perbandingan antarprotokol bersifat **berpasangan (*paired*)**: untuk setiap nomor *seed*, generator topologi dan urutan bilangan acak (RNG) dihasilkan identik untuk keempat protokol (topologi hanya fungsi *seed*, densitas, dan tipe void), sehingga selisih antarprotokol pada *seed* yang sama bebas dari variasi topologi.
 
 ### 3.2.4 Topologi Generalisasi
 
-Selain matriks utama pada Subbab 3.2.3, penelitian ini menyiapkan satu topologi generalisasi pada *harness* yang sama untuk menguji keberluasaan hasil di luar kombinasi jangkauan transmisi dan radius *void* yang dipakai pada matriks utama. Variasi yang diuji meliputi jangkauan transmisi pada 150 m, 250 m, dan 350 m serta radius *void* pada 0 m, 60 m, 80 m, 150 m, dan 200 m, dijalankan pada ketiga tingkat densitas pada Subbab 3.2.1. Uji generalisasi terdiri atas 18 kondisi dengan 2 protokol (GDSF dan DBR) serta 3 *seed* per kondisi sehingga total 108 *run*. Logika routing GDSF dan DBR serta model lapisan fisik (*PHY*) tidak diubah, hanya dua parameter pada *harness* yang disesuaikan. Rancangan, hasil, dan batas klaim uji ini diuraikan pada Subbab 4.5.1.
+Selain matriks utama pada Subbab 3.2.3, penelitian ini menyiapkan satu topologi generalisasi pada *harness* yang sama untuk menguji keberluasaan hasil di luar kombinasi jangkauan transmisi dan radius *void* yang dipakai pada matriks utama. Variasi yang diuji meliputi jangkauan transmisi pada 150 m, 250 m, dan 350 m serta radius *void* pada 0 m, 60 m, 80 m, 150 m, dan 200 m, dijalankan pada ketiga tingkat densitas pada Subbab 3.2.1. Uji generalisasi terdiri atas 18 kondisi dengan 2 protokol (DGSF dan DBR) serta 3 *seed* per kondisi sehingga total 108 *run*. Logika routing DGSF dan DBR serta model lapisan fisik (*PHY*) tidak diubah, hanya dua parameter pada *harness* yang disesuaikan. Rancangan, hasil, dan batas klaim uji ini diuraikan pada Subbab 4.5.1.
 
-## 3.3 Spesifikasi Protokol GDSF
+## 3.3 Spesifikasi Protokol DGSF
 
-Desain GDSF telah dikunci pada parameter operasional tertentu untuk menghindari bias (penyimpangan sistematis) akibat penyesuaian parameter (*tuning*) berlebihan pada satu skenario.
+Desain DGSF telah dikunci pada parameter operasional tertentu untuk menghindari bias (penyimpangan sistematis) akibat penyesuaian parameter (*tuning*) berlebihan pada satu skenario.
 
 ### 3.3.1 Dua Mode Forwarding
 
@@ -65,13 +65,13 @@ Gambar 3.3 membedakan evaluasi satu kali *ClassifyVoid* (fungsi klasifikasi void
 
 1. **Margin Kemajuan ($\delta$)**
 
-   Ditetapkan secara kaku sebesar 20 m (`GDSF_PROGRESS_MARGIN`, dipakai di baris 635, 1189, dan 1295 pada `aqua-sim-routing-dgsf.cc`). Uji kemajuan tiga dimensi (3D) terhadap *sink* digunakan secara konsisten oleh *gate* (penentu status void), *trigger* (pemicu pemulihan), `ClassifyVoid`, `return-to-greedy`, dan `SelectForwarder`.
+   Ditetapkan secara kaku sebesar 20 m (`DGSF_PROGRESS_MARGIN`, dipakai di baris 635, 1189, dan 1295 pada `aqua-sim-routing-dgsf.cc`). Uji kemajuan tiga dimensi (3D) terhadap *sink* digunakan secara konsisten oleh *gate* (penentu status void), *trigger* (pemicu pemulihan), `ClassifyVoid`, `return-to-greedy`, dan `SelectForwarder`.
 2. **Pembatalan Pengiriman**
 
    Fitur pembatalan jadwal pengiriman (*suppression*) diaktifkan secara penuh pada **kedua mode** (normal dan cadangan/fallback) untuk menekan tabrakan pada setiap hop broadcast, bukan hanya saat mode cadangan terjadi.
 3. **Header**
 
-   Menggunakan `GDSFHeader` dengan ukuran tetap 60 Byte. Tidak dilakukan ekspansi header (informasi tambahan paket) untuk daftar node yang dikunjungi.
+   Menggunakan `DGSFHeader` dengan ukuran tetap 60 Byte. Tidak dilakukan ekspansi header (informasi tambahan paket) untuk daftar node yang dikunjungi.
 4. **Tanpa Oracle**
 
    Protokol tidak menerima masukan dari *oracle* (sumber informasi tambahan di luar data lokal). Keputusan routing murni berbasis data lokal dan cache tetangga (*neighbor cache*, daftar tetangga tersimpan) yang diperbarui melalui *beaconing* (pengumuman berkala, 10 s) dan *piggybacking* (penyisipan pada paket lain).
@@ -103,7 +103,7 @@ Tiga kontrol ablasi (pengujian dengan mengubah satu komponen) disiapkan untuk me
 |---|---|---|---|
 | Pemulihan ON/OFF | `--noFallback` | apakah mode cadangan layak biayanya | Ablasi awal satu *seed* menunjukkan variasi PDR tanpa keputusan final. Keputusan final memakai 30 *seed* (Bab IV). |
 | Filter sektor ON/OFF | varian sektor sebagai prioritas, bukan filter | apakah sektor menambah PDR | Varian prioritas menurunkan PDR sehingga dibatalkan dan filter sektor dipertahankan. |
-| Ambang tetangga *void* | `GDSF_VOID_MIN_NEIGHBOURS` 3 versus 0/12 | apakah gate bekerja | Mengubah ambang 3 ke 12 mengubah pemicu fallback secara drastis, membuktikan gate aktif. |
+| Ambang tetangga *void* | `DGSF_VOID_MIN_NEIGHBOURS` 3 versus 0/12 | apakah gate bekerja | Mengubah ambang 3 ke 12 mengubah pemicu fallback secara drastis, membuktikan gate aktif. |
 
 Ketiga ablasi di atas berasal dari fase pra-eksperimen dan tidak dipakai untuk klaim signifikansi. Klaim final tetap mengikuti kedisiplinan K5 pada Bab IV. Selama fase itu, penyetelan parameter sektor sempat menghasilkan PDR NO_VOID 51,4% pada *seed* 1 tetapi tidak bertahan pada validasi lintas *seed*, sehingga parameter dikunci pada desain akhir tanpa penyetelan lanjutan (transparansi desain).
 
@@ -116,12 +116,12 @@ Bab ini merinci bagaimana ekspresi matematika diterjemahkan secara konkret ke da
 | Rumus | Ekspresi Kode | Lokasi File dan Baris | Fungsi Utama |
 |---|---|---|---|
 | Rumus 3.1 | `double th = k * (senderDepth - myDepth) / range;` | `aqua-sim-routing-dbr.cc` | Holding time DBR standar |
-| Rumus 3.2 | `double th = 4.0 * (1.0 - std::min(1.0, delta/100.0)) * 0.2 + Uniform(0, 0.005);` | `aqua-sim-routing-dgsf.cc` | Holding time normal GDSF |
+| Rumus 3.2 | `double th = 4.0 * (1.0 - std::min(1.0, delta/100.0)) * 0.2 + Uniform(0, 0.005);` | `aqua-sim-routing-dgsf.cc` | Holding time normal DGSF |
 | Rumus 3.3 | `double d_perp = CalculatePerpendicularDistance(p, sk); if (d_perp <= W/2)` | `aqua-sim-routing-vbf.cc` | Seleksi pipa VBF |
 | Rumus 3.4 | `double th = 0.2 * (0.5 * (1 - progress) + 0.5 * (1 - eRatio)) + Uniform(0, 0.005);` | `aqua-sim-routing-dgsf.cc` | Holding time mode pemulihan |
 | Rumus 3.5 | `double progress = Clamp((senderSinkDist - selfSinkDist) / 100.0, 0.0, 1.0);` | `aqua-sim-routing-dgsf.cc` | Definisi progress 3D |
 | Rumus 3.6 | `double z = (W - mu) / std::sqrt(var);` | Skrip analisis statistik | Statistik Wilcoxon berpasangan |
-| Rumus 3.7 | `double deltaPdr = pdrGdsf - pdrBaseline;` | Skrip analisis perbandingan | Besar efek perubahan PDR |
+| Rumus 3.7 | `double deltaPdr = pdrDgsf - pdrBaseline;` | Skrip analisis perbandingan | Besar efek perubahan PDR |
 
 ## 3.7 Lingkungan Pengujian dan Build
 
@@ -141,13 +141,13 @@ $$
 - $d_{receiver}$ adalah kedalaman node penerima.
 - $R$ adalah jangkauan transmisi maksimum.
 
-**Rumus 3.2.** Holding time normal GDSF.
+**Rumus 3.2.** Holding time normal DGSF.
 
 $$
 T_h = 4 \cdot \left(1 - \min\left(1, \frac{\Delta d}{100}\right)\right) \cdot 0{,}2 + U(0, 0{,}005)
 $$
 
-- $T_h$ adalah waktu tunggu pada mode normal GDSF.
+- $T_h$ adalah waktu tunggu pada mode normal DGSF.
 - $\Delta d$ adalah selisih kedalaman antara pengirim dan penerima.
 - $U(0, 0{,}005)$ adalah komponen *jitter* (variasi waktu acak) uniform untuk mencegah kolisi.
 
@@ -197,11 +197,11 @@ $$
 **Rumus 3.7.** Besar efek perubahan PDR.
 
 $$
-\Delta\mathrm{PDR} = \mathrm{PDR}_{GDSF} - \mathrm{PDR}_{baseline}
+\Delta\mathrm{PDR} = \mathrm{PDR}_{DGSF} - \mathrm{PDR}_{baseline}
 $$
 
 - $\Delta\mathrm{PDR}$ adalah selisih persentase PDR absolut.
-- $\mathrm{PDR}_{GDSF}$ adalah nilai PDR protokol GDSF.
+- $\mathrm{PDR}_{DGSF}$ adalah nilai PDR protokol DGSF.
 - $\mathrm{PDR}_{baseline}$ adalah nilai PDR protokol pembanding.
 
 ## 3.9 Pemilihan Komparator dan Instrumen
@@ -228,7 +228,7 @@ Evaluasi dilakukan menggunakan metrik Packet Delivery Ratio (PDR), End-to-End De
 
 ### 3.10.2 Kedisiplinan Klaim (K5)
 
-Klaim keunggulan GDSF hanya dinyatakan sah jika memenuhi syarat penggunaan parameter $\delta = 20$ m, pengaktifan gate dan trigger secara bersamaan, minimal 30 seed dengan signifikansi $p < 0,01$ (Wilcoxon), serta pengungkapan trade-off delay (pertukaran manfaat dengan kenaikan delay) secara transparan.
+Klaim keunggulan DGSF hanya dinyatakan sah jika memenuhi syarat penggunaan parameter $\delta = 20$ m, pengaktifan gate dan trigger secara bersamaan, minimal 30 seed dengan signifikansi $p < 0,01$ (Wilcoxon), serta pengungkapan trade-off delay (pertukaran manfaat dengan kenaikan delay) secara transparan.
 
 ### 3.10.3 Ancaman Validitas
 

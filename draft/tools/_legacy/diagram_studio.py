@@ -275,7 +275,7 @@ def fig21():
     p.append(P_box(3850,250,2300,620,"#1F4E79","#154360",["ROUTING UWSN"],20))
     cats = [
         (1400,"#8E44AD","#5B2C6F","LOCATION-BASED",["VBF","HH-VBF","VBVA"]),
-        (3800,"#1B4F72","#154360","DEPTH-BASED",["DBR","EEDBR","GDSF ★"]),
+        (3800,"#1B4F72","#154360","DEPTH-BASED",["DBR","EEDBR","DGSF ★"]),
         (6200,"#F39C12","#B9770E","VECTOR-BASED",["Hydrocast","VAPR"]),
         (8600,"#27AE60","#186A3B","HYBRID / CROSS-LAYER",["GEDAR","EAVARP"]),
     ]
@@ -294,7 +294,7 @@ def fig21():
                            "#7D6608" if gold else "#1C2833",
                            sw=3 if gold else 2))
     p.append(P_rect(300,5000,9400,420,"#FFFFFF","#D4AC0D",
-                    ["★ GDSF = kontribusi penelitian (depth-based + penanganan void)"],15,"#7D6608"))
+                    ["★ DGSF = kontribusi penelitian (depth-based + penanganan void)"],15,"#7D6608"))
     return p
 
 

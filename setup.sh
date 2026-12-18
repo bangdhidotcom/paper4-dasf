@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# setup.sh - Setup sekali jalan untuk riset GDSF (ns-3.42 + Aqua-Sim-NG)
+# setup.sh - Setup sekali jalan untuk riset DGSF (ns-3.42 + Aqua-Sim-NG)
 # Idempoten: aman dijalankan lebih dari sekali.
 # Pakai: bash setup.sh
 set -euo pipefail
@@ -58,7 +58,7 @@ else
 fi
 
 # ---------------------------------------------------------------
-# 4. Aqua-Sim-NG (fork berisi GDSF + EEDBR + harness)
+# 4. Aqua-Sim-NG (fork berisi DGSF + EEDBR + harness)
 # ---------------------------------------------------------------
 if [ ! -d "$NS3_DIR/src/aqua-sim-ng/.git" ]; then
     echo "--- Clone Aqua-Sim-NG ---"
@@ -86,7 +86,7 @@ echo "--- Smoke test ---"
 BIN="$NS3_DIR/build/src/aqua-sim-ng/ns3.42-uwsn-microbench-debug"
 if [ ! -x "$BIN" ]; then echo "GAGAL: binary $BIN tidak ada."; exit 1; fi
 OUT="$(mktemp /tmp/smoke-XXXXXX.json)"
-timeout 180 "$BIN" --protocol=GDSF --density=SPARSE --voidType=NO_VOID \
+timeout 180 "$BIN" --protocol=DGSF --density=SPARSE --voidType=NO_VOID \
     --seed=1 --simTime=10 --outputFile="$OUT" >/dev/null 2>&1
 RC=$?
 if [ "$RC" -ne 0 ]; then echo "GAGAL: smoke test rc=$RC"; exit 1; fi
@@ -94,7 +94,7 @@ python3 - "$OUT" <<'PYEOF'
 import json, sys
 d = json.load(open(sys.argv[1]))
 m = d["metrics"]
-assert d["experiment"]["protocol"] == "GDSF"
+assert d["experiment"]["protocol"] == "DGSF"
 assert m["generated"] > 0, "generated=0"
 assert 0.0 <= m["pdr"] <= 1.0, "pdr di luar [0,1]"
 print(f"smoke OK: generated={m['generated']} delivered={m['delivered']} pdr={m['pdr']:.2f}")

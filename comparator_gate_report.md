@@ -1,17 +1,17 @@
 # Gate Komparator final → P2
 
-Tanggal: 2026-11-18. Status: GDSF dikunci; gate komparator selesai; matriks 4-protokol berjalan.
+Tanggal: 2026-11-18. Status: DGSF dikunci; gate komparator selesai; matriks 4-protokol berjalan.
 
 ## 1. Perubahan build
 
 - VBF/VBVA dipulihkan dari `/home/xsar/_karantina_proto_20261117/model/` ke `src/aqua-sim-ng/model/`.
 - IDBR, SDBR, DBR-SA, PDBR, QDBR dipindah ke quarantine. HH-VBF sudah di quarantine sebelumnya.
-- `CMakeLists.txt`, `protocolMap`, `SetRouting`, helper `TargetPos`, dan deskripsi CLI disesuaikan ke set final: DBR, EEDBR, VBF, VBVA, GDSF.
+- `CMakeLists.txt`, `protocolMap`, `SetRouting`, helper `TargetPos`, dan deskripsi CLI disesuaikan ke set final: DBR, EEDBR, VBF, VBVA, DGSF.
 - Build: `cmake_exit=0`, `errors=0`. `libns3.42-aqua-sim-ng-debug.so` 2026-11-18 19:48:08; executable 21:30:33.
 
 ## 2. Instrumentasi metrik VBF/VBVA (bukan logika routing)
 
-Sebelum perbaikan, VBF melaporkan `generated=0`, `delivered=0`, PDR=0 untuk semua lebar 100/200/300/500. Penyebabnya bukan routing: VBF/VBVA tidak menambah `UwsnAppTag` dan tidak menaikkan `uwsn::GetStats().dataGenerated` pada cabang paket baru, berbeda dengan DBR/GDSF.
+Sebelum perbaikan, VBF melaporkan `generated=0`, `delivered=0`, PDR=0 untuk semua lebar 100/200/300/500. Penyebabnya bukan routing: VBF/VBVA tidak menambah `UwsnAppTag` dan tidak menaikkan `uwsn::GetStats().dataGenerated` pada cabang paket baru, berbeda dengan DBR/DGSF.
 
 Perbaikan: di `aqua-sim-routing-vbf.cc` dan `aqua-sim-routing-vbva.cc`, pada cabang `NumForwards==0`, ditambahkan `UwsnAppTag` + `dataGenerated++`, mengikuti pola DBR. Tag hanya dipakai oleh sink collector; tidak ada keputusan routing yang membacanya. Routing tetap upstream UConn.
 
@@ -45,4 +45,4 @@ Keputusan: VBVA dikeluarkan dari matriks final dan tidak dipakai sebagai compara
 
 ## 5. Final matrix
 
-SPARSE DBR/GDSF 30-seed hasil locking (`/tmp/pair30p`) dipakai ulang karena baris perintah dan kode DBR/GDSF identik; hanya cabang VBF/VBVA dan variabel CLI yang berubah. Protokol: DBR, EEDBR, VBF, GDSF. Densitas: SPARSE, MEDIUM, DENSE. Void: NO_VOID, SMALL_VOID, LARGE_VOID. Seed 1..30. SimTime 100 s. Output: `/home/xsar/matrix4/<density>/<void>/<PROTO>_<seed>.json`. Analisis: `matrix4_stats.py` → `matrix4_summary.csv` + `matrix4_stats.txt`.
+SPARSE DBR/DGSF 30-seed hasil locking (`/tmp/pair30p`) dipakai ulang karena baris perintah dan kode DBR/DGSF identik; hanya cabang VBF/VBVA dan variabel CLI yang berubah. Protokol: DBR, EEDBR, VBF, DGSF. Densitas: SPARSE, MEDIUM, DENSE. Void: NO_VOID, SMALL_VOID, LARGE_VOID. Seed 1..30. SimTime 100 s. Output: `/home/xsar/matrix4/<density>/<void>/<PROTO>_<seed>.json`. Analisis: `matrix4_stats.py` → `matrix4_summary.csv` + `matrix4_stats.txt`.

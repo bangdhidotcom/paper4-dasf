@@ -259,7 +259,7 @@ def operations(key, doc, ref_path):
         log.append('B4-8 agregat 3 vs 10 seed OK')
 
         p = find_para(doc, 'Kemenangan terbesar terjadi', W)
-        frag = md_line(MD_B4, 'GDSF menang pada **16 dari 18 kondisi**')
+        frag = md_line(MD_B4, 'DGSF menang pada **16 dari 18 kondisi**')
         graft_para(p, frag, ref_path, W)
         log.append('B4-9 graft F8 kemenangan OK')
 

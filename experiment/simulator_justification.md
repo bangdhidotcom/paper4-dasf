@@ -24,7 +24,7 @@
 - **UAN Module:** Included since ns-3.30, stable di 3.42+
 
 ### Implementation Effort
-- **GDSF:** ~500 lines C++ (extend DBR, add fallback logic)
+- **DGSF:** ~500 lines C++ (extend DBR, add fallback logic)
 - **GEDAR/VAPR (optional):** ~1000 lines each (custom impl)
 - **Experiment Scripts:** Python + ns-3 Python bindings
 

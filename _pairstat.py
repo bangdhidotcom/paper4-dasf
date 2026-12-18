@@ -37,13 +37,13 @@ def wilcoxon(d):
 
 
 print("%-12s %9s %9s %9s %8s %10s" % (
-    "VOID", "DBR_MEAN", "GDSF_MEAN", "DIFF_PP", "WINS", "WILCOXON_p"))
+    "VOID", "DBR_MEAN", "DGSF_MEAN", "DIFF_PP", "WINS", "WILCOXON_p"))
 for v in V:
     dbr, dgsf = {}, {}
     for f in glob.glob(f"/tmp/pair/{v}_DBR_*.json"):
         s = int(os.path.basename(f).split('_')[-1].split('.')[0])
         dbr[s] = json.load(open(f))['metrics']['pdr'] * 100
-    for f in glob.glob(f"/tmp/pair/{v}_GDSF_*.json"):
+    for f in glob.glob(f"/tmp/pair/{v}_DGSF_*.json"):
         s = int(os.path.basename(f).split('_')[-1].split('.')[0])
         dgsf[s] = json.load(open(f))['metrics']['pdr'] * 100
     keys = sorted(set(dbr) & set(dgsf))

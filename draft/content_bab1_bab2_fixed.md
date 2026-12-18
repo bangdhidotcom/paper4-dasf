@@ -10,9 +10,9 @@ Protokol DBR (Depth-Based Routing) menjadi protokol klasik dan paling banyak dir
 
 Gambar 1.1 mengilustrasikan arsitektur UWSN yang menjadi dasar rumusan masalah pertama mengenai efisiensi energi dengan void handling bersyarat. Gambar 1.2 menunjukkan kondisi void pada DBR yang melandasi rumusan masalah kedua dan ketiga mengenai deteksi dua level dan fallback sektor (pemulihan lokal berbasis sektor). Kedua gambar dengan demikian tidak bersifat dekoratif, melainkan ringkasan visual dari masalah yang diukur dalam Bab IV.
 
-Masalah void pada UWSN terjadi karena penyebaran node yang tidak merata, kebocoran energi node, atau kondisi lingkungan dinamis seperti arus laut. Penelitian menunjukkan bahwa void merupakan penyebab utama degradasi Packet Delivery Ratio (PDR) pada protokol depth-based [@Mhemed2022]. Pembanding kuantitatif dalam penelitian ini dibatasi pada protokol DBR, EEDBR, VBF, dan GDSF. Varian lain dalam literatur tidak diimplementasikan karena fokus penelitian pada mekanisme hibrid (lihat Bab II Subbab 2.2). Sebagian besar solusi yang ada mengadopsi pendekatan broadcast luas atau flooding (penerusan paket ke semua tetangga) saat void terdeteksi, yang menyebabkan konsumsi energi berlebih dan kolisi paket (tabrakan antarpaket) [@Mhemed2022]. Gambar 1.3 membedakan flooding tanpa batas dengan pemulihan terbatas GDSF.
+Masalah void pada UWSN terjadi karena penyebaran node yang tidak merata, kebocoran energi node, atau kondisi lingkungan dinamis seperti arus laut. Penelitian menunjukkan bahwa void merupakan penyebab utama degradasi Packet Delivery Ratio (PDR) pada protokol depth-based [@Mhemed2022]. Pembanding kuantitatif dalam penelitian ini dibatasi pada protokol DBR, EEDBR, VBF, dan DGSF. Varian lain dalam literatur tidak diimplementasikan karena fokus penelitian pada mekanisme hibrid (lihat Bab II Subbab 2.2). Sebagian besar solusi yang ada mengadopsi pendekatan broadcast luas atau flooding (penerusan paket ke semua tetangga) saat void terdeteksi, yang menyebabkan konsumsi energi berlebih dan kolisi paket (tabrakan antarpaket) [@Mhemed2022]. Gambar 1.3 membedakan flooding tanpa batas dengan pemulihan terbatas DGSF.
 
-Penelitian ini mengusulkan GDSF (Depth-Aware Sector-based Forwarding), protokol routing hybrid yang mengadopsi paradigma DBR murni pada kondisi normal dan mengaktifkan mode cadangan (fallback) berbasis sektor hanya ketika void terdeteksi. GDSF memperkenalkan deteksi void dua level. Pertama, deteksi tepi void (void edge detection) di level relay (node penerus) berbasis cache tetangga (daftar tetangga tersimpan) dengan ambang batas dinamis (threshold yang menyesuaikan kondisi). Kedua, estimasi void di level source (node pengirim) berbasis evaluasi status void sekali sebelum transmisi dari cache tetangga yang masih segar. Pendekatan ini meminimalkan overhead energi (biaya energi tambahan) karena mode cadangan hanya aktif saat benar-benar diperlukan, berbeda dengan protokol sebelumnya yang selalu mempertahankan penanganan void secara aktif.
+Penelitian ini mengusulkan DGSF (Depth-Guided Sector Forwarding), protokol routing hybrid yang mengadopsi paradigma DBR murni pada kondisi normal dan mengaktifkan mode cadangan (fallback) berbasis sektor hanya ketika void terdeteksi. DGSF memperkenalkan deteksi void dua level. Pertama, deteksi tepi void (void edge detection) di level relay (node penerus) berbasis cache tetangga (daftar tetangga tersimpan) dengan ambang batas dinamis (threshold yang menyesuaikan kondisi). Kedua, estimasi void di level source (node pengirim) berbasis evaluasi status void sekali sebelum transmisi dari cache tetangga yang masih segar. Pendekatan ini meminimalkan overhead energi (biaya energi tambahan) karena mode cadangan hanya aktif saat benar-benar diperlukan, berbeda dengan protokol sebelumnya yang selalu mempertahankan penanganan void secara aktif.
 
 ## 1.2 Rumusan Masalah
 
@@ -26,10 +26,10 @@ Berdasarkan latar belakang di atas, rumusan masalah dalam penelitian ini adalah 
 
 Tujuan penelitian ini meliputi poin-poin sebagai berikut.
 
-1. Merancang arsitektur GDSF dengan penerusan dua mode (dual-mode forwarding), yaitu mode normal yang meniru DBR dan mode cadangan berbasis sektor yang diaktifkan secara kondisional.
+1. Merancang arsitektur DGSF dengan penerusan dua mode (dual-mode forwarding), yaitu mode normal yang meniru DBR dan mode cadangan berbasis sektor yang diaktifkan secara kondisional.
 2. Mengimplementasikan deteksi void dua level melalui deteksi tepi void di relay (node penerus) menggunakan cache tetangga (daftar tetangga tersimpan) dengan ambang batas dinamis (threshold yang menyesuaikan kondisi), serta estimasi void di source (node pengirim) berdasarkan evaluasi status void sekali sebelum transmisi dari cache tetangga yang masih segar.
 3. Mengimplementasikan mode cadangan berbasis sektor dengan sudut sektor (`halfSectorAngle`) yang mengikuti tingkat void tanpa menjadikan `ForwardProbability` dan `DepthMargin` sebagai parameter keputusan.
-4. Mengevaluasi performa GDSF dibandingkan DBR, EEDBR, dan VBF pada metrik PDR (rasio paket berhasil diterima), energi per paket, delay ujung ke ujung (waktu tempuh paket), dan overhead transmisi (jumlah transmisi data per paket diterima) dengan validasi statistik yang ketat menggunakan 30 seed, interval kepercayaan 95%, dan uji Wilcoxon berpasangan (uji statistik non-parametrik untuk membandingkan dua data berpasangan).
+4. Mengevaluasi performa DGSF dibandingkan DBR, EEDBR, dan VBF pada metrik PDR (rasio paket berhasil diterima), energi per paket, delay ujung ke ujung (waktu tempuh paket), dan overhead transmisi (jumlah transmisi data per paket diterima) dengan validasi statistik yang ketat menggunakan 30 seed, interval kepercayaan 95%, dan uji Wilcoxon berpasangan (uji statistik non-parametrik untuk membandingkan dua data berpasangan).
 
 ## 1.4 Batasan Penelitian
 
@@ -42,7 +42,7 @@ Batasan penelitian ini adalah sebagai berikut.
   - DENSE terdiri atas 15 source dan 120 relay sehingga total 136 node.
 3. Model mobilitas menggunakan node statis (posisi tetap, ConstantPositionMobilityModel) untuk mengisolasi efek routing dari mobilitas.
 4. Tiga skenario void meliputi NO_VOID (baseline), SMALL_VOID (radius 80 m), dan LARGE_VOID (radius 150 m). Void berbentuk silinder vertikal penuh di antara source dan sink.
-5. Protokol pembanding kuantitatif final adalah DBR (depth-only baseline), EEDBR (energy-aware depth-based), VBF (vector-based pipe), dan GDSF (kontribusi). Keempat protokol ini dipilih berdasarkan sumbu teknis yang diuji dalam penelitian.
+5. Protokol pembanding kuantitatif final adalah DBR (depth-only baseline), EEDBR (energy-aware depth-based), VBF (vector-based pipe), dan DGSF (kontribusi). Keempat protokol ini dipilih berdasarkan sumbu teknis yang diuji dalam penelitian.
 6. Evaluasi menggunakan 30 seed (nomor acak simulasi) per kombinasi skenario, interval kepercayaan 95% (rentang estimasi statistik) berbasis distribusi t dengan df=29 (derajat kebebasan 29), dan uji Wilcoxon signed-rank (uji peringkat bertanda berpasangan) dua arah. Hasil tunggal seed 1 pada LARGE_VOID tidak dijadikan dasar klaim tersendiri. Seed tersebut tetap tercakup dalam ringkasan dan pengujian 30 seed.
 7. Fokus pada lapisan routing dengan lapisan MAC (Media Access Control, aturan akses kanal) dan fisik menggunakan default Aqua-Sim-NG berupa AquaSimBroadcastMac (MAC broadcast bawaan) dan AquaSimRangePropagation deterministik (hasil simulasi selalu sama).
 8. Tidak mencakup implementasi hardware atau real-testbed (pengujian pada perangkat fisik).
@@ -58,11 +58,11 @@ Sistematika penulisan laporan tugas akhir ini disusun sebagai berikut.
 
 2. **BAB II TINJAUAN PUSTAKA**
 
-   Bab ini memaparkan tinjauan umum UWSN, klasifikasi protokol routing, analisis mendalam protokol berbasis kedalaman (DBR family), penanganan void, analisis gap, dan positioning GDSF.
+   Bab ini memaparkan tinjauan umum UWSN, klasifikasi protokol routing, analisis mendalam protokol berbasis kedalaman (DBR family), penanganan void, analisis gap, dan positioning DGSF.
 
 3. **BAB III METODOLOGI PENELITIAN**
 
-   Bab ini menjelaskan perancangan protokol GDSF, implementasi rumus ke kode, lingkungan pengujian, topologi, metrik, dan analisis statistik. Bagian ini juga merinci tahapan kanonisasi instrumen (penyeragaman cara pengukuran) dan kalibrasi lingkungan simulasi.
+   Bab ini menjelaskan perancangan protokol DGSF, implementasi rumus ke kode, lingkungan pengujian, topologi, metrik, dan analisis statistik. Bagian ini juga merinci tahapan kanonisasi instrumen (penyeragaman cara pengukuran) dan kalibrasi lingkungan simulasi.
 
 4. **BAB IV HASIL DAN PEMBAHASAN**
 
@@ -82,7 +82,7 @@ Kegiatan dijalankan dalam enam tahap berurutan sebagai berikut.
 |---|---|---|
 | 1 | Studi literatur UWSN, DBR *family*, dan penanganan *void* | Bab II dan daftar pustaka terverifikasi |
 | 2 | Audit instrumen dan kanonisasi bug (ukuran paket, tanda `depthDiff` EEDBR, *oracle* (informasi tambahan di luar data lokal), statistik $z$) | Bab III Subbab 3.4 |
-| 3 | Perancangan dan implementasi GDSF (*design lock* $\delta=20$ m, dua mode, header 60 B) | Bab III Subbab 3.3 |
+| 3 | Perancangan dan implementasi DGSF (*design lock* $\delta=20$ m, dua mode, header 60 B) | Bab III Subbab 3.3 |
 | 4 | Filtrasi ide dan ablasi awal (pra-eksperimen) | Bab III Subbab 3.5 |
 | 5 | Eksekusi matriks 1080 *run* dan analisis statistik 30 *seed* | Bab IV Subbab 4.1–4.4 |
 | 6 | Uji generalisasi topologi dan finalisasi naskah | Bab IV Subbab 4.5 dan Bab V |
@@ -113,7 +113,7 @@ Klasifikasi routing UWSN mengikuti survei [@Luo2021] dan [@Haque2020]. Penelitia
 
 1. **Depth-Based Routing**
 
-   Kategori ini memakai kedalaman dari sensor tekanan. Pembanding yang digunakan adalah DBR [@Yan2008DBR] dan EEDBR [@Wahid2011EEDBR], serta usulan GDSF. Kebutuhan hardware kategori ini minimal karena hanya memerlukan sensor tekanan.
+   Kategori ini memakai kedalaman dari sensor tekanan. Pembanding yang digunakan adalah DBR [@Yan2008DBR] dan EEDBR [@Wahid2011EEDBR], serta usulan DGSF. Kebutuhan hardware kategori ini minimal karena hanya memerlukan sensor tekanan.
 2. **Vector-Based Routing**
 
    Kategori ini memakai pipa vektor sumber–sink. Pembanding yang digunakan adalah VBF [@Xie2006VBF].
@@ -143,7 +143,7 @@ Void atau lubang rute (routing hole) terjadi ketika node tidak memiliki tetangga
    Paket di-drop saat menemui void sebagaimana pada DBR klasik dan EEDBR. Hal ini menyebabkan PDR rendah.
 2. **Local Recovery (Pemulihan Lokal)**
 
-   Penerus alternatif dicari secara lokal melalui mode cadangan (fallback) sektor bersyarat seperti pada GDSF. Mekanisme ini memiliki biaya tambahan (overhead) sedang.
+   Penerus alternatif dicari secara lokal melalui mode cadangan (fallback) sektor bersyarat seperti pada DGSF. Mekanisme ini memiliki biaya tambahan (overhead) sedang.
 3. **Global atau Predictive Recovery (Pemulihan Global atau Prediktif)**
 
    Informasi void disebarkan atau diprediksi [@Haque2020]. Mekanisme ini memiliki biaya tambahan (overhead) tinggi dan tidak diimplementasikan pada penelitian ini.
@@ -168,13 +168,13 @@ Berdasarkan tinjauan pustaka, diidentifikasi beberapa gap penelitian sebagai ber
 
 Dua sumbu lanjutan berupa supresi forwarding berbobot energi dan luasnya evaluasi statistik tidak diajukan sebagai gap terpisah. Kebutuhan evaluasi statistik yang komprehensif dipenuhi dalam penelitian ini melalui matriks 1080 run, 30 seed, interval kepercayaan 95%, dan uji Wilcoxon berpasangan (uji statistik non-parametrik untuk membandingkan dua data berpasangan) pada Bab IV.
 
-## 2.6 Kerangka Pemikiran dan Desain Terkunci GDSF
+## 2.6 Kerangka Pemikiran dan Desain Terkunci DGSF
 
-GDSF (Depth-Aware Sector-based Forwarding) dirancang untuk mengisi gap-gap di atas dengan desain yang telah dikunci dan diverifikasi melalui implementasi serta eksperimen 1080 run. Kontribusi spesifik GDSF pada desain final adalah sebagai berikut.
+DGSF (Depth-Guided Sector Forwarding) dirancang untuk mengisi gap-gap di atas dengan desain yang telah dikunci dan diverifikasi melalui implementasi serta eksperimen 1080 run. Kontribusi spesifik DGSF pada desain final adalah sebagai berikut.
 
 ### 2.6.1 Dual-Mode Forwarding dengan Transisi Kondisional
 
-GDSF mengadopsi dua mode forwarding yang saling eksklusif sebagai berikut.
+DGSF mengadopsi dua mode forwarding yang saling eksklusif sebagai berikut.
 
 1. **Normal Mode**
 
@@ -200,7 +200,7 @@ Transisi otomatis berbasis tiga kondisi bersamaan di penerima sebagai berikut.
 
 ### 2.6.3 Margin Progress 3D Tunggal (δ = 20 m) sebagai Desain Terkunci
 
-Desain final menggunakan satu margin progress 3D $\delta = 20$ m (`GDSF_PROGRESS_MARGIN`) yang dipakai secara bersamaan oleh gate masuk fallback, trigger deteksi void, klasifikasi void, pintu keluar fallback, dan pemilihan penerus hop berikutnya. Satu-satunya arah yang digunakan adalah arah menuju sink.
+Desain final menggunakan satu margin progress 3D $\delta = 20$ m (`DGSF_PROGRESS_MARGIN`) yang dipakai secara bersamaan oleh gate masuk fallback, trigger deteksi void, klasifikasi void, pintu keluar fallback, dan pemilihan penerus hop berikutnya. Satu-satunya arah yang digunakan adalah arah menuju sink.
 
 ### 2.6.4 Parameter Fallback dan Peran Aktif Sudut Sektor
 
@@ -224,7 +224,7 @@ Pada mode pemulihan, holding time dihitung menggunakan variabel kemajuan tiga di
 
 1. **Header**
 
-   `GDSFHeader` memiliki ukuran tetap 60 Byte. Hal ini mencakup informasi posisi sumber, posisi target, posisi pengirim, kedalaman, dan status mode fallback.
+   `DGSFHeader` memiliki ukuran tetap 60 Byte. Hal ini mencakup informasi posisi sumber, posisi target, posisi pengirim, kedalaman, dan status mode fallback.
 2. **Dead-loop detection (Deteksi Perulangan Paket)**
 
    Pemeriksaan dilakukan untuk memastikan pengirim berikutnya tidak sama dengan node saat ini. Pemeriksaan ini cukup untuk menangani kasus pada topologi statis.
@@ -238,13 +238,13 @@ Pada mode pemulihan, holding time dihitung menggunakan variabel kemajuan tiga di
 | **DBR** | Baseline depth-only | Upstream Aqua-Sim-NG |
 | **VBF** | Pendekatan pipa virtual | Upstream Aqua-Sim-NG |
 | **EEDBR** | Protokol sadar-energi | Implementasi internal |
-| **GDSF** | Kontribusi penelitian | Penulis |
+| **DGSF** | Kontribusi penelitian | Penulis |
 
 Total matriks eksperimen adalah 4 protokol × 3 densitas × 3 void × 30 seed yang berjumlah 1080 run. Validasi statistik dilakukan melalui pelaporan rata-rata dengan interval kepercayaan 95% dan uji Wilcoxon signed-rank berpasangan dua arah.
 
 ### 2.6.8 Kedisiplinan Klaim Keunggulan (K5)
 
-Klaim keunggulan GDSF dinyatakan sah jika memenuhi syarat-syarat sebagai berikut.
+Klaim keunggulan DGSF dinyatakan sah jika memenuhi syarat-syarat sebagai berikut.
 
 1. Parameter $\delta = 20$ m digunakan sebagai desain terkunci.
 2. Mekanisme gate dan trigger memakai tes progress 3D yang sama secara bersamaan.
@@ -252,4 +252,4 @@ Klaim keunggulan GDSF dinyatakan sah jika memenuhi syarat-syarat sebagai berikut
 4. Trade-off peningkatan delay diungkapkan secara transparan.
 5. Hasil dari seed tunggal tidak digunakan sebagai basis kesimpulan umum.
 
-Berdasarkan hasil pengujian pada Bab IV Subbab 4.4, GDSF memenuhi syarat signifikansi pada 11 kombinasi skenario terutama pada kondisi void dan SPARSE (gate nominal $p<0,01$; angka koreksi keluarga dan sensitivitas *seed* 1 dibahas di Bab IV Subbab 4.1). Mekanisme progress 3D mengganti sebagian transmisi greedy (serakah, memilih penerus terdekat) yang gagal dengan fallback yang lebih mahal secara delay. Penurunan energi per paket terkirim kuat pada SPARSE, namun pada densitas yang lebih tinggi keunggulan efisiensi tidak selalu konsisten. Seluruh transmisi memakai `AquaSimBroadcastMac`.
+Berdasarkan hasil pengujian pada Bab IV Subbab 4.4, DGSF memenuhi syarat signifikansi pada 11 kombinasi skenario terutama pada kondisi void dan SPARSE (gate nominal $p<0,01$; angka koreksi keluarga dan sensitivitas *seed* 1 dibahas di Bab IV Subbab 4.1). Mekanisme progress 3D mengganti sebagian transmisi greedy (serakah, memilih penerus terdekat) yang gagal dengan fallback yang lebih mahal secara delay. Penurunan energi per paket terkirim kuat pada SPARSE, namun pada densitas yang lebih tinggi keunggulan efisiensi tidak selalu konsisten. Seluruh transmisi memakai `AquaSimBroadcastMac`.

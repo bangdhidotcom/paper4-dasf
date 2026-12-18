@@ -106,10 +106,10 @@ def bookmark(root, p, name):
     p.append(e)
 
 FIGURES = [
-    ('fig3_3_dgsf_flow', 'GdsfFlow', 'Gambar 3.3 Alur Keputusan GDSF', 'GDSFFigure33'),
-    ('fig4_2_fallback_share', 'FallbackShare', 'Gambar 4.2 Rata-rata Fallback Share per Skenario', 'GDSFFigure42'),
-    ('fig4_3_tradeoff_scatter', 'TradeoffScatter', 'Gambar 4.3 Pertukaran Manfaat ΔPDR terhadap ΔDelay', 'GDSFFigure43'),
-    ('fig4_4_generalisasi_delta', 'GeneralisasiDelta', 'Gambar 4.4 Selisih PDR pada 18 Kondisi Generalisasi', 'GDSFFigure44'),
+    ('fig3_3_dgsf_flow', 'DgsfFlow', 'Gambar 3.3 Alur Keputusan DGSF', 'DGSFFigure33'),
+    ('fig4_2_fallback_share', 'FallbackShare', 'Gambar 4.2 Rata-rata Fallback Share per Skenario', 'DGSFFigure42'),
+    ('fig4_3_tradeoff_scatter', 'TradeoffScatter', 'Gambar 4.3 Pertukaran Manfaat ΔPDR terhadap ΔDelay', 'DGSFFigure43'),
+    ('fig4_4_generalisasi_delta', 'GeneralisasiDelta', 'Gambar 4.4 Selisih PDR pada 18 Kondisi Generalisasi', 'DGSFFigure44'),
 ]
 
 def insert_figure(root, info, anchor, caption_template):
@@ -144,8 +144,8 @@ def apply_chapter(root, chapter):
         replace(root, 'Seed 1 tidak dipakai untuk klaim karena bersifat outlier (data yang menyimpang jauh) pada LARGE_VOID.',
                 'Hasil tunggal seed 1 pada LARGE_VOID tidak dijadikan dasar klaim tersendiri; seed tersebut tetap tercakup dalam ringkasan dan pengujian 30 seed.')
     elif chapter == 2:
-        replace(root, 'Berdasarkan hasil pengujian, GDSF memenuhi syarat signifikansi pada 11 kombinasi',
-                'Berdasarkan hasil pengujian pada Bab IV Subbab 4.4, GDSF memenuhi syarat signifikansi pada 11 kombinasi')
+        replace(root, 'Berdasarkan hasil pengujian, DGSF memenuhi syarat signifikansi pada 11 kombinasi',
+                'Berdasarkan hasil pengujian pada Bab IV Subbab 4.4, DGSF memenuhi syarat signifikansi pada 11 kombinasi')
     elif chapter == 3:
         replace(root, 'aplikasi 4 kbps untuk 5 sumber',
                 'aplikasi 4 kbps per sumber, di mana jumlah sumber mengikuti densitas yaitu 5, 10, atau 15 sumber')
@@ -154,7 +154,7 @@ def apply_chapter(root, chapter):
         old = 'Mengadopsi perilaku DBR murni untuk efisiensi. Seleksi kandidat hanya berbasis kedalaman dengan holding time (waktu tunggu) gradien kedalaman yang identik dengan DBR.'
         replace(root, old, plain(md_line('bab3_draft.md', '   Mengadopsi penerusan').strip()))
         anchor = find(root, 'Aktif secara kondisional ketika terdeteksi bujur mati')
-        template = find(root, 'Desain GDSF telah dikunci pada parameter operasional')
+        template = find(root, 'Desain DGSF telah dikunci pada parameter operasional')
         intro = new_paragraph(md_line('bab3_draft.md', 'Gambar 3.3 membedakan'), template)
         after(anchor, [intro])
         cap = find(root, 'Gambar 3.2 Topologi Simulasi dan Skenario Void', exact=True)
@@ -174,7 +174,7 @@ def apply_chapter(root, chapter):
         replace(root, 'Tidak ada klaim unicast MAC. Seluruh transmisi memakai AquaSimBroadcastMac.',
                 'Gambar 4.3 memetakan pertukaran manfaat tersebut dalam satu bidang, yaitu ΔPDR terhadap Δdelay untuk seluruh 27 perbandingan berpasangan. Tidak ada klaim unicast MAC. Seluruh transmisi memakai AquaSimBroadcastMac.')
         insert_figure(root, FIGURES[2], trade, cap)
-        gen = find(root, 'GDSF menang pada 16 dari 18 kondisi.')
+        gen = find(root, 'DGSF menang pada 16 dari 18 kondisi.')
         tail = 'namun mengorbankan delay lebih tinggi (rata-rata +672 ms).'
         replace(root, tail, tail + ' Gambar 4.4 menampilkan selisih PDR pada 18 kondisi tersebut berdasarkan 3 seed; dua kondisi yang berada di bawah garis nol kemudian diperluas menjadi 10 seed dengan selisih Δ −3,21 pp dan Δ −6,92 pp sebagaimana dibahas pada Subbab 4.5.3.')
         insert_figure(root, FIGURES[3], gen, cap)

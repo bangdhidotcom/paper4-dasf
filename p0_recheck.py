@@ -13,7 +13,7 @@ ROOT = os.environ.get('MATRIX_DIR', '/home/xsar/matrix4')
 if not os.path.exists(ROOT):
     ROOT = os.path.join(RESEARCH_DIR, 'ws_results', 'experiment', 'matrix4')
 
-PROTOS = ['DBR', 'EEDBR', 'VBF', 'GDSF']
+PROTOS = ['DBR', 'EEDBR', 'VBF', 'DGSF']
 DENS = ['SPARSE', 'MEDIUM', 'DENSE']
 VOIDS = ['NO_VOID', 'SMALL_VOID', 'LARGE_VOID']
 BASES = ['DBR', 'VBF', 'EEDBR']
@@ -81,7 +81,7 @@ for d in DENS:
 tests = []  # (d, v, base, dp30, p30, dp29, p29)
 for d in DENS:
     for v in VOIDS:
-        dgsf = allp[(d, v, 'GDSF')]
+        dgsf = allp[(d, v, 'DGSF')]
         for base in BASES:
             b = allp[(d, v, base)]
             keys = sorted(set(dgsf) & set(b))

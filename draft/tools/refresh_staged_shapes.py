@@ -12,7 +12,7 @@ NS = {'w':'http://schemas.openxmlformats.org/wordprocessingml/2006/main',
       'wp':'http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing'}
 ASSETS = {
     'AlurPenelitian':'fig3_1_alur_penelitian',
-    'GdsfFlow':'fig3_3_dgsf_flow', 'FallbackShare':'fig4_2_fallback_share',
+    'DgsfFlow':'fig3_3_dgsf_flow', 'FallbackShare':'fig4_2_fallback_share',
     'TradeoffScatter':'fig4_3_tradeoff_scatter', 'GeneralisasiDelta':'fig4_4_generalisasi_delta',
 }
 

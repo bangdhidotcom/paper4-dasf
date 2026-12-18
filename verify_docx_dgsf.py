@@ -38,10 +38,13 @@ for rel in DOCX:
     except Exception as e:
         print('ERROR:', rel, e); ok = False
 
-# GDSF harus ADA di dokumen final
+# DGSF harus ADA di dokumen final; GDSF (koreksi inkonsistensi) harus 0
 z = zipfile.ZipFile(DOCX[-1])
 allxml = b''.join(z.read(n) for n in z.namelist() if n.startswith('word/') and n.endswith('.xml'))
-print('final: GDSF muncul %d kali' % allxml.count(b'GDSF'))
-if allxml.count(b'GDSF') == 0: ok = False
+n_dgsf = allxml.count(b'DGSF')
+n_gdsf = allxml.count(b'GDSF')
+print('final: DGSF muncul %d kali, GDSF tersisa %d kali' % (n_dgsf, n_gdsf))
+if n_dgsf == 0 or n_gdsf != 0:
+    ok = False
 print('\nVERIFIKASI DOCX:', 'LULUS' if ok else 'GAGAL')
 sys.exit(0 if ok else 1)

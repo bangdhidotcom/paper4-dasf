@@ -1,6 +1,6 @@
-﻿# Buku Sakti Penelitian GDSF — Pedoman Penelitian, Implementasi, dan Penulisan
+﻿# Buku Sakti Penelitian DGSF — Pedoman Penelitian, Implementasi, dan Penulisan
 
-**Protokol:** GDSF (*Depth-Aware Sector-based Forwarding*)
+**Protokol:** DGSF (*Depth-Guided Sector Forwarding*)
 **Platform:** ns-3.42 + Aqua-Sim-NG (upstream `rmartin5/aqua-sim-ng`, UConn 2016)
 **Peneliti:** Bambang Adhi Nurbiyanto (202310370311484), Informatika UMM
 **Versi dokumen:** 2.0 — 18 November 2026
@@ -37,28 +37,28 @@ Dokumen ini punya **tiga fungsi** dan **satu batasan**:
 
 ### 1.2 Catatan historis (seed 1, pra-bugfix) — BUKAN hasil final
 
-> **Banner catatan historis:** tabel di §1.2 adalah **data historis seed-1 pra-bugfix** (GDSF kalah 30,6% vs DBR 46,1%), sudah **di-replace** oleh hasil final 1080 run. Sumber kebenaran = `matrix4_summary.csv` / `matrix4_stats.txt` / Bab IV. Jangan mengutip angka di sini sebagai hasil akhir.
+> **Banner catatan historis:** tabel di §1.2 adalah **data historis seed-1 pra-bugfix** (DGSF kalah 30,6% vs DBR 46,1%), sudah **di-replace** oleh hasil final 1080 run. Sumber kebenaran = `matrix4_summary.csv` / `matrix4_stats.txt` / Bab IV. Jangan mengutip angka di sini sebagai hasil akhir.
 
-**Data historis (seed 1, pra-bugfix): GDSF kalah dari DBR di ketiga skenario.** Ini fakta terukur pada saat itu, **bukan hasil akhir** — lihat banner di atas dan `matrix4_summary.csv`:
+**Data historis (seed 1, pra-bugfix): DGSF kalah dari DBR di ketiga skenario.** Ini fakta terukur pada saat itu, **bukan hasil akhir** — lihat banner di atas dan `matrix4_summary.csv`:
 
 | Protokol | Void | PDR | Delay (ms) | Energi total (J) | Energi/paket (J) | `dataTx`/terkirim | Fallback |
 |---|---|---|---|---|---|---|---|
 | DBR | NO_VOID | **46.1 %** | **1284** | 726.6 | **3.2149** | **26.09** | 0 % |
 | EEDBR | NO_VOID | 45.7 % | 1766 | 893.3 | 4.6226 | 33.59 | — |
-| GDSF | NO_VOID | 30.6 % | 2246 | 609.6 | 4.0639 | 32.87 | 0 % |
+| DGSF | NO_VOID | 30.6 % | 2246 | 609.6 | 4.0639 | 32.87 | 0 % |
 | DBR | SMALL_VOID | **43.5 %** | 2015 | 691.9 | 3.2482 | 34.29 | 0 % |
 | EEDBR | SMALL_VOID | 33.3 % | 2161 | 766.4 | 4.4802 | 35.78 | — |
-| GDSF | SMALL_VOID | 30.4 % | 3165 | 614.7 | 4.1255 | 31.04 | 15.4 % |
+| DGSF | SMALL_VOID | 30.4 % | 3165 | 614.7 | 4.1255 | 31.04 | 15.4 % |
 | DBR | LARGE_VOID | **38.8 %** | 1844 | 676.8 | 3.5622 | 36.54 | 0 % |
-| GDSF | LARGE_VOID | 29.2 % | 2654 | 635.2 | 4.4416 | 38.52 | 5.6 % |
+| DGSF | LARGE_VOID | 29.2 % | 2654 | 635.2 | 4.4416 | 38.52 | 5.6 % |
 
 *(SPARSE, seed 1, 100 s, 490 paket. Angka ini WAJIB diperbarui setelah ada perubahan kode. EEDBR sudah memakai `depthDiff` yang diperbaiki — §1.3.)*
 
 Bacaan yang benar:
-- GDSF **memang** mengonsumsi energi total lebih sedikit (609 vs 726 J) — tapi itu karena ia **mengirim lebih sedikit paket data yang sampai**, bukan karena lebih efisien. Setelah dinormalkan per paket terkirim, GDSF **lebih boros** (4.06 vs 3.21 J).
-- GDSF lebih lambat 1.4–1.75×.
-- `dataTx`/terkirim GDSF (31–38) **tidak lebih buruk** dari EEDBR (34–36) dan mirip DBR pada SMALL_VOID. Jadi kelemahan GDSF **bukan** di jumlah transmisi, melainkan di **paket yang berhenti** (tidak sampai). Itu mempersempit pencarian ke aturan penerimaan/forwarding, bukan ke penghematan energi.
-- Jadi klaim "hemat energi" saat ini **tidak boleh** ditulis. Yang jujur: "GDSF mengonsumsi energi total lebih rendah pada beban yang sama, tetapi energi per paket terkirim lebih tinggi."
+- DGSF **memang** mengonsumsi energi total lebih sedikit (609 vs 726 J) — tapi itu karena ia **mengirim lebih sedikit paket data yang sampai**, bukan karena lebih efisien. Setelah dinormalkan per paket terkirim, DGSF **lebih boros** (4.06 vs 3.21 J).
+- DGSF lebih lambat 1.4–1.75×.
+- `dataTx`/terkirim DGSF (31–38) **tidak lebih buruk** dari EEDBR (34–36) dan mirip DBR pada SMALL_VOID. Jadi kelemahan DGSF **bukan** di jumlah transmisi, melainkan di **paket yang berhenti** (tidak sampai). Itu mempersempit pencarian ke aturan penerimaan/forwarding, bukan ke penghematan energi.
+- Jadi klaim "hemat energi" saat ini **tidak boleh** ditulis. Yang jujur: "DGSF mengonsumsi energi total lebih rendah pada beban yang sama, tetapi energi per paket terkirim lebih tinggi."
 
 ### 1.3 Temuan bug pada pembanding (diverifikasi 18 Nov 2026)
 
@@ -80,9 +80,9 @@ Bukti sebelum/sesudah perbaikan `depthDiff = m_senderDepth - myDepth` (SPARSE, s
 
 *(EEDBR sudah diperbaiki. IDBR, SDBR, DBR-SA **belum** — dan karena ketiganya dijadwalkan dibuang dari set pembanding, tidak akan diperbaiki. Ini wajib disebut di Bab 3 kalau ada yang menanyakan angka lamanya.)*
 
-### 1.4 Bug ukuran paket GDSF — diperbaiki 18 Nov 2026
+### 1.4 Bug ukuran paket DGSF — diperbaiki 18 Nov 2026
 
-Sebelum perbaikan, jalur forward GDSF menghitung:
+Sebelum perbaikan, jalur forward DGSF menghitung:
 
 ```cpp
 uint32_t newPktSize = pkt->GetSize() + dgsfHeader.GetSerializedSize()
@@ -100,21 +100,21 @@ Perbaikan diterapkan di 4 titik `dgsf.cc` (source, fallback entry, normal forwar
 | Hop | 2.37 | **2.25** | 2.24 |
 | `dataTx`/terkirim | 32.87 | **27.36** | 26.09 |
 
-Ini **bug instrumen**, bukan desain. Wajib dicatat di Bab 3 sebagai temuan, bukan sebagai keunggulan GDSF.
+Ini **bug instrumen**, bukan desain. Wajib dicatat di Bab 3 sebagai temuan, bukan sebagai keunggulan DGSF.
 
 ### 1.5 Hasil validasi 10 seed berpasangan (setelah bug fix)
 
 Seed 1 ternyata menyesatkan. Validasi dengan 10 seed, topologi identik per seed, konvensi Wilcoxon signed-rank:
 
-| Skenario | DBR | GDSF | Selisih | GDSF menang | p |
+| Skenario | DBR | DGSF | Selisih | DGSF menang | p |
 |---|---|---|---|---|---|
 | NO_VOID | 39.6 % | 37.9 % | −1.7 pp | 4/10 | 0.946 |
 | SMALL_VOID | 39.6 % | 36.2 % | −3.4 pp | 4/10 | 0.905 |
 | LARGE_VOID | 36.7 % | 30.2 % | −6.5 pp | 3/10 | 0.856 |
 
-**Simpulan jujur:** GDSF **statistik setara** dengan DBR (p > 0.85, tidak ada perbedaan signifikan), tetapi **tidak lebih unggul**. Varians antarseed besar (SD 8–14 pp), sehingga angka satu seed tidak boleh dipakai. Bab 4 wajib memakai 30 seed + CI + uji berpasangan.
+**Simpulan jujur:** DGSF **statistik setara** dengan DBR (p > 0.85, tidak ada perbedaan signifikan), tetapi **tidak lebih unggul**. Varians antarseed besar (SD 8–14 pp), sehingga angka satu seed tidak boleh dipakai. Bab 4 wajib memakai 30 seed + CI + uji berpasangan.
 
-Tuning parameter yang sempat memberi NO_VOID 51.4 % di seed 1 (sektor 115/60/30/20) **gagal** di validasi lintas seed → jangan dipakai. Gate `GDSF_VOID_MIN_NEIGHBOURS` terbukti **berfungsi** (3 → 12 menurunkan trigger fallback NO_VOID 673 → 127), jadi bukan kode mati seperti dugaan sebelumnya.
+Tuning parameter yang sempat memberi NO_VOID 51.4 % di seed 1 (sektor 115/60/30/20) **gagal** di validasi lintas seed → jangan dipakai. Gate `DGSF_VOID_MIN_NEIGHBOURS` terbukti **berfungsi** (3 → 12 menurunkan trigger fallback NO_VOID 673 → 127), jadi bukan kode mati seperti dugaan sebelumnya.
 
 ### 1.6 Konsekuensi metodologis
 
@@ -125,7 +125,7 @@ Setelah desain lock Ide 1 (δ=20 m) dan gate komparator, matriks final adalah **
 Tuning parameter sudah dibuktikan tidak bertahan lintas seed. Dua jalan yang tersisa:
 
 **Opsi A — Terima posisi "setara DBR", jual transparansi & mekanisme.**
-- Bab 4: GDSF tidak menurunkan PDR secara signifikan (p > 0.85), dengan mekanisme pemulihan yang lebih terstruktur (sektor + T_hold sadar-energi) dibanding recovery broadcast buta DBR.
+- Bab 4: DGSF tidak menurunkan PDR secara signifikan (p > 0.85), dengan mekanisme pemulihan yang lebih terstruktur (sektor + T_hold sadar-energi) dibanding recovery broadcast buta DBR.
 - Kontribusi: desain dua level + deteksi void dua titik + audit instrumen (3 bug ketemu).
 - Risiko: penguji bisa tanya "jadi gunanya apa kalau hasilnya sama?" — butuh jawaban yang kuat soal biaya/energi atau skenario ekstrem.
 
@@ -134,7 +134,7 @@ Tuning parameter sudah dibuktikan tidak bertahan lintas seed. Dua jalan yang ter
 - Arah: deteksi butuh **informasi 2-hop** (tetangga tidak punyaforwarder lebih dangkal), bukan sekadar "saya tidak punya". Ini mirip DBR recovery tapi dengan bukti tetangga.
 - Risiko: waktu + kompleksitas; belum ada jaminan menang.
 
-Rekomendasi: **Opsi B**, karena Opsi A tidak memberi alasan ilmiah kenapa GDSF harus dipakai. Tapi Opsi A lebih aman kalau waktu mepet.
+Rekomendasi: **Opsi B**, karena Opsi A tidak memberi alasan ilmiah kenapa DGSF harus dipakai. Tapi Opsi A lebih aman kalau waktu mepet.
 
 ### 11.6 Hasil Opsi B tahap awal (18 Nov 2026, 10 seed berpasangan)
 
@@ -215,17 +215,17 @@ Yang **tidak** boleh: memakai "jarak horizontal menjauh dari pusat void" sebagai
 
 #### Ide L2-2 — Visited-Node List (3–5 ID di header): **LAYAK, prioritas tertinggi**
 
-Sekarang `IsDeadLoop()` hanya mengecek `fwdPos == myPos` (baris 1431), dan `GDSFHeader` tidak punya daftar node. Ping-pong memang nyata: komentar kode mencatat fallback share naik 66 % → 80.6 % saat konversi greedy dibatalkan. Visited list 4–5 ID alamat node (bukan posisi) adalah anti-loop yang benar dan murah.
+Sekarang `IsDeadLoop()` hanya mengecek `fwdPos == myPos` (baris 1431), dan `DGSFHeader` tidak punya daftar node. Ping-pong memang nyata: komentar kode mencatat fallback share naik 66 % → 80.6 % saat konversi greedy dibatalkan. Visited list 4–5 ID alamat node (bukan posisi) adalah anti-loop yang benar dan murah.
 
 **Trade-off:**
-- Header tumbuh 4–5 × 2 byte = 8–10 B. `GDSFHeader` sekarang 60 B; menjadi ~68–70 B. `txTime` naik ~8–17 %, sudah termasuk perbaikan double-count.
+- Header tumbuh 4–5 × 2 byte = 8–10 B. `DGSFHeader` sekarang 60 B; menjadi ~68–70 B. `txTime` naik ~8–17 %, sudah termasuk perbaikan double-count.
 - Hanya aktif saat `pktType == FALLBACK`, jadi tidak menyentuh NO_VOID.
 - Perilaku saat ID ketemu: opsi "drop" lebih aman daripada "pilih sudut alternatif" — yang terakhir butuh state dan bisa menambah loop.
 - Perlu uji 10 seed; metrik kunci = fallback share turun dan `dataTx/delivered` turun, bukan cuma PDR.
 
 #### Ide L2-3 — On-Demand Micro-Probe (8–12 B saat tetangga kosong): **TIDAK RELEVAN untuk masalah sekarang**
 
-Gate trigger mensyaratkan `CountInRangeNeighbours() >= GDSF_VOID_MIN_NEIGHBOURS` (=3). Kalau tabel tetangga kosong, node **tidak masuk Level 2 sama sekali** — jadi probe tidak akan pernah menyala. Data trigger juga menunjukkan 3–14 tetangga aktif (median 8–12), bukan kosong.
+Gate trigger mensyaratkan `CountInRangeNeighbours() >= DGSF_VOID_MIN_NEIGHBOURS` (=3). Kalau tabel tetangga kosong, node **tidak masuk Level 2 sama sekali** — jadi probe tidak akan pernah menyala. Data trigger juga menunjukkan 3–14 tetangga aktif (median 8–12), bukan kosong.
 
 `m_neighborTimeout` = 30 s, beacon tiap 10 s. Skenario "tidak ada tetangga aktif 15 s" tidak terjadi di eksperimen 100 s statis. Probe hanya masuk akal untuk mobilitas arus laut yang belum ada di harness.
 
@@ -246,12 +246,12 @@ Jadi "perlebar untuk LARGE" **berlawanan dengan data**: LARGE justru butuh sekto
 
 **Hasil implementasi (18 Nov 2026, keduanya di-revert):**
 
-- **L2-2 visited list (5 × u16 = 10 B):** loopdrop = **0** di NO_VOID, SMALL, dan LARGE. Ping-pong yang ditakuti tidak pernah terjadi di harness ini. Biaya header +10 B menaikkan `txTime` dan mengacaukan timing: SMALL collapse 34.7 % → **24.1 %**, `dataTx`/terkirim 36.1 → 49.7. Dibatalkan. `GDSFHeader` kembali 60 B. `IsDeadLoop()` tetap cek `fwdPos == myPos` — cukup untuk kasus nyata.
+- **L2-2 visited list (5 × u16 = 10 B):** loopdrop = **0** di NO_VOID, SMALL, dan LARGE. Ping-pong yang ditakuti tidak pernah terjadi di harness ini. Biaya header +10 B menaikkan `txTime` dan mengacaukan timing: SMALL collapse 34.7 % → **24.1 %**, `dataTx`/terkirim 36.1 → 49.7. Dibatalkan. `DGSFHeader` kembali 60 B. `IsDeadLoop()` tetap cek `fwdPos == myPos` — cukup untuk kasus nyata.
 - **L2-4 expanding sector:** log menunjukkan **94 %** transmisi fallback terjadi di `spentHops=0` (sektor belum melebar), hanya 6 % di `spentHops=2`. Jadi mekanisme ekspansi praktis inert; angka identik dengan baseline. Varian basis sektor diubah (SMALL 60°, LARGE 20°, +20°/hop) juga lebih buruk: NO 39.0, SMALL 33.5, LARGE 34.1. Dibatalkan.
 
-**State final build:** `prel24` dipulihkan — return-to-greedy + cancellation ON + sektor 22.5/22.5/30/30 + `GDSFHeader` 60 B. `cmake_exit=0`, `errors=0`, `.so` 2026-11-18 09:43:43.
+**State final build:** `prel24` dipulihkan — return-to-greedy + cancellation ON + sektor 22.5/22.5/30/30 + `DGSFHeader` 60 B. `cmake_exit=0`, `errors=0`, `.so` 2026-11-18 09:43:43.
 
-**Kesimpulan keras:** keempat ide Level 1 (overhearing) dan Level 2 (visited list, expanding sector) **gagal memperbaiki** masalah. Yang masih berfungsi adalah kombinasi return-to-greedy + bug fix ukuran paket, yang membuat GDSF setara DBR di NO_VOID saja. Jangan menambah mekanisme baru tanpa ukuran 10 seed dulu.
+**Kesimpulan keras:** keempat ide Level 1 (overhearing) dan Level 2 (visited list, expanding sector) **gagal memperbaiki** masalah. Yang masih berfungsi adalah kombinasi return-to-greedy + bug fix ukuran paket, yang membuat DGSF setara DBR di NO_VOID saja. Jangan menambah mekanisme baru tanpa ukuran 10 seed dulu.
 
 ---
 
@@ -264,7 +264,7 @@ Dua kelemahan yang sudah mapan di literatur UWSN:
 1. **DBR** hanya memakai kedalaman (Z). Ringan dan efisien, tetapi **buta arah horizontal**: saat tidak ada tetangga yang lebih dangkal, paket berhenti. DBR mengatasinya dengan *recovery broadcast* berbatas 3 hop, yang tidak memakai informasi arah sama sekali.
 2. **VBF/VBVA** memakai koordinat 3D penuh sejak hop pertama. Mampu memutar void, tetapi membayar **header lebih besar, komputasi vektor per hop, dan energi lebih tinggi** di kondisi jaringan yang sehat.
 
-### 2.2 Tesis GDSF
+### 2.2 Tesis DGSF
 
 > Informasi 3D hanya perlu dibayar ketika jaringan benar-benar membutuhkannya.
 
@@ -280,21 +280,21 @@ Dua level:
 | K2 | Adaptasi sudut sektor per kelas void | ⚠️ **sebagian**: hanya `halfSectorDeg` yang berpengaruh; `pForward` & `depthMargin` **tidak diadaptasi secara adaptif di kode final** — masih di-set untuk kompatibilitas struct, tetapi tidak dibaca oleh logika forwarding (§3.6) |
 | K3 | Pemfilteran sektor penerima = keluar dari void | ✅ terukur: filter menaikkan SMALL_VOID 21.6 % → 40.0 % |
 | K4 | Pemilihan penerus sadar-energi | ⚠️ parsial: veto `MinResidualEnergy` + suku energi di `T_hold` fallback |
-| K5 | GDSF lebih unggul dari baseline tertentu | ✅ **bersyarat (Bab IV)**: p<0,01 dan ΔPDR>0 pada 11 dari 27 uji berpasangan; klaim spesifik skenario (terutama SPARSE/MEDIUM), tidak digeneralisasi. VBVA tidak masuk matriks final. |
+| K5 | DGSF lebih unggul dari baseline tertentu | ✅ **bersyarat (Bab IV)**: p<0,01 dan ΔPDR>0 pada 11 dari 27 uji berpasangan; klaim spesifik skenario (terutama SPARSE/MEDIUM), tidak digeneralisasi. VBVA tidak masuk matriks final. |
 
 Klaim K5 **hanya** boleh dipakai dengan batas di atas (δ=20 m, gate+trigger bersamaan, 30 seed, p<0,01, ΔPDR positif, dan trade-off delay dilaporkan). Lihat `matrix4_stats.txt` dan Bab IV.
 
 ---
 
-## 3. Arsitektur GDSF Sebagaimana Terimplementasi
+## 3. Arsitektur DGSF Sebagaimana Terimplementasi
 
-File: `src/aqua-sim-ng/model/aqua-sim-routing-dgsf.{h,cc}` (1530 + 355 baris), kelas `ns3::AquaSimGDSF`.
+File: `src/aqua-sim-ng/model/aqua-sim-routing-dgsf.{h,cc}` (1530 + 355 baris), kelas `ns3::AquaSimDGSF`.
 
 ### 3.1 Alur paket
 
 ```
 Sumber: HandleSourcePacket()
-        ├─ buat GDSFHeader, set PktId unik, TargetPos = sink terdekat
+        ├─ buat DGSFHeader, set PktId unik, TargetPos = sink terdekat
         └─ kirim (broadcast)
 
 Penerima normal: ProcessDataPacket()
@@ -321,12 +321,12 @@ Catatan penting: **CHECK 2 dihapus dari fallback secara sengaja.** Pemulihan har
 
 Tujuan desain: **identik secara perilaku dengan DBR**, supaya perbandingan NO_VOID adalah perbandingan apel-ke-apel untuk biaya overhead, bukan perbandingan aturan routing yang berbeda.
 
-- `delta_z = myPos.z - senderZ`; lolos jika `delta_z >= GDSF_DEPTH_THRESH` (0.0).
+- `delta_z = myPos.z - senderZ`; lolos jika `delta_z >= DGSF_DEPTH_THRESH` (0.0).
 - Holding time: `delay = 4·(1 − min(1, Δd/100))·0.2 + U(0, 0.005)`, minimum 1 ms. **Bentuk ini sama dengan DBR** (`DBR_MAX_DELAY 0.2`, `DBR_MAX_RANGE 100`).
 - Hop = **broadcast**. Semua kandidat yang lebih dangkal mendengar; yang paling dangkal menang lewat holding time; sisanya didiamkan oleh `m_pktCache`.
 - Pengiriman tunggal (unicast) **sudah dicoba dan ditolak oleh data**: NO_VOID 20.0 %, SMALL 11.6 %, LARGE 11.4 %, biaya 35.7 tx/terkirim. Sebab: dalam radius propagasi, penerimaan bersifat **deterministik** (`AquaSimRangePropagation`: `dist > TxRange` → lewati, `RXThresh = 0`), sehingga hop unicast punya tepat satu penerima dan satu kegagalan mematikan paket. Broadcast menyimpan kandidat lain sebagai redundansi gratis.
 
-> **Konsekuensi penulisan:** GDSF **tidak boleh** diklaim memakai "unicast tingkat MAC". MAC perangkat keras adalah `AquaSimBroadcastMac`. Semua hop adalah broadcast fisik. Yang membedakan protokol adalah *kapan* dan *siapa* yang mengirim.
+> **Konsekuensi penulisan:** DGSF **tidak boleh** diklaim memakai "unicast tingkat MAC". MAC perangkat keras adalah `AquaSimBroadcastMac`. Semua hop adalah broadcast fisik. Yang membedakan protokol adalah *kapan* dan *siapa* yang mengirim.
 
 ### 3.3 Deteksi void (transisi mode normal ke mode cadangan)
 
@@ -353,7 +353,7 @@ Ada *bootstrap guard*: tanpa entri cache yang fresh (< `NeighborTimeout` = 30 s)
 
 ### 3.4 Mode pemulihan (fallback) — detail
 
-1. **Anggaran hop** `GDSF_RECOVERY_HOPS = 3`, dibawa di header (`m_recoveryHops`), didekrementasi tiap hop. Habis → paket **dibuang**.
+1. **Anggaran hop** `DGSF_RECOVERY_HOPS = 3`, dibawa di header (`m_recoveryHops`), didekrementasi tiap hop. Habis → paket **dibuang**.
    *(Kembali ke greedy saat anggaran habis sudah dicoba dan salah: greedy langsung mendeteksi dead-end yang sama dan masuk fallback lagi. Terukur: porsi fallback NAIK 66 % → 80.6 % pada SMALL_VOID.)*
 2. **Filter sektor** (bukan prioritas): buang penerima yang arahnya tidak keluar dari void. Uji: kosinus antara `(sink − saya)` dan `(saya − pengirim)` ≥ cos(`halfSectorDeg`).
 3. **Batal + buang**: jika node ini sudah punya pengiriman terjadwal untuk `pktId` yang sama, artinya penerima lain sudah lebih dulu bersuara → batalkan timer, buang paket, jangan pernah jadwalkan lagi. Ini menekan tabrakan.
@@ -366,11 +366,11 @@ Ada *bootstrap guard*: tanpa entri cache yang fresh (< `NeighborTimeout` = 30 s)
    Node terluar (paling cepat keluar void) dan baterai paling penuh bicara lebih dulu.
 5. **Pintu keluar**: `SelectForwarder()` memilih tetangga **lebih dangkal** terdekat, dijadikan tujuan hop berikutnya; mode kembali ke DATA.
 
-### 3.5 Header `GDSFHeader`
+### 3.5 Header `DGSFHeader`
 
 `m_srcPos`, `m_targetPos`, `m_fwdPos`, `m_senderDepth`, `m_deltaDepth`, `m_fallbackMode`, `m_voidDetected`, `m_voidClass`, `m_seqNum`, `m_pktId`, `m_hopCount`, `m_pktType`, `m_recoveryHops`, `m_nextHop` (u16).
 
-`m_nextHop` ada di header **GDSF**, bukan di `AquaSimHeader::NextHop`. Alasan teknis: `AquaSimNetDevice::SendUp` menimpa `NextHop` menjadi alamat broadcast sebelum routing dipanggil — apa pun yang disimpan di sana hilang saat tiba.
+`m_nextHop` ada di header **DGSF**, bukan di `AquaSimHeader::NextHop`. Alasan teknis: `AquaSimNetDevice::SendUp` menimpa `NextHop` menjadi alamat broadcast sebelum routing dipanggil — apa pun yang disimpan di sana hilang saat tiba.
 
 ### 3.6 Tabel parameter aktual (default atribut)
 
@@ -395,7 +395,7 @@ Ada *bootstrap guard*: tanpa entri cache yang fresh (< `NeighborTimeout` = 30 s)
 | `EnableFallback` | true | dipakai (ablation ON/OFF) |
 | `DeltaDepth`, `VoidRadiusThreshold`, `InVoidCondition` | 20 / 300 / false | **warisan, tidak dipakai keputusan** |
 
-Konstanta mati di `.cc` (dideklarasikan, 0 pemakaian): `GDSF_SECTOR_PENALTY`, `GDSF_BACKUP_OFFSET`, `GDSF_DETECT_HALFANGLE`, `GDSF_PROGRESS_EPS`.
+Konstanta mati di `.cc` (dideklarasikan, 0 pemakaian): `DGSF_SECTOR_PENALTY`, `DGSF_BACKUP_OFFSET`, `DGSF_DETECT_HALFANGLE`, `DGSF_PROGRESS_EPS`.
 
 > **Ini utang teknis nomor satu.** Naskah §2.6 menjanjikan "parameter adaptif per kelas void". Kenyataannya hanya **adaptasi sudut sektor per kelas void** yang berperan. `pForward` dan `depthMargin` **tidak diadaptasi secara adaptif di kode final** — masih di-set untuk kompatibilitas struct, tetapi tidak dibaca oleh logika forwarding. Pilihan yang diambil: **(b)** turunkan klaim di naskah menjadi "sudut sektor adaptif per kelas void" saja. Jangan biarkan naskah menjanjikan yang tidak dijalankan kode.
 
@@ -409,11 +409,11 @@ Prinsip: **satu pembanding harus menguji satu sumbu yang tidak diuji pembanding 
 
 | # | Protokol | Kelas | Sumbu yang diuji | Provenance |
 |---|---|---|---|---|
-| 1 | **DBR** | `AquaSimDBR` | Lantai dasar: depth-only, tanpa pemulihan arah. Aturan yang **disalin** dari mode normal GDSF. | upstream UConn, 46 baris drift |
+| 1 | **DBR** | `AquaSimDBR` | Lantai dasar: depth-only, tanpa pemulihan arah. Aturan yang **disalin** dari mode normal DGSF. | upstream UConn, 46 baris drift |
 | 2 | **VBF** | `AquaSimVBF` | Harga "3D selalu aktif": pipa virtual 3D tetap sejak sumber. Overhead & energi di jaringan sehat. | upstream UConn, 93 baris drift (mayoritas `std::cerr` debug) |
 | 3 | **VBVA** | `AquaSimVBVA` | Lawan langsung penanganan void: *vector-shift* (void cembung) + *back-pressure* (void cekung). | upstream UConn, **2 baris drift** — paling murni |
 | 4 | **EEDBR** | `AquaSimEEDBR` | Penerusan sadar-energi: `T_h ∝ (Δd/100)·1/(eFactor+0.1)`. | implementasi kami dari paper (EEDBR, 2012); **`depthDiff` sudah diperbaiki — §1.3** |
-| 5 | **GDSF** | `AquaSimGDSF` | Kontribusi. | kami |
+| 5 | **DGSF** | `AquaSimDGSF` | Kontribusi. | kami |
 
 Matriks: **5 protokol × 3 densitas × 3 void × 30 seed = 1350 run.**
 
@@ -424,7 +424,7 @@ Matriks: **5 protokol × 3 densitas × 3 void × 30 seed = 1350 run.**
 | **IDBR** | Sumbunya sama dengan EEDBR: kedalaman + sisa energi di `T_h`. Hanya rumusnya beda (`priority = α·Δd + β·e`, `T_h = 1/(priority+ε)` vs EEDBR `(Δd/100)·1/(eFactor+0.1)`). Tidak menambah sumbu baru. **Tambahan: implementasinya juga memuat bug tanda `depthDiff` (§1.3).** | `aqua-sim-routing-idbr.cc:319-321` vs `eedbr.cc:333` |
 | **SDBR** | `T_h = factor·(Δd/100)` — **kedalaman saja**, tanpa energi. Itu sumbu DBR, dengan pemulihan yang lebih lemah (`ShiftThreshold` berbasis pergeseran kedalaman). Duplikat DBR. **Bug tanda yang sama (§1.3) membuat `T_h` selalu 0; terukur PDR 40.4 → 12.0 % saat void masuk — perilaku banjir, bukan routing.** | `aqua-sim-routing-sdbr.cc:311` |
 | **PDBR** | Mengklaim tiga sumbu (α depth + β energi + γ *link quality*). Tapi `linkQuality` **di-hardcode 1.0** di dua tempat: `m_neighborLinkQuality[senderAddr] = 1.0; // Simplified` dan `double linkQuality = 1.0; // Simplified`. Dengan γ·konstanta, bobot ketiga tidak mengukur apa pun → runtuh menjadi IDBR. | `aqua-sim-routing-pdbr.cc:215, 329-335` |
-| **DBR-SA / EBER2** | Punya mekanisme sektor pemulihan (`RecoverySectorCount = 8`) yang paling dekat dengan GDSF, tetapi (a) tidak ada di upstream, (b) DOI `10.1109/ACCESS.2021.3090623` **404** → tidak bisa dikutip valid. | Crossref 404 |
+| **DBR-SA / EBER2** | Punya mekanisme sektor pemulihan (`RecoverySectorCount = 8`) yang paling dekat dengan DGSF, tetapi (a) tidak ada di upstream, (b) DOI `10.1109/ACCESS.2021.3090623` **404** → tidak bisa dikutip valid. | Crossref 404 |
 | **HH-VBF** | **Tidak ada di upstream** `rmartin5/aqua-sim-ng` (hanya 9 file routing: dbr, vbf, vbva, ddbr, ddos, dummy, dynamic, flooding, static). Versi lokal adalah tulisan sendiri (726 baris, 1490 baris berbeda dari VBF). Perannya (pipa dinamis per hop) sudah diisi VBVA. | GitHub tree upstream + diff |
 | **VAPR, DEEP, HAO-AVP, UWF-RPL, GEDAR, QDBR** | Tidak ada implementasi stabil / tidak ada peran unik / DOI bermasalah. | inventaris karantina |
 
@@ -538,7 +538,7 @@ Kode memakai **z negatif = lebih dalam** (permukaan `z = 0`). Naskah **wajib** m
 
 | Faktor | Level |
 |---|---|
-| Protokol | 5 (DBR, VBF, VBVA, EEDBR, GDSF) |
+| Protokol | 5 (DBR, VBF, VBVA, EEDBR, DGSF) |
 | Densitas | 3 (SPARSE, MEDIUM, DENSE) |
 | Tipe void | 3 (NO_VOID, SMALL_VOID, LARGE_VOID) |
 | Seed | 30 |
@@ -552,7 +552,7 @@ Waktu dinding perkiraan: ~10 s/run × 1350 ÷ 4 job ≈ **1 jam** (nproc = 4, bu
 |---|---|---|
 | Pemulihan ON/OFF | `--noFallback` | apakah mode cadangan layak biayanya |
 | Filter sektor ON/OFF | parameter kompilasi | apakah sektor menambah PDR |
-| Ambang tetangga void (3 vs 0) | ubah `GDSF_VOID_MIN_NEIGHBOURS` | apakah gate bekerja (§11.2) |
+| Ambang tetangga void (3 vs 0) | ubah `DGSF_VOID_MIN_NEIGHBOURS` | apakah gate bekerja (§11.2) |
 
 ### 7.3 Statistik
 
@@ -568,7 +568,7 @@ Waktu dinding perkiraan: ~10 s/run × 1350 ÷ 4 job ≈ **1 jam** (nproc = 4, bu
 3. 30 seed, matriks penuh.
 4. Analisis + tabel + grafik.
 
-**Jangan lewati gate nomor 1.** Riwayat proyek ini: VBF, HH-VBF, VAPR, dan GDSF pernah memberi angka **identik** (20.0 / 35.6 / 6.7 %) — tanda kuat keempatnya berjalan di jalur kode yang sama, bukan hasil pengukuran yang sah.
+**Jangan lewati gate nomor 1.** Riwayat proyek ini: VBF, HH-VBF, VAPR, dan DGSF pernah memberi angka **identik** (20.0 / 35.6 / 6.7 %) — tanda kuat keempatnya berjalan di jalur kode yang sama, bukan hasil pengukuran yang sah.
 
 ---
 
@@ -597,7 +597,7 @@ Waktu dinding perkiraan: ~10 s/run × 1350 ÷ 4 job ≈ **1 jam** (nproc = 4, bu
 
 | Level | Protokol | Porsi |
 |---|---|---|
-| **L3** — detail penuh (aturan, `T_h`, pseudocode, parameter) | DBR, GDSF | 2 subbab penuh |
+| **L3** — detail penuh (aturan, `T_h`, pseudocode, parameter) | DBR, DGSF | 2 subbab penuh |
 | **L2** — satu paragraf + persamaan kunci | VBF, VBVA, EEDBR | 1 paragraf masing-masing |
 | **L1** — satu baris tabel | sisanya (dibahas sebagai "dipertimbangkan lalu dikeluarkan") | 1 tabel + 1 paragraf alasan |
 
@@ -609,7 +609,7 @@ Alasan: Bab 2 yang mengulang detail 8 protokol akan mengubur kontribusi. Yang di
 |---|---|---|
 | **Bab 1** | Latar belakang, rumusan masalah, tujuan, batasan | §2 dokumen ini |
 | **Bab 2** | DBR (L3), VBF (L2), VBVA (L2), EEDBR (L2), tabel L1 + alasan | §4 dokumen ini |
-| **Bab 3** | Desain GDSF: dua level, deteksi void, sektor, `T_h`, header, metrik, batasan | §3, §6, §8 dokumen ini |
+| **Bab 3** | Desain DGSF: dua level, deteksi void, sektor, `T_h`, header, metrik, batasan | §3, §6, §8 dokumen ini |
 | **Bab 4** | Hasil: perbandingan 5 protokol, ablation, statistik | hasil run, **bukan** dokumen ini |
 | **Bab 5** | Kesimpulan yang **hanya** berisi apa yang terukur | Bab 4 |
 
@@ -622,7 +622,7 @@ Alasan: Bab 2 yang mengulang detail 8 protokol akan mengubur kontribusi. Yang di
 | Energi 2.0/0.75 W | tidak sesuai kode | 0.660/0.395 W |
 | `fallbackRadius` 20/50/100 m sebagai *filter keras* | bukan filter; itu anggaran detour | tulis sebagai bobot/anggaran, bukan syarat lolos |
 | Sektor sebagai *filter di mode normal* | di kode: mode normal tidak memfilter | tulis: sektor hanya di mode pemulihan |
-| "6 protokol pembanding" | sekarang 5 total (4 pembanding + GDSF) | samakan |
+| "6 protokol pembanding" | sekarang 5 total (4 pembanding + DGSF) | samakan |
 | Klaim unicast | tidak ada unicast MAC | hapus |
 | §2.6 menjanjikan `p` & `depthMargin` adaptif | tidak dipakai keputusan | §3.6 pilihan (a) atau (b) |
 
@@ -630,10 +630,10 @@ Alasan: Bab 2 yang mengulang detail 8 protokol akan mengubur kontribusi. Yang di
 
 ## 10. Pertanyaan Sidang & Jawaban Berbasis Bukti
 
-**"Kenapa GDSF tidak memakai unicast seperti VBF?"**
+**"Kenapa DGSF tidak memakai unicast seperti VBF?"**
 > "Karena dalam model propagasi ini penerimaan di dalam radius bersifat deterministik. Hop unicast hanya punya satu penerima, sehingga satu kegagalan mematikan paket; broadcast menyimpan kandidat lain sebagai redundansi tanpa biaya tambahan yang berarti. Saya sudah mengukurnya: unicast ketat memberi 20.0 / 11.6 / 11.4 % PDR, sedangkan bentuk broadcast memberi 48.0 / 21.6 / 32.9 %."
 
-**"Kalau begitu apa bedanya GDSF dengan DBR di jaringan tanpa void?"**
+**"Kalau begitu apa bedanya DGSF dengan DBR di jaringan tanpa void?"**
 > "Di mode normal, aturan dan holding time-nya sengaja dibuat sama dengan DBR — itu keputusan desain supaya perbandingan NO_VOID mengukur biaya overhead, bukan perbedaan aturan. Perbedaan muncul di mode pemulihan. Dan justru karena itu, hasil NO_VOID saat ini [angka Bab 4] adalah temuan yang harus saya jelaskan, bukan disembunyikan."
 
 **"Kenapa IDBR dan SDBR tidak dipakai?"**
@@ -654,18 +654,18 @@ Alasan: Bab 2 yang mengulang detail 8 protokol akan mengubur kontribusi. Yang di
 
 ### 11.1 P0 — penentu apakah penelitian ini punya hasil
 
-1. **Balikkan §1.2.** GDSF harus ≥ DBR minimal di NO_VOID dan SMALL_VOID.
+1. **Balikkan §1.2.** DGSF harus ≥ DBR minimal di NO_VOID dan SMALL_VOID.
    Selisih NO_VOID (30.6 vs 46.1 %) terjadi **tanpa void sama sekali**. Dua hal sudah diverifikasi **identik** dengan DBR, jadi keduanya bukan penyebab:
-   - aturan kedalaman: DBR `delta = myZ − senderZ; if (delta < 0) drop` (`dbr.cc:1275-1278`), GDSF `delta_z >= GDSF_DEPTH_THRESH (=0)` — **sama**;
+   - aturan kedalaman: DBR `delta = myZ − senderZ; if (delta < 0) drop` (`dbr.cc:1275-1278`), DGSF `delta_z >= DGSF_DEPTH_THRESH (=0)` — **sama**;
    - bentuk holding time: `4·(1 − Δd/100)·0.2` (`dbr.cc:1298-1299` vs `dgsf.cc:870-871`) — **sama**.
 
-   Petunjuk yang sudah terukur: `dataTx`/terkirim GDSF **bukan** masalahnya (31–38 vs DBR 26–37). Yang hilang adalah **paket yang berhenti** — jadi kesalahannya di aturan "boleh meneruskan atau tidak", bukan di penghematan.
+   Petunjuk yang sudah terukur: `dataTx`/terkirim DGSF **bukan** masalahnya (31–38 vs DBR 26–37). Yang hilang adalah **paket yang berhenti** — jadi kesalahannya di aturan "boleh meneruskan atau tidak", bukan di penghematan.
 
    Sisa kandidat yang belum diisolasi (uji satu per satu, jangan tebak):
-   (a) **mekanisme dedup**: DBR memakai antrean berurut + `m_pq.purge()` sehingga satu node mengirim satu burst per waktu kirim, GDSF memakai `m_pktCache` + `Simulator::Schedule` per paket — perilaku *batching* DBR tidak ditiru;
-   (b) `m_pktCache` GDSF tidak pernah dibersihkan, sehingga `pktId` (`(addr << 16) | seq`) bisa bertabrakan dan menolak paket baru;
+   (a) **mekanisme dedup**: DBR memakai antrean berurut + `m_pq.purge()` sehingga satu node mengirim satu burst per waktu kirim, DGSF memakai `m_pktCache` + `Simulator::Schedule` per paket — perilaku *batching* DBR tidak ditiru;
+   (b) `m_pktCache` DGSF tidak pernah dibersihkan, sehingga `pktId` (`(addr << 16) | seq`) bisa bertabrakan dan menolak paket baru;
    (c) `m_nextHop` designation: pastikan benar-benar 0 di setiap hop normal (kalau tidak, hanya satu penerima yang boleh meneruskan);
-   (d) urutan CHECK: GDSF membuang node non-shallower **sebelum** dedup, DBR sesudah — dampaknya pada hitungan tetangga/cache belum diukur;
+   (d) urutan CHECK: DGSF membuang node non-shallower **sebelum** dedup, DBR sesudah — dampaknya pada hitungan tetangga/cache belum diukur;
    (e) node yang hanya menguping (**CHECK 2**) mencatat tetangga lalu `return` — pastikan ia tidak "membakar" `pktId` bagi penerima lain.
 
 2. **Jelaskan mengapa pemulihan merugikan di LARGE_VOID** (29.2 % dengan ON vs 33.3 % saat OFF). Dugaan: pintu keluar `SelectForwarder` diblokir gate kedalaman di penerima.
@@ -674,7 +674,7 @@ Alasan: Bab 2 yang mengulang detail 8 protokol akan mengubur kontribusi. Yang di
 
 ### 11.2 P1 — kebenaran instrumen
 
-4. **Verifikasi gate `GDSF_VOID_MIN_NEIGHBOURS` benar-benar dievaluasi.** Dulu output byte-identik sebelum/sesudah perubahan konstanta — indikasi kode mati. Tambahkan `NS_LOG_INFO` nilai `CountInRangeNeighbours()` di titik trigger.
+4. **Verifikasi gate `DGSF_VOID_MIN_NEIGHBOURS` benar-benar dievaluasi.** Dulu output byte-identik sebelum/sesudah perubahan konstanta — indikasi kode mati. Tambahkan `NS_LOG_INFO` nilai `CountInRangeNeighbours()` di titik trigger.
 5. **Bersihkan `std::cerr`** di `aqua-sim-phy-cmn.cc` (`[PHY::Recv]`, `[PHY::Prevalidate]`) dan `aqua-sim-channel.cc` (`[Channel::Receive]`, `[Channel::Schedule]`, `[Channel::Deliver]`). Ini mempercepat run dan mengecilkan log.
 6. **Hapus konstanta mati** di §3.6 atau hubungkan ke keputusan.
 
@@ -697,8 +697,8 @@ Dokumen v1.0 (`buku-sakti-pedoman-penelitian-dgsf.md` versi pertama) ditolak seb
 
 | Isu v1.0 | Keputusan v2.0 |
 |---|---|
-| Protokol baru `HybridDBR`, file baru | **Pertahankan GDSF.** Nama kode, naskah, judul tidak berubah. ~~Kosakata "Level 1 / Level 2" dipakai sebagai penjelasan.~~ **DICABUT 18 Des 2026:** "level" khusus untuk lapisan deteksi void (source/relay); kedua mode memakai "Normal Mode" / "Fallback Mode" agar tidak bentrok (lihat naskah §3.3.1). |
-| Pembanding DBR, VBF, HH-VBF, VBVA | **DBR, VBF, VBVA, EEDBR** + GDSF. HH-VBF keluar (tidak ada di upstream). |
+| Protokol baru `HybridDBR`, file baru | **Pertahankan DGSF.** Nama kode, naskah, judul tidak berubah. ~~Kosakata "Level 1 / Level 2" dipakai sebagai penjelasan.~~ **DICABUT 18 Des 2026:** "level" khusus untuk lapisan deteksi void (source/relay); kedua mode memakai "Normal Mode" / "Fallback Mode" agar tidak bentrok (lihat naskah §3.3.1). |
+| Pembanding DBR, VBF, HH-VBF, VBVA | **DBR, VBF, VBVA, EEDBR** + DGSF. HH-VBF keluar (tidak ada di upstream). |
 | Area 1000×1000×1000 m, 50–250 node | 1000×500×100 m, 46/91/136 node |
 | Mobilitas 0.5–3.0 m/s | Statis, dinyatakan sebagai asumsi (§8.2) |
 | Ptx 2.0 W / Prx 0.75 W | 0.660 / 0.395 W (§5.4) |
@@ -728,13 +728,13 @@ Tiga ide terbaru dinilai terhadap data yang sudah ada. Aturan tetap: oracle-free
 
 | Ide | Kelayakan | Alasan dari data lama | Keputusan |
 |---|---|---|---|
-| **1. Sink-Progress Gradient (3D jarak ke sink)** | **Layak bersyarat** | Tiga potong ide ini sudah diuji terpisah dan gagal: (a) gate 3D saja → broadcast storm, 79 `dataTx`/terkirim di 2 hop (`aqua-sim-routing-dgsf.cc:627-630`); (b) seleksi tetangga terdekat sink dengan gate kedalaman → PDR SMALL 24 % vs DBR 43.5 % (`:1302-1305`); (c) trigger "tak ada tetangga lebih dekat ke sink" hampir tak pernah menyala (`:1251-1253`). Hold-time berbasis progress juga sudah gagal: progress ~250 m while `GDSF_MAX_RANGE=100` → semua candidate clamp ke delay 0, jadi collision generator (`:877-880`). Gabungan gate+trigger+δ besar **belum** diuji. | Uji setelah Ide 3, hanya jika Ide 3 belum cukup. Harus pakai δ ≈ 20 m (bukan 0–2 m; di distribusi ini selalu ada tetangga ~1 m lebih dekat), gate dan trigger diubah bersamaan, hold tetap berbasis depth. Gate 10 seed. |
+| **1. Sink-Progress Gradient (3D jarak ke sink)** | **Layak bersyarat** | Tiga potong ide ini sudah diuji terpisah dan gagal: (a) gate 3D saja → broadcast storm, 79 `dataTx`/terkirim di 2 hop (`aqua-sim-routing-dgsf.cc:627-630`); (b) seleksi tetangga terdekat sink dengan gate kedalaman → PDR SMALL 24 % vs DBR 43.5 % (`:1302-1305`); (c) trigger "tak ada tetangga lebih dekat ke sink" hampir tak pernah menyala (`:1251-1253`). Hold-time berbasis progress juga sudah gagal: progress ~250 m while `DGSF_MAX_RANGE=100` → semua candidate clamp ke delay 0, jadi collision generator (`:877-880`). Gabungan gate+trigger+δ besar **belum** diuji. | Uji setelah Ide 3, hanya jika Ide 3 belum cukup. Harus pakai δ ≈ 20 m (bukan 0–2 m; di distribusi ini selalu ada tetangga ~1 m lebih dekat), gate dan trigger diubah bersamaan, hold tetap berbasis depth. Gate 10 seed. |
 | **2. Dual-Phase Cooperative Wave / Soft Sector** | **Tidak layak sekarang** | Versi "sector as priority" sudah diukur dan di-revert; LARGE collapse ke 26.5–30.2 %. Mekanisme itu juga memakai timer + state, risiko sama dengan Ide 1 overhearing yang gagal (`VOID-REFUTED=0`). ΔT_wave 0.35–0.50 s lebih panjang dari `T_tx` (~0.13 s) dan propagasi ~0.115 s/hop, jadi suppression berisiko membatasi wave-2 sebelum sempat membantu. | Jangan implementasikan. Buka lagi hanya jika Ide 3 + Ide 1 masih menyisakan kematian di `spentHops=0` dan ada bukti cancellations aktif. |
-| **3. Density-Scaled Jitter** | **LAYAK — implementasi pertama** | Jitter GDSF sekarang hanya `GDSF_JITTER=0.005 s` (`:327`). DBR normal-path juga tanpa jitter (queue deadline saja). Jendela acak adaptif `N_neighbors` belum pernah diuji. Ini menyentuh akar ceiling 39.6 % di NO_VOID tanpa mengubah header, tanpa state baru, tanpa mengubah aturan routing. | **Implementasi sekarang.** κ disetel 0.20 dan `W` di-cap 0.50 s karena `T_tx` aktual = (100 B payload + 60 B header) × 8 / 10 kbps ≈ 0.128 s, bukan 0.05–0.08 s seperti dugaan awal; κ=0.5–0.8 akan memberi jendela ~0.8–1.2 s dan merusak delay. |
+| **3. Density-Scaled Jitter** | **LAYAK — implementasi pertama** | Jitter DGSF sekarang hanya `DGSF_JITTER=0.005 s` (`:327`). DBR normal-path juga tanpa jitter (queue deadline saja). Jendela acak adaptif `N_neighbors` belum pernah diuji. Ini menyentuh akar ceiling 39.6 % di NO_VOID tanpa mengubah header, tanpa state baru, tanpa mengubah aturan routing. | **Implementasi sekarang.** κ disetel 0.20 dan `W` di-cap 0.50 s karena `T_tx` aktual = (100 B payload + 60 B header) × 8 / 10 kbps ≈ 0.128 s, bukan 0.05–0.08 s seperti dugaan awal; κ=0.5–0.8 akan memberi jendela ~0.8–1.2 s dan merusak delay. |
 
 **Hasil Ide 3 (10 seed berpasangan, Wilcoxon sudah dikoreksi):**
 
-| | DBR | GDSF | Diff | Menang | p |
+| | DBR | DGSF | Diff | Menang | p |
 |---|---|---|---|---|---|
 | NO_VOID | 39.6 % | 43.5 % | **+3.9 pp** | 6/10 | **0.0926** |
 | SMALL_VOID | 39.6 % | 41.2 % | +1.7 pp | 6/10 | 0.3077 |
@@ -748,13 +748,13 @@ Seed 1 delay naik: NO 1673→2263 ms, SMALL 2487→2656 ms, LARGE 1884→2722 ms
 
 **Audit A–C pendukung keputusan (seed 1, NO_VOID, binary Ide 3 sebelum revert):**
 
-- **A — Trafik/saturasi:** 5 sumber × 1 pkt/s × 100 B = 4 kbps aplikasi; karena broadcast, `dataTx` DBR 5897 dan GDSF 5745 transmisi/100 s → **75.5 / 73.5 kbps** ditambah beacon GDSF 2.6 kbps. Secara fisik ~7.6× kapasitas 10 kbps, tapi `AquaSimSignalCache` melaporkan **0 paket INVALID**, `[PHY::CollisionCheck] collision_flag=1` juga **0** dari 36–40 ribu pemeriksaan. Jadi model PHY di harness **tidak menjatuhkan paket yang tumpang tindih**; saturasi tidak berubah menjadi collision loss. DBR justru mengirim lebih banyak tapi PDR lebih tinggi → beban bukan penjelasan kekalahan GDSF. Dry-run turunkan laju tidak dijalankan karena rebuild akan mengganti binary yang dipakai eksperimen; tidak ada gunanya sampai model PHY diperbaiki.
-- **B — Sender-based next-hop:** `GDSFHeader` sudah punya `m_nextHop` (2 B); konstanta `GDSF_BACKUP_OFFSET=0.6` juga sudah ada tapi **tidak dipakai**. Strict unicast + backup sudah diukur dua kali dan gagal (NO 20.0 %, SMALL 11.6 %, LARGE 11.4 % vs 48.0/21.6/32.9 pada broadcast). `NeighEntry` cuma menyimpan `pos`, `depth`, `lastHeard`, `lastPktId` — **tidak ada energi tetangga**, dan beacon tidak membawa field energi; syarat "skor energi tetangga" mustahil tanpa menambah header. Drop dominan di log GDSF: 18 783 × "Not shallower" + 9 352 × "duplicate pktId", bukan tabrakan. Ide B ditolak.
-- **C — Beacon:** GDSF mengirim 552 beacon = 46 node × 12 (3 awal + 9 periodik sampai t≈91 s); DBR 0. Beacon hanya 2.6 kbps (3.4 % dari total 76.2 kbps) dan tidak menyebabkan INVALID/collision. Topologi statis, tabel tetangga stabil setelah beacon ke-3 (~1 s, sebelum data mulai di t=1 s). Menghentikan beacon periodik menghemat sedikit airtime tetapi tidak menyentuh akar masalah; ditunda, bukan prioritas.
+- **A — Trafik/saturasi:** 5 sumber × 1 pkt/s × 100 B = 4 kbps aplikasi; karena broadcast, `dataTx` DBR 5897 dan DGSF 5745 transmisi/100 s → **75.5 / 73.5 kbps** ditambah beacon DGSF 2.6 kbps. Secara fisik ~7.6× kapasitas 10 kbps, tapi `AquaSimSignalCache` melaporkan **0 paket INVALID**, `[PHY::CollisionCheck] collision_flag=1` juga **0** dari 36–40 ribu pemeriksaan. Jadi model PHY di harness **tidak menjatuhkan paket yang tumpang tindih**; saturasi tidak berubah menjadi collision loss. DBR justru mengirim lebih banyak tapi PDR lebih tinggi → beban bukan penjelasan kekalahan DGSF. Dry-run turunkan laju tidak dijalankan karena rebuild akan mengganti binary yang dipakai eksperimen; tidak ada gunanya sampai model PHY diperbaiki.
+- **B — Sender-based next-hop:** `DGSFHeader` sudah punya `m_nextHop` (2 B); konstanta `DGSF_BACKUP_OFFSET=0.6` juga sudah ada tapi **tidak dipakai**. Strict unicast + backup sudah diukur dua kali dan gagal (NO 20.0 %, SMALL 11.6 %, LARGE 11.4 % vs 48.0/21.6/32.9 pada broadcast). `NeighEntry` cuma menyimpan `pos`, `depth`, `lastHeard`, `lastPktId` — **tidak ada energi tetangga**, dan beacon tidak membawa field energi; syarat "skor energi tetangga" mustahil tanpa menambah header. Drop dominan di log DGSF: 18 783 × "Not shallower" + 9 352 × "duplicate pktId", bukan tabrakan. Ide B ditolak.
+- **C — Beacon:** DGSF mengirim 552 beacon = 46 node × 12 (3 awal + 9 periodik sampai t≈91 s); DBR 0. Beacon hanya 2.6 kbps (3.4 % dari total 76.2 kbps) dan tidak menyebabkan INVALID/collision. Topologi statis, tabel tetangga stabil setelah beacon ke-3 (~1 s, sebelum data mulai di t=1 s). Menghentikan beacon periodik menghemat sedikit airtime tetapi tidak menyentuh akar masalah; ditunda, bukan prioritas.
 
-**Keputusan final:** Ide 1 bersyarat **dipertahankan** — ini pertama kalinya GDSF unggul secara signifikan.
+**Keputusan final:** Ide 1 bersyarat **dipertahankan** — ini pertama kalinya DGSF unggul secara signifikan.
 
-Implementasi (`_progress.py`, backup `.preprogress`): `GDSF_PROGRESS_MARGIN=20.0`; `CountProgressCandidates()` memakai margin; CHECK 1 gate, trigger `ProcessDataPacket`, `ClassifyVoid`, guard `return-to-greedy`, dan `SelectForwarder` semuanya memakai tes 3D yang sama. Hold tetap depth-shaped, sektor/cancellation/header 60 B tidak berubah.
+Implementasi (`_progress.py`, backup `.preprogress`): `DGSF_PROGRESS_MARGIN=20.0`; `CountProgressCandidates()` memakai margin; CHECK 1 gate, trigger `ProcessDataPacket`, `ClassifyVoid`, guard `return-to-greedy`, dan `SelectForwarder` semuanya memakai tes 3D yang sama. Hold tetap depth-shaped, sektor/cancellation/header 60 B tidak berubah.
 
 Seed 1 — trigger palsu NO_VOID **673 → 0**, SMALL 663 → 47, LARGE 334 → 304. PDR seed 1: NO 46.3 (DBR 46.1), SMALL **51.2** (DBR 43.5), LARGE 28.8 (DBR 38.8).
 
@@ -762,7 +762,7 @@ Seed 1 — trigger palsu NO_VOID **673 → 0**, SMALL 663 → 47, LARGE 334 → 
 
 **30 seed berpasangan (final):**
 
-| | DBR | GDSF | Diff | Menang | p |
+| | DBR | DGSF | Diff | Menang | p |
 |---|---|---|---|---|---|
 | NO_VOID | 40.8 % | 48.9 % | **+8.1 pp** | 21/30 | **0.0044** |
 | SMALL_VOID | 38.1 % | 47.3 % | **+9.2 pp** | 23/30 | **0.0015** |
@@ -778,13 +778,13 @@ Klaim K5 kini **boleh** dipakai dengan syarat: sebut δ=20 m, gate+trigger bersa
 
 | Berkas | Fungsi |
 |---|---|
-| `E:\paper-4\research\ARAH_PENELITIAN_GDSF.md` | arah penelitian yang disepakati |
+| `E:\paper-4\research\ARAH_PENELITIAN_DGSF.md` | arah penelitian yang disepakati |
 | `E:\paper-4\research\_build.sh` | **satu-satunya** perintah build (`cmake --build cmake-cache -j 3 --target uwsn-microbench`, ~2.5 menit) + cek kesegaran `.so` |
-| `E:\paper-4\research\_cmp2.sh`, `_row.py` | driver perbandingan DBR vs GDSF 3 void |
+| `E:\paper-4\research\_cmp2.sh`, `_row.py` | driver perbandingan DBR vs DGSF 3 void |
 | `E:\paper-4\research\_baseline.sh` | tabel baseline PDR/delay/energi (sumber tabel §1.2) |
-| `E:\paper-4\research\_cmp3.sh` | perbandingan 5 protokol (DBR/EEDBR/IDBR/SDBR/GDSF) |
+| `E:\paper-4\research\_cmp3.sh` | perbandingan 5 protokol (DBR/EEDBR/IDBR/SDBR/DGSF) |
 | `E:\paper-4\research\reference\metadata\_crossref_raw.txt` | metadata DOI terverifikasi |
-| `src/aqua-sim-ng/model/aqua-sim-routing-dgsf.cc` | implementasi GDSF |
+| `src/aqua-sim-ng/model/aqua-sim-routing-dgsf.cc` | implementasi DGSF |
 | `src/aqua-sim-ng/examples/uwsn-microbench.cc` | harness & generator topologi |
 | `C:\Users\Bambang Adhi N\.config\opencode\memory\GLOBAL.md` | memori proyek lintas sesi |
 
@@ -794,7 +794,7 @@ Klaim K5 kini **boleh** dipakai dengan syarat: sebut δ=20 m, gate+trigger bersa
 - PowerShell: `R` = `Invoke-History`; `bash -lc` inline merusak `$var` dan kutip → **selalu tulis `.sh`**; `python - <<EOF` tidak bisa → tulis `.py`.
 - **Jangan pakai `Set-Content`/`Out-File` untuk berkas ber-UTF-8**: PowerShell di mesin ini merusak `—`, `§`, `×`. Pakai tool `write` atau `python3` dengan `encoding="utf-8"`.
 - `-Werror` aktif: variabel tak terpakai menggagalkan build; urutan inisialisasi member harus sama dengan deklarasi.
-- `NS_LOG_DEBUG` butuh label `debug`; `NS_LOG_FUNCTION` butuh `function`; `NS_LOG_INFO` → `AquaSimGDSF=info`.
+- `NS_LOG_DEBUG` butuh label `debug`; `NS_LOG_FUNCTION` butuh `function`; `NS_LOG_INFO` → `AquaSimDGSF=info`.
 - Cek kesegaran binary lewat `.so`, **bukan** exe.
 
 
@@ -812,8 +812,8 @@ Klaim K5 kini **boleh** dipakai dengan syarat: sebut δ=20 m, gate+trigger bersa
 | Bab 3 | REVIEWER PASS 95/100 | `draft/bab3_draft.md` |
 
 Keputusan final yang mengikat:
-- K5 hanya dipakai pada 11 kombinasi signifikan (p<0,01 dan ?PDR positif), dengan biaya delay hingga +716 ms pada SPARSE/LARGE_VOID melawan VBF. Tidak ada generalisasi "GDSF menang di semua skenario".
-- VBVA dikecualikan karena gate runtime gagal, bukan karena kalah metrik. Set kuantitatif: DBR, EEDBR, VBF, GDSF.
+- K5 hanya dipakai pada 11 kombinasi signifikan (p<0,01 dan ?PDR positif), dengan biaya delay hingga +716 ms pada SPARSE/LARGE_VOID melawan VBF. Tidak ada generalisasi "DGSF menang di semua skenario".
+- VBVA dikecualikan karena gate runtime gagal, bukan karena kalah metrik. Set kuantitatif: DBR, EEDBR, VBF, DGSF.
 - Desain final: margin progress 3D d=20 m; gate, trigger, ClassifyVoid, return-to-greedy, SelectForwarder memakai tes yang sama; hold depth-shaped; broadcast AquaSimBroadcastMac; cancellation ON; header 60 B; oracle-free.
 - Semua DOI fabrikasi dihapus. Sitasi aktif: 14 entri terverifikasi, tidak ada kunci usang.
 - Tidak ada tuning routing lanjutan. Perubahan tersisa hanya perbaikan dokumentasi sesuai temuan reviewer minor.

@@ -33,7 +33,7 @@ from docx.oxml import OxmlElement              # noqa: E402
 PER = ROOT / "draft" / "per_bab"
 FIN = ROOT / "draft" / "final" / "202310370311484_Bambang Adhi Nurbiyanto.docx"
 
-CAP13 = "Gambar 1.3 Flooding Tanpa Batas dan Pemulihan Terbatas GDSF"
+CAP13 = "Gambar 1.3 Flooding Tanpa Batas dan Pemulihan Terbatas DGSF"
 CAP22 = "Gambar 2.2 Beacon Mengisi Neighbor Cache untuk Deteksi Void"
 CAP23 = "Gambar 2.3 Pembentukan Kerucut Sektor dan Aturan Lolos-Tolak"
 
@@ -266,7 +266,7 @@ def fig1_3_flooding():
 
     # ================= panel kanan: pemulihan terbatas =================
     r.panel(d, "pnlR", 7.25, 0.1, 6.5, 7.6, radius=0.16, fill=GRN_L, line=GRN_D, lw=1.5)
-    r.chip(d, 7.5, 0.3, "Pemulihan terbatas GDSF", pt=7.5, color=GRN_D, fill="FFFFFF")
+    r.chip(d, 7.5, 0.3, "Pemulihan terbatas DGSF", pt=7.5, color=GRN_D, fill="FFFFFF")
     r.box(d, "sink", 12.25, 0.95, 1.15, 0.62, radius=0.1, fill=GRN_D,
           line=GRN_D, lw=1.2, text="sink", tsize=7.5, bold=True, tcolor="FFFFFF")
 
@@ -319,7 +319,7 @@ def fig1_3_flooding():
             pt=6.9, color=GRN_D, fill="FFFFFF")
 
     r.label(d, 7.0, 8.18,
-            "Konsekuensi: flooding melipatgandakan transmisi; GDSF "
+            "Konsekuensi: flooding melipatgandakan transmisi; DGSF "
             "membatasi ke arah sink, jarak, dan energi.",
             pt=7.4, color=MUTED, fill=PAPER)
     return d, r
@@ -335,7 +335,7 @@ def fig2_2_beacon():
     r.panel(d, "s1", 0.25, 0.1, 4.2, 7.9, radius=0.16, fill=BLUE_L, line=BLUE_D, lw=1.5)
     r.chip(d, 0.45, 0.3, "1 — Beacon dikirim", pt=7.5, color=BLUE_D, fill="FFFFFF")
     r.box(d, "hdr", 0.5, 1.15, 3.75, 3.45, radius=0.1, fill="FFFFFF", line=BLUE_D, lw=1.7)
-    r.label(d, 2.37, 1.5, "GDSFHeader — 60 byte", pt=7.4, bold=True,
+    r.label(d, 2.37, 1.5, "DGSFHeader — 60 byte", pt=7.4, bold=True,
             color=BLUE_D, fill="FFFFFF")
     fields = [("posisi x, y, z", 0.66, 1.95), ("kedalaman", 2.48, 1.95),
               ("posisi sink", 0.66, 2.85), ("pktId unik", 2.48, 2.85),

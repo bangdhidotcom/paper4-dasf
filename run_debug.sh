@@ -13,7 +13,7 @@ MANIFEST="$MATRIX_DIR/manifest_seed${SEEDS}.txt"
 : > "$MANIFEST"
 for d in SPARSE MEDIUM DENSE; do
   for v in NO_VOID SMALL_VOID LARGE_VOID; do
-    for p in DBR EEDBR VBF GDSF; do
+    for p in DBR EEDBR VBF DGSF; do
       for s in $(seq 1 "$SEEDS"); do
         echo "$p $d $v $s" >> "$MANIFEST"
       done

@@ -2,9 +2,9 @@
 
 Lampiran ini merangkum 108 eksekusi (run) inti dari 18 kondisi topologi (tata letak jaringan), dua protokol, dan tiga seed (nomor acak simulasi). Data diambil dari berkas JSON hasil simulasi yang sudah ada.
 
-**Tabel B.1.** Ringkasan PDR GDSF dan DBR per kondisi generalisasi.
+**Tabel B.1.** Ringkasan PDR DGSF dan DBR per kondisi generalisasi.
 
-| Kondisi | Transmisi (m) | Void (m) | Densitas | PDR GDSF | PDR DBR | Selisih (poin persentase) |
+| Kondisi | Transmisi (m) | Void (m) | Densitas | PDR DGSF | PDR DBR | Selisih (poin persentase) |
 |---|---|---|---|---|---|---|
 | C01 | 150 | 0 | SPARSE | 0,142177 | 0,000000 | +14,22 |
 | C02 | 150 | 80 | MEDIUM | 0,282313 | 0,127211 | +15,51 |
@@ -25,4 +25,4 @@ Lampiran ini merangkum 108 eksekusi (run) inti dari 18 kondisi topologi (tata le
 | C17 | 350 | 200 | SPARSE | 0,605442 | 0,388435 | +21,70 |
 | C18 | 350 | 60 | MEDIUM | 0,443877 | 0,439116 | +0,48 |
 
-GDSF unggul pada 16 dari 18 kondisi. Seluruh angka bersifat deskriptif (menggambarkan tren tanpa klaim statistik populasi) dan tidak dipakai untuk mengganti klaim signifikansi pada matriks utama 1080 eksekusi.
+DGSF unggul pada 16 dari 18 kondisi. Seluruh angka bersifat deskriptif (menggambarkan tren tanpa klaim statistik populasi) dan tidak dipakai untuk mengganti klaim signifikansi pada matriks utama 1080 eksekusi.

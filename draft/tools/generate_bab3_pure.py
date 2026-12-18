@@ -19,7 +19,7 @@ GAM.mkdir(parents=True, exist_ok=True)
 figs = [
     (fig3_1_alur_penelitian, "fig3_1_alur_penelitian", 301, "AlurPenelitian"),
     (fig3_2_topologi_void, "fig3_2_topologi_void", 302, "TopologiVoid"),
-    (fig3_4_dua_level_dgsf, "fig3_4_dua_level_dgsf", 304, "DuaLevelGDSF"),
+    (fig3_4_dua_level_dgsf, "fig3_4_dua_level_dgsf", 304, "DuaLevelDGSF"),
 ]
 
 for fn, base, doc_id, name in figs:

@@ -11,18 +11,18 @@ shutil.copy2(CC, CC + ".preprogress")
 shutil.copy2(H,  H  + ".preprogress")
 
 h = open(H, encoding="utf-8").read()
-a = "  static constexpr double GDSF_PROGRESS_EPS     = 5.0;  // min sink-progress to count as forwarder (m)\n"
+a = "  static constexpr double DGSF_PROGRESS_EPS     = 5.0;  // min sink-progress to count as forwarder (m)\n"
 if h.count(a) != 1:
     raise SystemExit(f"header anchor {h.count(a)}")
 h = h.replace(a, a +
-    "  static constexpr double GDSF_PROGRESS_MARGIN  = 20.0; // Ide 1: 3D greedy margin (m)\n")
+    "  static constexpr double DGSF_PROGRESS_MARGIN  = 20.0; // Ide 1: 3D greedy margin (m)\n")
 open(H,"w",encoding="utf-8").write(h)
 
 s = open(CC, encoding="utf-8").read()
 
 # 1. CountProgressCandidates pakai margin
 old = "    if (DistanceToSink(ne.pos) < refDist) {\n      n++;\n    }"
-new = "    if (DistanceToSink(ne.pos) < refDist - GDSF_PROGRESS_MARGIN) {\n      n++;\n    }"
+new = "    if (DistanceToSink(ne.pos) < refDist - DGSF_PROGRESS_MARGIN) {\n      n++;\n    }"
 if s.count(old) != 1: raise SystemExit(f"countprog {s.count(old)}")
 s = s.replace(old, new)
 
@@ -33,7 +33,7 @@ old = '''  // --- CHECK 1: Shallower than sender (depth rule, DBR core) ---
   // On SMALL_VOID that produced a broadcast storm -- 79 data transmissions per
   // delivered packet at 2.00 average hops.
   double delta_z = myPos.z - (-senderDepth);  // = myZ - senderZ, positive = shallower
-  bool shallower = (delta_z >= GDSF_DEPTH_THRESH);
+  bool shallower = (delta_z >= DGSF_DEPTH_THRESH);
 '''
 new = '''  // --- CHECK 1: 3D sink progress (Ide 1, δ = 20 m) ---
   // Depth-only created 673 false void triggers on NO_VOID: a node can be at the
@@ -44,13 +44,13 @@ new = '''  // --- CHECK 1: 3D sink progress (Ide 1, δ = 20 m) ---
   double delta_z = myPos.z - (-senderDepth);  // kept for the depth-shaped T_h
   const double senderDist = DistanceToSink(fwdPos);
   const double myDist     = DistanceToSink(myPos);
-  bool shallower = (myDist < senderDist - GDSF_PROGRESS_MARGIN);
+  bool shallower = (myDist < senderDist - DGSF_PROGRESS_MARGIN);
 '''
 if s.count(old) != 1: raise SystemExit(f"gate {s.count(old)}")
 s = s.replace(old, new)
 
-s = s.replace('''    NS_LOG_DEBUG("GDSF NORMAL: Not shallower (delta=" << delta_z << "), dropping");''',
-              '''    NS_LOG_DEBUG("GDSF NORMAL: No sink progress (delta=" << delta_z
+s = s.replace('''    NS_LOG_DEBUG("DGSF NORMAL: Not shallower (delta=" << delta_z << "), dropping");''',
+              '''    NS_LOG_DEBUG("DGSF NORMAL: No sink progress (delta=" << delta_z
                  << " prog=" << (senderDist - myDist) << "), dropping");''')
 
 # 3. Trigger: depth dead-end -> 3D local minimum
@@ -78,7 +78,7 @@ if s.count(old) != 1: raise SystemExit(f"rtg {s.count(old)}")
 s = s.replace(old, new)
 
 # 6. SelectForwarder: shallowest -> best 3D progress with margin
-old = '''bool AquaSimGDSF::SelectForwarder(AquaSimAddress prevHop, int& outAddr) const {
+old = '''bool AquaSimDGSF::SelectForwarder(AquaSimAddress prevHop, int& outAddr) const {
   Vector myPos = GetNodePosition();
   Time now = Simulator::Now();
   const double myDepth = -myPos.z;
@@ -87,13 +87,13 @@ old = '''bool AquaSimGDSF::SelectForwarder(AquaSimAddress prevHop, int& outAddr)
   double bestDepth = myDepth;   // strictly shallower than this node
   int bestAddr = 0;
 '''
-new = '''bool AquaSimGDSF::SelectForwarder(AquaSimAddress prevHop, int& outAddr) const {
+new = '''bool AquaSimDGSF::SelectForwarder(AquaSimAddress prevHop, int& outAddr) const {
   Vector myPos = GetNodePosition();
   Time now = Simulator::Now();
   const double myDist = DistanceToSink(myPos);
   const uint32_t prevInt = prevHop.GetAsInt();
   bool found = false;
-  double bestDist = myDist - GDSF_PROGRESS_MARGIN;  // must improve by δ
+  double bestDist = myDist - DGSF_PROGRESS_MARGIN;  // must improve by δ
   int bestAddr = 0;
 '''
 if s.count(old) != 1: raise SystemExit(f"select-head {s.count(old)}")
@@ -104,7 +104,7 @@ old = '''    // Ordered by DEPTH, exactly like DBR's EntFindShadowest. Selecting
     // often a lateral peer that is *deeper*, the receiver then rejected the packet
     // at the normal-mode depth gate, and PDR stayed at 24% against DBR's 43.5%.
     const double ndepth = -ne.pos.z;
-    if (ndepth <= bestDepth + GDSF_DEPTH_THRESH) {
+    if (ndepth <= bestDepth + DGSF_DEPTH_THRESH) {
       continue;
     }
 '''

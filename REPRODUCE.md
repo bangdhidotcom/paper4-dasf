@@ -1,7 +1,7 @@
-# REPRODUCE.md — Paket Reproduksi Eksperimen GDSF
+# REPRODUCE.md — Paket Reproduksi Eksperimen DGSF
 
 Panduan langkah-demi-langkah untuk mereproduksi seluruh hasil kuantitatif tesis
-**GDSF (Depth-Aware Sector-based Forwarding)** dari nol: build simulator, menjalankan
+**DGSF (Depth-Guided Sector Forwarding)** dari nol: build simulator, menjalankan
 1.080 run matriks, menghasilkan statistik, hingga generator Bab 4.
 
 ## 0. Dua repo
@@ -9,7 +9,7 @@ Panduan langkah-demi-langkah untuk mereproduksi seluruh hasil kuantitatif tesis
 | Repo | Isi |
 |---|---|
 | `https://github.com/bangdhidotcom/paper4-dgsf` | Repo ini: skrip riset, 1.080 JSON hasil, naskah, statistik |
-| `https://github.com/bangdhidotcom/aqua-sim-ng` | Fork Aqua-Sim-NG (ns-3.42) berisi protokol **GDSF**, **EEDBR**, harness `uwsn-microbench`, dan topology generator |
+| `https://github.com/bangdhidotcom/aqua-sim-ng` | Fork Aqua-Sim-NG (ns-3.42) berisi protokol **DGSF**, **EEDBR**, harness `uwsn-microbench`, dan topology generator |
 
 ## 1. Prasyarat
 
@@ -55,7 +55,7 @@ serupa; run ringan (SPARSE) jauh lebih cepat daripada DENSE.
 ## 3b. Reproduksi uji generalisasi topologi (108 + 20 run)
 
 ```bash
-./run_gen.sh              # 18 kondisi x {GDSF,DBR} x 3 seed = 108 run
+./run_gen.sh              # 18 kondisi x {DGSF,DBR} x 3 seed = 108 run
 bash run_gen_confirm.sh   # konfirmasi C10 & C13 sampai seed 10 = 20 run
 python3 summarize_gen.py  # -> summary_gen.csv + LAPORAN_GENERALIZATION.md
 python3 summarize_confirm.py  # -> sign-test C10/C13 (p = 0,3438)
@@ -109,7 +109,7 @@ python3 bab4_from_matrix.py   # -> draft/bab4_results.md (generator Bab 4)
 
 ## 5. Hasil acuan (PDR mean %, 30 seed) — kecocokan = reproduksi berhasil
 
-| Densitas | Void | DBR | EEDBR | VBF | GDSF |
+| Densitas | Void | DBR | EEDBR | VBF | DGSF |
 |---|---|---|---|---|---|
 | SPARSE | NO_VOID | 40.8 | 42.8 | 52.0 | 48.9 |
 | SPARSE | SMALL_VOID | 38.1 | 38.5 | 42.0 | 47.3 |
@@ -136,7 +136,7 @@ compiler/library bisa menggeser RNG). Selisih besar = selidiki build dulu.
 | `dataTx` / `ctrlTx` / `routerTx` | Transmisi data / beacon / total di level routing |
 | `txPerDelivered` | `dataTx / delivered` — efisiensi transmisi data (beacon dilaporkan terpisah lewat `ctrlTx`) |
 | `totalEnergyJ`, `energyPerDeliveredJ` | Energi total (J) dan per paket terkirim |
-| `fallbackSharePct` | % paket yang masuk mode fallback GDSF |
+| `fallbackSharePct` | % paket yang masuk mode fallback DGSF |
 | `throughputKbps` | Throughput diterima |
 | `nodesWithEnergyModel` | Node ber-model energi (harus = totalNodes) |
 
@@ -156,10 +156,10 @@ parameterisasi — perilaku lama terjaga.
 
 1. **VBVA dieksklusi** dari matriks kuantitatif karena **gate runtime gagal**
    (simulasi 5 s butuh >900 s), bukan karena kalah metrik. Set kuantitatif:
-   DBR, EEDBR, VBF, GDSF.
+   DBR, EEDBR, VBF, DGSF.
 2. **Seed 1 adalah trap** — jangan dipakai untuk klaim (anomali terdokumentasi
    di buku sakti). Klaim memakai 30 seed + CI + Wilcoxon.
-3. **Klaim keunggulan GDSF terikat syarat**: margin progres 3D δ=20 m,
+3. **Klaim keunggulan DGSF terikat syarat**: margin progres 3D δ=20 m,
    gate+trigger bersamaan, 30 seed, p<0,01, ΔPDR positif, dan **delay tradeoff
    hingga +716 ms** pada SPARSE/LARGE_VOID vs VBF. Tidak ada generalisasi
    "menang di semua skenario" (lihat `buku-sakti-...md` §16).
@@ -184,7 +184,7 @@ paper4-dgsf/
 ├── matrix4_stats.py, matrix4_summary.csv, matrix4_stats.txt  # statistik
 ├── bab4_from_matrix.py                                   # generator Bab 4
 ├── buku-sakti-pedoman-penelitian-dgsf.md                 # pedoman hidup (§16 = status final)
-├── ARAH_PENELITIAN_GDSF.md, VERIFICATION_REPORT.md       # arah & verifikasi sitasi
+├── ARAH_PENELITIAN_DGSF.md, VERIFICATION_REPORT.md       # arah & verifikasi sitasi
 ├── ws_results/experiment/matrix4/                        # 1.080 JSON = sumber angka Bab 4
 ├── draft/                                                # naskah per bab (.docx/.md) + gambar
 ├── reference/                                            # metadata sitasi (PDF dikecualikan)

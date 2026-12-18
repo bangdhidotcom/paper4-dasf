@@ -1,10 +1,10 @@
-# Generalisasi Topologi — Baseline GDSF vs DBR
+# Generalisasi Topologi — Baseline DGSF vs DBR
 
 Kode = baseline 30 seed (rollback terverifikasi bit-exact). 18 kondisi × 2 protokol × 3 seed = 108 run.
 
 Kondisi lengkap: 18/18
 
-| Kondisi | R (m) | Void (m) | Density | GDSF PDR | DBR PDR | Δ pp | GDSF E/del (J) | DBR E/del (J) | Δ delay (ms) |
+| Kondisi | R (m) | Void (m) | Density | DGSF PDR | DBR PDR | Δ pp | DGSF E/del (J) | DBR E/del (J) | Δ delay (ms) |
 |---|---|---|---|---|---|---|---|---|---|
 | C04 | 150 | 0 | DENSE | 0.3304 | 0.1844 | +14.60 | 5.234 | 12.675 | +694 |
 | C01 | 150 | 0 | SPARSE | 0.1422 | 0.0000 | +14.22 | 5.572 | 0.000 | +4017 |
@@ -25,7 +25,7 @@ Kondisi lengkap: 18/18
 | C15 | 350 | 150 | DENSE | 0.4556 | 0.4320 | +2.36 | 7.892 | 8.437 | +198 |
 | C17 | 350 | 200 | SPARSE | 0.6054 | 0.3884 | +21.70 | 3.249 | 5.094 | +338 |
 
-**Ringkasan:** GDSF menang 16/18 kondisi; Δ pp rata-rata +4.94; kalah terbesar -13.40 pp.
+**Ringkasan:** DGSF menang 16/18 kondisi; Δ pp rata-rata +4.94; kalah terbesar -13.40 pp.
 
 
 Catatan: R=250, V=0/80/150, density SPARSE/MEDIUM/DENSE adalah titik baseline; selain itu adalah ekstrapolasi.

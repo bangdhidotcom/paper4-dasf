@@ -83,7 +83,7 @@ next_hop(v) = argmin_{u ∈ N(v) ∧ depth[u] < depth[v]} depth[u]
 IF no such u: DROP (void encountered)
 ```
 
-### Proposed: DBR + Depth-Adjustment Fallback (GDSF)
+### Proposed: DBR + Depth-Adjustment Fallback (DGSF)
 ```
 PARAMETER: Δ_depth > 0 (fallback depth increment)
 
@@ -115,7 +115,7 @@ FUNCTION select_next_hop(v, packet):
 ## 7. PSEUDOCODE LENGKAP
 
 ```python
-# GDSF Forwarding Decision
+# DGSF Forwarding Decision
 # Dipanggil di setiap node saat menerima packet untuk diforward
 
 PARAMS:
@@ -175,14 +175,14 @@ FUNCTION select_next_hop(node, packet, Δ_depth):
 src/uan/
 ├── model/
 │   ├── uan-routing-dbr.cc/h          # Existing DBR (baseline)
-│   ├── uan-routing-GDSF.cc/h      # **NEW: GDSF implementation**
+│   ├── uan-routing-DGSF.cc/h      # **NEW: DGSF implementation**
 │   ├── uan-routing-vbf.cc/h          # VBF baseline
 │   ├── uan-routing-hhvbf.cc/h        # HH-VBF baseline
 │   └── uan-routing-gedar.cc/h        # GEDAR baseline (jika ada)
 ├── helper/
 │   └── uan-routing-helper.cc         # Register protocols
 └── examples/
-    └── GDSF-void-scenario.cc      # **NEW: Experiment script**
+    └── DGSF-void-scenario.cc      # **NEW: Experiment script**
 ```
 
 ### Integrasi dengan ns-3:
@@ -205,12 +205,12 @@ E:\paper-4\research\implementation\
 │   ├── scenario_variable_density.json # Density sweep
 │   └── scenario_variable_delta.json  # Δ_depth sweep
 ├── src/
-│   ├── ns3-uan-GDSF/              # ns-3 module (copy to ns-3 src/uan/)
+│   ├── ns3-uan-DGSF/              # ns-3 module (copy to ns-3 src/uan/)
 │   │   ├── model/
-│   │   │   ├── uan-routing-GDSF.cc
-│   │   │   └── uan-routing-GDSF.h
+│   │   │   ├── uan-routing-DGSF.cc
+│   │   │   └── uan-routing-DGSF.h
 │   │   ├── helper/
-│   │   │   └── uan-routing-GDSF-helper.cc
+│   │   │   └── uan-routing-DGSF-helper.cc
 │   │   └── wscript                   # ns-3 build config
 │   └── analysis/
 │       ├── analyze_results.py        # Statistical analysis
@@ -279,8 +279,8 @@ void_regions = [cylinders, spheres, irregular]  # Void shapes
 ### Eksperimen Utama (Main Comparison)
 | Skenario | Deskripsi | Variabel |
 |---|---|---|
-| **S1: Baseline Comparison** | DBR vs GDSF vs VBF vs HH-VBF vs GEDAR | Protocol (5 levels) |
-| **S2: Δ_depth Sweep** | GDSF dengan Δ = 5,10,15,20,30,50m | Δ_depth (6 levels) |
+| **S1: Baseline Comparison** | DBR vs DGSF vs VBF vs HH-VBF vs GEDAR | Protocol (5 levels) |
+| **S2: Δ_depth Sweep** | DGSF dengan Δ = 5,10,15,20,30,50m | Δ_depth (6 levels) |
 | **S3: Density Sweep** | N = 50,100,200,500 nodes (fixed area) | Density (4 levels) |
 | **S4: Void Size Sweep** | Void radius 100,200,300,500m | Void size (4 levels) |
 | **S5: Traffic Load Sweep** | CBR interval 10s, 30s, 60s, 300s | Load (4 levels) |
@@ -300,13 +300,13 @@ void_regions = [cylinders, spheres, irregular]  # Void shapes
 | Baseline | Singkatan | Alasan Pemilihan | ns-3 Status |
 |---|---|---|---|
 | **DBR (Depth-Based Routing)** | DBR | Standar greedy depth-only, no recovery | ✅ Built-in |
-| **GDSF (Proposed)** | GDSF | **Our proposal** | ✅ New impl |
+| **DGSF (Proposed)** | DGSF | **Our proposal** | ✅ New impl |
 | **VBF (Vector-Based Forwarding)** | VBF | Recovery berbasis vector, butuh location | ✅ Built-in |
 | **HH-VBF (Hop-by-Hop VBF)** | HH-VBF | VBF improved, pipelined | ✅ Built-in |
 | **GEDAR (Geographic Depth-Adaptive Routing)** | GEDAR | Void recovery state-of-art | ⚠️ Custom impl needed |
 | **VAPR (Void-Aware Pressure Routing)** | VAPR | Pressure-based recovery | ⚠️ Custom impl needed |
 
-**Minimum Baseline (Wajib):** DBR, GDSF, VBF, HH-VBF (4 protokol)
+**Minimum Baseline (Wajib):** DBR, DGSF, VBF, HH-VBF (4 protokol)
 **Extended Baseline (Jika Waktu):** GEDAR, VAPR
 
 ---
@@ -353,14 +353,14 @@ void_regions = [cylinders, spheres, irregular]  # Void shapes
 
 ## 16. ANALISIS KOMPLEKSITAS
 
-| Operasi | DBR | GDSF | VBF | HH-VBF | GEDAR |
+| Operasi | DBR | DGSF | VBF | HH-VBF | GEDAR |
 |---|---|---|---|---|---|
 | **Per-hop computation** | O(deg) | O(deg) | O(deg) | O(deg) | O(deg + void_state) |
 | **Memory per node** | O(deg) | O(deg) | O(deg) | O(deg) | O(deg + void_map) |
 | **Control packets** | Hello only | Hello only | Hello + vector | Hello + vector | Hello + void_info |
 | **Location required** | No (depth only) | No (depth only) | Yes (x,y,z) | Yes (x,y,z) | Yes (x,y,z) |
 
-**GDSF Complexity:** Identik DBR — **O(deg)** time, **O(deg)** space, **no extra control packets**
+**DGSF Complexity:** Identik DBR — **O(deg)** time, **O(deg)** space, **no extra control packets**
 
 ---
 
@@ -380,10 +380,10 @@ void_regions = [cylinders, spheres, irregular]  # Void shapes
 
 | Variant | Deskripsi | Tujuan |
 |---|---|---|
-| **GDSF-Full** | Greedy + Fallback (Δ_depth=15) | Full proposal |
-| **GDSF-GreedyOnly** | Fallback disabled (Δ_depth=0) | Baseline DBR (verifikasi impl) |
-| **GDSF-NoTieBreak** | Random shallower (no min-depth) | Tie-break importance |
-| **GDSF-LargeDelta** | Δ_depth=100 (always fallback) | Extreme case |
+| **DGSF-Full** | Greedy + Fallback (Δ_depth=15) | Full proposal |
+| **DGSF-GreedyOnly** | Fallback disabled (Δ_depth=0) | Baseline DBR (verifikasi impl) |
+| **DGSF-NoTieBreak** | Random shallower (no min-depth) | Tie-break importance |
+| **DGSF-LargeDelta** | Δ_depth=100 (always fallback) | Extreme case |
 
 ---
 
@@ -406,8 +406,8 @@ void_regions = [cylinders, spheres, irregular]  # Void shapes
 
 | Kriteria | Sukses | Gagal (Revisi/Gugur) |
 |---|---|---|
-| **H1: PDR improvement** | GDSF ≥ DBR + 20% (p<0.05, effect size >0.5) | Tidak signifikan → revisi Δ_depth atau gugur |
-| **H2: Competitive vs VBF** | PDR GDSF ≥ 90% PDR VBF, Energy < VBF | Jauh di bawah VBF → gugur |
+| **H1: PDR improvement** | DGSF ≥ DBR + 20% (p<0.05, effect size >0.5) | Tidak signifikan → revisi Δ_depth atau gugur |
+| **H2: Competitive vs VBF** | PDR DGSF ≥ 90% PDR VBF, Energy < VBF | Jauh di bawah VBF → gugur |
 | **H3: Optimal Δ_depth** | Ada Δ* konsisten optimal across density | Tidak konsisten → revisi mekanisme |
 | **H4: Loop-free** | 0 loops di 10,000 runs | Loop > 0 → fix mekanisme / gugur |
 | **Overhead** | Control packets = DBR (hello only) | Overhead > DBR signifikan → revisi |
@@ -418,7 +418,7 @@ void_regions = [cylinders, spheres, irregular]  # Void shapes
 
 | Tahap | Estimasi Waktu | Resource |
 |---|---|---|
-| Implementasi GDSF di ns-3 | 2 minggu | 1 developer |
+| Implementasi DGSF di ns-3 | 2 minggu | 1 developer |
 | Unit tests & validation | 1 minggu | 1 developer |
 | Baseline implementation (GEDAR/VAPR jika needed) | 2 minggu | 1 developer |
 | Eksperimen utama (14,400 runs) | 3-4 minggu | 16-core server |

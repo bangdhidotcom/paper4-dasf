@@ -9,7 +9,7 @@ Tanggal: 2026-11-24 | Campaign: 2026-11-23 21:58 → 2026-11-24 01:08 WIB
 | DBR | 0.4043 | 1886.4 | 73.0 | 6.024 | 0 |
 | EEDBR | 0.4770 | 1898.3 | 48.3 | 5.432 | 910 |
 | VBF | 0.3502 | 1765.8 | 60.9 | 14.013 | 0 |
-| GDSF | 0.2609 | 2171.1 | 59.1 | 8.119 | 273 |
+| DGSF | 0.2609 | 2171.1 | 59.1 | 8.119 | 273 |
 
 ## 2. Δ vs baseline (subset seed 1–3 yang sama)
 
@@ -18,9 +18,9 @@ Tanggal: 2026-11-24 | Campaign: 2026-11-23 21:58 → 2026-11-24 01:08 WIB
 | DBR | +0.00 | +0.0 | +0.0 | +0.000 | +0 |
 | EEDBR | +0.00 | +0.0 | +0.0 | +0.000 | +0 |
 | VBF | +0.00 | +0.0 | +0.0 | +0.000 | +0 |
-| GDSF | -19.29 | -8.4 | +15.3 | +2.645 | -819 |
+| DGSF | -19.29 | -8.4 | +15.3 | +2.645 | -819 |
 
-## 3. GDSF per skenario (ΔPDR pp)
+## 3. DGSF per skenario (ΔPDR pp)
 
 - **SPARSE**: NO_VOID: -16.53 | SMALL_VOID: -23.40 | LARGE_VOID: -21.09
 - **MEDIUM**: NO_VOID: -21.19 | SMALL_VOID: -18.37 | LARGE_VOID: -18.16
@@ -29,13 +29,13 @@ Tanggal: 2026-11-24 | Campaign: 2026-11-23 21:58 → 2026-11-24 01:08 WIB
 ## 4. Validasi
 
 - JSON valid: **108/108**; corrupt 0; missing 0; failures.txt 0 baris.
-- PDR > 1: **0**. Storm tx/delivered > 100: 10 (9 DBR DENSE + 1 VBF SPARSE/LARGE — bukan GDSF regression; GDSF 1 kasus tipis 100,7).
-- GDSF SPARSE/NO_VOID: delivered 138 vs baseline 219; fallbackShare **12,5%** vs baseline **0,0%**.
-- GDSF DENSE/LARGE_VOID: delivered 325 vs baseline 683; fallbackShare **13,7%** vs baseline **0,0%**.
+- PDR > 1: **0**. Storm tx/delivered > 100: 10 (9 DBR DENSE + 1 VBF SPARSE/LARGE — bukan DGSF regression; DGSF 1 kasus tipis 100,7).
+- DGSF SPARSE/NO_VOID: delivered 138 vs baseline 219; fallbackShare **12,5%** vs baseline **0,0%**.
+- DGSF DENSE/LARGE_VOID: delivered 325 vs baseline 683; fallbackShare **13,7%** vs baseline **0,0%**.
 
 ## 5. Diagnosis & rekomendasi
 
-**REGRESI MASIF — kriteria §6.2/6.3/6.5 gagal.** GDSF turun 13–24 pp di SEMUA 9 skenario, termasuk SPARSE yang seharusnya mempertahankan +8…+10 pp.
+**REGRESI MASIF — kriteria §6.2/6.3/6.5 gagal.** DGSF turun 13–24 pp di SEMUA 9 skenario, termasuk SPARSE yang seharusnya mempertahankan +8…+10 pp.
 
 Penyebab paling mungkin: **P2 penghapusan beacon periodik 10 s**. `m_neighborTimeout = 30 s`; tanpa beacon, cache tetangga stale setelah 30 s sehingga `CountEffectiveCandidates()`/`CountInRangeNeighbours()` menurun → `ClassifyVoid` salah mengira void → fallback palsu (12–14% vs 0% baseline). Bukti: fallbackShare melonjak dari 0,0% menjadi 12,5–13,7% dan dataTx turun ~27% (3948 vs 5442).
 

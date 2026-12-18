@@ -5,7 +5,7 @@ export MATRIX_DIR=${MATRIX_DIR:-$HOME/matrix4}
 mkdir -p "$MATRIX_DIR"
 python3 - <<'PY'
 import os
-protos = ['DBR','EEDBR','VBF','GDSF']
+protos = ['DBR','EEDBR','VBF','DGSF']
 dens = ['SPARSE','MEDIUM','DENSE']
 voids = ['NO_VOID','SMALL_VOID','LARGE_VOID']
 matrix_dir = os.environ.get('MATRIX_DIR', '/home/xsar/matrix4')

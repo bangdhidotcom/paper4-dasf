@@ -16,7 +16,7 @@ for d in densities:
         dir_path = MATRIX / d / v
         if dir_path.exists():
             vals = []
-            for f in dir_path.glob("GDSF_*.json"):
+            for f in dir_path.glob("DGSF_*.json"):
                 with open(f, "r") as jf:
                     data = json.load(jf)
                     if "metrics" in data and "fallbackSharePct" in data["metrics"]:

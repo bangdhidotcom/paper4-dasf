@@ -1,5 +1,5 @@
 """
-Runner eksperimen GDSF (ns-3.42 + Aqua-Sim-NG).
+Runner eksperimen DGSF (ns-3.42 + Aqua-Sim-NG).
 
 Prinsip:
   * Satu run = satu file JSON. JSON adalah satu-satunya sumber kebenaran.
@@ -29,7 +29,7 @@ import time
 # ============================================================
 # KONFIGURASI
 # ============================================================
-PROTOCOLS = ["DBR", "EEDBR", "VBF", "GDSF"]
+PROTOCOLS = ["DBR", "EEDBR", "VBF", "DGSF"]
 DENSITIES = ["SPARSE", "MEDIUM", "DENSE"]
 VOID_TYPES = ["NO_VOID", "SMALL_VOID", "LARGE_VOID"]
 SEEDS = list(range(1, 31))

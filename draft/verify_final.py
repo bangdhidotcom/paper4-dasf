@@ -10,8 +10,8 @@ def log(m):
 W = 'http://schemas.openxmlformats.org/wordprocessingml/2006/main'
 ns = {'w': W}
 Q = lambda t: '{%s}%s' % (W, t)
-DOCX = r'E:\paper-4\research\draft\TA_GDSF_Bab1_Bab2.docx'
-PDF  = r'E:\paper-4\research\draft\TA_GDSF_Bab1_Bab2.pdf'
+DOCX = r'E:\paper-4\research\draft\TA_DGSF_Bab1_Bab2.docx'
+PDF  = r'E:\paper-4\research\draft\TA_DGSF_Bab1_Bab2.pdf'
 
 ok = True
 def check(cond, msg, detail=''):

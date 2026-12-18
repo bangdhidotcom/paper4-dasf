@@ -111,7 +111,7 @@
       "w": 2.9040666666666666,
       "h": 0.31848777777777776,
       "lines": [
-        "GDSFHeader — 60 byte"
+        "DGSFHeader — 60 byte"
       ],
       "pt": 7.4,
       "color": "174EA6",

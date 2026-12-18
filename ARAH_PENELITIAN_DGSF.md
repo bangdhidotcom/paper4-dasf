@@ -1,4 +1,4 @@
-# Arah Penelitian GDSF — Analisis Kode, Naskah, dan Rencana
+# Arah Penelitian DGSF — Analisis Kode, Naskah, dan Rencana
 
 Disusun: 16 November 2026
 Basis bukti: kode `~/ns-3.42/src/aqua-sim-ng` (WSL), naskah `draft/final/202310370311484_Bambang Adhi Nurbiyanto.docx`, data `ws_results/experiment` (2.970 run), database referensi `reference/`.
@@ -9,7 +9,7 @@ Basis bukti: kode `~/ns-3.42/src/aqua-sim-ng` (WSL), naskah `draft/final/2023103
 
 | # | Temuan | Dampak |
 |---|---|---|
-| 1 | **Kode GDSF ≠ yang ditulis di §2.6 naskah.** Yang ada di kode: DBR + filter sektor 45° (bukan 180°) + fallback terbatas. Yang di naskah: sudut adaptif 22,5/22,5/30°, probabilitas 0,7/0,8/0,6/0,4, depth margin 5/10/15 m — **tidak ada di kode**. | Bab 2 & 3 harus diselaraskan dengan kode, atau kode dilengkapi |
+| 1 | **Kode DGSF ≠ yang ditulis di §2.6 naskah.** Yang ada di kode: DBR + filter sektor 45° (bukan 180°) + fallback terbatas. Yang di naskah: sudut adaptif 22,5/22,5/30°, probabilitas 0,7/0,8/0,6/0,4, depth margin 5/10/15 m — **tidak ada di kode**. | Bab 2 & 3 harus diselaraskan dengan kode, atau kode dilengkapi |
 | 2 | **Deteksi void memakai "oracle".** Harness memberi tahu protokol bahwa skenario ber-void lewat atribut `InVoidCondition` (`uwsn-microbench.cc:337`). Tanpa flag itu fallback tidak pernah aktif. | Klaim "deteksi dual-level" belum bisa dipertahankan |
 | 3 | **Akar masalah PDR=0 pada 6 protokol pembanding sudah ketemu.** `Recv()` EEDBR/IDBR/SDBR/DBR-SA/PDBR/QDBR hanya memproses paket yang sudah bertanda `PT_DBR` + punya header protokol; paket dari lapisan aplikasi (sumber) jatuh ke `return SendUp(packet)` → mati. | 1.620 run (54% data) tidak valid — bukan soal beacon |
 | 4 | **Metrik cacat secara definisi.** `pdrUnique` = UID unik di trace PHY sink ÷ TotalSentPkts perangkat sumber → PDR bisa 101,25%; `fallbackActivatedPct` = jumlah aktivasi ÷ total paket → 341%; `avgDelayMs` dari `TxTime` hop terakhir → 49.023 ms untuk simulasi 100 s. | Semua angka Bab 4 saat ini tidak bisa dipakai |
@@ -21,17 +21,17 @@ Basis bukti: kode `~/ns-3.42/src/aqua-sim-ng` (WSL), naskah `draft/final/2023103
 
 ---
 
-## 1. Cara Kerja GDSF (apa adanya di kode)
+## 1. Cara Kerja DGSF (apa adanya di kode)
 
 ### 1.1 Peta berkas
 
 | Berkas | Peran |
 |---|---|
-| `model/aqua-sim-routing-dgsf.h/.cc` (214 + 1.057 baris) | Implementasi protokol + header paket `GDSFHeader` |
+| `model/aqua-sim-routing-dgsf.h/.cc` (214 + 1.057 baris) | Implementasi protokol + header paket `DGSFHeader` |
 | `examples/uwsn-microbench.cc` (595 baris) | Harness: topologi, 11 protokol, 3 densitas, 3 tipe void, koleksi metrik |
 | `aqua-sim-sink.cc`, `aqua-sim-net-device.cc` | Penerimaan di sink, counter `SendUpPktCount` |
 
-### 1.2 Header paket (`GDSFHeader`)
+### 1.2 Header paket (`DGSFHeader`)
 
 Field: `srcPos`, `targetPos`, `fwdPos` (masing-masing x,y,z), `senderDepth`, `deltaDepth`, `fallbackMode`, `voidDetected`, `seqNum`, `pktId`, `hopCount`, `pktType`.
 Ukuran: `9 × uint32` untuk posisi + 6 field lain (`dgsf.cc:118`). `pktId = (srcAddr << 8) | (seq & 0xFF)` — unik per node, dipakai untuk deteksi duplikat.
@@ -68,7 +68,7 @@ Catatan penting: komentar kode menulis "180 derajat / 90 derajat half-angle" (`:
 | # | Aksi | Bukti |
 |---|---|---|
 | 1 | Harus berada dalam jendela `deltaDepth` dari pengirim | `:711–717` |
-| 2 | Boleh sampai 10 m lebih dalam (`GDSF_FALLBACK_DEPTH_MARGIN`) | `:720` |
+| 2 | Boleh sampai 10 m lebih dalam (`DGSF_FALLBACK_DEPTH_MARGIN`) | `:720` |
 | 3 | Filter sektor 45° ke sink (dihitung 2D via `atan2`, bukan 3D) | `:727–749` |
 | 4 | Tolak kalau sisa energi < 1 J (`MIN_RESIDUAL_ENERGY`) | `:778–782` |
 | 5 | Lolos dengan probabilitas 0,7 (`FORWARD_PROBABILITY`) | `:788–789` |
@@ -126,7 +126,7 @@ RELAY (mode FALLBACK):
 
 ## 2. Adopsi dari Protokol Lain
 
-| Mekanisme di GDSF | Asal | Bukti | Status |
+| Mekanisme di DGSF | Asal | Bukti | Status |
 |---|---|---|---|
 | Forward hanya ke node lebih dangkal | **DBR** (Yan 2008) | `:495`, `:914` | Adopsi langsung |
 | Holding time berbasis selisih kedalaman | **DBR** | `ProcessDataPacket` | Adopsi langsung |
@@ -149,7 +149,7 @@ RELAY (mode FALLBACK):
 | Overhead beacon minimal | Nyata: 3 beacon awal, tanpa periodik | **Ya**, dengan catatan cache jadi tidak lengkap |
 
 **Rekomendasi positioning (jujur & bisa diuji):**
-> GDSF adalah protokol depth-based yang memakai **recovery terbatas** (sector-bounded + depth-window + energy-gated + probabilistic) sebagai pengganti flooding pada DBR-SA. Kontribusinya: menekan overhead recovery tanpa mengorbankan PDR pada skenario ber-void.
+> DGSF adalah protokol depth-based yang memakai **recovery terbatas** (sector-bounded + depth-window + energy-gated + probabilistic) sebagai pengganti flooding pada DBR-SA. Kontribusinya: menekan overhead recovery tanpa mengorbankan PDR pada skenario ber-void.
 
 Ini lebih kecil dari klaim sekarang, tapi **bisa dibuktikan dengan data**. Klaim besar (deteksi adaptif 2 level) baru boleh masuk kalau oracle dihapus dan parameter benar-benar adaptif.
 
@@ -187,7 +187,7 @@ Ini lebih kecil dari klaim sekarang, tapi **bisa dibuktikan dengan data**. Klaim
 | 2.3 DBR Family | DBR, EEDBR, IDBR, SDBR, ADBR, DBR-SA, PDBR, QDBR, GEDAR, AVP, UWF-RPL + Tabel 2.1 (9 baris) | ±3 hal |
 | 2.4 Penanganan void | 4 kategori (ignorance/local/global/predictive) | ±2 hal |
 | 2.5 Analisis gap | Tabel 2.2 (**20 baris**) + 5 gap | ±3 hal |
-| 2.6 Positioning GDSF | 4 mekanisme + parameter adaptif | ±2 hal |
+| 2.6 Positioning DGSF | 4 mekanisme + parameter adaptif | ±2 hal |
 
 **Diagnosis utama: Bab 2 sekarang adalah "katalog protokol", bukan "landasan teori".** Ada 14 protokol disebut, 20 baris matriks, 9 baris tabel perbandingan — tetapi hanya 6 protokol yang benar-benar dipakai. Ini yang membuat Anda merasa harus memahami semuanya. Tidak perlu.
 
@@ -266,9 +266,9 @@ Yang **terverifikasi benar** dan layak jadi rujukan inti: DBR (7), VBF (8), EVBF
 
 | Kriteria | Alasan |
 |---|---|
-| **K1. Satu keluarga (depth-based)** | Mengisolasi efek mekanisme GDSF; kalau lawan beda asumsi (butuh posisi/pressure), perbandingan tidak adil |
+| **K1. Satu keluarga (depth-based)** | Mengisolasi efek mekanisme DGSF; kalau lawan beda asumsi (butuh posisi/pressure), perbandingan tidak adil |
 | **K2. Tersedia & berfungsi di Aqua-Sim-NG** | Bisa dijalankan dengan MAC/kanal/model energi yang sama |
-| **K3. Mewakili tepat satu mekanisme GDSF** | Setiap lawan punya "alasan hidup": baseline, energi, probabilistik, sektor, recovery |
+| **K3. Mewakili tepat satu mekanisme DGSF** | Setiap lawan punya "alasan hidup": baseline, energi, probabilistik, sektor, recovery |
 | **K4. Ada paper primer asli** | Bisa dipertanggungjawabkan di sidang |
 
 ### 6.2 Matriks mekanisme
@@ -296,9 +296,9 @@ Yang **terverifikasi benar** dan layak jadi rujukan inti: DBR (7), VBF (8), EVBF
 | # | Protokol | Alasan (1 baris) |
 |---|---|---|
 | 1 | **DBR** | Patokan historis; tanpa DBR tidak ada arti "peningkatan" |
-| 2 | **EEDBR** | Menguji klaim "hemat energi": apakah GDSF benar-benar lebih hemat dari protokol yang memang dirancang hemat energi |
+| 2 | **EEDBR** | Menguji klaim "hemat energi": apakah DGSF benar-benar lebih hemat dari protokol yang memang dirancang hemat energi |
 | 3 | **IDBR** | Menguji klaim probabilistik/adaptif — lawan yang paling dekat secara desain |
-| 4 | **SDBR** | Menguji klaim sektor — ini pesaing terdekat karena GDSF memakai sektor juga |
+| 4 | **SDBR** | Menguji klaim sektor — ini pesaing terdekat karena DGSF memakai sektor juga |
 | 5 | **DBR-SA (EBER2)** | Menguji klaim inti: recovery terbatas vs flooding. Tanpa ini, kontribusi utama tidak terbukti |
 
 **Opsional (pilih 0–2) — kalau waktu cukup:**
@@ -312,7 +312,7 @@ Yang **terverifikasi benar** dan layak jadi rujukan inti: DBR (7), VBF (8), EVBF
 
 | Protokol | Alasan dibuang |
 |---|---|
-| VBF, HH-VBF, VAPR | Beda keluarga: butuh koordinat/pressure. Menambah 3× run tanpa menguji mekanisme GDSF. Satu kalimat di Bab 2 sudah cukup |
+| VBF, HH-VBF, VAPR | Beda keluarga: butuh koordinat/pressure. Menambah 3× run tanpa menguji mekanisme DGSF. Satu kalimat di Bab 2 sudah cukup |
 | DEEP | Paper-nya tentang Internet of Nano-Things, bukan UWSN; dan tidak ada di kode |
 | HAO-AVP, UWF-RPL | Tidak ada implementasi di Aqua-Sim-NG; UWF-RPL masih preprint |
 | GEDAR | Butuh depth adjustment (aktuator) — asumsi perangkat beda, tidak sebanding |
@@ -338,7 +338,7 @@ Catatan: 30 seed tetap disarankan (CI 95% lebih sempit, dan sudah dijalankan sek
 |---|---|---|---|
 | **L1 — sebut nama** | Semua protokol lain (VBF, HH-VBF, VAPR, GEDAR, AVP, DEEP, UWF-RPL, …) | 1 baris / 1 sel tabel | Nama + kategori. Tidak lebih |
 | **L2 — jelaskan mekanisme** | Protokol yang mewakili satu mekanisme (EEDBR, IDBR, SDBR, DBR-SA) | 1 paragraf masing-masing | Ide inti + kekurangan (untuk gap) |
-| **L3 — algoritma & parameter** | Hanya DBR (basis) + GDSF (milik Anda) | 1 subbab masing-masing | Detail penuh |
+| **L3 — algoritma & parameter** | Hanya DBR (basis) + DGSF (milik Anda) | 1 subbab masing-masing | Detail penuh |
 
 Ini yang menjawab keluhan "kok harus paham segitu banyak protokol". Anda hanya perlu L3 untuk **2 protokol**, L2 untuk **4**, sisanya L1.
 
@@ -356,21 +356,21 @@ Ini yang menjawab keluhan "kok harus paham segitu banyak protokol". Anda hanya p
 **2.3 Keluarga Depth-Based Routing** (±3 hal) — fokus **mekanisme**, bukan protokol
 - 2.3.1 DBR sebagai basis: aturan forwarding, holding time, kelemahan (void → paket hilang)
 - 2.3.2 Mekanisme *energy-aware*: EEDBR + IDBR (1 paragraf gabungan, bukan dua biografi)
-- 2.3.3 Mekanisme *sector-based*: SDBR (1 paragraf) — sebutkan bahwa GDSF memakai ide ini
+- 2.3.3 Mekanisme *sector-based*: SDBR (1 paragraf) — sebutkan bahwa DGSF memakai ide ini
 - 2.3.4 Mekanisme *recovery*: DBR-SA/EBER2, PDBR, Ye 2024 (1 paragraf gabungan; titik lemahnya = flooding/kompleksitas)
-- **Tabel 2.1** (versi ringkas, 6 baris: DBR, EEDBR, IDBR, SDBR, DBR-SA, GDSF) dengan kolom: void handling | energi | sektor | recovery | kompleksitas
+- **Tabel 2.1** (versi ringkas, 6 baris: DBR, EEDBR, IDBR, SDBR, DBR-SA, DGSF) dengan kolom: void handling | energi | sektor | recovery | kompleksitas
 
 **2.4 Penanganan Void: Taksonomi dan Batasannya** (±1,5 hal)
 - 4 kategori (ignorance / local / global / predictive) — 2–3 kalimat per kategori, **tanpa mengulang nama protokol yang sudah di 2.3**
 - 1 paragraf sintesis: tidak ada yang menggabungkan *deteksi* + *recovery terbatas*
 
 **2.5 Analisis Gap dan Posisi Penelitian** (±2 hal)
-- **Tabel 2.2 diganti**: 6–8 baris saja (hanya penelitian yang benar-benar jadi pembanding + 2 survei), kolom: Penelitian | Mekanisme | Keterbatasan yang relevan untuk GDSF
+- **Tabel 2.2 diganti**: 6–8 baris saja (hanya penelitian yang benar-benar jadi pembanding + 2 survei), kolom: Penelitian | Mekanisme | Keterbatasan yang relevan untuk DGSF
 - **3 gap** (bukan 5), masing-masing 1 paragraf + alasan mengapa penting:
   - G1: recovery pada DBR-SA berupa flooding → overhead tinggi
   - G2: deteksi void hanya di relay, sumber baru tahu setelah paket pertama gagal
   - G3: parameter recovery statis (sektor/radius tidak menyesuaikan skala void)
-- 2.5.2 Posisi GDSF: 1 paragraf + **1 gambar arsitektur** (state machine 2 mode) yang merujuk balik ke G1–G3
+- 2.5.2 Posisi DGSF: 1 paragraf + **1 gambar arsitektur** (state machine 2 mode) yang merujuk balik ke G1–G3
 - 2.5.5 Kontribusi (3 poin, masing-masing 1 kalimat, harus bisa diukur)
 
 **2.6 Kerangka Pemikiran** (±0,5 hal)
@@ -391,9 +391,9 @@ Ini yang menjawab keluhan "kok harus paham segitu banyak protokol". Anda hanya p
 ### 7.4 Checklist Bab 2 selesai
 
 - [ ] Setiap protokol yang disebut punya entri pustaka tervalidasi
-- [ ] Tidak ada protokol yang dibahas >1 paragraf kecuali DBR dan GDSF
+- [ ] Tidak ada protokol yang dibahas >1 paragraf kecuali DBR dan DGSF
 - [ ] Setiap gap di 2.5 bisa dilacak ke satu baris Tabel 2.1/2.2
-- [ ] Setiap mekanisme GDSF di 2.5 punya rujukan ke asal idenya (DBR/SDBR/EEDBR/DBR-SA)
+- [ ] Setiap mekanisme DGSF di 2.5 punya rujukan ke asal idenya (DBR/SDBR/EEDBR/DBR-SA)
 - [ ] Tidak ada angka hasil eksperimen di Bab 2 (hasil hanya di Bab 4)
 - [ ] Semua heading memakai style Heading (bukan Normal) agar TOC stabil
 
@@ -403,7 +403,7 @@ Ini yang menjawab keluhan "kok harus paham segitu banyak protokol". Anda hanya p
 
 | # | Langkah | Output | Gate |
 |---|---|---|---|
-| 1 | Hapus oracle: `InVoidCondition` tidak lagi dipakai untuk keputusan protokol | `InVoidCondition` hanya jadi metadata skenario, bukan input routing | GDSF tetap jalan di NO_VOID tanpa flag |
+| 1 | Hapus oracle: `InVoidCondition` tidak lagi dipakai untuk keputusan protokol | `InVoidCondition` hanya jadi metadata skenario, bukan input routing | DGSF tetap jalan di NO_VOID tanpa flag |
 | 2 | Perbaiki deteksi sumber berbasis cache tetangga (bukan jarak + oracle) | fungsi `EstimateSourceVoid()` nyata | Fallback aktif hanya saat tetangga penerus kosong |
 | 3 | Samakan parameter dengan desain: sudut adaptif per kelas void, probabilitas adaptif, margin adaptif | atribut ns-3 baru + nilai di Bab 3 | Semua parameter bisa di-set dari CLI |
 | 4 | **Perbaiki 6 protokol pembanding**: tambahkan jalur paket dari aplikasi (enkapsulasi header + `SendDown`) di `Recv` | PDR > 0 untuk EEDBR/IDBR/SDBR/DBR-SA/PDBR | 1 run per protokol, PDR masuk akal |

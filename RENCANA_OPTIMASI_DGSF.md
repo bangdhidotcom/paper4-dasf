@@ -1,4 +1,4 @@
-# RENCANA OPTIMASI PROTOKOL GDSF — P1 (Gate Progres Adaptif) + P2 (Header & Beacon)
+# RENCANA OPTIMASI PROTOKOL DGSF — P1 (Gate Progres Adaptif) + P2 (Header & Beacon)
 
 **Tanggal:** 2026-11-23  
 **Status:** **RENCANA. Belum ada kode yang diubah. Belum ada simulasi yang dijalankan.**  
@@ -8,16 +8,16 @@
 
 ## 1. Tujuan dan batasan
 
-Menerapkan dua perbaikan pada GDSF tanpa mengubah kondisi eksperimen yang sudah menghasilkan Bab IV:
+Menerapkan dua perbaikan pada DGSF tanpa mengubah kondisi eksperimen yang sudah menghasilkan Bab IV:
 
 - **P1 — Gate progres topologi-adaptif:** membuat aturan progres 3D δ = 20 m bergantung pada kepadatan kandidat lokal, supaya tidak membebani DENSE dengan mekanisme yang hanya bermanfaat di SPARSE.
-- **P2 — Reduksi overhead:** memangkas field header yang tidak dipakai dan mengurangi beacon periodik, karena transmisi data GDSF sudah paling sedikit tetapi energi per transmisi paling mahal.
+- **P2 — Reduksi overhead:** memangkas field header yang tidak dipakai dan mengurangi beacon periodik, karena transmisi data DGSF sudah paling sedikit tetapi energi per transmisi paling mahal.
 
 **Batasan keras:**
 
 1. Topologi, posisi sink, jumlah sumber/relay, void radius, TX range, dan seed **tidak diubah**.
 2. Trafik identik: 1 paket 100 B/detik/sumber @10 kbps, durasi 100 s, mulai t = 1 s.
-3. Empat protokol pembanding tetap: DBR, EEDBR, VBF, GDSF. VBVA tetap dikecualikan.
+3. Empat protokol pembanding tetap: DBR, EEDBR, VBF, DGSF. VBVA tetap dikecualikan.
 4. **Tanpa oracle:** keputusan hanya boleh memakai `m_neighborCache` yang diisi beacon. Dilarang membaca `voidType`, pusat void, atau ground truth dari harness.
 5. Definisi metrik tidak diubah; PDR tetap paket unik `(srcId<<32)|seq` di sink.
 6. Tidak boleh ada klaim K5 baru sebelum 30 seed dan uji statistik selesai.
@@ -26,7 +26,7 @@ Menerapkan dua perbaikan pada GDSF tanpa mengubah kondisi eksperimen yang sudah 
 
 ## 2. Fakta baseline yang dipakai sebagai acuan
 
-| Skenario | DBR PDR | GDSF PDR | Δ PDR | ΔDelay | E/terkirim GDSF vs DBR |
+| Skenario | DBR PDR | DGSF PDR | Δ PDR | ΔDelay | E/terkirim DGSF vs DBR |
 |---|---:|---:|---:|---:|---:|
 | SPARSE / NO_VOID | 40,79 | 48,88 | +8,09 pp | +463 ms | 3,43 vs 4,19 J |
 | SPARSE / SMALL_VOID | 38,10 | 47,33 | +9,23 pp | +462 ms | 3,54 vs 4,41 J |
@@ -34,7 +34,7 @@ Menerapkan dua perbaikan pada GDSF tanpa mengubah kondisi eksperimen yang sudah 
 | MEDIUM / LARGE_VOID | 38,03 | 43,74 | +5,71 pp | +287 ms | 5,63 vs 6,38 J |
 | DENSE / LARGE_VOID | 42,71 | 42,21 | **−0,50 pp** (p=0,8936) | +111 ms | 7,18 vs 7,15 J |
 
-Penyebab DENSE tidak menang: hampir semua node punya tetangga lebih dekat ke sink, sehingga dead-end langka; gate δ=20 m memberi manfaat kecil tetapi biaya delay/header/beacon tetap dibayar. Di DENSE/LARGE_VOID, GDSF `tx/terkirim` 60,95 vs DBR 104,15, tetapi `E/dataTx` 0,116 J vs 0,068 J.
+Penyebab DENSE tidak menang: hampir semua node punya tetangga lebih dekat ke sink, sehingga dead-end langka; gate δ=20 m memberi manfaat kecil tetapi biaya delay/header/beacon tetap dibayar. Di DENSE/LARGE_VOID, DGSF `tx/terkirim` 60,95 vs DBR 104,15, tetapi `E/dataTx` 0,116 J vs 0,068 J.
 
 ---
 
@@ -81,7 +81,7 @@ SELAMA ITU:
 
 ## 4. Desain P2 — Reduksi header dan beacon
 
-### 4.1 Audit header 60 B (`GDSFHeader::GetSerializedSize`, `dgsf.cc:122-136`)
+### 4.1 Audit header 60 B (`DGSFHeader::GetSerializedSize`, `dgsf.cc:122-136`)
 
 | Field | Ukuran | Dipakai di | Keputusan |
 |---|---:|---|---|
@@ -131,7 +131,7 @@ Opsi cadangan (tidak dijalankan tanpa instruksi): ablasi P1-only dan P2-only jik
 ```text
 ws_results/debug/
   seed3/
-    DBR_SPARSE_NO_VOID_s1.json  ...  GDSF_DENSE_LARGE_VOID_s3.json   (108 file)
+    DBR_SPARSE_NO_VOID_s1.json  ...  DGSF_DENSE_LARGE_VOID_s3.json   (108 file)
     summary_seed3.csv
     bandingkan_seed3.txt
   seed10/   (360 file, dibuat hanya setelah instruksi lanjut)
@@ -155,9 +155,9 @@ Pada 3 seed, p-value **hanya deskriptif**; tidak boleh dipakai untuk klaim signi
 ## 6. Kriteria keberhasilan
 
 1. 108/108 (T2) atau 360/360 (T3) JSON valid, 0 seed hilang, PDR ≤ 1.
-2. GDSF DENSE/LARGE_VOID PDR ≥ DBR atau turun tidak lebih dari 1 pp.
-3. Keunggulan SPARSE/GDSF tidak hilang: Δ PDR vs DBR masih ≥ +6 pp di ketiga skenario SPARSE.
-4. Delay DENSE/LARGE_VOID lebih rendah dari baseline GDSF (target minimal −50 ms).
+2. DGSF DENSE/LARGE_VOID PDR ≥ DBR atau turun tidak lebih dari 1 pp.
+3. Keunggulan SPARSE/DGSF tidak hilang: Δ PDR vs DBR masih ≥ +6 pp di ketiga skenario SPARSE.
+4. Delay DENSE/LARGE_VOID lebih rendah dari baseline DGSF (target minimal −50 ms).
 5. `E/terkirim` tidak memburuk lebih dari 0,2 J terhadap subset baseline.
 6. `ctrlTx` turun minimal 50% tanpa kehilangan PDR > 2 pp.
 7. `tx/terkirim` tidak naik lebih dari 20% (tidak ada storm).

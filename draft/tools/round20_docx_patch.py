@@ -148,7 +148,7 @@ def operations(key, doc, ref_path):
         replace_in_para(p, 'dua level, header', 'dua mode, header', key)
         log.append('G2 sel Tabel 1.1 dua mode OK')
         p = find_para(doc, 'kolisi paket (tabrakan antarpaket)', key)
-        append_run(p, ' Gambar 1.3 membedakan flooding tanpa batas dengan pemulihan terbatas GDSF.')
+        append_run(p, ' Gambar 1.3 membedakan flooding tanpa batas dengan pemulihan terbatas DGSF.')
         log.append('G3 rujukan Gambar 1.3 OK')
 
     if key in ('Bab2', 'FINAL'):
@@ -166,8 +166,8 @@ def operations(key, doc, ref_path):
         log.append('T4 rujukan Gambar 2.3 OK')
 
     if key in ('Bab3', 'FINAL'):
-        p = find_para(doc, 'arsitektur dua level GDSF', key)
-        replace_in_para(p, 'arsitektur dua level GDSF', 'arsitektur dua mode GDSF', key)
+        p = find_para(doc, 'arsitektur dua level DGSF', key)
+        replace_in_para(p, 'arsitektur dua level DGSF', 'arsitektur dua mode DGSF', key)
         log.append('T5 arsitektur dua mode OK')
         p = find_para(doc, 'Mekanisme Dua Level', key)
         replace_in_para(p, 'Mekanisme Dua Level', 'Dua Mode Forwarding', key)
@@ -223,10 +223,10 @@ CHECKS = {
              ('LAMA', 'Fallback Mode (Level 2)'),
              ('LAMA', 'Level 1'),
              ('LAMA', 'Level 2')],
-    'Bab3': [('BARU', 'arsitektur dua mode GDSF'),
+    'Bab3': [('BARU', 'arsitektur dua mode DGSF'),
              ('BARU', 'Dua Mode Forwarding'),
              ('BARU', 'apakah mode cadangan layak biayanya'),
-             ('LAMA', 'dua level GDSF'),
+             ('LAMA', 'dua level DGSF'),
              ('LAMA', 'Mekanisme Dua Level'),
              ('LAMA', 'Level 1 (Normal Mode)'),
              ('LAMA', 'Level 2 (Recovery Mode)'),
@@ -236,7 +236,7 @@ CHECKS = {
               ('BARU', 'Gambar 1.3 membedakan flooding'),
               ('BARU', 'Gambar 2.2 mengilustrasikan'),
               ('BARU', 'Gambar 2.3 mengilustrasikan'),
-              ('BARU', 'arsitektur dua mode GDSF'),
+              ('BARU', 'arsitektur dua mode DGSF'),
               ('BARU', 'Dua Mode Forwarding'),
               ('BARU', 'apakah mode cadangan layak biayanya'),
               ('LAMA', 'dua level, header'),

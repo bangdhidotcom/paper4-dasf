@@ -1,5 +1,5 @@
 {
-  "name": "Gambar 1.3 Flooding Tanpa Batas dan Pemulihan Terbatas GDSF",
+  "name": "Gambar 1.3 Flooding Tanpa Batas dan Pemulihan Terbatas DGSF",
   "canvas_cm": [
     14.0,
     8.6
@@ -631,7 +631,7 @@
       "w": 3.1494677083333333,
       "h": 0.32279166666666664,
       "lines": [
-        "Pemulihan terbatas GDSF"
+        "Pemulihan terbatas DGSF"
       ],
       "pt": 7.5,
       "color": "0B6E33",
@@ -1107,7 +1107,7 @@
       "w": 12.310797916666667,
       "h": 0.31848777777777776,
       "lines": [
-        "Konsekuensi: flooding melipatgandakan transmisi; GDSF membatasi ke arah sink, jarak, dan energi."
+        "Konsekuensi: flooding melipatgandakan transmisi; DGSF membatasi ke arah sink, jarak, dan energi."
       ],
       "pt": 7.4,
       "color": "5F6368",

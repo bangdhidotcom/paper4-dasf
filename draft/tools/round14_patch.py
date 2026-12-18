@@ -21,8 +21,8 @@ WORK = ROOT / "draft/tools/_work/round14_pdr_energy"
 STAGE = WORK / "stage"
 FIGXML = ROOT / "draft/gambar/fig4_5_pdr_energy.xml"
 
-BM_T411 = ("GDSFRef1028", "186")   # bookmark Tabel 4.11 (fin only)
-BM_G45 = ("GDSFRef1029", "187")    # bookmark Gambar 4.5 (fin only)
+BM_T411 = ("DGSFRef1028", "186")   # bookmark Tabel 4.11 (fin only)
+BM_G45 = ("DGSFRef1029", "187")    # bookmark Gambar 4.5 (fin only)
 
 # ---------------------------------------------------------------- helpers
 def ptext(p): return "".join(t.text or "" for t in p.iter(q("t")))
@@ -225,8 +225,8 @@ def isi_bab3(style_body):
             "jangkauan transmisi pada 150 m, 250 m, dan 350 m serta radius *void* "
             "pada 0 m, 60 m, 80 m, 150 m, dan 200 m, dijalankan pada ketiga tingkat "
             "densitas pada Subbab 3.2.1. Uji generalisasi terdiri atas 18 kondisi "
-            "dengan 2 protokol (GDSF dan DBR) serta 3 *seed* per kondisi sehingga "
-            "total 108 *run*. Logika routing GDSF dan DBR serta model lapisan fisik "
+            "dengan 2 protokol (DGSF dan DBR) serta 3 *seed* per kondisi sehingga "
+            "total 108 *run*. Logika routing DGSF dan DBR serta model lapisan fisik "
             "(*PHY*) tidak diubah, hanya dua parameter pada *harness* yang "
             "disesuaikan. Rancangan, hasil, dan batas klaim uji ini diuraikan pada "
             "Subbab 4.5.1.")),
@@ -241,17 +241,17 @@ def isi_bab4(fin):
         para(style="BodyText", runs=[run(
             "Pada matriks utama, pertukaran antara rasio paket berhasil diterima "
             "(PDR) dan energi per paket terkirim dapat dibaca langsung dari selisih "
-            "GDSF terhadap DBR pada sembilan skenario. Tabel 4.11 menyajikan " + D +
+            "DGSF terhadap DBR pada sembilan skenario. Tabel 4.11 menyajikan " + D +
             "PDR dan " + D + "E untuk kesembilan skenario tersebut. Nilai " + D +
             "PDR diambil dari Tabel 4.10, sedangkan nilai " + D + "E dihitung dari "
             "rata-rata energi per paket terkirim pada Tabel 4.1 sampai Tabel 4.9 "
             "sehingga subbab ini tidak menambah pengukuran baru.")]),
         caption_tabel("Tabel 4.11.",
-                      " Selisih PDR dan energi per paket terkirim GDSF terhadap DBR "
+                      " Selisih PDR dan energi per paket terkirim DGSF terhadap DBR "
                       "pada sembilan skenario matriks utama.", bm_t),
         tabel_411(),
         para(style="BodyText", runs=[run(
-            "Enam dari sembilan skenario berada pada zona yang menguntungkan GDSF "
+            "Enam dari sembilan skenario berada pada zona yang menguntungkan DGSF "
             "pada kedua metrik, yaitu SPARSE pada ketiga tipe void, MEDIUM pada "
             "SMALL_VOID dan LARGE_VOID, serta DENSE pada SMALL_VOID. Pada zona "
             "tersebut " + D + "PDR berkisar dari +1,0 sampai +10,6 pp dengan "
@@ -265,7 +265,7 @@ def isi_bab4(fin):
         para(style="BodyText", runs=[run(
             "Gambar 4.5 memetakan kesembilan titik tersebut pada satu bidang dengan "
             "garis nol pada kedua sumbu. Enam titik berada di sisi kanan garis nol "
-            + D + "PDR dan di bawah garis nol " + D + "E, yang berarti GDSF "
+            + D + "PDR dan di bawah garis nol " + D + "E, yang berarti DGSF "
             "sekaligus meningkatkan PDR dan menurunkan energi per paket terkirim. "
             "Selisih energi terbesar terjadi pada SPARSE/LARGE_VOID, yaitu -1,51 J "
             "bersama " + D + "PDR +10,6 pp. Dua titik DENSE berada di sisi yang "
@@ -273,9 +273,9 @@ def isi_bab4(fin):
             "+0,18 J pada NO_VOID dan -0,5 pp dengan +0,03 J pada LARGE_VOID.")]),
         para(style="BodyText", runs=[run(
             "Pola tersebut sejalan dengan pembacaan pada Subbab 4.4 bahwa "
-            "keunggulan efisiensi GDSF kuat pada SPARSE dan tidak konsisten pada "
+            "keunggulan efisiensi DGSF kuat pada SPARSE dan tidak konsisten pada "
             "MEDIUM serta DENSE. Pada uji generalisasi, arah yang sama terlihat "
-            "pada energi agregat 18 kondisi, yaitu 5,956 J untuk GDSF berbanding "
+            "pada energi agregat 18 kondisi, yaitu 5,956 J untuk DGSF berbanding "
             "6,953 J untuk DBR sebagaimana dibahas pada Subbab 4.5.2. Karena "
             "dihitung dari rata-rata tabel yang sama, Tabel 4.11 dan Gambar 4.5 "
             "bersifat deskriptif dan tidak menambah klaim signifikansi di luar "
@@ -311,7 +311,7 @@ def patch_bab3(path, fin):
     if any("3.2.4 Topologi Generalisasi" in ptext(p) for p in body.findall("w:p", NS)):
         print("  SKIP (sudah ada) 3.2.4 di", path.name); return
     style_body = style_after_heading(body, "3.2.3 Matriks Eksperimen Akhir", "Heading3")
-    anchor = before_bookmarks(find_heading(body, "3.3 Spesifikasi Protokol GDSF", "Heading2"))
+    anchor = before_bookmarks(find_heading(body, "3.3 Spesifikasi Protokol DGSF", "Heading2"))
     for e in isi_bab3(style_body):
         anchor.addprevious(e)
     save_docx(path, root, data, infos)
@@ -347,7 +347,7 @@ def patch_bab4(path, fin):
         g[0].addnext(daftar_entry(
             "Gambar 4.5 ", "Pertukaran PDR dan Energi per Skenario", BM_G45[0]))
         t[0].addnext(daftar_entry(
-            "Tabel 4.11.", " Selisih PDR dan energi per paket terkirim GDSF terhadap "
+            "Tabel 4.11.", " Selisih PDR dan energi per paket terkirim DGSF terhadap "
             "DBR pada sembilan skenario matriks utama.", BM_T411[0]))
     save_docx(path, root, data, infos)
     print("  OK 4.6+Tabel4.11+Gambar4.5%s -> %s" % ("+daftar" if fin else "", path.name))

@@ -85,7 +85,7 @@ def load(d, v, p):
 tests = []
 for d in DENS:
     for v in VOIDS:
-        dgsf = load(d, v, 'GDSF')
+        dgsf = load(d, v, 'DGSF')
         for b in BASES:
             bb = load(d, v, b)
             keys = sorted(set(dgsf) & set(bb))

@@ -13,7 +13,7 @@ simulasi hanya dijalankan di WSL (lihat bagian bawah).
 | Isi | Asal | Status |
 |---|---|---|
 | `ns-3.42/` | Copy dari WSL `/home/xsar/ns-3.42` (**source saja**, artefak build dibuang) | Dokumentasi lihat-saja |
-| `ns-3.42/src/aqua-sim-ng/` | Ikut ter-copy — berisi **kode GDSF, EEDBR, uwsn-microbench** | Dokumentasi lihat-saja |
+| `ns-3.42/src/aqua-sim-ng/` | Ikut ter-copy — berisi **kode DGSF, EEDBR, uwsn-microbench** | Dokumentasi lihat-saja |
 | `aqua-sim-ng/` | **Mirror git** yang bisa di-commit/sync (dari GitHub) | Sinkron dua arah |
 | `aqua-sim-ng.bundle` | Snapshot git cadangan (clone tanpa jaringan: `git clone aqua-sim-ng.bundle`) | Cadangan |
 | `README.md`, `sync.ps1`, `push-wsl.sh`, `copy_ns3.sh` | Mekanisme sinkronisasi | Aktif (di-commit) |
@@ -22,7 +22,7 @@ simulasi hanya dijalankan di WSL (lihat bagian bawah).
 E:\paper-4\research\code\
 ├── ns-3.42\                      ← COPY lengkap untuk ditunjukkan (mirror struktur WSL)
 │   ├── ns3, CMakeLists.txt       ← wrapper & konfigurasi ns-3.42
-│   └── src\aqua-sim-ng\           ← modul Aqua-Sim-NG + KODE TESIS (GDSF dst.)
+│   └── src\aqua-sim-ng\           ← modul Aqua-Sim-NG + KODE TESIS (DGSF dst.)
 ├── aqua-sim-ng\                  ← mirror git (untuk sync, bukan dokumentasi)
 ├── aqua-sim-ng.bundle
 ├── sync.ps1, push-wsl.sh, copy_ns3.sh

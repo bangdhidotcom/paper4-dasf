@@ -24,12 +24,12 @@ def wilcoxon(d):
     if var <= 0: return 1.0
     return math.erfc(abs((w-mu)/math.sqrt(var))/math.sqrt(2))
 
-print("%-12s %9s %9s %9s %8s %10s" % ("VOID","DBR_MEAN","GDSF_MEAN","DIFF_PP","WINS","WILCOXON_p"))
+print("%-12s %9s %9s %9s %8s %10s" % ("VOID","DBR_MEAN","DGSF_MEAN","DIFF_PP","WINS","WILCOXON_p"))
 for v in V:
     dbr, dgsf = {}, {}
     for f in glob.glob(f"{D}/{v}_DBR_*.json"):
         dbr[int(os.path.basename(f).split('_')[-1].split('.')[0])] = json.load(open(f))['metrics']['pdr']*100
-    for f in glob.glob(f"{D}/{v}_GDSF_*.json"):
+    for f in glob.glob(f"{D}/{v}_DGSF_*.json"):
         dgsf[int(os.path.basename(f).split('_')[-1].split('.')[0])] = json.load(open(f))['metrics']['pdr']*100
     keys = sorted(set(dbr)&set(dgsf)); a=[dbr[k] for k in keys]; b=[dgsf[k] for k in keys]
     diffs=[y-x for x,y in zip(a,b)]

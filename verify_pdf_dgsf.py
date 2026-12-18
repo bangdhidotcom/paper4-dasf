@@ -14,14 +14,16 @@ for rel in PDFS:
         print('HILANG:', rel); ok = False; continue
     d = fitz.open(rel)
     txt = ''.join(p.get_text() for p in d)
+    n_dgsf = txt.count('DGSF')
     n_gdsf = txt.count('GDSF')
     n_dasf = txt.count('DASF') + txt.count('Dasf') + txt.count('dasf')
     n_dbr = txt.count('DBR-DAF') + txt.count('DBRDAF')
-    status = 'OK' if (n_dasf == 0 and n_dbr == 0 and n_gdsf > 0) else 'MASALAH'
+    status = 'OK' if (n_dasf == 0 and n_dbr == 0 and n_gdsf == 0
+                      and n_dgsf > 0) else 'MASALAH'
     if status == 'MASALAH':
         ok = False
-    print('%-52s hal=%d GDSF=%d DASF=%d DBRDAF=%d -> %s' %
-          (os.path.basename(rel), d.page_count, n_gdsf, n_dasf, n_dbr, status))
+    print('%-52s hal=%d DGSF=%d GDSF=%d DASF=%d -> %s' %
+          (os.path.basename(rel), d.page_count, n_dgsf, n_gdsf, n_dasf, status))
     d.close()
 
 print('\nVERIFIKASI TEKS PDF:', 'LULUS' if ok else 'GAGAL')

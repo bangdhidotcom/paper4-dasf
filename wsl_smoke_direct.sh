@@ -14,7 +14,7 @@ BIN=build/src/aqua-sim-ng/ns3.42-uwsn-microbench-debug
 OUT=/tmp/smoke_direct
 mkdir -p $OUT
 pass=0; fail=0
-for proto in DBR EEDBR VBF GDSF; do
+for proto in DBR EEDBR VBF DGSF; do
   rm -f $OUT/$proto.json
   timeout 300 "$BIN" --protocol=$proto --density=SPARSE --voidType=NO_VOID \
       --seed=1 --simTime=30 --outputFile=$OUT/$proto.json > $OUT/$proto.log 2>&1

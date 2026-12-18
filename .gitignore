@@ -1,4 +1,4 @@
-# Ignore patterns for GDSF research repository
+# Ignore patterns for DGSF research repository
 
 __pycache__/
 *.pyc

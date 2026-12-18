@@ -14,12 +14,12 @@ Memastikan **setiap hasil eksperimen dapat direproduksi sepenuhnya** oleh peneli
 ## ARTEFAK REPRODUCIBILITY
 
 ### 1. Source Code Repository
-- **Location:** `E:\paper-4\research\implementation\src\ns3-uan-GDSF\`
+- **Location:** `E:\paper-4\research\implementation\src\ns3-uan-DGSF\`
 - **Contents:**
-  - `model/uan-routing-GDSF.cc/h` — GDSF implementation
-  - `helper/uan-routing-GDSF-helper.cc/h` — ns-3 helper
+  - `model/uan-routing-DGSF.cc/h` — DGSF implementation
+  - `helper/uan-routing-DGSF-helper.cc/h` — ns-3 helper
   - `wscript` — Build configuration
-  - `examples/GDSF-void-scenario.cc` — Main experiment script
+  - `examples/DGSF-void-scenario.cc` — Main experiment script
 - **License:** GPLv2 (ns-3 compatible)
 - **Version Control:** Git (commit hash recorded)
 
@@ -102,15 +102,15 @@ git clone <repo-url> paper-4
 cd paper-4/research/implementation
 
 # 2. Build Docker image (~15 menit)
-docker build -t uwsn-GDSF .
+docker build -t uwsn-DGSF .
 
 # 3. Run experiments (~6 jam, 16-core)
 docker run --rm -v $(pwd)/results:/app/results \
-  uwsn-GDSF ./scripts/run_experiments.sh --cores 16
+  uwsn-DGSF ./scripts/run_experiments.sh --cores 16
 
 # 4. Analyze results
 docker run --rm -v $(pwd)/results:/app/results \
-  uwsn-GDSF python3 src/analysis/analyze_results.py
+  uwsn-DGSF python3 src/analysis/analyze_results.py
 ```
 
 ### Opsi B: Native Ubuntu (Manual)
@@ -129,8 +129,8 @@ pip install -r requirements.txt  # scipy, statsmodels, matplotlib, etc.
 # 3. Build ns-3.42 with UAN
 ./build_ns3.sh  # Downloads, patches, builds ns-3.42 (~30 menit)
 
-# 4. Copy GDSF module
-cp -r src/ns3-uan-GDSF/* ns-3.42/src/uan/
+# 4. Copy DGSF module
+cp -r src/ns3-uan-DGSF/* ns-3.42/src/uan/
 
 # 5. Rebuild ns-3
 cd ns-3.42 && ./ns3 build
@@ -151,7 +151,7 @@ python3 src/analysis/analyze_results.py
 ```yaml
 # .github/workflows/reproducibility.yml
 checks:
-  - name: "Build ns-3 + GDSF"
+  - name: "Build ns-3 + DGSF"
     run: ./build_ns3.sh && ./ns3 build
   
   - name: "Unit Tests"
@@ -217,11 +217,11 @@ checks:
 | Artefak | Versioning |
 |---|---|
 | **ns-3** | Tag `ns-3.42` (immutable) |
-| **GDSF Code** | Git commit hash (e.g., `a1b2c3d`) |
+| **DGSF Code** | Git commit hash (e.g., `a1b2c3d`) |
 | **Config Files** | Git tracked |
 | **Analysis Scripts** | Git tracked |
 | **Raw Data** | Zenodo version (v1.0, v1.1, ...) |
-| **Docker Image** | Tag `uwsn-GDSF:v1.0` |
+| **Docker Image** | Tag `uwsn-DGSF:v1.0` |
 
 ---
 

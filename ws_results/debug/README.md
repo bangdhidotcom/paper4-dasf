@@ -1,4 +1,4 @@
-# Folder hasil uji optimasi GDSF (P1 + P2)
+# Folder hasil uji optimasi DGSF (P1 + P2)
 
 Dibuat 2026-11-23. Path yang diminta: `ws_result/debug`; yang dipakai: `ws_results/debug` (plural), mengikuti konvensi seluruh skrip dan data final proyek.
 

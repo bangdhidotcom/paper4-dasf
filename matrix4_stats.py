@@ -2,7 +2,7 @@
 """Ringkasan matriks 4-protokol + CI + Wilcoxon pasangan (koreksi sqrt(var))."""
 import json, glob, os, math, statistics, sys
 
-PROTOS = ['DBR','EEDBR','VBF','GDSF']
+PROTOS = ['DBR','EEDBR','VBF','DGSF']
 DENS   = ['SPARSE','MEDIUM','DENSE']
 VOIDS  = ['NO_VOID','SMALL_VOID','LARGE_VOID']
 
@@ -104,13 +104,13 @@ lines.append(f'{"DENSITY":8s} {"VOID":12s} {"PROTO":6s} {"PDR%":>8s} {"95% CI":>
 for r in rows:
     lines.append(f'{r[0]:8s} {r[1]:12s} {r[2]:6s} {float(r[4]):8.1f} {r[5]+".."+r[6]:>18s} {float(r[8]):8.0f} {float(r[12]):6.1f} {float(r[13]):7.2f}')
 lines.append('')
-lines.append('PASANGAN Wilcoxon signed-rank (GDSF minus baseline; p<0.01 = K5 syarat statistik)')
+lines.append('PASANGAN Wilcoxon signed-rank (DGSF minus baseline; p<0.01 = K5 syarat statistik)')
 lines.append('-'*78)
 lines.append(f'{"DENSITY":8s} {"VOID":12s} {"BASE":6s} {"DIFF_PP":>8s} {"WINS":>8s} {"p":>9s} {"dDELAYms":>9s} {"K5+":>4s}')
 lines.append('K5+ = p<0,01 DAN Delta PDR positif.')
 for d in DENS:
     for v in VOIDS:
-        dgsf = allp.get((d,v,'GDSF'),{})
+        dgsf = allp.get((d,v,'DGSF'),{})
         for base in ['DBR','VBF','EEDBR']:
             b = allp.get((d,v,base),{})
             keys = sorted(set(dgsf)&set(b))
