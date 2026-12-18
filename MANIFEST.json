@@ -248,5 +248,15 @@
     "status": "verified",
     "sha256": "fef349dcf2a3efe5acd259cfa8da4b0fd26cbdd5fe0f54feedab440d56d93d2d",
     "verify_note": "Paper baru (2026-12-18): Crossref cocok + judul halaman-1 PDF cocok; sumber unduh: https://www.mdpi.com/1424-8220/16/1/59/pdf"
+  },
+  {
+    "key": "Kumar2022EESR",
+    "filename": "22. EESR - Energy efficient sector-based routing protocol for reliable data communication in UWSNs.pdf",
+    "doi": "10.1016/j.comcom.2022.06.011",
+    "title": "EESR: Energy efficient sector-based routing protocol for reliable data communication in UWSNs",
+    "legal_url": "https://doi.org/10.1016/j.comcom.2022.06.011",
+    "status": "verified",
+    "sha256": "3791e2fbf693085fab1b1809117f7563d1c36c53f8c71611ea183111e1301d48",
+    "verify_note": "Paper baru (2026-12-18): Crossref cocok + judul halaman-1 PDF cocok; sumber unduh: unduh manual oleh pemilik (ScienceDirect, 2026-12-18)"
   }
 ]

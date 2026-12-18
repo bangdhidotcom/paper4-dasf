@@ -67,7 +67,7 @@ def fmt(authors, year, title, venue, vol, num, pages, doi):
 L = ['# DAFTAR PUSTAKA (Acuan Paper — 26 Referensi)', '',
      'Nomor [1]–[14] = daftar pustaka tesis (identik dengan DOCX final).',
      'Nomor 15–26 = referensi tambahan khusus paper (diverifikasi 2026-12-18, lihat',
-     '`reference/metadata/verifikasi_referensi_baru.md`). Nomor 22 menunggu unduh-manual.', '',
+     '`reference/metadata/verifikasi_referensi_baru.md`).', '',
      '## Nomor 1–14 (tesis)', '']
 for k, n in CIT:
     r = refs[k]
@@ -95,8 +95,7 @@ for n in range(15, 27):
     if n == 22:
         L.append('[22] Kumar, R., Shekhar, S., Garg, H., Kumar, M., Sharma, B., Kumar, S. 2022. '
                  'EESR: Energy efficient sector-based routing protocol for reliable data communication in UWSNs. '
-                 'Computer Communications, 192, 268-278. DOI: 10.1016/j.comcom.2022.06.011. '
-                 '*(file PDF menunggu unduh-manual — lihat verifikasi_referensi_baru.md)*')
+                 'Computer Communications, 192, 268-278. DOI: 10.1016/j.comcom.2022.06.011.')
         continue
     b = parse_bib(os.path.join(BIBDIR, bibmap[n]))
     L.append('[%d] %s' % (n, fmt(bib_authors(b['authors']), b['year'], b['title'],

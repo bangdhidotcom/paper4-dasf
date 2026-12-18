@@ -37,9 +37,8 @@ alasan:
 | Blok | Jumlah | Status |
 |---|---:|---|
 | Tesis (nomor [1]–[14]) | 14 | Tervalidasi penuh (Crossref + SHA-256), file `N. Judul.pdf` |
-| Paper tambahan (15–21, 23–26) | 11 | Tervalidasi 3 lapis (Crossref + %PDF + judul halaman-1), file `N. Judul.pdf`, tercatat di MANIFEST |
-| EESR [22] (Elsevier) | 1 | **Menunggu unduh-manual** — lihat `reference/metadata/verifikasi_referensi_baru.md` |
-| **Total** | **26** | Memenuhi syarat KINETIK (≥20) dan target 25+ |
+| Paper tambahan (15–26) | 12 | Tervalidasi 3 lapis (Crossref + %PDF + judul halaman-1), file `N. Judul.pdf`, tercatat di MANIFEST — **termasuk EESR [22] yang diunduh manual oleh pemilik (2026-12-18)** |
+| **Total** | **26** | Memenuhi syarat KINETIK (≥20) dan target 25+ — **semua file lengkap, tidak ada yang pending** |
 
 Pemetaan nomor ↔ file ↔ DOI: `MANIFEST.json` + `paper/daftar_pustaka.md`.
 
@@ -66,9 +65,9 @@ Pemetaan nomor ↔ file ↔ DOI: `MANIFEST.json` + `paper/daftar_pustaka.md`.
 ## 5. Yang masih menunggu
 
 1. **Konsultasi dosen** — angle/klaim/venue final (gerbang utama penyusunan).
-2. **Unduh manual EESR [22]** → letakkan sebagai `22. EESR - Energy efficient sector-based routing protocol....pdf` lalu laporkan agar diverifikasi + masuk MANIFEST.
+2. ~~Unduh manual EESR [22]~~ ✅ **SELESAI** — file diterima & diverifikasi 2026-12-18 (masuk MANIFEST).
 3. Penyusunan naskah paper (IMRaD Inggris 6–10 hal) di folder `paper/` — **belum dimulai**.
-4. (Opsional) commit & push seluruh perubahan round20 + referensi.
+4. ~~Commit & push~~ ✅ **SELESAI** (`2d07659`; EESR menyusul di commit berikutnya).
 
 ## 6. Pekerjaan yang sudah TUNTAS (tidak perlu disentuh lagi)
 

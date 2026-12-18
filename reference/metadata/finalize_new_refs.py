@@ -31,7 +31,7 @@ NEW = [
          src='https://www.nature.com/articles/s41598-025-29682-z.pdf'),
     dict(key='Kumar2022EESR', num=22, doi='10.1016/j.comcom.2022.06.011',
          title='EESR: Energy efficient sector-based routing protocol for reliable data communication in UWSNs',
-         src=None),  # menunggu unduh manual
+         src='unduh manual oleh pemilik (ScienceDirect, 2026-12-18)'),
     dict(key='Lu2020EDORQ', num=23, doi='10.3390/s20041025',
          title='Energy-Efficient Depth-Based Opportunistic Routing with Q-Learning for Underwater Wireless Sensor Networks',
          src='https://www.mdpi.com/1424-8220/20/4/1025/pdf'),
@@ -101,16 +101,19 @@ for r, st, sha, fname in rows:
         r['num'], r['key'], r['title'][:60] + ('…' if len(r['title']) > 60 else ''),
         r['doi'], (r['src'] or '-')[:48], st, sha[:16] or '-'))
 L.append('')
-L.append('## Menunggu unduh-manual (1 file)')
-L.append('')
-r = next(x for x in NEW if x['src'] is None)
-L.append('- **%s**' % r['title'])
-L.append('  - DOI: `%s`' % r['doi'])
-L.append('  - Jurnal: Computer Communications Vol. 192 (Elsevier, 2022, hlm. 268–278) — **berbayar**, nol jalur OA (Unpaywall/OpenAlex/Semantic Scholar: tidak ada), semua mirror Sci-Hub tidak terjangkau dari jaringan ini.')
-L.append('  - Cara: unduh dari ScienceDirect (akses institusi/kampus), atau Sci-Hub manual dari perangkat Anda, lalu simpan sebagai:')
-L.append('    `reference/papers/22. %s.pdf`' % sanitize(r['title']))
-L.append('  - Setelah file masuk: jalankan ulang `python reference/metadata/final3_refs.py` (validasi) atau laporkan ke orkestrator untuk diverifikasi & dimasukkan ke MANIFEST.')
-L.append('')
+pending = [x for x in NEW if x['src'] is None]
+if pending:
+    L.append('## Menunggu unduh-manual (%d file)' % len(pending))
+    L.append('')
+    for r in pending:
+        L.append('- **%s**' % r['title'])
+        L.append('  - DOI: `%s`' % r['doi'])
+        L.append('  - Jurnal: Computer Communications Vol. 192 (Elsevier, 2022, hlm. 268–278) — **berbayar**, nol jalur OA.')
+        L.append('  - Setelah file masuk: jalankan ulang `python reference/metadata/final3_refs.py` (validasi) atau laporkan ke orkestrator untuk diverifikasi & dimasukkan ke MANIFEST.')
+        L.append('')
+else:
+    L.append('## Status: SEMUA file (12/12) sudah terverifikasi dan tercatat di MANIFEST (26 entri).')
+    L.append('')
 L.append('## Jumlah akhir')
 n_ok = sum(1 for _, st, _, _ in rows if st == 'TERVERIFIKASI')
 L.append('- Tesis (kanonik): **14** — nomor [1]–[14].')

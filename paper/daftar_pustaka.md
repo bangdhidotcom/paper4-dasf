@@ -2,7 +2,7 @@
 
 Nomor [1]–[14] = daftar pustaka tesis (identik dengan DOCX final).
 Nomor 15–26 = referensi tambahan khusus paper (diverifikasi 2026-12-18, lihat
-`reference/metadata/verifikasi_referensi_baru.md`). Nomor 22 menunggu unduh-manual.
+`reference/metadata/verifikasi_referensi_baru.md`).
 
 ## Nomor 1–14 (tesis)
 
@@ -30,7 +30,7 @@ Nomor 15–26 = referensi tambahan khusus paper (diverifikasi 2026-12-18, lihat
 [19] Khan, A., Ali, I., Ghani, A., Khan, N., Alsaqer, M., Rahman, A., Mahmood, H. 2018. Routing Protocols for Underwater Wireless Sensor Networks: Taxonomy, Research Challenges, Routing Strategies and Future Directions., 18(5), 1619. DOI: 10.3390/s18051619
 [20] Khan, M. U., Aamir, M., Otero, P. 2024. Reliable, Energy-Optimized, and Void-Aware (REOVA), Routing Protocol with Strategic Deployment in Mobile Underwater Acoustic Communications., 12(12), 2215. DOI: 10.3390/jmse12122215
 [21] Khan, G., Gola, K. K., Ali, W., Gupta, G. K. 2025. VEER: a void-aware energy efficient routing algorithm for underwater wireless sensor networks., 16(1). DOI: 10.1038/s41598-025-29682-z
-[22] Kumar, R., Shekhar, S., Garg, H., Kumar, M., Sharma, B., Kumar, S. 2022. EESR: Energy efficient sector-based routing protocol for reliable data communication in UWSNs. Computer Communications, 192, 268-278. DOI: 10.1016/j.comcom.2022.06.011. *(file PDF menunggu unduh-manual — lihat verifikasi_referensi_baru.md)*
+[22] Kumar, R., Shekhar, S., Garg, H., Kumar, M., Sharma, B., Kumar, S. 2022. EESR: Energy efficient sector-based routing protocol for reliable data communication in UWSNs. Computer Communications, 192, 268-278. DOI: 10.1016/j.comcom.2022.06.011.
 [23] Lu, Y., He, R., Chen, X., Lin, B., Yu, C. 2020. Energy-Efficient Depth-Based Opportunistic Routing with Q-Learning for Underwater Wireless Sensor Networks., 20(4), 1025. DOI: 10.3390/s20041025
 [24] Sun, L., Liu, Z., Dong, J., Wang, J. 2025. A Three-Dimensional Routing Protocol for Underwater Acoustic Sensor Networks Based on Fuzzy Logic Reasoning., 13(4), 692. DOI: 10.3390/jmse13040692
 [25] Wadud, Z., Ismail, M., Qazi, A. B., Khan, F. A., Derhab, A., Ahmad, I., Ahmad, A. M. 2019. An Energy Balanced Efficient and Reliable Routing Protocol for Underwater Wireless Sensor Networks., 7, 175980-175999. DOI: 10.1109/access.2019.2955208
