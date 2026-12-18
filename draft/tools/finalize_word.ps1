@@ -8,6 +8,8 @@ try {
   $d = $word.Documents.Open($docPath)
   # Perbarui semua field (TOC, PAGE, PAGEREF) sebelum simpan/ekspor
   foreach ($toc in $d.TablesOfContents) { $toc.Update() | Out-Null }
+  # Daftar Gambar = field terpisah (TOC \c "Caption") — wajib di-update juga
+  foreach ($tf in $d.TablesOfFigures) { $tf.Update() | Out-Null }
   $d.Fields.Update() | Out-Null
   # Entri daftar memakai field PAGEREF (wdFieldPageRef = 37).
   # Paksa TNR 12 dan rata kiri di Word agar tidak ditimpa saat Save().

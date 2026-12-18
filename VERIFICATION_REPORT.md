@@ -51,19 +51,19 @@ STATUS AKHIR: PASS
 
 | Kunci | File | SHA256 (short) | Status |
 |---|---|---|---|
-| Akyildiz2002 | Akyildiz2002.pdf | 9c04b0fc | PASS |
-| Akyildiz2005 | Akyildiz2005.pdf | 495eccfd | PASS |
-| Heidemann2011 | Heidemann2011.pdf | c4f5e2a0 | PASS |
-| Yan2008DBR | Yan2008DBR.pdf | 2e67076f | PASS |
-| Xie2006VBF | Xie2006VBF.pdf | 2cf24523 | PASS |
-| Xie2010HHVBF | Xie2010HHVBF.pdf | 86edaf93 | PASS |
-| Mhemed2022 | Mhemed2022.pdf | f8d36432 | PASS |
-| Haque2020 | Haque2020.pdf | f21e25c8 | PASS |
-| Luo2021 | Luo2021.pdf | 13074375 | PASS |
-| Wahid2011EEDBR | Wahid2011EEDBR.pdf | d63f3f93 | PASS |
-| Noh2013VAPR | Noh2013VAPR.pdf | acb886f3 | PASS |
-| Coutinho2016GEDAR | Coutinho2016GEDAR.pdf | 0281dcbe | PASS |
-| Wang2018EAVARP | Wang2018EAVARP.pdf | 4b991691 | PASS |
-| Martin2015AquaSimNG | Martin2015AquaSimNG.pdf | 0543c6f7 | PASS |
+| Akyildiz2002 | 1. Wireless sensor networks - a survey.pdf | 9c04b0fc | PASS |
+| Akyildiz2005 | 2. Underwater acoustic sensor networks - research challenges.pdf | 495eccfd | PASS |
+| Heidemann2011 | 5. Underwater sensor networks - applications, advances and challenges.pdf | c4f5e2a0 | PASS |
+| Yan2008DBR | 14. DBR - Depth-Based Routing for Underwater Sensor Networks.pdf | 2e67076f | PASS |
+| Xie2006VBF | 12. VBF - Vector-Based Forwarding Protocol for Underwater Sensor Networks.pdf | 2cf24523 | PASS |
+| Xie2010HHVBF | 13. Efficient Vector-Based Forwarding for Underwater Sensor Networks.pdf | 86edaf93 | PASS |
+| Mhemed2022 | 8. Void Avoiding Opportunistic Routing Protocols for Underwater Wireless Sensor Networks - A Survey.pdf | f8d36432 | PASS |
+| Haque2020 | 4. Advancement of Routing Protocols and Applications of Underwater Wireless Sensor Network (UWSN) - A Survey.pdf | f21e25c8 | PASS |
+| Luo2021 | 6. A Survey of Routing Protocols for Underwater Wireless Sensor Networks.pdf | 13074375 | PASS |
+| Wahid2011EEDBR | 10. EEDBR - Energy-Efficient Depth-Based Routing Protocol for Underwater Wireless Sensor Networks.pdf | d63f3f93 | PASS |
+| Noh2013VAPR | 9. VAPR - Void-Aware Pressure Routing for Underwater Sensor Networks.pdf | acb886f3 | PASS |
+| Coutinho2016GEDAR | 3. Geographic and Opportunistic Routing for Underwater Sensor Networks.pdf | 0281dcbe | PASS |
+| Wang2018EAVARP | 11. An Energy-Aware and Void-Avoidable Routing Protocol for Underwater Sensor Networks.pdf | 4b991691 | PASS |
+| Martin2015AquaSimNG | 7. Aqua-Sim Next Generation.pdf | 0543c6f7 | PASS |
 
 Verdict: PASS

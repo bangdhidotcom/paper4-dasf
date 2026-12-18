@@ -269,8 +269,8 @@ Dua kelemahan yang sudah mapan di literatur UWSN:
 > Informasi 3D hanya perlu dibayar ketika jaringan benar-benar membutuhkannya.
 
 Dua level:
-- **Level 1 (normal):** aturan depth murni, bentuk *holding time* sama dengan DBR.
-- **Level 2 (pemulihan):** aktif hanya saat dead-end terdeteksi; memakai posisi 3D untuk memfilter kandidat ke sektor keluar-void, lalu mengurutkan dengan *holding time* berbasis posisi + sisa energi.
+- **Normal mode:** aturan depth murni, bentuk *holding time* sama dengan DBR.
+- **Mode cadangan (fallback):** aktif hanya saat dead-end terdeteksi; memakai posisi 3D untuk memfilter kandidat ke sektor keluar-void, lalu mengurutkan dengan *holding time* berbasis posisi + sisa energi.
 
 ### 2.3 Kontribusi yang diklaim (dan yang tidak)
 
@@ -317,7 +317,7 @@ Penerima fallback: ProcessFallbackPacket()
 
 Catatan penting: **CHECK 2 dihapus dari fallback secara sengaja.** Pemulihan harus lebih permisif daripada mode normal, bukan lebih ketat. Menjadikan *depth margin* sebagai veto keras terukur −24 pp PDR pada SMALL_VOID.
 
-### 3.2 Mode normal (Level 1) — detail
+### 3.2 Mode normal — detail
 
 Tujuan desain: **identik secara perilaku dengan DBR**, supaya perbandingan NO_VOID adalah perbandingan apel-ke-apel untuk biaya overhead, bukan perbandingan aturan routing yang berbeda.
 
@@ -328,7 +328,7 @@ Tujuan desain: **identik secara perilaku dengan DBR**, supaya perbandingan NO_VO
 
 > **Konsekuensi penulisan:** DASF **tidak boleh** diklaim memakai "unicast tingkat MAC". MAC perangkat keras adalah `AquaSimBroadcastMac`. Semua hop adalah broadcast fisik. Yang membedakan protokol adalah *kapan* dan *siapa* yang mengirim.
 
-### 3.3 Deteksi void (transisi Level 1 ke Level 2)
+### 3.3 Deteksi void (transisi mode normal ke mode cadangan)
 
 Trigger memerlukan **tiga** kondisi bersamaan:
 
@@ -351,7 +351,7 @@ Di penerima, klasifikasi (`ClassifyVoid`) memakai jumlah tetangga in-range:
 
 Ada *bootstrap guard*: tanpa entri cache yang fresh (< `NeighborTimeout` = 30 s), node tidak boleh mengaku void. Ini yang dulu membuat semua node masuk fallback di detik pertama.
 
-### 3.4 Mode pemulihan (Level 2) — detail
+### 3.4 Mode pemulihan (fallback) — detail
 
 1. **Anggaran hop** `DASF_RECOVERY_HOPS = 3`, dibawa di header (`m_recoveryHops`), didekrementasi tiap hop. Habis → paket **dibuang**.
    *(Kembali ke greedy saat anggaran habis sudah dicoba dan salah: greedy langsung mendeteksi dead-end yang sama dan masuk fallback lagi. Terukur: porsi fallback NAIK 66 % → 80.6 % pada SMALL_VOID.)*
@@ -409,7 +409,7 @@ Prinsip: **satu pembanding harus menguji satu sumbu yang tidak diuji pembanding 
 
 | # | Protokol | Kelas | Sumbu yang diuji | Provenance |
 |---|---|---|---|---|
-| 1 | **DBR** | `AquaSimDBR` | Lantai dasar: depth-only, tanpa pemulihan arah. Aturan yang **disalin** Level 1 DASF. | upstream UConn, 46 baris drift |
+| 1 | **DBR** | `AquaSimDBR` | Lantai dasar: depth-only, tanpa pemulihan arah. Aturan yang **disalin** dari mode normal DASF. | upstream UConn, 46 baris drift |
 | 2 | **VBF** | `AquaSimVBF` | Harga "3D selalu aktif": pipa virtual 3D tetap sejak sumber. Overhead & energi di jaringan sehat. | upstream UConn, 93 baris drift (mayoritas `std::cerr` debug) |
 | 3 | **VBVA** | `AquaSimVBVA` | Lawan langsung penanganan void: *vector-shift* (void cembung) + *back-pressure* (void cekung). | upstream UConn, **2 baris drift** — paling murni |
 | 4 | **EEDBR** | `AquaSimEEDBR` | Penerusan sadar-energi: `T_h ∝ (Δd/100)·1/(eFactor+0.1)`. | implementasi kami dari paper (EEDBR, 2012); **`depthDiff` sudah diperbaiki — §1.3** |
@@ -550,7 +550,7 @@ Waktu dinding perkiraan: ~10 s/run × 1350 ÷ 4 job ≈ **1 jam** (nproc = 4, bu
 
 | Ablation | Cara | Yang dibuktikan |
 |---|---|---|
-| Pemulihan ON/OFF | `--noFallback` | apakah Level 2 layak biayanya |
+| Pemulihan ON/OFF | `--noFallback` | apakah mode cadangan layak biayanya |
 | Filter sektor ON/OFF | parameter kompilasi | apakah sektor menambah PDR |
 | Ambang tetangga void (3 vs 0) | ubah `DASF_VOID_MIN_NEIGHBOURS` | apakah gate bekerja (§11.2) |
 
@@ -697,7 +697,7 @@ Dokumen v1.0 (`buku-sakti-pedoman-penelitian-dasf.md` versi pertama) ditolak seb
 
 | Isu v1.0 | Keputusan v2.0 |
 |---|---|
-| Protokol baru `HybridDBR`, file baru | **Pertahankan DASF.** Nama kode, naskah, judul tidak berubah. Kosakata "Level 1 / Level 2" dipakai sebagai penjelasan. |
+| Protokol baru `HybridDBR`, file baru | **Pertahankan DASF.** Nama kode, naskah, judul tidak berubah. ~~Kosakata "Level 1 / Level 2" dipakai sebagai penjelasan.~~ **DICABUT 18 Des 2026:** "level" khusus untuk lapisan deteksi void (source/relay); kedua mode memakai "Normal Mode" / "Fallback Mode" agar tidak bentrok (lihat naskah §3.3.1). |
 | Pembanding DBR, VBF, HH-VBF, VBVA | **DBR, VBF, VBVA, EEDBR** + DASF. HH-VBF keluar (tidak ada di upstream). |
 | Area 1000×1000×1000 m, 50–250 node | 1000×500×100 m, 46/91/136 node |
 | Mobilitas 0.5–3.0 m/s | Statis, dinyatakan sebagai asumsi (§8.2) |

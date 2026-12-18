@@ -163,9 +163,12 @@ parameterisasi — perilaku lama terjaga.
    gate+trigger bersamaan, 30 seed, p<0,01, ΔPDR positif, dan **delay tradeoff
    hingga +716 ms** pada SPARSE/LARGE_VOID vs VBF. Tidak ada generalisasi
    "menang di semua skenario" (lihat `buku-sakti-...md` §16).
-4. **Referensi**: 14 PDF kanonik TIDAK ikut repo (hak cipta pihak ketiga).
-   Daftar judul + hash SHA-256 ada di `MANIFEST.json`; status verifikasi DOI di
-   `VERIFICATION_REPORT.md`. Isi `reference/papers/*.pdf` dikecualikan `.gitignore`.
+4. **Referensi**: PDF referensi TIDAK ikut repo (hak cipta pihak ketiga).
+   `MANIFEST.json` memuat **24 entri** (per 2026-12-18): 14 kanonik tesis (nomor [1]–[14])
+   + 10 referensi paper (nomor 15–25; nomor 22 menunggu unduh-manual) — daftar judul +
+   hash SHA-256 + DOI di MANIFEST, status verifikasi DOI di `VERIFICATION_REPORT.md`
+   (tesis) dan `reference/metadata/verifikasi_referensi_baru.md` (paper).
+   Isi `reference/papers/` dikecualikan `.gitignore`.
 5. **`arsip/`** (jejak kerja lama, ±290 file) ikut repo untuk transparansi;
    sebagian besar skrip di sana memakai path lama dan tidak dijamin jalan.
 6. **Versi compiler dan library persis dari build kampanye (18–20 Nov 2026) tidak

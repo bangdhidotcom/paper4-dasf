@@ -10,7 +10,7 @@ Protokol DBR (Depth-Based Routing) menjadi protokol klasik dan paling banyak dir
 
 Gambar 1.1 mengilustrasikan arsitektur UWSN yang menjadi dasar rumusan masalah pertama mengenai efisiensi energi dengan void handling bersyarat. Gambar 1.2 menunjukkan kondisi void pada DBR yang melandasi rumusan masalah kedua dan ketiga mengenai deteksi dua level dan fallback sektor (pemulihan lokal berbasis sektor). Kedua gambar dengan demikian tidak bersifat dekoratif, melainkan ringkasan visual dari masalah yang diukur dalam Bab IV.
 
-Masalah void pada UWSN terjadi karena penyebaran node yang tidak merata, kebocoran energi node, atau kondisi lingkungan dinamis seperti arus laut. Penelitian menunjukkan bahwa void merupakan penyebab utama degradasi Packet Delivery Ratio (PDR) pada protokol depth-based [@Mhemed2022]. Pembanding kuantitatif dalam penelitian ini dibatasi pada protokol DBR, EEDBR, VBF, dan DASF. Varian lain dalam literatur tidak diimplementasikan karena fokus penelitian pada mekanisme hibrid (lihat Bab II Subbab 2.2). Sebagian besar solusi yang ada mengadopsi pendekatan broadcast luas atau flooding (penerusan paket ke semua tetangga) saat void terdeteksi, yang menyebabkan konsumsi energi berlebih dan kolisi paket (tabrakan antarpaket) [@Mhemed2022].
+Masalah void pada UWSN terjadi karena penyebaran node yang tidak merata, kebocoran energi node, atau kondisi lingkungan dinamis seperti arus laut. Penelitian menunjukkan bahwa void merupakan penyebab utama degradasi Packet Delivery Ratio (PDR) pada protokol depth-based [@Mhemed2022]. Pembanding kuantitatif dalam penelitian ini dibatasi pada protokol DBR, EEDBR, VBF, dan DASF. Varian lain dalam literatur tidak diimplementasikan karena fokus penelitian pada mekanisme hibrid (lihat Bab II Subbab 2.2). Sebagian besar solusi yang ada mengadopsi pendekatan broadcast luas atau flooding (penerusan paket ke semua tetangga) saat void terdeteksi, yang menyebabkan konsumsi energi berlebih dan kolisi paket (tabrakan antarpaket) [@Mhemed2022]. Gambar 1.3 membedakan flooding tanpa batas dengan pemulihan terbatas DASF.
 
 Penelitian ini mengusulkan DASF (Depth-Aware Sector-based Forwarding), protokol routing hybrid yang mengadopsi paradigma DBR murni pada kondisi normal dan mengaktifkan mode cadangan (fallback) berbasis sektor hanya ketika void terdeteksi. DASF memperkenalkan deteksi void dua level. Pertama, deteksi tepi void (void edge detection) di level relay (node penerus) berbasis cache tetangga (daftar tetangga tersimpan) dengan ambang batas dinamis (threshold yang menyesuaikan kondisi). Kedua, estimasi void di level source (node pengirim) berbasis evaluasi status void sekali sebelum transmisi dari cache tetangga yang masih segar. Pendekatan ini meminimalkan overhead energi (biaya energi tambahan) karena mode cadangan hanya aktif saat benar-benar diperlukan, berbeda dengan protokol sebelumnya yang selalu mempertahankan penanganan void secara aktif.
 
@@ -20,7 +20,7 @@ Berdasarkan latar belakang di atas, rumusan masalah dalam penelitian ini adalah 
 
 1. Bagaimana merancang protokol routing UWSN yang mempertahankan efisiensi energi DBR pada kondisi normal namun mampu menangani void secara efektif tanpa broadcast flooding (penyebaran paket ke semua tetangga) berlebih?
 2. Bagaimana mendeteksi void secara akurat pada dua level, yaitu relay (node penerus) dan source (node pengirim), menggunakan informasi lokal berupa kedalaman dan cache tetangga (daftar tetangga tersimpan) tanpa hardware tambahan?
-3. Bagaimana cara kerja mode cadangan berbasis sektor (penerusan paket yang dibatasi pada arah tertentu menuju sink) ketika void terdeteksi dengan sudut sektor yang mengikuti tingkat void tanpa menambahkan parameter keputusan baru yang tidak benar-benar dipakai oleh kode implementasi?
+3. Bagaimana cara kerja mode cadangan berbasis sektor (penerusan paket yang dibatasi pada arah tertentu menuju sink) ketika void terdeteksi dengan sudut sektor yang mengikuti tingkat void tanpa menambahkan parameter keputusan baru yang tidak benar-benar dipakai oleh kode implementasi (contoh seperti probabilitas penerusan `ForwardProbability` atau margin kedalaman `DepthMargin` yang tersedia pada struktur data tetapi tidak pernah dibaca oleh logika pengambilan keputusan)?
 
 ## 1.3 Tujuan Penelitian
 
@@ -82,7 +82,7 @@ Kegiatan dijalankan dalam enam tahap berurutan sebagai berikut.
 |---|---|---|
 | 1 | Studi literatur UWSN, DBR *family*, dan penanganan *void* | Bab II dan daftar pustaka terverifikasi |
 | 2 | Audit instrumen dan kanonisasi bug (ukuran paket, tanda `depthDiff` EEDBR, *oracle* (informasi tambahan di luar data lokal), statistik $z$) | Bab III Subbab 3.4 |
-| 3 | Perancangan dan implementasi DASF (*design lock* $\delta=20$ m, dua level, header 60 B) | Bab III Subbab 3.3 |
+| 3 | Perancangan dan implementasi DASF (*design lock* $\delta=20$ m, dua mode, header 60 B) | Bab III Subbab 3.3 |
 | 4 | Filtrasi ide dan ablasi awal (pra-eksperimen) | Bab III Subbab 3.5 |
 | 5 | Eksekusi matriks 1080 *run* dan analisis statistik 30 *seed* | Bab IV Subbab 4.1–4.4 |
 | 6 | Uji generalisasi topologi dan finalisasi naskah | Bab IV Subbab 4.5 dan Bab V |
@@ -176,10 +176,10 @@ DASF (Depth-Aware Sector-based Forwarding) dirancang untuk mengisi gap-gap di at
 
 DASF mengadopsi dua mode forwarding yang saling eksklusif sebagai berikut.
 
-1. **Normal Mode (Level 1)**
+1. **Normal Mode**
 
    Seleksi kandidat berbasis kemajuan jarak tiga dimensi terhadap *sink* dengan margin 20 m, dilengkapi *holding time* gradien kedalaman sesuai Rumus 3.2 pada Bab III. Semua hop menggunakan broadcast fisik dan *cancellation* (pembatalan siaran) aktif penuh.
-2. **Fallback Mode (Level 2)**
+2. **Fallback Mode**
 
    Aktif hanya saat dead-end (jalan buntu tanpa penerus) terdeteksi di penerima. Menggunakan filter sektor 3D untuk membatasi forwarding pada node yang arahnya keluar dari void menuju sink. Holding time pada mode ini berbasis progress tiga dimensi dan rasio energi sisa sesuai Rumus 3.4 pada Bab III.
 
@@ -196,7 +196,7 @@ Transisi otomatis berbasis tiga kondisi bersamaan di penerima sebagai berikut.
    Node relay memonitor cache tetangga. Jika tidak ada tetangga lebih dangkal dalam jangkauan dan cache tetangga stabil, node menandai deteksi void dan memicu fallback. Klasifikasi kelas void di level ini menggunakan jumlah tetangga dalam jangkauan.
 2. **Source-Level (Void Estimation)**
 
-   Node source mengevaluasi status void sekali sebelum transmisi dari cache tetangga yang masih segar. Jika terklasifikasi non-VOID_NONE (bukan void), paket ditandai FALLBACK sejak awal.
+   Node source mengevaluasi status void sekali sebelum transmisi dari cache tetangga yang masih segar. Jika terklasifikasi non-VOID_NONE (bukan void), paket ditandai FALLBACK sejak awal. Gambar 2.2 mengilustrasikan bagaimana beacon mengisi cache tetangga yang menjadi bahan kedua deteksi tersebut.
 
 ### 2.6.3 Margin Progress 3D Tunggal (δ = 20 m) sebagai Desain Terkunci
 
@@ -214,7 +214,7 @@ Parameter adaptif per kelas void diimplementasikan sebagai berikut.
 | MEDIUM | 22,5° |
 | LARGE | 30,0° |
 
-Hanya `halfSectorAngle` yang dipakai dalam keputusan routing. Parameter `ForwardProbability` dan `DepthMargin` masih diatur untuk kompatibilitas struktur dengan nilai default tetap, tetapi tidak dibaca dan tidak memengaruhi keputusan routing. Klaim adaptif dibatasi pada sudut sektor adaptif per kelas void.
+Hanya `halfSectorAngle` yang dipakai dalam keputusan routing. Parameter `ForwardProbability` dan `DepthMargin` masih diatur untuk kompatibilitas struktur dengan nilai default tetap, tetapi tidak dibaca dan tidak memengaruhi keputusan routing. Klaim adaptif dibatasi pada sudut sektor adaptif per kelas void. Gambar 2.3 mengilustrasikan pembentukan kerucut sektor dan aturan lolos-tolak kandidat.
 
 ### 2.6.5 Integrasi Energy-Aware pada Holding Time Fallback
 

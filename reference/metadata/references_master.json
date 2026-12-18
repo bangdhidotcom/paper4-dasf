@@ -33,7 +33,7 @@
       "verification_status": "VERIFIED_METADATA",
       "access_date": "2026-11-02",
       "full_text_status": "FULL_TEXT_UNAVAILABLE",
-      "local_file_path": "reference/papers/DBR Depth-Based Routing for Underwater.pdf",
+      "local_file_path": "reference/papers/14. DBR - Depth-Based Routing for Underwater Sensor Networks.pdf",
       "category": "BASELINE_PRIMARY"
     },
     {
@@ -65,7 +65,7 @@
       "verification_status": "VERIFIED_FULL_TEXT",
       "access_date": "2026-11-02",
       "full_text_status": "DOWNLOADED_VERIFIED",
-      "local_file_path": "reference/papers/VBF Vector-Based Forwarding Protocol for.pdf",
+      "local_file_path": "reference/papers/12. VBF - Vector-Based Forwarding Protocol for Underwater Sensor Networks.pdf",
       "category": "BASELINE_PRIMARY"
     },
     {
@@ -101,7 +101,7 @@
       "verification_status": "VERIFIED_OPEN_ACCESS",
       "access_date": "2026-11-02",
       "full_text_status": "OPEN_ACCESS_PREPRINT",
-      "local_file_path": "reference/papers/Efficient Vector-Based Forwarding for.pdf",
+      "local_file_path": "reference/papers/13. Efficient Vector-Based Forwarding for Underwater Sensor Networks.pdf",
       "category": "BASELINE_PRIMARY"
     },
     {
@@ -172,7 +172,7 @@
       "verification_status": "VERIFIED_FULL_TEXT",
       "access_date": "2026-11-02",
       "full_text_status": "DOWNLOADED_VERIFIED",
-      "local_file_path": "reference/papers/Pressure Routing for Underwater Sensor Networks.pdf",
+      "local_file_path": "reference/papers/_quarantine/10_Lee_2010_Pressure_Routing.pdf",
       "category": "BASELINE_SECONDARY"
     },
     {
@@ -186,8 +186,8 @@
         "Mario Gerla"
       ],
       "year": 2013,
-      "doi": "10.1109/TMC.2012.219",
-      "url": "https://doi.org/10.1109/TMC.2012.219",
+      "doi": "10.1109/TMC.2012.53",
+      "url": "https://doi.org/10.1109/TMC.2012.53",
       "venue": "IEEE Transactions on Mobile Computing, Vol.12 No.5",
       "publisher": "IEEE",
       "abstract": "Proposes VAPR protocol using sequence number, hop count and depth information in periodic beacons to setup next-hop direction and build directional trail to closest sonobuoy. Enables opportunistic directional forwarding even in presence of voids. Provides loop freedom framework for static and mobile networks.",
@@ -207,7 +207,7 @@
       "verification_status": "VERIFIED_FULL_TEXT",
       "access_date": "2026-11-02",
       "full_text_status": "DOWNLOADED_VERIFIED",
-      "local_file_path": "reference/papers/VAPR Void-Aware Pressure Routing for Underwater Sensor Networks.pdf",
+      "local_file_path": "reference/papers/9. VAPR - Void-Aware Pressure Routing for Underwater Sensor Networks.pdf",
       "category": "BASELINE_SECONDARY"
     },
     {
@@ -343,7 +343,7 @@
       "verification_status": "VERIFIED_OPEN_ACCESS",
       "access_date": "2026-11-02",
       "full_text_status": "OPEN_ACCESS_DOWNLOADED",
-      "local_file_path": "reference/papers/Void Avoiding Opportunistic Routing Protocols for Underwater Wireless Sensor Networks A Survey.pdf",
+      "local_file_path": "reference/papers/8. Void Avoiding Opportunistic Routing Protocols for Underwater Wireless Sensor Networks - A Survey.pdf",
       "category": "SURVEY_PRIMARY"
     },
     {
@@ -386,8 +386,8 @@
         "Erdal Cayirci"
       ],
       "year": 2002,
-      "doi": "10.1016/S1389-1286(02)00302-4",
-      "url": "https://doi.org/10.1016/S1389-1286(02)00302-4",
+      "doi": "10.1016/S1389-1286(01)00302-4",
+      "url": "https://doi.org/10.1016/S1389-1286(01)00302-4",
       "venue": "Computer Networks (Elsevier)",
       "publisher": "Elsevier",
       "abstract": "Classic foundational survey on WSN. Covers architecture, protocol stack (physical, data link, network, transport, application), routing strategies (data-centric, hierarchical, location-based), energy management, and applications. 20,000+ citations.",
@@ -406,7 +406,7 @@
       "verification_status": "VERIFIED_OPEN_ACCESS",
       "access_date": "2026-11-03",
       "full_text_status": "OPEN_ACCESS_DOWNLOADED",
-      "local_file_path": "reference/papers/WSN_Akyildiz_2002.pdf",
+      "local_file_path": "reference/papers/1. Wireless sensor networks - a survey.pdf",
       "category": "FUNDAMENTAL"
     },
     {
@@ -418,8 +418,8 @@
         "Michele Zorzi"
       ],
       "year": 2011,
-      "doi": "10.1098/rsta.2011.0220",
-      "url": "https://doi.org/10.1098/rsta.2011.0220",
+      "doi": "10.1098/rsta.2011.0214",
+      "url": "https://doi.org/10.1098/rsta.2011.0214",
       "venue": "Philosophical Transactions of the Royal Society A",
       "publisher": "Royal Society",
       "abstract": "Comprehensive UWSN survey by leading experts. Covers applications (monitoring, AUVs, observatories), physical layer challenges (acoustic channel, propagation), MAC layer, routing, localization, cross-layer design, and future challenges. Essential reference for UWSN fundamentals.",
@@ -439,7 +439,7 @@
       "verification_status": "VERIFIED_OPEN_ACCESS",
       "access_date": "2026-11-03",
       "full_text_status": "OPEN_ACCESS_DOWNLOADED",
-      "local_file_path": "reference/papers/UWSN_Heidemann_2011.pdf",
+      "local_file_path": "reference/papers/5. Underwater sensor networks - applications, advances and challenges.pdf",
       "category": "FUNDAMENTAL"
     },
     {
@@ -502,7 +502,7 @@
       "verification_status": "VERIFIED_OPEN_ACCESS",
       "access_date": "2026-11-03",
       "full_text_status": "OPEN_ACCESS_DOWNLOADED",
-      "local_file_path": "reference/papers/EEDBR_2011_Conf.pdf",
+      "local_file_path": "reference/papers/4. Advancement of Routing Protocols and Applications of Underwater Wireless Sensor Network (UWSN) - A Survey.pdf",
       "category": "FUNDAMENTAL"
     },
     {
@@ -524,7 +524,7 @@
       "category": "BASELINE_PRIMARY",
       "full_text_status": "FULL_TEXT_UNAVAILABLE",
       "verification_status": "VERIFIED_METADATA",
-      "local_file_path": "",
+      "local_file_path": "reference/papers/10. EEDBR - Energy-Efficient Depth-Based Routing Protocol for Underwater Wireless Sensor Networks.pdf",
       "access_date": "2026-11-16"
     },
     {
@@ -548,7 +548,7 @@
       "fulltext": "reference/papers_text/12_Wahid_2012_EEDBR_fulltext.txt",
       "full_text_status": "OPEN_ACCESS_DOWNLOADED",
       "verification_status": "VERIFIED_OPEN_ACCESS",
-      "local_file_path": "reference/papers/12_Wahid_2012_EEDBR.pdf",
+      "local_file_path": "reference/papers/_quarantine/12_Wahid_2012_EEDBR.pdf",
       "access_date": "2026-11-16"
     }
   ],

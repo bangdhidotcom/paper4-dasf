@@ -1,0 +1,737 @@
+{
+  "name": "Gambar 2.3 Pembentukan Kerucut Sektor dan Aturan Lolos-Tolak",
+  "canvas_cm": [
+    14.0,
+    8.0
+  ],
+  "emitter": "DrawingML wps:wsp",
+  "renderer": "PIL 200 dpi (same display list)",
+  "ops": [
+    {
+      "k": "shape",
+      "geom": "rect",
+      "box": [
+        0,
+        0,
+        14.0,
+        8.0
+      ],
+      "fill": "FAFCFE",
+      "line": null,
+      "lw": 0,
+      "dash": null,
+      "radius": null
+    },
+    {
+      "k": "shape",
+      "geom": "roundRect",
+      "box": [
+        0.25,
+        0.1,
+        7.2,
+        7.2
+      ],
+      "fill": "FEF9E7",
+      "line": "8A4B00",
+      "lw": 1.5,
+      "dash": null,
+      "radius": 0.16
+    },
+    {
+      "k": "shape",
+      "geom": "roundRect",
+      "box": [
+        0.5,
+        0.3,
+        2.2489333333333335,
+        0.40127222222222225
+      ],
+      "fill": "FFFFFF",
+      "line": null,
+      "lw": 0,
+      "dash": null,
+      "radius": 0.05
+    },
+    {
+      "k": "text",
+      "x": 0.6000000000000001,
+      "y": 0.35,
+      "w": 2.0489333333333333,
+      "h": 0.3012722222222222,
+      "lines": [
+        "Geometri kerucut"
+      ],
+      "pt": 7.0,
+      "color": "8A4B00",
+      "bold": true,
+      "align": "center",
+      "valign": "center",
+      "pad": 0.02,
+      "box": [
+        0.5,
+        0.3,
+        2.2489333333333335,
+        0.40127222222222225
+      ]
+    },
+    {
+      "k": "shape",
+      "geom": "roundRect",
+      "box": [
+        6.15,
+        1.0,
+        1.1,
+        0.62
+      ],
+      "fill": "0B6E33",
+      "line": "0B6E33",
+      "lw": 1.2,
+      "dash": null,
+      "radius": 0.1
+    },
+    {
+      "k": "text",
+      "x": 6.450233333333333,
+      "y": 1.1486041666666666,
+      "w": 0.49953333333333333,
+      "h": 0.32279166666666664,
+      "lines": [
+        "sink"
+      ],
+      "pt": 7.5,
+      "color": "FFFFFF",
+      "bold": true,
+      "align": "center",
+      "valign": "center",
+      "pad": 0.1,
+      "box": [
+        6.15,
+        1.0,
+        1.1,
+        0.62
+      ]
+    },
+    {
+      "k": "seg",
+      "p1": [
+        2.4,
+        4.6
+      ],
+      "p2": [
+        6.3,
+        1.62
+      ],
+      "color": "5F6368",
+      "lw": 1.0,
+      "dash": null
+    },
+    {
+      "k": "seg",
+      "p1": [
+        3.1473904568354776,
+        4.414777147653816
+      ],
+      "p2": [
+        7.0,
+        3.46
+      ],
+      "color": "8A4B00",
+      "lw": 1.6,
+      "dash": null
+    },
+    {
+      "k": "seg",
+      "p1": [
+        2.794975691986575,
+        3.939020270553078
+      ],
+      "p2": [
+        4.85,
+        0.5
+      ],
+      "color": "8A4B00",
+      "lw": 1.6,
+      "dash": null
+    },
+    {
+      "k": "shape",
+      "geom": "roundRect",
+      "box": [
+        4.531133333333333,
+        1.1993638888888887,
+        1.5377333333333332,
+        0.40127222222222225
+      ],
+      "fill": "FFFFFF",
+      "line": null,
+      "lw": 0,
+      "dash": null,
+      "radius": 0.05
+    },
+    {
+      "k": "text",
+      "x": 4.631133333333333,
+      "y": 1.2493638888888887,
+      "w": 1.3377333333333332,
+      "h": 0.3012722222222222,
+      "lines": [
+        "kerucut 45°"
+      ],
+      "pt": 7.0,
+      "color": "8A4B00",
+      "bold": true,
+      "align": "center",
+      "valign": "center",
+      "pad": 0.02,
+      "box": [
+        4.531133333333333,
+        1.1993638888888887,
+        1.5377333333333332,
+        0.40127222222222225
+      ]
+    },
+    {
+      "k": "path",
+      "pts": [
+        [
+          3.066962901257422,
+          4.215213710813026
+        ],
+        [
+          4.688173189022504,
+          3.2799000832562477
+        ]
+      ],
+      "color": "188038",
+      "lw": 1.8,
+      "dash": null,
+      "arrow": "triangle",
+      "arrow0": null
+    },
+    {
+      "k": "shape",
+      "geom": "ellipse",
+      "box": [
+        4.67,
+        2.77,
+        0.66,
+        0.66
+      ],
+      "fill": "E6F4EA",
+      "line": "0B6E33",
+      "lw": 2.0,
+      "dash": null,
+      "radius": null
+    },
+    {
+      "k": "shape",
+      "geom": "roundRect",
+      "box": [
+        5.448765625,
+        2.9079716666666666,
+        0.9024687499999999,
+        0.3840566666666667
+      ],
+      "fill": "FFFFFF",
+      "line": null,
+      "lw": 0,
+      "dash": null,
+      "radius": 0.05
+    },
+    {
+      "k": "text",
+      "x": 5.548765625,
+      "y": 2.9579716666666664,
+      "w": 0.70246875,
+      "h": 0.2840566666666667,
+      "lines": [
+        "LOLOS"
+      ],
+      "pt": 6.6,
+      "color": "0B6E33",
+      "bold": true,
+      "align": "center",
+      "valign": "center",
+      "pad": 0.02,
+      "box": [
+        5.448765625,
+        2.9079716666666666,
+        0.9024687499999999,
+        0.3840566666666667
+      ]
+    },
+    {
+      "k": "path",
+      "pts": [
+        [
+          3.1679862929068268,
+          4.544348819354577
+        ],
+        [
+          5.490941473446158,
+          4.376018733808249
+        ]
+      ],
+      "color": "D93025",
+      "lw": 1.2,
+      "dash": null,
+      "arrow": "triangle",
+      "arrow0": null
+    },
+    {
+      "k": "shape",
+      "geom": "ellipse",
+      "box": [
+        5.52,
+        4.02,
+        0.66,
+        0.66
+      ],
+      "fill": "FCE8E6",
+      "line": "D93025",
+      "lw": 1.7,
+      "dash": null,
+      "radius": null
+    },
+    {
+      "k": "shape",
+      "geom": "roundRect",
+      "box": [
+        4.788233333333333,
+        4.812275555555556,
+        2.2235333333333336,
+        0.37544888888888894
+      ],
+      "fill": "FFFFFF",
+      "line": null,
+      "lw": 0,
+      "dash": null,
+      "radius": 0.05
+    },
+    {
+      "k": "text",
+      "x": 4.888233333333334,
+      "y": 4.862275555555556,
+      "w": 2.0235333333333334,
+      "h": 0.2754488888888889,
+      "lines": [
+        "TOLAK: luar sektor"
+      ],
+      "pt": 6.4,
+      "color": "D93025",
+      "bold": true,
+      "align": "center",
+      "valign": "center",
+      "pad": 0.02,
+      "box": [
+        4.788233333333333,
+        4.812275555555556,
+        2.2235333333333336,
+        0.37544888888888894
+      ]
+    },
+    {
+      "k": "path",
+      "pts": [
+        [
+          2.2185879802714417,
+          5.348324581380302
+        ],
+        [
+          2.0848160092237413,
+          5.900133961952067
+        ]
+      ],
+      "color": "D93025",
+      "lw": 1.2,
+      "dash": null,
+      "arrow": "triangle",
+      "arrow0": null
+    },
+    {
+      "k": "shape",
+      "geom": "ellipse",
+      "box": [
+        1.67,
+        5.92,
+        0.66,
+        0.66
+      ],
+      "fill": "FCE8E6",
+      "line": "D93025",
+      "lw": 1.7,
+      "dash": null,
+      "radius": null
+    },
+    {
+      "k": "shape",
+      "geom": "roundRect",
+      "box": [
+        2.5831999999999997,
+        6.4122755555555555,
+        2.3336,
+        0.37544888888888894
+      ],
+      "fill": "FFFFFF",
+      "line": null,
+      "lw": 0,
+      "dash": null,
+      "radius": 0.05
+    },
+    {
+      "k": "text",
+      "x": 2.6832,
+      "y": 6.462275555555555,
+      "w": 2.1336,
+      "h": 0.2754488888888889,
+      "lines": [
+        "TOLAK: lebih dalam"
+      ],
+      "pt": 6.4,
+      "color": "D93025",
+      "bold": true,
+      "align": "center",
+      "valign": "center",
+      "pad": 0.02,
+      "box": [
+        2.5831999999999997,
+        6.4122755555555555,
+        2.3336,
+        0.37544888888888894
+      ]
+    },
+    {
+      "k": "shape",
+      "geom": "ellipse",
+      "box": [
+        1.65,
+        3.8499999999999996,
+        1.5,
+        1.5
+      ],
+      "fill": "FFFFFF",
+      "line": "8A4B00",
+      "lw": 2.4,
+      "dash": null,
+      "radius": null
+    },
+    {
+      "k": "shape",
+      "geom": "roundRect",
+      "box": [
+        2.0206,
+        4.233667777777778,
+        0.7587999999999999,
+        0.3926644444444445
+      ],
+      "fill": "FFFFFF",
+      "line": null,
+      "lw": 0,
+      "dash": null,
+      "radius": 0.05
+    },
+    {
+      "k": "text",
+      "x": 2.1206,
+      "y": 4.283667777777778,
+      "w": 0.5588,
+      "h": 0.29266444444444445,
+      "lines": [
+        "node"
+      ],
+      "pt": 6.8,
+      "color": "8A4B00",
+      "bold": true,
+      "align": "center",
+      "valign": "center",
+      "pad": 0.02,
+      "box": [
+        2.0206,
+        4.233667777777778,
+        0.7587999999999999,
+        0.3926644444444445
+      ]
+    },
+    {
+      "k": "shape",
+      "geom": "roundRect",
+      "box": [
+        1.8047,
+        4.600123611111111,
+        1.1906,
+        0.37975277777777783
+      ],
+      "fill": "FFFFFF",
+      "line": null,
+      "lw": 0,
+      "dash": null,
+      "radius": 0.05
+    },
+    {
+      "k": "text",
+      "x": 1.9047,
+      "y": 4.650123611111111,
+      "w": 0.9906,
+      "h": 0.2797527777777778,
+      "lines": [
+        "pengirim"
+      ],
+      "pt": 6.5,
+      "color": "8A4B00",
+      "bold": true,
+      "align": "center",
+      "valign": "center",
+      "pad": 0.02,
+      "box": [
+        1.8047,
+        4.600123611111111,
+        1.1906,
+        0.37975277777777783
+      ]
+    },
+    {
+      "k": "shape",
+      "geom": "roundRect",
+      "box": [
+        3.3059666666666665,
+        5.457971666666667,
+        2.0880666666666667,
+        0.3840566666666667
+      ],
+      "fill": "FFFFFF",
+      "line": null,
+      "lw": 0,
+      "dash": null,
+      "radius": 0.05
+    },
+    {
+      "k": "text",
+      "x": 3.4059666666666666,
+      "y": 5.507971666666667,
+      "w": 1.8880666666666666,
+      "h": 0.2840566666666667,
+      "lines": [
+        "kandidat penerus"
+      ],
+      "pt": 6.6,
+      "color": "5F6368",
+      "bold": true,
+      "align": "center",
+      "valign": "center",
+      "pad": 0.02,
+      "box": [
+        3.3059666666666665,
+        5.457971666666667,
+        2.0880666666666667,
+        0.3840566666666667
+      ]
+    },
+    {
+      "k": "shape",
+      "geom": "roundRect",
+      "box": [
+        7.65,
+        0.1,
+        6.1,
+        7.2
+      ],
+      "fill": "E8F0FE",
+      "line": "174EA6",
+      "lw": 1.5,
+      "dash": null,
+      "radius": 0.16
+    },
+    {
+      "k": "shape",
+      "geom": "roundRect",
+      "box": [
+        7.9,
+        0.3,
+        3.518536458333333,
+        0.4227916666666667
+      ],
+      "fill": "FFFFFF",
+      "line": null,
+      "lw": 0,
+      "dash": null,
+      "radius": 0.05
+    },
+    {
+      "k": "text",
+      "x": 8.0,
+      "y": 0.35,
+      "w": 3.318536458333333,
+      "h": 0.32279166666666664,
+      "lines": [
+        "Aturan lolos (kode dasf.cc)"
+      ],
+      "pt": 7.5,
+      "color": "174EA6",
+      "bold": true,
+      "align": "center",
+      "valign": "center",
+      "pad": 0.02,
+      "box": [
+        7.9,
+        0.3,
+        3.518536458333333,
+        0.4227916666666667
+      ]
+    },
+    {
+      "k": "shape",
+      "geom": "roundRect",
+      "box": [
+        7.9,
+        1.1,
+        5.6,
+        3.75
+      ],
+      "fill": "FFFFFF",
+      "line": "174EA6",
+      "lw": 1.7,
+      "dash": null,
+      "radius": 0.1
+    },
+    {
+      "k": "text",
+      "x": 8.215033333333334,
+      "y": 2.006625,
+      "w": 4.9699333333333335,
+      "h": 1.93675,
+      "lines": [
+        "Lolos bila SEMUA terpenuhi:",
+        "1.  arah penerus dalam 22,5° dari garis sink",
+        "2.  penerus lebih dangkal dari pengirim",
+        "3.  dalam jangkauan transmisi R = 250 m",
+        "4.  sisa energi node ≥ 1 J",
+        "5.  lolos probabilistik p = 0,7"
+      ],
+      "pt": 7.5,
+      "color": "202124",
+      "bold": false,
+      "align": "center",
+      "valign": "center",
+      "pad": 0.1,
+      "box": [
+        7.9,
+        1.1,
+        5.6,
+        3.75
+      ]
+    },
+    {
+      "k": "shape",
+      "geom": "roundRect",
+      "box": [
+        7.9,
+        5.1,
+        5.6,
+        1.5
+      ],
+      "fill": "FEF9E7",
+      "line": "8A4B00",
+      "lw": 1.5,
+      "dash": null,
+      "radius": 0.1
+    },
+    {
+      "k": "text",
+      "x": 8.358966666666667,
+      "y": 5.385179999999999,
+      "w": 4.682066666666667,
+      "h": 0.9296400000000001,
+      "lines": [
+        "Sudut sektor mengikuti kelas void",
+        "(22,5°–30° per sisi); hanya halfSectorAngle",
+        "yang dipakai oleh keputusan routing."
+      ],
+      "pt": 7.2,
+      "color": "8A4B00",
+      "bold": false,
+      "align": "center",
+      "valign": "center",
+      "pad": 0.1,
+      "box": [
+        7.9,
+        5.1,
+        5.6,
+        1.5
+      ]
+    },
+    {
+      "k": "shape",
+      "geom": "roundRect",
+      "box": [
+        8.165833333333332,
+        6.799363888888889,
+        5.068333333333333,
+        0.40127222222222225
+      ],
+      "fill": "E8F0FE",
+      "line": null,
+      "lw": 0,
+      "dash": null,
+      "radius": 0.05
+    },
+    {
+      "k": "text",
+      "x": 8.265833333333331,
+      "y": 6.849363888888889,
+      "w": 4.868333333333333,
+      "h": 0.3012722222222222,
+      "lines": [
+        "Kandidat luar kerucut dibuang lebih awal."
+      ],
+      "pt": 7.0,
+      "color": "5F6368",
+      "bold": true,
+      "align": "center",
+      "valign": "center",
+      "pad": 0.02,
+      "box": [
+        8.165833333333332,
+        6.799363888888889,
+        5.068333333333333,
+        0.40127222222222225
+      ]
+    },
+    {
+      "k": "shape",
+      "geom": "roundRect",
+      "box": [
+        2.370333333333333,
+        7.4107561111111115,
+        9.259333333333334,
+        0.4184877777777778
+      ],
+      "fill": "FAFCFE",
+      "line": null,
+      "lw": 0,
+      "dash": null,
+      "radius": 0.05
+    },
+    {
+      "k": "text",
+      "x": 2.4703333333333326,
+      "y": 7.460756111111111,
+      "w": 9.059333333333335,
+      "h": 0.31848777777777776,
+      "lines": [
+        "Hanya arah ke sink yang dipakai — tanpa koordinat penuh, tanpa oracle."
+      ],
+      "pt": 7.4,
+      "color": "5F6368",
+      "bold": true,
+      "align": "center",
+      "valign": "center",
+      "pad": 0.02,
+      "box": [
+        2.370333333333333,
+        7.4107561111111115,
+        9.259333333333334,
+        0.4184877777777778
+      ]
+    }
+  ]
+}

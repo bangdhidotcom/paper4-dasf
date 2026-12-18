@@ -4,7 +4,7 @@ Metodologi penelitian ini mencakup perancangan, implementasi, dan evaluasi proto
 
 ## 3.1 Alur Penelitian
 
-Penelitian dilakukan melalui tahapan sistematis yang dimulai dari pemodelan arsitektur dua level DASF, pengembangan instrumen pengukuran pada kerangka pengujian (*harness*) simulasi, hingga eksekusi matriks eksperimen penuh. Tahapan kritis dalam metodologi ini adalah penguncian desain setelah audit instrumen, sehingga seluruh parameter operasional digunakan secara konsisten dan tidak diubah untuk menyesuaikan satu skenario.
+Penelitian dilakukan melalui tahapan sistematis yang dimulai dari pemodelan arsitektur dua mode DASF, pengembangan instrumen pengukuran pada kerangka pengujian (*harness*) simulasi, hingga eksekusi matriks eksperimen penuh. Tahapan kritis dalam metodologi ini adalah penguncian desain setelah audit instrumen, sehingga seluruh parameter operasional digunakan secara konsisten dan tidak diubah untuk menyesuaikan satu skenario.
 
 ## 3.2 Desain Eksperimen dan Topologi Jaringan
 
@@ -50,12 +50,12 @@ Selain matriks utama pada Subbab 3.2.3, penelitian ini menyiapkan satu topologi 
 
 Desain DASF telah dikunci pada parameter operasional tertentu untuk menghindari bias (penyimpangan sistematis) akibat penyesuaian parameter (*tuning*) berlebihan pada satu skenario.
 
-### 3.3.1 Mekanisme Dua Level
+### 3.3.1 Dua Mode Forwarding
 
-1. **Level 1 (Normal Mode)**
+1. **Normal Mode**
 
    Mengadopsi penerusan siaran dengan *holding time* (waktu tunggu) gradien kedalaman seperti DBR. Kelayakan kandidat memakai kemajuan jarak tiga dimensi terhadap *sink* dengan margin 20 m, bukan kedalaman saja.
-2. **Level 2 (Recovery Mode)**
+2. **Fallback Mode**
 
    Aktif secara kondisional ketika terdeteksi bujur mati (*dead-end*, kondisi tanpa penerus lanjutan). Menggunakan filter sektor tiga dimensi (3D) untuk membatasi penerusan (*forwarding*) hanya pada node yang berada dalam arah keluar dari *void* menuju *sink*.
 
@@ -101,7 +101,7 @@ Tiga kontrol ablasi (pengujian dengan mengubah satu komponen) disiapkan untuk me
 
 | Ablasi | Cara | Pertanyaan | Bukti yang tercatat |
 |---|---|---|---|
-| Pemulihan ON/OFF | `--noFallback` | apakah Level 2 layak biayanya | Ablasi awal satu *seed* menunjukkan variasi PDR tanpa keputusan final. Keputusan final memakai 30 *seed* (Bab IV). |
+| Pemulihan ON/OFF | `--noFallback` | apakah mode cadangan layak biayanya | Ablasi awal satu *seed* menunjukkan variasi PDR tanpa keputusan final. Keputusan final memakai 30 *seed* (Bab IV). |
 | Filter sektor ON/OFF | varian sektor sebagai prioritas, bukan filter | apakah sektor menambah PDR | Varian prioritas menurunkan PDR sehingga dibatalkan dan filter sektor dipertahankan. |
 | Ambang tetangga *void* | `DASF_VOID_MIN_NEIGHBOURS` 3 versus 0/12 | apakah gate bekerja | Mengubah ambang 3 ke 12 mengubah pemicu fallback secara drastis, membuktikan gate aktif. |
 
